@@ -58,3 +58,11 @@ Styles can opt in with `soundVariety=true` and register existing multi-clip soun
 
 
 Version 0.66.0 expands the style-owned attack coating to all active DoD attack clips, including weapon profiles and finisher contacts. Existing source motion and game textures are reused. Contact-specific arm/leg tracks, bounded irregular movement and observer reconstruction use the existing animation phase and protocol; no additional particle packets are sent. Explicit move configuration takes priority and other styles remain opt-in. See [Attack effects](ATTACK_EFFECTS.md).
+
+## Registered music libraries
+
+CombatMusic.playlists() returns cached entries with id and name, beginning with all. CombatMusic.library(styleId) returns the registered tracks for that style; all combines style libraries and removes duplicate sound IDs. Registering or replacing a style invalidates these caches. CombatMusic.play(player, index, true, playlistId) starts manual playback from that library, with navigation and natural continuation staying in the same library. Omitting the playlist ID preserves existing equipped-style behavior. CombatMusic.automatic(player) restores the equipped style’s automatic playlist. Browsing a library does not change playback. These APIs do not expose seeking.
+
+## Inertial limb particles and resolution changes
+
+Attack effect catalogue entries can supply an inertia table with intervalMs, scale and RGB color. LimbParticles samples world-space limb velocity, inherits 70 percent of it and releases smoke and rotating sparks with drag and gravity. Attached smoke keeps using source-clock FK. Numeric options are bounded, and particles have per-actor and global limits. VisualStability.ready() suspends rendering for 500 ms after a resolution change and refreshes style-UI sessions and HUD references. VisualStability.texture(texture) rejects pending, failed, destroyed and native error textures.

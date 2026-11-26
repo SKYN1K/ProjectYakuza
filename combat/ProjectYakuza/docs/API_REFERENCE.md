@@ -118,7 +118,7 @@ Client `ProjectYakuza/StyleUI`: `registerStyleUI(id,provider)`, `unregisterStyle
 
 Built-in action kinds `heavyCharge` and `chargedHeavy` use the native timed-action hold and single-use native-strike handover. Events: `heavyChargeStarted(player,style,move)`, `heavyChargeStopped(player,completed)`, `chargedHeavyStarted(player,style,move)`, `chargedHeavyFinished(player,move)`. Callbacks are local presentation/lifecycle hooks, not permission to apply damage again. See [charged heavy](CHARGED_HEAVY.md).
 
-Charged first-finisher variants opt into `chargeBranch=<light index>` on both hold/release and `chargedFinisher=true` on release. Slot variants use default/after_1ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦after_n. Native release tickets bind the variant/branch; second-finisher windows bypass charging. `heavyChargeStarted` receives the selected move; custom HUD code can inspect `context.action.chargeBranch` or `combo.finisherMove.chargedFinisher`. See [charged heavy](CHARGED_HEAVY.md).
+Charged first-finisher variants opt into `chargeBranch=<light index>` on both hold/release and `chargedFinisher=true` on release. Slot variants use default/after_1…after_n. Native release tickets bind the variant/branch; second-finisher windows bypass charging. `heavyChargeStarted` receives the selected move; custom HUD code can inspect `context.action.chargeBranch` or `combo.finisherMove.chargedFinisher`. See [charged heavy](CHARGED_HEAVY.md).
 
 Charge controller additions: optional holdAnimation, windupMs and maxHoldMs; maxHoldMs=0 disables timed auto-release. A looping hold acknowledges ProjectYakuzaChargeClip=holding. heavyChargeReady(player,style,move) fires once at the minimum wind-up endpoint for cosmetic feedback. Missing native holds cancel safely. See [charged heavy](CHARGED_HEAVY.md).
 
@@ -156,7 +156,7 @@ While aiming, the bound quickstep input can cancel DoD lights after their native
 
 See [Weapons](WEAPONS.md) for Weapons.register, explicit per-style item mappings, equipment views, standalone heavies, native weapon preservation, events and MP authoring contracts. getPlayerStyle returns the current view while getStyle/listStyles retain the base style identity. Register profiles after the base style; every distinct move needs a unique nodeValue and supplied animation nodes.
 
-Since 0.45.0, Weapons.hitRange(item) bounds registered weapon supplementary reach to its native maximum (framework .25Ã¢â‚¬â€œ1.65 bounds); Weapons.extraDamage(item,damage) bounds SP supplementary damage to the current native maximum and 20, avoiding propagation of primary-only close kills. Native primary hit calculation is unchanged. See [weapon rules](WEAPONS.md#sharp-weapons).
+Since 0.45.0, Weapons.hitRange(item) bounds registered weapon supplementary reach to its native maximum (framework .25–1.65 bounds); Weapons.extraDamage(item,damage) bounds SP supplementary damage to the current native maximum and 20, avoiding propagation of primary-only close kills. Native primary hit calculation is unchanged. See [weapon rules](WEAPONS.md#sharp-weapons).
 
 Registration-aware internal indexes now accelerate clip and move resolution. Register configuration through the documented APIs and treat published nested tables as immutable. Re-registering a style refreshes its move index; registerNetworkAnimations publishes a fresh catalogue/selector index. See [maintenance notes](PERFORMANCE.md).
 
@@ -168,7 +168,7 @@ Registration-aware internal indexes now accelerate clip and move resolution. Reg
 
 ## Blood presentation (0.48.0)
 
-A style opts into supplied Y6 blood via `bloodEffects="yakuza6"`; the built-in confirmed-hit pipeline also requires `hitEffects="yakuza6"`. `ProjectYakuza.BloodEffects.spawn(player,victim,strong,charged)` creates a bounded client world burst; `clear(player)` releases that playerÃ¢â‚¬â„¢s bursts, or all bursts when omitted. Existing hit-effect preferences apply. Other styles have no default blood opt-in. See [Blood effects](BLOOD_EFFECTS.md) for source provenance, lifecycle and limits.
+A style opts into supplied Y6 blood via `bloodEffects="yakuza6"`; the built-in confirmed-hit pipeline also requires `hitEffects="yakuza6"`. `ProjectYakuza.BloodEffects.spawn(player,victim,strong,charged)` creates a bounded client world burst; `clear(player)` releases that player’s bursts, or all bursts when omitted. Existing hit-effect preferences apply. Other styles have no default blood opt-in. See [Blood effects](BLOOD_EFFECTS.md) for source provenance, lifecycle and limits.
 
 ## Extreme finisher variants (0.49.0)
 
@@ -265,3 +265,17 @@ Style changes, invalid owners and world lifecycle cleanup release the owned chan
 An enabled runningAttack slot can set runupMs from 0 to 1000 and inputBufferMs from 0 to 500. Controller defaults are 250 and 180 ms. Dragon uses 160 and 180 ms. Run-up requires measured displacement; an 80 ms zero-sample grace preserves recent heading without adding idle run-up. A fresh Light or Heavy press queues one attempt; Heavy wins a simultaneous press. Transient native readiness retries do not extend the deadline. Loss of safe running eligibility clears the buffer.
 
 Put damageMultiplier and hitResponse on each running variant. Dragon explicitly selects running for its light variants and dropkick for its heavy variant. These are ordinary per-style hit-response profiles, resolved by the shared owner/server path; other styles do not inherit them. Native weapon damage is multiplied only for the committed swing and then restored. Light running recovery can accept aim or movement at its existing source marker; dropkick recovery remains committed.
+
+## Scoped move views (1.2.0)
+
+Require ProjectYakuza/StyleViews. StyleViews.register(styleId, name, overrides) creates and validates a shallow style view. Overrides may contain lightAttacks, actions, comboResetMs, finisherBranches, finisherChains and quickstepCancelLights. Keep all view animations and move nodes registered in the base definition and its network catalog. Views retain the base style ID and receive a unique combatMode; changing that mode resets the light-chain index before the next committed swing.
+
+StyleViews.provider(styleId, selector) installs a shared selector receiving player and baseStyle. Return a registered view name or nil for the base style. Provider exceptions or unknown names safely return the base style; weapon profiles remain separate. Registration of a replacement base style invalidates its old views. Providers must be deterministic from shared validated state, avoid recursive getPlayerStyle calls and leave combat authority to the normal server checks.
+
+Move juggle.requiresWindow=true is supported on followup and ender definitions. Juggling.canHit(player, victim, styleId, move) checks a matching live owned window, its soft/hard deadlines and victim life/floor state. The server gates primary impact confirmation and supplemental damage with it. Native primary damage retains the existing client-owned architecture.
+
+## Shared style mechanics (1.2.0)
+
+FinisherChains supplies configurable sequences of 2..8 native finisher stages. AerialCombat supplies reusable confirmed-juggle presentation, owned victim overrides, landing and move-view selection. HitResponses supports bounded custom stun durations, native presentation flags, ownership cleanup and replicated profile metadata. VictimSync orders aerial and stun revisions together; Juggling.snapshot and HitResponses.snapshot expose authoritative remaining timers for observer recovery. Receive helpers accept optional deferred age in milliseconds. Add-ons register data and supplied clips. See [Shared style mechanics](STYLE_MECHANICS.md) for configuration, lifecycle, native selectors and multiplayer limits.
+
+Styles opt into contextual crouched taunts with crouchedTaunts={enabled=true,radius=3} and actions.taunt.variants.default/crouched. The existing taunt action chooses a living grounded nearby zombie with a clear path. tauntStarted receives player and context, including variant and target. Crouched playback uses the independent CombatCrouchedTaunt entry. See the shared mechanics and [combat voice entries](CVF_COMBAT_VOICES.md) for authoring.

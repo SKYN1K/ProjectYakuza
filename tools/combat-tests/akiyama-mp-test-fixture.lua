@@ -1,0 +1,120 @@
+do
+ local function run()
+ local PY=ProjectYakuza;local style=PY.getStyle('akiyama_y5');local J=PY.Juggling
+ local owner=player(70,0);owner.data.ProjectYakuzaStyle=style.id
+ local move=style.actions.finisher.variants.air_1
+ local target=zombie(470,.7);target.health=10
+ snapshot(owner,{style=style.id,clip=move.animation,move=move.nodeValue,swing=7001})
+ local state=server.players[owner.id]
+ check(state.packet.style==style.id,'server accepts the optional style catalog')
+ local hits=target.hits
+ check(not server.damage(owner,target,.1,false,false,state,move,style.id,nil,7001)and target.hits==hits,'server rejects aerial supplemental damage without an owned window')
+ command('impact',{swing=7001,zombie=target.id},owner)
+ check(not state.swings[7001].seen[target.id],'unlaunched primary report cannot confirm an aerial target')
+ local launcher=style.actions.finisher.variants.default
+ J.hit(owner,target,J.plan(style,launcher),7002)
+ check(J.canHit(owner,target,style.id,move),'authoritative launch enables same-owner aerial damage')
+ check(server.damage(owner,target,.1,false,false,state,move,style.id,nil,7003)and target.hits==hits+1,'server applies eligible aerial damage once')
+ local other=player(71,0);other.data.ProjectYakuzaStyle=style.id
+ snapshot(other,{style=style.id,clip=move.animation,move=move.nodeValue,swing=7101})
+ check(not server.damage(other,target,.1,false,false,server.players[other.id],move,style.id,nil,7101)and target.hits==hits+1,'another player cannot damage through the owned aerial move')
+ J.finish(target,'timeout',false)
+ check(not server.damage(owner,target,.1,false,false,state,move,style.id,nil,7004)and target.hits==hits+1,'expired aerial window cannot authorize supplemental damage')
+ PY.AerialCombat.clear()
+ check(not target.ignore and not target.useless and target.deferred,'server presentation cleanup restores captured victim flags')
+ local first=style.actions.finisher.variants.after_4;local second=style.actions.finisher.variants.double_after_4;local third=style.actions.finisher.variants.triple_after_4
+ local accepted=state.seq
+ snapshot(owner,{style=style.id,clip=third.animation,move=third.nodeValue,swing=7203})
+ check(state.seq==accepted,'production server rejects a skipped third finisher state')
+ for i,stage in ipairs({first,second,third})do
+  snapshot(owner,{style=style.id,clip=stage.animation,move=stage.nodeValue,swing=7200+i})
+  check(state.packet.move==stage.nodeValue,'production server accepts ordered finisher stage '..i)
+ end
+ local clean=player(72,0);clean.data.ProjectYakuzaStyle=style.id
+ local light=style.lightAttacks[1]
+ snapshot(clean,{style=style.id,clip=light.animation,move=light.nodeValue,swing=7300})
+ local cleanState=server.players[clean.id]
+ snapshot(clean,{style=style.id,clip=first.animation,move=first.nodeValue,swing=7301,attackHeatSpeed=999})
+ check(not cleanState.finisherProof,'invalid state cannot prime an authoritative finisher sequence')
+ style.hitResponses.netDaze={kind='stun',force=0,durationMs=900,maxDurationMs=1500,presentation='tests.net_daze'}
+ local savedResponse=light.hitResponse;light.hitResponse='netDaze'
+ local stunned=zombie(471,.75);stunned.health=10
+ check(server.damage(clean,stunned,.1,false,false,cleanState,light,style.id,nil,7302),'server settles a configured stun hit')
+ local packet
+ for i=#replies,1,-1 do if replies[i].command=='damage'and replies[i].args.player==clean.id then packet=replies[i].args;break end end
+ check(packet and packet.responseDurationMs==900 and packet.responseMaxDurationMs==1500 and packet.responsePresentation=='tests.net_daze','server relays bounded stun presentation metadata')
+ PY.HitResponses.releaseStun(stunned,'fixture')
+ client.command(P.module,'damage',packet);R.tick()
+ check(PY.HitResponses.stuns[stunned]and PY.HitResponses.stuns[stunned].remaining==900,'client confirmed hit restores the configured stun duration')
+ PY.HitResponses.clearStuns();light.hitResponse=savedResponse
+ do
+  local H=PY.HitResponses;local A=PY.AerialCombat;local sync=PY.VictimSync
+  local actor=player(88,0);actor.data.ProjectYakuzaStyle=style.id
+  snapshot(actor,{style=style.id,clip=light.animation,move=light.nodeValue,swing=8800})
+  local victim=zombie(488,.7);victim.health=10
+  local launch=J.hit(actor,victim,J.plan(style,launcher),8801)
+  clock=clock+200;local late=J.snapshot(victim)
+  check(late.seq==launch.seq and late.remaining==launch.remaining-200,'late aerial snapshot preserves revision and remaining deadline')
+  local before=#replies;server.syncVictims(actor,p)
+  check(#replies==before+1 and replies[#replies].command=='juggle'and replies[#replies].args.session==server.players[actor.id].session,'late observer receives current authoritative victim snapshot')
+  J.finish(victim,'fixture',false);A.clear();J.cooldowns[victim]=nil
+  H.stun(victim,{style=style.id,presentation='tests.net_daze',durationMs=900,maxDurationMs=1500},actor)
+  local stun=H.snapshot(victim);clock=clock+100;local lateStun=H.snapshot(victim)
+  check(lateStun.seq==stun.seq and lateStun.remaining==800,'late stun snapshot does not restart its duration')
+  J.hit(actor,victim,J.plan(style,launcher),8802);local fresh=J.snapshot(victim)
+  check(not H.stuns[victim]and fresh.seq>stun.seq,'authoritative launch supersedes prior stun in a shared revision order')
+  J.finish(victim,'fixture',false);A.clear();J.cooldowns[victim]=nil
+  local originalServer=isServer;isServer=function()return false end
+  actor.data.ProjectYakuzaStyle='none';actor.equipped=false
+  check(J.receive(actor,victim,fresh),'pure client receives server launch before actor style/equipment')
+  J.tick();check(J.states[victim]and J.states[victim].remote,'client cannot expire server launch using stale local equipment')
+  local remaining=J.states[victim].expires-clock;clock=clock+100
+  J.receive(actor,victim,fresh)
+  check(J.states[victim].expires-clock==remaining-100,'duplicate launch cannot extend aerial deadline')
+  H.receive(actor,victim,stun)
+  check(J.states[victim]and not H.stuns[victim],'late older stun cannot override newer launch')
+  sync.resetOwner(actor.id);A.clear()
+  local hit={};for key,value in pairs(fresh)do hit[key]=value end;hit.phase='hit';hit.hits=1
+  check(J.receive(actor,victim,hit)and A.targets[actor]==victim,'missed launch recovers aerial target from a follow-up packet')
+  actor.data.ProjectYakuzaStyle=style.id;actor.equipped=true
+  check(PY.getPlayerStyle(actor).combatMode==style.id..':air','recovered follow-up selects the shared aerial view')
+  local newer={};for key,value in pairs(stun)do newer[key]=value end;newer.seq=fresh.seq+1
+  check(H.receive(actor,victim,newer)and not J.states[victim]and not A.victims[victim],'newer stun releases aerial presentation before taking movement ownership')
+  J.receive(actor,victim,hit)
+  check(H.stuns[victim]and not J.states[victim],'older aerial packet cannot resurrect over newer stun')
+  actor.data.ProjectYakuzaStyle='none';actor.equipped=false;H.tickStuns()
+  check(H.stuns[victim]and H.stuns[victim].remote,'client stun survives delayed actor equipment update')
+  sync.resetOwner(actor.id);A.clear()
+  check(not H.stuns[victim]and not victim.ignore and not victim.useless and victim.deferred,'session reset restores captured native movement')
+  check(J.receive(actor,victim,fresh,300)and J.states[victim].expires-clock==fresh.remaining-300,'queued aerial packet subtracts its deferred age')
+  sync.resetOwner(actor.id);A.clear()
+  check(not J.receive(actor,victim,fresh,fresh.remaining+1)and not J.states[victim],'expired deferred launch cannot restart aerial state')
+  sync.resetOwner(actor.id);A.clear()
+  check(H.receive(actor,victim,stun,250)and H.stuns[victim].remaining==650,'queued stun subtracts its deferred age')
+  actor.localPlayer=true;actor.equipped=true;actor.data.ProjectYakuzaStyle=style.id
+  local oldHitResponse=light.hitResponse;light.hitResponse='netDaze'
+  local combo=PY.stateFor(actor);combo.active=true;combo.activeLightMove=light;combo.multiHitToken={}
+  R.onHit(actor,victim,actor:getPrimaryHandItem(),.1);R.tick()
+  check(H.stuns[victim].remote and H.stuns[victim].sequence==stun.seq and H.stuns[victim].remaining==650,'client native hit cannot overwrite the authoritative stun timer')
+  light.hitResponse=oldHitResponse;actor.localPlayer=false
+  sync.resetOwner(actor.id)
+  check(not H.receive(actor,victim,stun,1000)and not H.stuns[victim],'expired deferred stun remains inactive')
+  sync.resetOwner(actor.id);isServer=originalServer;actor.equipped=true;actor.data.ProjectYakuzaStyle=style.id
+  H.stun(victim,{style=style.id,presentation='tests.net_daze',durationMs=900},actor)
+  server.syncVictims(actor,p);local delivery=replies[#replies].args
+  H.releaseStun(victim,'fixture');isServer=function()return false end
+  actors[actor.id]=nil;client.command(P.module,'stun',delivery)
+  local deferredKey='stun:'..actor.id..':'..delivery.event
+  check(client.deferred[deferredKey]~=nil,'network command queues a victim snapshot until the actor streams in')
+  clock=clock+300;actors[actor.id]=actor;client.nextDeferred=0;client.tick()
+  check(H.stuns[victim]and H.stuns[victim].remaining==600 and not client.deferred[deferredKey],'network retry applies the remaining authoritative stun time')
+  local revision=H.stuns[victim].sequence;clock=clock+100;client.command(P.module,'stun',delivery)
+  check(H.stuns[victim].sequence==revision and H.stuns[victim].untilAt-clock==500,'network snapshot deduplication cannot restart the timer')
+  client.acceptSession(actor.id,delivery.session+1)
+  check(not H.stuns[victim]and not victim.ignore,'network session replacement cleans replica movement ownership')
+  isServer=originalServer
+ end
+ end
+ run()
+end
+return 'PASS '..count..' MP authority checks including optional Akiyama owned aerial contacts'

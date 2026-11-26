@@ -5,6 +5,7 @@
 !/combat/
 /combat/*
 !/combat/ProjectYakuza/
+!/combat/ProjectYakuzaAkiyama/
 !/tools/
 /tools/*
 !/tools/Publish-CombatRelease.ps1
@@ -17,6 +18,14 @@
 !/tools/combat-tests/MPObserverProbe.java
 !/tools/combat-tests/LuaRunner.java
 !/tools/combat-tests/README.md
+!/tools/combat-tests/build_akiyama_assets.py
+!/tools/combat-tests/validate_akiyama_assets.py
+!/tools/combat-tests/AkiyamaAssetProbe.java
+!/tools/combat-tests/build_akiyama_tests.py
+!/tools/combat-tests/akiyama-test-fixture.lua
+!/tools/combat-tests/akiyama-mp-test-fixture.lua
+!/tools/combat-tests/test_bundled_addon.py
+!/tools/Install-CombatBundle.py
 
 !/tools/combat-tests/build_style_entry_tests.py
 !/tools/combat-tests/style-entry-test-fixture.lua
@@ -413,3 +422,6 @@
 !/tools/combat-tests/GrabBlendProbe.java
 
 !/tools/combat-tests/GrabFadeProbe.java
+!/tools/combat-tests/animation_support.py
+!/tools/combat-tests/build_akiyama_effects.py
+!/tools/combat-tests/build_akiyama_hud_tests.py

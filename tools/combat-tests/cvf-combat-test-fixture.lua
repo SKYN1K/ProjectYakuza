@@ -32,12 +32,12 @@ V.update(p)
 do local _="ProjectYakuzaFixture:CVF_UPSTREAM" end
 CVF_Client={isVoiceAllowed=function()return policy end}
 check(V.ready(),'late-loaded actual CVF 1.1 API detected')
-check(#CustomVoice.getLines()==8,'all eight reserved entries registered')
+check(#CustomVoice.getLines()==#C.definitions,'all reserved entries registered')
 for _,d in ipairs(C.definitions)do
  local line=CustomVoice.getLine(C.modId,d.id)
  check(line and line.id:sub(1,6)=='Combat' and line.modId==C.modId and line.wheel==false and line.cooldown==d.cooldown,'namespaced reserved metadata matches canonical definition')
 end
-C.register();check(#CustomVoice.getLines()==8,'registration is idempotent')
+C.register();check(#CustomVoice.getLines()==#C.definitions,'registration is idempotent')
 check(not V.play(p,'CombatLightAttack') and #p.calls==0,'missing recordings remain silent')
 check(not V.hasRecording(p,'CombatTaunt'),'taunt menu stays hidden without audio')
 local function supply(prefix)
@@ -53,21 +53,21 @@ local function attack(event)
  clock=clock+25;V.update(p)
 end
 attack('lightAttackStarted');check(last('CombatLightAttack'),'actual light swing uses light entry');check(p.voiceMix==nil or p.voiceMix==1,'Dragon voice has no style loudness override')
-attack('finisherStarted');check(last('CombatHeavyAttack'),'finisher uses heavy entry')
+attack('finisherStarted');check(last('CombatFinisher'),'finisher uses its own entry')
 clock=clock+6000;serial=serial+1;p.combo={active=true,step=1,multiHitToken=serial};local before=#p.calls
 ProjectYakuza.emit('lightAttackStarted',p);p.combo.groundMove={groundAttack=true};ProjectYakuza.emit('groundAttackStarted',p);clock=clock+25;V.update(p)
-check(#p.calls==before+1 and last('CombatHeavyAttack'),'ground correction chooses heavy exactly once')
-attack('runningAttackStarted');check(last('CombatSpecialMove'),'running attacks use special entry')
-attack('quickstepAttackStarted');check(last('CombatSpecialMove'),'quickstep attacks use special entry')
+check(#p.calls==before+1 and last('CombatGroundAttack'),'ground correction chooses its own entry exactly once')
+attack('runningAttackStarted');check(last('CombatRunningAttack'),'running attacks use their own entry')
+attack('quickstepAttackStarted');check(last('CombatQuickstepAttack'),'quickstep attacks use their own entry')
 clock=clock+6000;local rushBefore=#p.calls
 ProjectYakuza.emit('actionStarted',{kind='heatAction',player=p,action={heatRush=true}})
 check(#p.calls==rushBefore,'rush entrance does not consume the generic special-move voice')
 ProjectYakuza.emit('heatRushHit',p,nil,1,{voice='CombatLightAttack'});check(last('CombatLightAttack'),'source-timed rush punches use the attack voice pool')
 clock=clock+6000;ProjectYakuza.emit('heatRushHit',p,nil,7,{voice='CombatHeavyAttack'});check(last('CombatHeavyAttack'),'finishing kick uses the heavy attack voice pool')
 
-for _,kind in ipairs({'parry','grab','heatAction'})do clock=clock+6000;ProjectYakuza.emit('actionStarted',{player=p,kind=kind});check(last('CombatSpecialMove'),kind..' accepted action uses special entry')end
+for _,kind in ipairs({'parry','grab','heatAction'})do clock=clock+6000;ProjectYakuza.emit('actionStarted',{player=p,kind=kind});check(last(({parry='CombatCounterAttack',grab='CombatGrab',heatAction='CombatSpecialMove'})[kind]),kind..' accepted action uses its own entry')end
 clock=clock+6000;local stepBefore=#p.calls;ProjectYakuza.emit('actionStarted',{player=p,kind='quickstep'});check(#p.calls==stepBefore,'Dragon quicksteps have no voice cue')
-clock=clock+6000;ProjectYakuza.emit('throwStarted',p);check(last('CombatSpecialMove'),'throw start uses special entry')
+clock=clock+6000;ProjectYakuza.emit('throwStarted',p);check(last('CombatThrow'),'throw start uses its own entry')
 before=#p.calls;ProjectYakuza.emit('throwHit',p);ProjectYakuza.emit('tigerDrop',p);ProjectYakuza.emit('tigerDrop',p)
 check(#p.calls==before,'per-victim throw/counter effects never duplicate voices')
 clock=clock+6000;ProjectYakuza.emit('heatActivationStarted',p);check(last('CombatExtremeHeatActivation'),'actual activation start uses heat entry')
@@ -90,7 +90,7 @@ before=#p.calls;V.update(p);V.update(p);check(#p.calls==before,'held stun does n
 p.knocked=false;clock=clock+100;V.update(p);clock=clock+6000;p.nativeState='StaggerBackState';V.update(p)
 check(last('CombatGettingStunned'),'native stagger reaction uses stun entry')
 p.reaction='';p.nativeState='IdleState';clock=clock+100;V.update(p);clock=clock+6000;ProjectYakuza.emit('guardBroken',p)
-check(last('CombatGettingStunned'),'guard break uses stun entry')
+check(last('CombatGuardBreak'),'guard break uses its own entry')
 clock=clock+6000;p.localPlayer=false;before=#p.calls;check(not V.play(p,'CombatLightAttack'),'remote requests rejected');V.update(p);p.localPlayer=true
 check(#p.calls==before,'observers never relay/replay local-player voice')
 paused=true;check(not V.play(p,'CombatLightAttack'),'actual CVF pause guard respected');paused=false
@@ -159,4 +159,27 @@ check(#p.calls==before and not V.states[p].contact,'expired contact voice cannot
 clock=clock+6000;p.voiceBusy=true;sceneContact();ProjectYakuza.activeActions[p]={player=p,kind='heatAction'};clock=clock+300;p.voiceBusy=false;before=#p.calls;V.update(p)
 check(#p.calls==before and not V.states[p].contact,'replaced action cannot consume an old contact voice')
 p.held=nil;ProjectYakuza.activeActions[p]=nil
+do
+ local style=ProjectYakuza.getPlayerStyle(p)
+ local first={animation='first',nodeValue='voice_first',afterLight=1}
+ local second={animation='second',nodeValue='voice_second',afterLight=1,double=true}
+ local third={animation='third',nodeValue='voice_third',afterLight=1}
+ local fourth={animation='fourth',nodeValue='voice_fourth',afterLight=1}
+ local sample={actions={finisher={variants={first=first,second=second,third=third,fourth=fourth}}},finisherChains={chain={'first','second','third','fourth'}}}
+ for i,case in ipairs({{first,'CombatFinisher'},{second,'CombatDoubleFinisher'},{third,'CombatTripleFinisher'},{fourth,'CombatFinisherFollowup'}})do check(V.forMove(sample,case[1],'finisher')==case[2],'distinct ordered finisher voice '..i)end
+ for kind,id in pairs({launch='CombatLaunchAttack',followup='CombatAerialAttack',ender='CombatAerialFinisher'})do check(V.forMove(style,{juggle={kind=kind}},'light')==id,'distinct juggle role '..kind)end
+ check(V.forMove(style,{combatVoiceLine=false},'light')==false,'move can suppress its voice')
+ check(V.forMove(style,{combatVoiceLine='CombatGrabAttack'},'light')=='CombatGrabAttack','move can select a registered voice entry')
+ clock=clock+6000;local before=#p.calls;ProjectYakuza.emit('tauntStarted',p,{variant='crouched'})
+ check(#p.calls==before+1 and last('CombatCrouchedTaunt'),'crouched taunt uses exactly one separate voice line')
+ sounds[p.prefix..suffix('CombatCrouchedTaunt')]=nil;clock=clock+6000;before=#p.calls
+ ProjectYakuza.emit('tauntStarted',p,{variant='crouched'})
+ check(#p.calls==before,'missing crouched recording stays silent without a standing taunt substitution')
+ sounds[p.prefix..suffix('CombatCrouchedTaunt')]=true
+ sounds[p.prefix..suffix('CombatTripleFinisher')]=nil;sounds[p.prefix..suffix('CombatDoubleFinisher')]=nil
+ clock=clock+6000;check(V.play(p,'CombatTripleFinisher')and last('CombatFinisher'),'older selected voice pack follows available finisher recordings')
+ supply(p.prefix)
+ p.voiceBusy=true;clock=clock+6000;before=#p.calls;V.play(p,'CombatTripleFinisher')
+ check(#p.calls==before,'busy voice provider cannot be bypassed by fallback');p.voiceBusy=false
+end
 return 'PASS '..tests..' checks against actual CVF registry/playback, Heat Action sound resolution and combat adapter'

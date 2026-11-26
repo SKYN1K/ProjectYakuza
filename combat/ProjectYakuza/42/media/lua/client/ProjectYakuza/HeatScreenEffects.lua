@@ -1,4 +1,5 @@
 require "ProjectYakuza/Registry"
+require "ProjectYakuza/VisualStability"
 local PY=ProjectYakuza
 local F={leadMs=120,tintAlpha=.36,shakePixels=12,tailMs=420,tailStrengthMs=200}
 PY.HeatScreenEffects=F
@@ -17,6 +18,7 @@ function F.stop()
     end
 end
 function F.allowed(p)
+    if PY.VisualStability and not PY.VisualStability.ready()then return false end
     local style=p and PY.getPlayerStyle(p)
     return p and p:isLocalPlayer()and p:getPlayerNum()==0 and not p:isDead()and PY.isEquipped(p)
         and style and style.hitEffects=="yakuza6"and not p:getModData().ProjectYakuzaHitEffectsDisabled

@@ -1,5 +1,6 @@
 require "ProjectYakuza/Registry"
 require "ProjectYakuza/TextureWarmup"
+require "ProjectYakuza/VisualStability"
 local W={sprites=setmetatable({}, {__mode="k"})}
 ProjectYakuza.WorldEffects=W
 
@@ -13,6 +14,7 @@ function W.ready(instance)
     local sprite=W.sprites[instance]
     if not sprite or not sprite.getTextureForFrame then return true end
     local texture=sprite:getTextureForFrame(0,IsoDirections.N)
+    if ProjectYakuza.VisualStability then return ProjectYakuza.VisualStability.texture(texture)end
     return texture and(not texture.isReady or texture:isReady())or false
 end
 function W.phase(instance,phase,speed)

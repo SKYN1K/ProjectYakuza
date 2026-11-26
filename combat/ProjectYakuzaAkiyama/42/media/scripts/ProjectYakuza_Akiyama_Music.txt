@@ -1,0 +1,31 @@
+module Base
+{
+    sound ProjectYakuza_Akiyama_SpeedStar
+    {
+        category = ProjectYakuza_Music,
+        master = Music,
+        is3D = false,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaAkiyama/SpeedStar.mp3,
+            volume = 0.80,
+            distanceMin = 0,
+            distanceMax = 0,
+        }
+    }
+    sound ProjectYakuza_Akiyama_AffectedFight
+    {
+        category = ProjectYakuza_Music,
+        master = Music,
+        is3D = false,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaAkiyama/AffectedFight.mp3,
+            volume = 0.80,
+            distanceMin = 0,
+            distanceMax = 0,
+        }
+    }
+}

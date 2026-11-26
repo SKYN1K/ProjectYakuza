@@ -77,44 +77,60 @@ def runtime_files(mod,release=False):
     return result
 
 def write_zip(path,mod_id,files):
+    write_bundle_zip(path,{mod_id:files})
+
+def write_bundle_zip(path,mods):
     temporary=path.with_suffix('.building.zip')
     with zipfile.ZipFile(temporary,'w',zipfile.ZIP_DEFLATED,compresslevel=9)as archive:
-        archive.writestr(mod_id+'/common/','')
-        for name,source in sorted(files.items()):archive.write(source,mod_id+'/'+name)
+        for mod_id,files in mods.items():
+            assert re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*',mod_id)
+            archive.writestr(mod_id+'/common/','')
+            for name,source in sorted(files.items()):archive.write(source,mod_id+'/'+name)
     temporary.replace(path)
     with zipfile.ZipFile(path)as archive:
-        entries={n.removeprefix(mod_id+'/'):n for n in archive.namelist()if not n.endswith('/')}
-        assert entries.keys()==files.keys()
-        for name,source in files.items():
-            data=archive.read(entries[name]);assert data==source.read_bytes();scan(name,data)
+        expected={mod_id+'/'+name:source for mod_id,files in mods.items()for name,source in files.items()}
+        assert {n for n in archive.namelist()if not n.endswith('/')}==expected.keys()
+        for name,source in expected.items():
+            data=archive.read(name);assert data==source.read_bytes();scan(name,data)
 
-def workshop(mod_id,version,files,dist):
+def workshop(mod_id,version,files,dist,bundled=None):
     folder=dist/'Workshop'/(mod_id+'-v'+version);payload=folder/'Contents/mods'/mod_id
     assert folder.resolve().is_relative_to(dist.resolve())
-    allowed={('Contents/mods/'+mod_id+'/'+n)for n in files}|{'preview.png','workshop.txt'}
+    mods={mod_id:files,**(bundled or {})}
+    allowed={('Contents/mods/'+identifier+'/'+n)for identifier,values in mods.items()for n in values}|{'preview.png','workshop.txt'}
     if folder.exists():assert {p.relative_to(folder).as_posix()for p in folder.rglob('*')if p.is_file()}<=allowed
-    for name,source in files.items():
-        target=payload/name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,target)
-    (payload/'common').mkdir(exist_ok=True)
+    for identifier,values in mods.items():
+        payload=folder/'Contents/mods'/identifier
+        for name,source in values.items():
+            target=payload/name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,target)
+        (payload/'common').mkdir(exist_ok=True)
     preview=Path('F:/SteamLibrary/steamapps/common/ProjectZomboid/Workshop/ModTemplate/preview.png');assert preview.is_file(),'Supplied game preview is missing';scan('preview.png',preview.read_bytes());shutil.copyfile(preview,folder/'preview.png')
     title='Project Yakuza'
     metadata='version=1\ntitle='+title+'\ndescription='+title+' for Project Zomboid Build 42. Version '+version+'.\ntags=\nvisibility=private\n'
     (folder/'workshop.txt').write_text(metadata,encoding='utf-8')
-    assert {p.relative_to(payload).as_posix()for p in payload.rglob('*')if p.is_file()}==files.keys()
-    for name,source in files.items():assert(payload/name).read_bytes()==source.read_bytes()
+    for identifier,values in mods.items():
+        payload=folder/'Contents/mods'/identifier
+        assert {p.relative_to(payload).as_posix()for p in payload.rglob('*')if p.is_file()}==values.keys()
+        for name,source in values.items():assert(payload/name).read_bytes()==source.read_bytes()
     archive=dist/(mod_id+'-Workshop-v'+version+'.zip')
     with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=9)as output:
-        output.writestr(folder.name+'/Contents/mods/'+mod_id+'/common/','')
+        for identifier in mods:output.writestr(folder.name+'/Contents/mods/'+identifier+'/common/','')
         for path in sorted(folder.rglob('*')):
             if path.is_file():output.write(path,folder.name+'/'+path.relative_to(folder).as_posix())
     return folder,archive
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--project',choices=['combat'],default='combat');parser.add_argument('--version',required=True);parser.add_argument('--workshop',action='store_true');args=parser.parse_args();assert re.fullmatch(r'\d+\.\d+(?:\.\d+)?',args.version)
-    mod_id='ProjectYakuza';mod=ROOT/args.project/mod_id;files=runtime_files(mod,release=args.project=="combat");assert('version='+args.version)in(mod/'42/mod.info').read_text();dist=ROOT/'dist';dist.mkdir(exist_ok=True);archive=dist/(mod_id+'-B42-v'+args.version+'.zip');write_zip(archive,mod_id,files)
+    mod_id='ProjectYakuza';mod=ROOT/args.project/mod_id;files=runtime_files(mod,release=args.project=="combat");assert('version='+args.version)in(mod/'42/mod.info').read_text();dist=ROOT/'dist';dist.mkdir(exist_ok=True);archive=dist/(mod_id+'-B42-v'+args.version+'.zip')
+    addon=ROOT/args.project/'ProjectYakuzaAkiyama';addons={}
+    if addon.is_dir():
+        info=(addon/'42/mod.info').read_text();assert 'version='+args.version in info and re.search(r'^require=ProjectYakuza\s*$',info,re.M)
+        addons[addon.name]=runtime_files(addon)
+    write_bundle_zip(archive,{mod_id:files,**addons})
     report={'project':mod_id,'version':args.version,'files':len(files),'zip':str(archive),'size':archive.stat().st_size,'sha256':hashlib.sha256(archive.read_bytes()).hexdigest(),'runtimeOnly':True,'releaseProfile':'vanilla-weapons','privacyScanPassed':True,'excluded':['development notes','provenance reports','templates','tools','backups','AGENTS.md','local paths','credentials']}
+    report['bundledAddons']={identifier:len(values)for identifier,values in addons.items()}
     if args.workshop:
-        folder,upload=workshop(mod_id,args.version,files,dist);report.update(workshopFolder=str(folder),workshopZip=str(upload),preview='Unchanged supplied PZ template preview',visibility='private')
+        folder,upload=workshop(mod_id,args.version,files,dist,addons);report.update(workshopFolder=str(folder),workshopZip=str(upload),preview='Unchanged supplied PZ template preview',visibility='private')
     (ROOT/'tools'/('package-'+args.project+'-'+args.version+'.json')).write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))
 
 if __name__=='__main__':main()

@@ -2,7 +2,7 @@
 
 A Lua combat framework for **Project Zomboid Build 42**, designed for independent fighting-style add-ons. Styles register their own moves, actions, controls, weapon profiles, effects and multiplayer presentation. Dragon of Dojima is the included reference implementation.
 
-**[Download v1.1.4](https://github.com/SKYN1K/ProjectYakuza/releases/tag/v1.1.4)** Â· Lua API **3** Â· Multiplayer protocol **2** Â· Version **1.1.4**
+**[Download v1.1.4](https://github.com/SKYN1K/ProjectYakuza/releases/tag/v1.1.4)** · Lua API **3** · Multiplayer protocol **2** · Source version **1.2.3**
 
 ## Create a style
 
@@ -51,6 +51,10 @@ The definition alone does not create a working attack. Match the style ID and `n
 | Validate and distribute an add-on | [Testing](combat/ProjectYakuza/docs/TESTING.md), [Workshop publishing](docs/WORKSHOP.md) |
 | Browse all documentation | [Documentation index](combat/ProjectYakuza/docs/INDEX.md) |
 
+## Included Akiyama add-on
+
+The 1.2.0 source and player bundle include [Project Yakuza - Akiyama (Yakuza 5)](combat/ProjectYakuzaAkiyama/README.md) as a separate mod requiring ProjectYakuza. Enable both mods, then assign Akiyama through the style wheel settings. His original supplied motions provide grounded kick chains, triple finishers on the fourth branch, guard, quicksteps, running kicks, contextual crouched taunts and an Air Strike animation adaptation. The core exposes [shared finisher, aerial, stun and crouched-taunt controllers](combat/ProjectYakuza/docs/STYLE_MECHANICS.md) for future style add-ons. The published download link above remains on 1.1.4 until the new release is uploaded.
+
 ## Reference style and release contents
 
 Dragon of Dojima demonstrates light chains, normal/reverse/charged finishers, quicksteps, running attacks, guard, Tiger Drop, grabs, Heat and Extreme Heat. The v1 player build supports vanilla bat/club, knife and blade profiles, with bat, katana and knife Heat Actions. [Controls and reference-style behavior](combat/ProjectYakuza/README.md) are documented separately.
@@ -65,4 +69,4 @@ Shared style definitions and observer catalogs must agree across peers. Observer
 
 Distribute your add-on with a dependency on ProjectYakuza, rather than bundling another framework copy. Include only runtime code and the assets your add-on needs. Keep source-game archives, authoring tools, templates, test logs and local configuration outside the upload. Asset references and provenance are retained in the source documentation.
 
-GitHub's automatic **Source code** archives are for development. Use the named runtime or Workshop ZIP for installation and uploading. The mod version is 1.1.4 (v1.1.4); Lua API and multiplayer protocol versions are independent compatibility identifiers.
+GitHub's automatic **Source code** archives are for development. Use the named runtime or Workshop ZIP for installation and uploading. The source version is 1.2.3; Lua API and multiplayer protocol versions are independent compatibility identifiers.

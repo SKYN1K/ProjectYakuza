@@ -1,4 +1,5 @@
 require "ProjectYakuza/Registry"
+require "ProjectYakuza/FinisherChains"
 require "ProjectYakuza/Combo"
 require "ProjectYakuza/Styles/DragonOfDojima"
 require "ProjectYakuza/Reactions"
@@ -122,9 +123,11 @@ local function onSwing(player, weapon)
         s.queued, s.queuedFinisher = 0, nil
     else
         s.finisherBranch, s.finisherFinishedAt, s.finisherExtreme = nil, nil, nil
+        s.finisherSequence,s.finisherStage=nil,nil
         local directional=ProjectYakuza.DirectionalAttacks and ProjectYakuza.DirectionalAttacks.select(player,s,style)
-        if s.lightMode~=nil and s.lightMode~=(style.extremeView==true) then Combo.reset(s) end
-        s.lightMode=style.extremeView==true
+        local mode=style.combatMode or(style.extremeView==true)
+        if s.lightMode~=nil and s.lightMode~=mode then Combo.reset(s) end
+        s.lightMode=mode
         move = Combo.begin(s, style, now())
         if directional then move=directional;s.step=#style.lightAttacks;s.queued=0 end
         s.activeLightMove=move
@@ -165,6 +168,9 @@ local function onFinished(player, weapon)
     end
     if s.active and s.finisherMove then
         local move, step, followup = s.finisherMove, s.step, s.queuedDouble
+        local sequence,stage
+        if ProjectYakuza.FinisherChains then sequence,stage=ProjectYakuza.FinisherChains.stage(ProjectYakuza.getPlayerStyle(player),move)end
+        local followupVariant=s.queuedDoubleVariant
         if move.double or not followup then ProjectYakuza.releaseFinisherHandoff(player) end
         player:setBlockMovement(false)
         if move.runningAttack and ProjectYakuza.RunningAttacks then ProjectYakuza.RunningAttacks.finish(player) end
@@ -175,6 +181,11 @@ local function onFinished(player, weapon)
             s.finisherBranch, s.finisherFinishedAt = step, now()
             s.finisherExtreme=move.extremeHeat==true;s.finisherReverse=move.reverseFinisher==true
             if followup then s.step, s.finishedAt, s.queuedDouble = step, now(), true end
+        end
+        if sequence then
+            s.finisherSequence,s.finisherStage=sequence,stage
+            s.finisherBranch,s.finisherFinishedAt,s.finisherExtreme=step,now(),move.extremeHeat==true
+            if followup then s.step,s.finishedAt,s.queuedDouble,s.queuedDoubleVariant=step,now(),true,followupVariant end
         end
         trace(player, "finisher finished after light=" .. step .. " double=" .. tostring(move.double == true))
         if followup then player:setMeleeDelay(0) end
@@ -225,6 +236,18 @@ function ProjectYakuza.queueFinisher(player)
     end
     local branch = first and (first.afterLight or first.chargeBranch) or s.queuedFinisher or s.finisherBranch
     if first or s.queuedFinisher or s.finisherBranch then
+        local chains=ProjectYakuza.FinisherChains
+        local current=first or(s.queuedFinisher and slot.variants[s.queuedFinisherVariant or("after_"..s.queuedFinisher)])or(chains and chains.current(style,s))
+        local nextVariant,sequence
+        if chains then nextVariant,sequence=chains.next(style,current)end
+        if sequence then
+            if s.queuedDouble or not nextVariant then return false,"finisher_limit"end
+            if not first and not s.queuedFinisher and now()-s.finisherFinishedAt>style.comboResetMs then return false,"combo_window_closed"end
+            s.queuedDouble,s.queuedDoubleVariant=true,nextVariant
+            if not first and not s.queuedFinisher then s.step,s.finishedAt=branch,s.finisherFinishedAt end
+            ProjectYakuza.tryRecoveryCancel(player,style,s)
+            return true
+        end
         if (first and first.double) or s.queuedDouble then return false, "finisher_limit" end
         if not first and not s.queuedFinisher and now() - s.finisherFinishedAt > style.comboResetMs then return false, "combo_window_closed" end
         local extreme=(first and first.extremeHeat==true) or (not first and s.finisherExtreme==true)
@@ -250,7 +273,8 @@ function ProjectYakuza.tryRecoveryCancel(player, style, s)
     if not s.active or s.groundMove or s.recoveryReleased or not player:isAiming() then return false end
     local move = s.groundMove or s.finisherMove or s.activeLightMove or style.lightAttacks[s.step]
     local finisher=s.finisherMove~=nil
-    local queued = finisher and (not move.double and s.queuedDouble) or (not finisher and (s.queued > 0 or s.queuedFinisher ~= nil or s.queuedWeaponHeavy==true))
+    local chained=ProjectYakuza.FinisherChains and ProjectYakuza.FinisherChains.stage(style,move)
+    local queued = finisher and ((not move.double or chained) and s.queuedDouble) or (not finisher and (s.queued > 0 or s.queuedFinisher ~= nil or s.queuedWeaponHeavy==true))
     if not finisher and ProjectYakuza.ChargedHeavy and ProjectYakuza.ChargedHeavy.wantsRecovery and ProjectYakuza.ChargedHeavy.wantsRecovery(player,s,style) then queued=true end
     if not finisher and ProjectYakuza.HeatRush and ProjectYakuza.HeatRush.tickets[player]and ProjectYakuza.HeatRush.tickets[player].pressed then queued=true end
     local marker=finisher and "ProjectYakuzaDoubleReady" or "ProjectYakuzaChainReady"
@@ -271,6 +295,9 @@ end
 local nativeAttackHandler = {
     canStart = function(context)
         local s = ProjectYakuza.stateFor(context.player)
+        local sequence,stage
+        if ProjectYakuza.FinisherChains then sequence,stage=ProjectYakuza.FinisherChains.stage(context.style,context.action)end
+        if sequence and stage>1 and(s.finisherSequence~=sequence or s.finisherStage~=stage-1 or not s.finisherFinishedAt or now()-s.finisherFinishedAt>context.style.comboResetMs)then return false,"previous_finisher_required"end
         if context.action.extremeHeat and not ((ProjectYakuza.Heat.isExtreme and ProjectYakuza.Heat.isExtreme(context.player))
             or (context.action.double and s.finisherExtreme)) then return false,"extreme_heat_required" end
         if context.action.double and (context.action.extremeHeat==true)~=(s.finisherExtreme==true) then return false,"finisher_mode_mismatch" end
@@ -289,7 +316,7 @@ local nativeAttackHandler = {
             if not ticket or context.target~=ticket or ticket.consumed or ticket.expiresAt<now()
                 or (ticket.variant or "default")~=(context.variant or "default") or ticket.branch~=context.action.chargeBranch then return false,"charge_required" end
         end
-        if context.action.double and (s.finisherBranch ~= context.comboStep or not s.finisherFinishedAt
+        if not sequence and context.action.double and (s.finisherBranch ~= context.comboStep or not s.finisherFinishedAt
             or now() - s.finisherFinishedAt > context.style.comboResetMs) then return false, "first_finisher_required" end
         return (context.action.runningAttack or context.player:isAiming()) and context.player:isWeaponReady() and not context.player:isAttackStarted()
             and not context.player:isPerformingAttackAnimation(), "native_attack_busy"

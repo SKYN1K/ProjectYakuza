@@ -125,7 +125,7 @@ function H:prerender()
     if ProjectYakuza.StyleUI.render("heat",p,self) then return end
     if ProjectYakuza.getPlayerStyle(p).heatHud~="yakuza6" or not ProjectYakuza.Heat.enabled(p) then return end
     local assets=H.loadAssets()
-    for _,key in ipairs({"atlas","combat","healthFrame","healthEmpty"})do local texture=assets[key];if texture and texture.isReady and not texture:isReady()then return end end
+    for _,key in ipairs({"atlas","combat","healthFrame","healthEmpty"})do local texture=assets[key];if ProjectYakuza.VisualStability and not ProjectYakuza.VisualStability.texture(texture)or texture and texture.isReady and not texture:isReady()then return end end
 
     local renderer=SpriteRenderer.instance;local previous=renderer:getDoAdditive()
     renderer:setDoAdditive(false)

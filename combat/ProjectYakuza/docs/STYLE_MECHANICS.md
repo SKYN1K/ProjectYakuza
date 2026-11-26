@@ -1,0 +1,84 @@
+# Shared style mechanics
+
+Project Yakuza 1.2.0 supplies the reusable controllers. Add-ons configure those controllers and supply their own original motions, native nodes, timing and presentation. No Akiyama identifiers or assets are embedded in the generic controllers.
+
+## Finisher sequences
+
+An optional style.finisherChains table maps a sequence name to ordered keys from actions.finisher.variants. Each sequence has 2..8 stages. All stages must be enabled, have distinct node values and use the same afterLight branch. The branch must fit finisherBranches or the light-chain length. Repeated stages, cycles and shared nodes across sequences are rejected.
+
+```lua
+finisherChains={
+    fourth={"after_4","double_after_4","triple_after_4"},
+}
+```
+
+Define all three variants with their own supplied clips and native collision events before registering the style. A fresh Heavy press queues the next stage. A held input does not advance automatically. Native completion opens the next stage within comboResetMs; attempting a later stage directly, skipping a completion, exceeding the configured sequence, cancellation or expiry rejects continuation. Normal lights and style changes reset the chain. Akiyama's fourth branch demonstrates the three-stage path with his original P_AKI_CMB_04_finWW motion.
+
+FinisherChains.stage(style, move) returns sequence name, stage index and sequence. FinisherChains.next returns the next variant and current sequence/index. The server records ordered accepted swing states with increasing serials and a bounded continuation window. Invalid snapshots cannot prime that proof. This retains the framework's existing native client-owned primary damage model; ordered state acceptance does not prove source playback time.
+
+Styles without finisherChains retain the existing normal/double finisher conventions. Views may set finisherChains=false when their moves use a different continuation rule.
+
+## Aerial juggling and presentation
+
+The shared Juggling controller owns confirmed-hit windows, attacker/style ownership, hit and relaunch caps, deadlines, pause handling and replication. AerialCombat owns reusable victim presentation, captured AI/movement overrides, landing cleanup and selection of a registered airborne move view. Neither controller changes floor Z or adds ragdoll physics.
+
+Register the base style, its juggling configuration, all aerial moves and their observer catalog. Declare juggle.kind as launch, followup or ender. Followup/ender moves can set requiresWindow=true so server supplemental damage and primary confirmations require a matching active owned window. Keep aerial moves in the base action catalog even when a scoped view selects them as lights.
+
+Register a validated move view, then configure the shared controller:
+
+```lua
+require "ProjectYakuza/AerialCombat"
+ProjectYakuza.StyleViews.register("my_mod.style","air",{
+    lightAttacks=airMoves,actions=airActions,finisherChains=false,
+})
+ProjectYakuza.AerialCombat.register("my_mod.style",{
+    view="air",range=1.5,landingMs=700,
+    launchPhase="launch",hitPhases={"1","2","3","4"},landingPhase="land",
+})
+```
+
+The example assumes the style, airMoves and airActions already exist. Range is .25..3 tiles, landingMs is 50..5000 and hitPhases contains 1..12 supplied phase names. The controller copies configuration and automatically selects the view while a nearby live owned juggle is active. StyleViews preserves the style ID, validates its overridden moves and resets the light index when combatMode changes. Failed selectors return the base style. Weapon profiles remain independent.
+
+Victim native nodes must check both ProjectYakuzaAerialStyle and ProjectYakuzaAerialVictim. The first contains the style ID; the second contains the configured phase. Set ProjectYakuzaAerialVictimDone to the landing phase at native completion. These flags select supplied clips; they do not supply an animation. Include the necessary zombie states, native imports and source-frame checks in the add-on's validation.
+
+The controller releases captured resources on landing, expiry, death, native knockdown, style change, interrupted combo/action, save and world exit. AerialCombat.cancel(player, reason), release(victim) and clear() offer idempotent cleanup. An aerial launch releases an existing core stun before capturing the victim's flags.
+
+## Configurable stun states
+
+Named hit-response profiles support a shared stun state with optional timing and presentation:
+
+```lua
+hitResponses={
+    daze={kind="stun",force=0,durationMs=900,maxDurationMs=1500,presentation="my_mod.daze"},
+}
+```
+
+A move selects it with hitResponse="daze". Stuns require force=0. Duration is 50..5000 ms; omitted duration keeps the existing 250 ms behavior. An optional maxDurationMs bounds repeated refreshes to an absolute 50..10000 ms lifetime and must be at least durationMs. Pausing preserves both timers. Presentation is an optional namespaced identifier for supplied native nodes or style hooks.
+
+Native variables are ProjectYakuzaStunned, ProjectYakuzaStunStyle and ProjectYakuzaStunPresentation. The core suppresses movement/stagger while stunned and restores captured flags on expiry, death, landing, ownership/style loss and world exit. It grants no invulnerability. A supplied victim clip is optional; without one the existing native idle/stun behavior remains.
+
+HitResponses.getStun(victim) returns a detached owner/style/presentation/timing snapshot. Events stunStarted, stunRefreshed and stunEnded receive attacker, victim and a result table. End results include reason. HitResponses.releaseStun(victim, reason) and clearStuns() clean up owned resources. A stun replaces an active aerial presentation before capturing flags, preventing nested ownership from leaving the victim frozen.
+
+Server results carry bounded duration, maximum duration and presentation metadata. A shared victim revision orders stun and aerial transitions, so delayed packets cannot resurrect an older state. Clients preserve server deadlines without inferring equipment from a possibly delayed actor snapshot. Current victim snapshots go to joining/nearby observers and every 500 ms during active states; repeated revisions do not restart timers. Deferred delivery subtracts time spent waiting for a streamed actor. A missed launch can recover aerial presentation from a followup. Session replacement clears old replica ownership. Matching core/add-on versions remain required on every peer. Run the production Kahlua, native selector/import and real host/client checks before claiming live multiplayer parity for a new style.
+
+## Crouched taunts
+
+A style opts in with crouchedTaunts={enabled=true,radius=3}. Radius must be .5..6 tiles. Its enabled actions.taunt slot must contain variants.default and variants.crouched, each with a supplied native animation and positive duration; the crouched duration is limited to 10 seconds. Omit the opt-in or set enabled=false to keep the regular taunt.
+
+```lua
+crouchedTaunts={enabled=true,radius=3},
+actions={
+    taunt={enabled=true,variants={
+        default={animation="MyStyle_Taunt",duration=2},
+        crouched={animation="MyStyle_CrouchedTaunt",duration=2.5},
+    }},
+}
+```
+
+Press the existing Taunt binding while aiming. The core selects the nearest living zombie currently on the floor or knocked down, within radius, on the same floor and with a clear path. It selects the crouched variant and faces the target when playback begins. No eligible target selects the regular taunt. A target that dies, stands, leaves range or becomes obstructed before queued playback begins cancels that attempt safely. The player does not need to crouch manually. This does not force a victim animation or deal damage. Existing completion, threat, Heat reward and interruption rules still apply.
+
+Both clips use ProjectYakuzaTaunt=started/done native markers and the normal taunt action. Register both clips in the style observer catalog; the selected clip and action serial use the existing multiplayer action replication. tauntStarted now passes player, context, with context.variant equal to crouched or default. Existing one-argument listeners remain valid. TauntReactions.crouchedConfig(style), crouchedTarget(player,style), grounded(player,victim,config) and select(player,style) provide the shared selection helpers.
+
+CombatCrouchedTaunt is a separate optional CVF entry, played once by the owning client when the crouched clip starts. Missing recordings remain silent; regular CombatTaunt recordings are not substituted. Supply recordings through the selected character's voice pack. Project Yakuza registers the entry and supplies no new audio. Akiyama demonstrates this framework using the original P_AKI_provoke_down motion.
+
+Normal Heat aura tint can be configured with `heatAuraColor`, a three-component RGB table with values from 0 to 1. Omit it to retain the shared original palette. Limb-effect catalog configurations accept `color` for attached smoke and sparks and `inertia.color` for detached fragments. These settings do not change other styles. Detached fragments remain limited to 24 per actor and 144 globally.

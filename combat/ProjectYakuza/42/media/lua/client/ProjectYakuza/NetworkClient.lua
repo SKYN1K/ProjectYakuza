@@ -227,6 +227,7 @@ end
 function N.resetPeerEvents(id)
     for key in pairs(N.seen)do if tonumber(string.match(key,"^[^:]+:(%d+):"))==id then N.seen[key]=nil end end
     for key,entry in pairs(N.deferred)do if entry.args.player==id then N.deferred[key]=nil end end
+    ProjectYakuza.VictimSync.resetOwner(id)
 end
 function N.acceptSession(id,session)
     if session==nil then return true end
@@ -275,16 +276,16 @@ function N.applyState(p,packet,s)
     s.applied=packet.seq;s.actor=p
 end
 function N.defer(command,a)
-    if command~="impact" and command~="damage" and command~="juggle"and command~="taunt"and command~="throwCollision"then return end
+    if command~="impact" and command~="damage" and command~="juggle"and command~="stun"and command~="taunt"and command~="throwCollision"then return end
     if not P.integer(a.event,0,1000000000)then return end
     if command=="taunt"then if type(a.zombies)~="table"or #a.zombies<1 or #a.zombies>8 then return end
     elseif not P.integer(a.zombie,-32768,32767)then return end
     local key=command..":"..a.player..":"..a.event
     if N.seen[key] or N.deferred[key] then return end
     local count=0;for _ in pairs(N.deferred) do count=count+1 end
-    if count<128 then N.deferred[key]={command=command,args=a,expires=now()+750} end
+    if count<128 then local time=now();N.deferred[key]={command=command,args=a,receivedAt=time,expires=time+((command=="juggle"or command=="stun")and 2000 or 750)} end
 end
-function N.command(module,command,a)
+function N.command(module,command,a,deferredAge)
     if module~=P.module or type(a)~="table" then return end
     if command=="equipReady" then
         if not P.integer(a.player,0,32767) or not P.integer(a.item,-2147483648,2147483647) then return end
@@ -363,7 +364,7 @@ function N.command(module,command,a)
     local recent=N.victims[a.zombie]
     if not z and recent and now()-recent.time<1500 and P.near(p,recent.z,3) then z=recent.z end
     if not z then N.defer(command,a);return end
-    if command=="impact" or command=="damage" or command=="juggle"or command=="throwCollision" then N.deferred[command..":"..a.player..":"..tostring(a.event)]=nil end
+    if command=="impact" or command=="damage" or command=="juggle"or command=="stun"or command=="throwCollision" then N.deferred[command..":"..a.player..":"..tostring(a.event)]=nil end
     if command=="grabStart"or command=="grabPose"or command=="grabEscape"or command=="grabEnd"then
         if not P.integer(a.grabId,1,1000000000)then return end
         local epoch=N.grabEpochs[a.player]
@@ -449,13 +450,18 @@ function N.command(module,command,a)
     elseif command=="juggle" then
         local key="juggle:"..a.player..":"..tostring(a.event)
         if N.seen[key] then return end;N.seen[key]=now()
-        ProjectYakuza.Juggling.receive(p,z,a.juggle)
+        ProjectYakuza.Juggling.receive(p,z,a.juggle,deferredAge)
+    elseif command=="stun"then
+        local key="stun:"..a.player..":"..tostring(a.event)
+        if N.seen[key]then return end;N.seen[key]=now()
+        ProjectYakuza.HitResponses.receive(p,z,a.stun,deferredAge)
     elseif command=="impact" then
         local key="impact:"..a.player..":"..tostring(a.event)
         if N.seen[key] then return end;N.seen[key]=now()
-        ProjectYakuza.Juggling.receive(p,z,a.juggle)
+        ProjectYakuza.Juggling.receive(p,z,a.juggle,deferredAge)
+        if a.stun then ProjectYakuza.HitResponses.receive(p,z,a.stun,deferredAge)end
         local clip=P.reaction(a.style,a.reaction) and a.reaction or nil
-        local response=ProjectYakuza.Reactions and ProjectYakuza.Reactions.confirmed(p,z,a.responseKind,a.responseForce,clip)
+        local response=a.responseKind=="stun"and a.stun~=nil or ProjectYakuza.Reactions and ProjectYakuza.Reactions.confirmed(p,z,a.responseKind,a.responseForce,clip,a)
         if not response and ProjectYakuza.Reactions and clip then ProjectYakuza.Reactions.remote(z,clip)end
         if p:isLocalPlayer() then return end
         if ProjectYakuza.HitEffects then ProjectYakuza.HitEffects.spawn(p,z,a.strong,a.charged,false,a.impactFeedback) end
@@ -471,10 +477,11 @@ function N.command(module,command,a)
         if a.kill then z:getHitDir():set(a.dx,a.dy);z:setHitForce(12);z:setUsePhysicHitReaction(true);z:setHitReaction("ShotBelly") end
         if a.knock then z:setKnockedDown(true);z:setFallOnFront(false) end
         if a.landed==true then ProjectYakuza.GrabRules.land(z)end
-        ProjectYakuza.Juggling.receive(p,z,a.juggle)
-        if not a.kill and not a.knock and ProjectYakuza.Reactions then
+        ProjectYakuza.Juggling.receive(p,z,a.juggle,deferredAge)
+        if a.stun then ProjectYakuza.HitResponses.receive(p,z,a.stun,deferredAge)end
+        if not a.kill and not a.knock and ProjectYakuza.Reactions and not(a.responseKind=="stun"and a.stun~=nil)then
             local clip=P.reaction(a.style,a.reaction) and a.reaction or nil
-            if not ProjectYakuza.Reactions.confirmed(p,z,a.responseKind,a.responseForce,clip) and clip then ProjectYakuza.Reactions.remote(z,clip) end
+            if not ProjectYakuza.Reactions.confirmed(p,z,a.responseKind,a.responseForce,clip,a) and clip then ProjectYakuza.Reactions.remote(z,clip) end
         end
         if p:isLocalPlayer() then
             N.replaying=true
@@ -508,7 +515,7 @@ function N.tick()
                 local entry=N.deferred[key]
                 if entry then
                     if t>entry.expires then N.deferred[key]=nil
-                    else N.command(P.module,entry.command,entry.args)end
+                    else N.command(P.module,entry.command,entry.args,t-(entry.receivedAt or t))end
                 end
             end
         end
@@ -530,6 +537,7 @@ end
 function N.clear()
     for id in pairs(N.remote) do N.clearRemote(id) end
     for p in pairs(N.leases) do N.releaseGrab(p) end
+    ProjectYakuza.Juggling.clearAll();ProjectYakuza.HitResponses.clearStuns();ProjectYakuza.VictimSync.clear()
     N.locals=setmetatable({}, {__mode="k"});N.seen={};N.victims={};N.deferred={};N.sessions={};N.grabEpochs={};N.strikeSeen={};N.grabStates=setmetatable({}, {__mode="k"});N.pending=setmetatable({}, {__mode="k"})
 end
 ProjectYakuza.on("lightAttackStarted",N.swing)

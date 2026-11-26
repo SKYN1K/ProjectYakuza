@@ -1,0 +1,67 @@
+{
+  "version": "1.2.1",
+  "phoneVersion": "0.1.15",
+  "offlineOnly": true,
+  "gameLaunched": false,
+  "changes": [
+    "Supplied Speed Star MP3 uses a local original-quality battle cue for Akiyama",
+    "Registered all-style and per-style manual music libraries with cached metadata and automatic equipped-style playback",
+    "Phone playlist filter, stable sound IDs, favorites and P shortcut",
+    "Idle exclusion during active moves with idle priority 4 and attack priority 6",
+    "Original style entry motion retained and approved original character portrait used as selector icon"
+  ],
+  "validation": {
+    "kahluaMusicPlaybackAndCounterChecks": 111,
+    "kahluaPhoneInterfaceAssertions": 81898,
+    "kahluaAkiyamaChecks": 155,
+    "kahluaMultiplayerChecks": 2110,
+    "filteredCoreCompilationFiles": 92,
+    "phoneCompilationFiles": 13,
+    "playerReleaseAssertions": 126,
+    "nativeSourceBodyChecks": 40320,
+    "nativeImportedClips": 53,
+    "nativeScopedSelectors": 239,
+    "nativeStationaryAttackSamples": 245,
+    "stationaryAttackClips": 35,
+    "nativeStationaryAttackMinimumLimbTravel": 0.09365,
+    "nativeIconDecode": true,
+    "nativeSoundScript2DDefinition": true,
+    "decodedPcmMatchesOriginal": true,
+    "bundleInstallerTests": 6,
+    "comments": 0,
+    "playerPackagesHaveNoMarkdownOrInstructions": true
+  },
+  "package": {
+    "coreFiles": 1203,
+    "addonFiles": 302,
+    "bytes": 100880220,
+    "sha256": "df9a55695034ccd8081f911ae9627e35ea9c802a6f27c5c85e28edd3a7ca900f"
+  },
+  "installation": {
+    "status": "installed",
+    "combatVersion": "1.2.1",
+    "phoneVersion": "0.1.15",
+    "localRuntimeVerified": true,
+    "subscribedSteamCoreVerified": true,
+    "workshopRuntimeVerified": true,
+    "nativeWorkshopValidation": true,
+    "changedCombatFilesBackedUp": 111,
+    "changedPhoneFilesBackedUp": 5,
+    "steamUploaded": false
+  },
+  "publication": {
+    "status": "awaiting_user_choice",
+    "reason": "Configured private GitHub destination is public; no public-publishing approval received",
+    "pushed": false,
+    "tagCreated": false,
+    "releaseCreated": false
+  },
+  "limits": [
+    "Live stationary attack blending and entry appearance need confirmation after a full game restart",
+    "No game session, audio device, Steam upload or separate voice pack was started or modified"
+  ],
+  "phonePackage": {
+    "files": 47,
+    "sha256": "924ea233bd4019a096197ce70576103f34b642431d28c431ecf83fe293b5993f"
+  }
+}

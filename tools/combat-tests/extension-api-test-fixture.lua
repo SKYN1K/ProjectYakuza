@@ -1,4 +1,5 @@
 require=function()end
+getText=function(key)return key end
 local checks=0
 local function check(v,message)checks=checks+1;assert(v,message)end
 local function rejects(fn,message)local ok=pcall(fn);check(not ok,message)end
@@ -114,7 +115,7 @@ function options:addComboBox(id,name)self.added[id]=name;return {addItem=functio
 function options:addKeyBind(id,name,key)self.added[id]=key end
 function options:getOption()return nil end
 B.configure(options)
-check(options.added['input_test.extra']=='Test extra','addon binding uses its own readable label')
+check(options.added['input_test.extra']=='Test extra keybind type','addon binding uses its own readable label')
 B.register({id='test.late',name='Late extra',mode=4,code=123})
 check(options.added['key_test.late']==123,'late binding appears in existing settings')
 keys[123]=true;check(B.pressed(p,'test.late') and not B.pressed(p,'test.late'),'addon binding rising edges are scoped per player')

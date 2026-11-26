@@ -4,6 +4,8 @@ require "ProjectYakuza/SparkEffects"
 require "ProjectYakuza/AttackTracks"
 require "ProjectYakuza/AttackTrailCatalog"
 require "ProjectYakuza/ParentPosePrediction"
+require "ProjectYakuza/LimbParticles"
+require "ProjectYakuza/VisualStability"
 local PY=ProjectYakuza
 local F={states=setmetatable({}, {__mode="k"}),maxActors=8,maxTails=8,pointCount=48,historySize=24,trailMs=65,tails={},bursts={},maxBursts=24,maxActorBursts=4,serial=0,outerScale=.29,anchorScale=.17,dropFraction=.10}
 PY.AttackEffects=F
@@ -101,11 +103,12 @@ function F.dispose(s,tailOnly)
     end
 end
 function F.syncHook()
-    local any=#F.tails>0 or #F.bursts>0;for _ in pairs(F.states)do any=true;break end
+    local any=#F.tails>0 or #F.bursts>0 or #PY.LimbParticles.motes>0;for _ in pairs(F.states)do any=true;break end
     if any and not F.hooked then Events.OnTick.Add(F.tick);Events.OnPostRender.Add(F.render);F.hooked=true
     elseif not any and F.hooked then Events.OnTick.Remove(F.tick);Events.OnPostRender.Remove(F.render);F.hooked=false end
 end
 function F.clear(p)
+    PY.LimbParticles.clear(p)
     local s=F.states[p];if s then F.dispose(s);F.states[p]=nil end
     for i=#F.tails,1,-1 do if F.tails[i].owner==p then F.dispose(F.tails[i]);table.remove(F.tails,i)end end
     for i=#F.bursts,1,-1 do if F.bursts[i].owner==p then F.dispose(F.bursts[i]);table.remove(F.bursts,i)end end
@@ -128,6 +131,7 @@ function F.clearSecondary(s)
     if s.secondary then F.dispose(s.secondary);s.secondary=nil end
 end
 function F.clearAll()
+    PY.LimbParticles.clear()
     for _,s in pairs(F.states)do F.dispose(s)end
     for _,s in ipairs(F.tails)do F.dispose(s)end
     for _,s in ipairs(F.bursts)do F.dispose(s)end
@@ -484,9 +488,15 @@ function F.drawLimb(p,s,time,window,paused,hidden,trackName)
         if not s.points then allocate(s)end
         local pose=F.pose(p,s,time);local joints=F.worldJoints(p,s,time,pose);anchored=true
         if not paused then F.record(s)end
-        local extreme=PY.Heat.isExtreme(p);local color=extreme and F.extreme or F.normal
+        local extreme=PY.Heat.isExtreme(p)
+        if s.tint~=s.config.color then
+            s.tint=s.config.color
+            s.tintColor=s.tint and ColorInfo.new(s.tint[1],s.tint[2],s.tint[3],1)or nil
+        end
+        local color=s.tintColor or(extreme and F.extreme or F.normal)
         local fade=math.max(0,math.min(1,(time-window.from)/.04,(window.to+.03-time)/.04))*s.poseWeight
-        s.lastEmission=s.clock;s.lastColor=extreme and F.smokeExtreme or F.smokeNormal;s.lastWeight=fade
+        s.lastEmission=s.clock;s.lastColor=s.tintColor or(extreme and F.smokeExtreme or F.smokeNormal);s.lastWeight=fade
+        if animate and s.config.inertia then PY.LimbParticles.emit(p,s,joints[7],joints[8],joints[9],fade)end
         for i=1,11 do
             local t=(i-1)/10;local x,y,z=F.armPoint(joints,t)
             local ox,oy,oz,pulse=F.swirl(s,i,t,s.clock,.35)
@@ -499,7 +509,7 @@ function F.drawLimb(p,s,time,window,paused,hidden,trackName)
             local ox,oy,oz,pulse=F.swirl(s,i,t,s.clock,.7)
             local point=s.points[i];F.resize(point,.91+.14*pulse)
             if animate and point.animated then point.sprite:update(point.instance)end
-            drawPoint(p,s,i,x+ox,y+oy,z+oz,fade*.28*pulse,extreme and F.midExtreme or F.midNormal)
+            drawPoint(p,s,i,x+ox,y+oy,z+oz,fade*.28*pulse,s.tintColor or(extreme and F.midExtreme or F.midNormal))
         end
         for i=39,48 do
             local x,y,z=F.coatPoint(joints,.40+(i-39)*.065)
@@ -517,7 +527,7 @@ end
 function F.draw()
     F.colors()
     local now=getTimestampMs();local paused=isGamePaused()
-    local hidden=ISWorldMap_instance and ISWorldMap_instance:isVisible()or false
+    local hidden=ISWorldMap_instance and ISWorldMap_instance:isVisible()or PY.VisualStability and not PY.VisualStability.ready()or false
     for p,s in pairs(F.states)do
         local dt=math.max(0,now-s.last);s.last=now;if not paused then s.clock=s.clock+dt end
         local time=s.time
@@ -559,6 +569,7 @@ function F.draw()
         end
     end
     F.drawBursts(now,paused,hidden)
+    PY.LimbParticles.draw(now,paused,hidden)
     F.syncHook()
 end
 function F.render()

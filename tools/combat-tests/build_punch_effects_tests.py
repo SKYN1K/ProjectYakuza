@@ -43,6 +43,8 @@ for f in report['reused_sounds']:assert sha(mod/'42'/f['output'])==f['sha256']
 print('PASS 121 native shoulder/forearm/hand/knuckle FK samples, 66 unchanged texture hashes and original Y6 whoosh hashes')
 m=mod/'42/media/lua/client/ProjectYakuza'
 s=(w/'punch-effects-test-fixture.lua').read_text(encoding='utf-8')
+s=s.replace(fixture_marker("WORLD"),"do\n"+(m/"VisualStability.lua").read_text(encoding="utf-8")+"\nend\n"+fixture_marker("WORLD"))
+s=s.replace(fixture_marker("EFFECTS"),"do\n"+(m/"LimbParticles.lua").read_text(encoding="utf-8")+"\nend\n"+fixture_marker("EFFECTS"))
 for marker,name in [('WORLD','WorldEffects'),('SPARKRENDER','SparkEffects'),('TRACKS','AttackTracks'),('CATALOG','AttackTrailCatalog'),('PARENTTRACKS','ParentPoseTracks'),('PARENTPREDICTION','ParentPosePrediction'),('EFFECTS','AttackEffects'),('CHARGELIMBTRACKS','ChargeTracks'),('CHARGELIMBEFFECTS','ChargeEffects'),('FEEDBACK','Feedback')]:s=s.replace(fixture_marker(marker),'do\n'+(m/(name+'.lua')).read_text(encoding='utf-8')+'\nend\n')
 s=s.replace('"ProjectYakuzaFixture:PROJECTION"','{'+','.join('{'+','.join(str(x) for x in row)+'}' for row in d['projection'])+'}')
 s=s.replace('"ProjectYakuzaFixture:MODELPROJECTION"','{'+','.join('{'+','.join(str(v)for v in row)+'}'for row in render['reference'])+'}')

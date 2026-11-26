@@ -1,0 +1,64 @@
+from pathlib import Path
+import sys,json,hashlib,subprocess,math,xml.etree.ElementTree as E
+root=Path(__file__).resolve().parents[2];work=Path(__file__).parent;mod=root/'combat/ProjectYakuzaAkiyama';media=mod/'42/media'
+report=json.loads((mod/'docs/akiyama-y5-assets.json').read_text())
+sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+sys.path.insert(0,str(work))
+from y5_source_assets import entry
+for r in report['archiveEntries']:
+    data,actual=entry(r['archive'],r['name']);assert actual==r
+for r in report['retargetProvenance']:assert sha(r['path'])==r['sha256']
+for r in report['targetProvenance']:assert sha(r['path'])==r['sha256']
+for c in report['clips']:
+    assert sha(c['source'])==c['sourceSha256']and sha(c['retarget'])==c['retargetSha256']and sha(mod/c['output'])==c['sha256']
+    if 'mep'in c:assert sha(c['mep'])==c['mepSha256']
+owners=[];observers=[];victims=[]
+for path in(media/'AnimSets').rglob('*.xml'):
+    node=E.parse(path).getroot();name=node.findtext('m_AnimName');assert (media/'anims_X/Bob'/(name+'.x')).is_file()or (root/'combat/ProjectYakuza/42/media/anims_X/Bob'/(name+'.x')).is_file()
+    events=node.findall('m_Events');conditions={c.findtext('m_Name'):c.findtext('m_Value')for c in node.findall('m_Conditions')}
+    if '_Observer_'in path.name:
+        assert not events and conditions['ProjectYakuzaRemoteObserver']=='true';observers.append(path)
+    elif 'zombie'in path.parts:
+        assert 'ProjectYakuzaAerialVictim'in conditions and conditions.get('ProjectYakuzaAerialStyle')=='akiyama_y5';assert not any(e.findtext('m_EventName')=='AttackCollisionCheck'for e in events);victims.append(path)
+    else:
+        assert conditions['ProjectYakuzaStyle']=='akiyama_y5';owners.append(path)
+        if name=='ProjectYakuza_Akiyama_Idle':assert int(node.findtext('m_Priority'))==4 and 'ProjectYakuzaMove'not in conditions
+        elif name.startswith('ProjectYakuza_Akiyama_'):assert int(node.findtext('m_Priority'))>4
+        if path.parent.name in ['melee','stomp']:
+            collisions=[e for e in events if e.findtext('m_EventName')=='AttackCollisionCheck'];assert len(collisions)==1
+            c=next(c for c in report['clips']if c['output'].endswith('/'+name+'.x'))
+            assert abs(float(collisions[0].findtext('m_TimePc'))-c['contactFrame']/(c['frames']-1))<1e-10
+assert len(report['clips'])==53 and len(owners)==60 and len(observers)==190 and len(victims)==24
+if '--inside-blender'in sys.argv:
+    from locomotion_math import read,locals_at,world
+    from y5_retarget import read_gmt
+    grounding={r['label']:r for r in json.loads((mod/'docs/grounding.json').read_text())['clips']}
+    samples=0;airHeights=[]
+    for c in report['clips']:
+        source=read_gmt(c['source']).animation;assert source.end_frame+1==c['frames']and source.frame_rate==c['fps']==30
+        _,bones,anim,_=read(mod/c['output']);_,rawBones,raw,_=read(c['retarget'])
+        for channels in anim.values():
+            for keys in channels.values():assert len(keys)==c['frames']and all(t==i*160 and all(math.isfinite(v)for v in values)for i,(t,values)in enumerate(keys))
+        for frame in range(c['frames']):
+            pose=locals_at(bones,anim,frame*160);original=locals_at(rawBones,raw,frame*160)
+            if c['label']in grounding:
+                from mathutils import Vector
+                lift=grounding[c['label']]['liftY'][frame];parent=bones['Bip01']['parent']
+                correction=Vector((0,lift,0))
+                if parent:correction=world(rawBones,original)[parent].inverted().to_3x3()@correction
+                original['Bip01'].translation+=correction
+                assert min(world(bones,pose)[name].translation.y for name in ['Bip01_L_Foot','Bip01_L_Toe0','Bip01_R_Foot','Bip01_R_Toe0'])>=.00999,(c['label'],frame,'floor')
+            for name,matrix in pose.items():
+                if any(part in name for part in ['Clavicle','UpperArm','Forearm','Hand','Finger']):continue
+                assert max(abs(matrix[a][b]-original[name][a][b])for a in range(4)for b in range(4))<1e-5,(c['label'],frame,name)
+                samples+=1
+            if c['label']=='VictimAir01':airHeights.append(world(bones,pose)['Bip01_Pelvis'].translation.y)
+    assert max(airHeights)-min(airHeights)>.02
+    print('PASS',samples,'source-frame/native-body preservation checks; original airborne pelvis track retained')
+else:
+    commands=[['F:/SteamLibrary/steamapps/common/Blender/blender.exe','-b','--factory-startup','-t','1','--python-exit-code','1','--python',str(Path(__file__).resolve()),'--','--inside-blender'],['E:/Java/bin/javac.exe','-cp','F:/SteamLibrary/steamapps/common/ProjectZomboid/*',str(work/'AkiyamaAssetProbe.java')],['F:/SteamLibrary/steamapps/common/ProjectZomboid/jre64/bin/java.exe','-Xmx256m','--enable-native-access=ALL-UNNAMED','-cp','.;F:/SteamLibrary/steamapps/common/ProjectZomboid/*','AkiyamaAssetProbe',str(media)]]
+    for command in commands:
+        result=subprocess.run(command,cwd=work if 'java' in Path(command[0]).name else root,capture_output=True,text=True,errors='replace')
+        if result.returncode:print(result.stdout[-4000:]);print(result.stderr[-4000:]);raise SystemExit(result.returncode)
+        print('\n'.join(line for line in result.stdout.splitlines()if 'PASS'in line))
+    print('PASS original archive hashes, MEP collisions, event-free observers and add-on asset closure')

@@ -1,0 +1,65 @@
+{
+  "version": "1.2.2",
+  "originalAttackSpeedPreserved": true,
+  "originalClipBytesPreserved": true,
+  "gameLaunched": false,
+  "changes": [
+    "Earlier queued post-contact combo and finisher handoffs with 80/100 ms native blending",
+    "Complete unchained attack playback; full-body stationary RMB stance and slower original stance entry",
+    "Native-clock attached limb smoke plus bounded inertial smoke and rotating sparks",
+    "Shared core grab/strike/throw preset with scoped multiplayer owner/observer registration",
+    "Running-heavy knee through the existing Heavy input",
+    "Original Yakuza 5 health/Heat gauge pixels, HUD scaling and cooldown spacing",
+    "Original shared combat sound cues and Heat aura",
+    "Resolution settling and pending/failed/destroyed/native-error texture guards with retry"
+  ],
+  "checks": {
+    "kahluaAkiyamaChecks": 171,
+    "kahluaMultiplayerChecks": 2110,
+    "sharedGrabLifecycleChecks": 3279,
+    "nativeStyleEntryChecks": 40,
+    "kahluaHudAndScreenChecks": 203,
+    "kahluaStyleSelectorChecks": 178,
+    "kahluaLimbEffectsAndInertiaChecks": 48864,
+    "hudGeometryAndPendingTextureChecks": 56,
+    "nativeSourceFrameChecks": 40320,
+    "nativeAnimationImports": 53,
+    "nativeOwnerVictimObserverSelectors": 274,
+    "nativeHudPixels": 1600,
+    "addonLuaCompilationFiles": 8,
+    "filteredCoreLuaCompilationFiles": 95,
+    "playerReleaseChecks": 126,
+    "comments": 0,
+    "playerZipExcludesMarkdownAndInstructions": true
+  },
+  "package": {
+    "coreRuntimeFiles": 1206,
+    "addonRuntimeFiles": 344,
+    "bytes": 101177021,
+    "sha256": "97397e9402aa34730c67aa22ba8fcda03487fa7f890d699c7ecbb5412f032eaf"
+  },
+  "installation": {
+    "status": "installed",
+    "version": "1.2.2",
+    "localAndWorkshopBytesVerified": true,
+    "subscribedSteamCoreBytesVerified": true,
+    "nativeWorkshopValidation": true,
+    "changedFilesBackedUp": 415,
+    "writtenFiles": 508,
+    "workshopMetadataPreserved": true,
+    "steamUpload": false
+  },
+  "publication": {
+    "status": "awaiting_user_choice",
+    "reason": "AGENTS.md specifies private GitHub destination, but repository is public; public-publishing approval remains unanswered",
+    "pushed": false,
+    "releaseCreated": false
+  },
+  "limits": [
+    "Final GPU appearance and live animation blending have not been tested",
+    "Real host/client timing remains untested",
+    "The Y5 HUD provider reuses original gauge artwork and code-drawn geometry; it is not the original game renderer",
+    "Grabs reuse original core grab animations rather than claiming dedicated Y5 Akiyama grabs"
+  ],
+  "phoneDev": "Existing 0.1.15 build loads the shared updated combat effects; no duplicate phone effect code or phone media was changed"
+}

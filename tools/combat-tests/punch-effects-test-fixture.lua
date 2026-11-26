@@ -554,4 +554,33 @@ check(remoteLeg and remoteLeg.track.limb=='rightLeg','multiplayer observer deriv
 F.remote(p,style,{clip=dropkick.animation,action=123,swing=456});check(F.states[p].secondary==remoteLeg,'repeated MP snapshot preserves the second leg history')
 p.reaction='hit';F.tick();check(not F.states[p]and allocated==disposed,'interruption releases both leg effects');p.reaction='';p.localPlayer=true;p.angle=0
 p.clip=nil;F.clearAll();check(allocated==disposed and not F.hooked,'expanded effects release all sprites and hooks')
+do
+ local P=ProjectYakuza.LimbParticles;F.clearAll();local cfg={inertia={intervalMs=40,scale=.16,color={1,.55,.62}}}
+ local state={style=style.id,config=cfg,clock=0}
+ P.emit(p,state,0,0,.5,1);check(#P.motes==0,'inertial particles wait for a measured limb velocity')
+ state.clock=50;clock=clock+50;P.emit(p,state,.1,0,.5,1)
+ check(#P.motes==4,'moving limb sheds four independently simulated fragments')
+ check(P.motes[1].life~=P.motes[2].life and P.motes[1].curl~=P.motes[2].curl,'fragments vary lifetime and curved flight')
+ for _,particle in ipairs(P.motes)do check(particle.scale<.16*Core.getTileScale()*.7,'inertial fragments stay smaller than the previous smoke blobs')end
+ local m=P.motes[1];local x,y,z=P.motion(m,.1);check(x>m.x,'released smoke inherits limb momentum')
+ local initial=m.x;p.x=p.x+1;local same=P.motion(m,0);check(same==initial,'released particles retain world anchors after the limb moves')
+ p.x=p.x-1;local age=m.age;clock=clock+30;P.draw(clock,true,true);check(m.age==age,'paused particle physics preserves lifetime')
+ for i=2,40 do state.clock=i*50;clock=clock+50;P.emit(p,state,i*.1,0,.5,1)end
+ check(#P.motes<=P.maxPerActor,'per-actor emission cap bounds limb particle cost')
+ clock=clock+1000;P.draw(clock,false,true);check(#P.motes==0,'hidden expired particles release their instances')
+ F.clearAll();check(allocated==disposed,'inertial and attached effects release all pooled instances')
+end
+do
+ local V=ProjectYakuza.VisualStability;local previous=getCore;local width,height=1920,1080
+ getCore=function()return {getScreenWidth=function()return width end,getScreenHeight=function()return height end}end
+ V.width=nil;V.untilAt=nil;check(V.ready(),'initial resolution renders normally')
+ width=1280;height=720;check(not V.ready(),'resolution changes suppress transient UI textures')
+ clock=clock+499;check(not V.ready(),'texture settling interval cannot end early')
+ clock=clock+1;check(V.ready(),'stable resolution restores rendering after the bounded interval')
+ check(not V.texture({isFailure=function()return true end}),'failed textures are rejected before drawing')
+ check(not V.texture({isDestroyed=function()return true end}),'destroyed textures are rejected before drawing')
+ check(not V.texture({isReady=function()return false end}),'pending textures are rejected before drawing')
+ check(V.texture({isReady=function()return true end}),'ready original textures remain drawable')
+ getCore=previous;V.width=nil;V.untilAt=nil
+end
 return 'PASS '..count..' original-punch tracking, world projection, lifecycle, bounded MP and source-clock audio checks'

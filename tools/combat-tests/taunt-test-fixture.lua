@@ -73,7 +73,7 @@ ISEmoteRadialMenu={onKeyPressed=function()vanilla[1]=vanilla[1]+1 end,onKeyRepea
 local threatPresent=true
 getText=function(id)return id end
 local reactionCalls=0
-ProjectYakuza.TauntReactions={react=function()reactionCalls=reactionCalls+1 end,canTaunt=function()return threatPresent end}
+ProjectYakuza.TauntReactions={react=function()reactionCalls=reactionCalls+1 end,canTaunt=function()return threatPresent end,select=function()return "default"end}
 do local _="ProjectYakuzaFixture:TAUNTS" end
 local T=ProjectYakuza.Taunts
 local starts,ends=0,0
@@ -322,4 +322,42 @@ do
  check(noReward.cleaned and ProjectYakuza.getHeat(p)==rewardBefore and not p.block and not p.ignore,'threat disappearing during committed taunt grants no Heat and releases movement')
  threatPresent=true
 end
-return 'PASS '..checks..' taunt lifecycle, input, heat, world aura and MP checks'
+do local _="ProjectYakuzaFixture:TAUNT_REACTIONS" end
+do
+ local R=ProjectYakuza.TauntReactions;local original=ProjectYakuza.getPlayerStyle(p)
+ local style={id='tests.crouched',name='Crouched test',lightAttacks=original.lightAttacks,heat=true,
+  crouchedTaunts={enabled=true,radius=3},actions={taunt={enabled=true,variants={default=original.actions.taunt,crouched={animation='tests_crouched',duration=2}}}}}
+ ProjectYakuza.registerStyle(style);p.data.ProjectYakuzaStyle=style.id;p.aim=true
+ local target={floor=true,x=p.x+1,y=p.y,z=0}
+ function target:isDead()return self.dead==true end
+ function target:isOnFloor()return self.floor end
+ function target:isKnockedDown()return self.knocked==true end
+ function target:getX()return self.x end;function target:getY()return self.y end;function target:getZ()return self.z end
+ function target:getOnlineID()return 900 end
+ function p:faceThisObject(z)self.faced=z end
+ instanceof=function(obj,kind)return obj==target and kind=='IsoZombie'end
+ local wall=false;local actors={size=function()return 1 end,get=function()return target end}
+ local square={getMovingObjects=function()return actors end,isSolid=function()return false end,isSolidTrans=function()return false end,TreatAsSolidFloor=function()return true end,testCollideAdjacent=function()return wall end}
+ getCell=function()return {getGridSquare=function()return square end}end
+ check(R.select(p,style)=='crouched','grounded living target selects the crouched variant')
+ local seen;ProjectYakuza.on('tauntStarted',function(_,c)seen=c end)
+ local action=begin()
+ check(action.context.variant=='crouched'and p.vars.PerformingAction=='tests_crouched'and p.faced==target and seen==action.context,'timed action uses selected clip, target and distinct event context')
+ p:setVariable('ProjectYakuzaTaunt','started');action:update();p:setVariable('ProjectYakuzaTaunt','done');action:update()
+ check(action.completed and not p.block and not p.ignore and p.deferred,'crouched native completion restores movement')
+ style.crouchedTaunts.enabled=false;check(R.select(p,style)=='default','styles opt out explicitly')
+ check(not ProjectYakuza.requestAction(p,'taunt','crouched'),'explicit variant cannot bypass opt out');style.crouchedTaunts.enabled=true
+ target.floor=false;check(R.select(p,style)=='default','standing target keeps regular taunt')
+ target.knocked=true;check(R.select(p,style)=='crouched','knocked-down target is eligible');target.knocked=false;target.floor=true
+ target.dead=true;check(R.select(p,style)=='default','dead target is excluded');target.dead=false
+ target.x=p.x+4;check(R.select(p,style)=='default','distant target is excluded');target.x=p.x+1
+ target.z=1;check(R.select(p,style)=='default','target on another floor is excluded');target.z=0
+ wall=true;check(R.select(p,style)=='default','blocked target is excluded');wall=false
+ check(ProjectYakuza.requestAction(p,'taunt'),'grounded taunt queues before target changes')
+ action=ProjectYakuza.activeActions[p].timedAction;target.floor=false;action:start()
+ check(action.stopped and not ProjectYakuza.activeActions[p]and not p.block,'target standing before playback cancels cleanly')
+ style.crouchedTaunts.radius=0/0;check(not ProjectYakuza.validateStyle(style),'invalid crouched radius rejected');style.crouchedTaunts.radius=3
+ style.actions.taunt.variants.crouched=nil;check(not ProjectYakuza.validateStyle(style),'missing crouched motion rejected')
+ p.data.ProjectYakuzaStyle=original.id
+end
+return 'PASS '..checks..' taunt lifecycle, crouched targeting, input, heat, world aura and MP checks'

@@ -1,4 +1,31 @@
+require "ProjectYakuza/FinisherChains"
 ProjectYakuza = ProjectYakuza or {}
+do
+local S={sequence=0,received=setmetatable({}, {__mode="k"})}
+ProjectYakuza.VictimSync=S
+function S.next()
+    S.sequence=S.sequence+1
+    return S.sequence
+end
+function S.accept(owner,victim,sequence,kind)
+    if type(sequence)~="number"or sequence~=sequence or sequence<1 or sequence>1000000000 or sequence~=math.floor(sequence)then return false end
+    local previous=S.received[victim]
+    if previous and sequence<=previous.sequence then return false end
+    S.received[victim]={sequence=sequence,kind=kind,owner=owner.getOnlineID and owner:getOnlineID()or owner}
+    return true
+end
+function S.resetOwner(id)
+    for victim,entry in pairs(S.received)do if entry.owner==id then S.received[victim]=nil end end
+    local J=ProjectYakuza.Juggling
+    if J then
+        for victim,state in pairs(J.states)do if state.remote and state.owner and state.owner.getOnlineID and state.owner:getOnlineID()==id then J.finish(victim,"owner_changed",false)end end
+        for victim,owner in pairs(J.receivedOwners or{})do if owner==id then J.received[victim]=nil;J.receivedOwners[victim]=nil end end
+    end
+    local H=ProjectYakuza.HitResponses
+    if H then for victim,state in pairs(H.stuns)do if state.remote and state.owner and state.owner.getOnlineID and state.owner:getOnlineID()==id then H.releaseStun(victim,"owner_changed")end end end
+end
+function S.clear()S.received=setmetatable({}, {__mode="k"})end
+end
 do
 local C={defaults={maxStocks=6,gainPerDamage=1.25,secondaryTargetGain=1,lossPerDamage=.5,idleGraceMs=3000,idleLossPerSecond=4,knockdownLoss=8,secondsPerStock=4.125,attackFuelCost=1.5,extremeDamage=1.5,extremeSpeed=1.2,retainStocks=true}}
 ProjectYakuza.HeatRules=C
@@ -213,15 +240,52 @@ function H.resolve(style,move)
     local power=move.chargePower
     if move.chargedHeavy and type(power)=="number" and power==power and profile.fullChargeAt
         and power>=profile.fullChargeAt and power<=1 then kind=profile.fullChargeKind;force=profile.fullChargeForce end
-    if H.valid(kind,force) then return {kind=kind,force=force} end
+    if H.valid(kind,force) then
+        local response={kind=kind,force=force}
+        if kind=="stun"then response.durationMs=profile.durationMs or 250;response.maxDurationMs=profile.maxDurationMs;response.presentation=profile.presentation or"";response.style=style.id end
+        return response
+    end
 end
-function H.releaseStun(victim)
+function H.releaseStun(victim,reason)
     local state=H.stuns[victim];if not state then return end
     H.stuns[victim]=nil
+    victim:setVariable("ProjectYakuzaStunned",false);victim:setVariable("ProjectYakuzaStunStyle","");victim:setVariable("ProjectYakuzaStunPresentation","")
     victim:setUseless(state.useless);victim:setIgnoreMovement(state.ignore);victim:setDeferredMovementEnabled(state.deferred)
     if state.ignoreStagger~=nil then victim:setIgnoreStaggerBack(state.ignoreStagger)end
     local any=false;for _ in pairs(H.stuns)do any=true;break end
     if not any and H.stunHooked then Events.OnTick.Remove(H.tickStuns);H.stunHooked=false end
+    local sequence=state.remote and state.sequence or ProjectYakuza.VictimSync.next()
+    if ProjectYakuza.emit then ProjectYakuza.emit("stunEnded",state.owner,victim,{seq=sequence,style=state.style,presentation=state.presentation,reason=reason or"released",active=false,remaining=0,hardRemaining=0,localOnly=state.remote==true})end
+end
+function H.snapshot(victim)
+    local state=H.stuns[victim];if not state or state.remote or not state.sequence then return nil end
+    local time=getTimestampMs()
+    return {seq=state.sequence,style=state.style,presentation=state.presentation,active=true,remaining=math.max(0,state.untilAt-time),hardRemaining=state.hardEnd and math.max(0,state.hardEnd-time)}
+end
+function H.receive(owner,victim,packet,delayMs)
+    if not owner or not victim or type(packet)~="table"or type(packet.active)~="boolean"or type(packet.style)~="string"or not ProjectYakuza.getStyle(packet.style)
+        or type(packet.presentation)~="string"or #packet.presentation>100 or packet.presentation~=""and not packet.presentation:match("^[%w_.-]+$")then return false end
+    local function duration(v,max)return type(v)=="number"and v==v and v>=0 and v<=max end
+    if not duration(packet.remaining,5000)or packet.hardRemaining~=nil and not duration(packet.hardRemaining,10000)then return false end
+    local existing=H.stuns[victim]
+    if existing and not existing.remote and isServer and isServer()then return true end
+    if not ProjectYakuza.VictimSync.accept(owner,victim,packet.seq,"stun")then return existing~=nil end
+    local J=ProjectYakuza.Juggling
+    if J and J.states[victim]and J.states[victim].remote then J.finish(victim,"interrupted",false)end
+    local delay=type(delayMs)=="number"and delayMs==delayMs and math.max(0,math.min(10000,delayMs))or 0
+    local remaining=math.max(0,packet.remaining-delay)
+    local hard=packet.hardRemaining and math.max(0,packet.hardRemaining-delay)
+    if not packet.active or remaining==0 or hard==0 or victim:isDead()or victim:isOnFloor()or victim:isKnockedDown()then H.releaseStun(victim,"synchronized");return false end
+    local durationMs=math.max(50,math.min(remaining,hard or remaining))
+    if not H.stun(victim,{style=packet.style,presentation=packet.presentation,durationMs=durationMs,remote=true,sequence=packet.seq},owner)then return false end
+    local state=H.stuns[victim];local time=getTimestampMs()
+    state.remote=true;state.sequence=packet.seq;state.untilAt=time+math.min(remaining,hard or remaining);state.remaining=state.untilAt-time;state.hardEnd=hard and(time+hard)
+    return true
+end
+function H.getStun(victim)
+    local state=H.stuns[victim];if not state then return nil end
+    local time=getTimestampMs();local remaining=isGamePaused()and state.remaining or math.max(0,state.untilAt-time)
+    return {owner=state.owner,style=state.style,presentation=state.presentation,remaining=remaining,hardRemaining=state.hardEnd and math.max(0,state.hardEnd-time)}
 end
 function H.reactionFamily(style,move)
     if style.weaponProfile then return style.impactFeedback=="blade"and "blade"or "blunt"end
@@ -242,15 +306,18 @@ function H.reaction(style,move,seed)
     return pool[math.floor(seed)%#pool+1]
 end
 function H.clearStuns()
-    for victim in pairs(H.stuns)do H.releaseStun(victim)end
+    for victim in pairs(H.stuns)do H.releaseStun(victim,"world_exit")end
 end
 function H.tickStuns()
     local t=getTimestampMs()
     for victim,state in pairs(H.stuns)do
-        if isGamePaused()then state.untilAt=t+state.remaining
+        local elapsed=math.max(0,t-(state.lastTick or t));state.lastTick=t
+        if isGamePaused()then state.untilAt=t+state.remaining;if state.hardEnd then state.hardEnd=state.hardEnd+elapsed end
         else
             state.remaining=math.max(0,state.untilAt-t)
-            if victim:isDead()or victim:isOnFloor()or victim:isKnockedDown()or state.remaining==0 then H.releaseStun(victim)
+            local owner=state.owner;local style=owner and ProjectYakuza.getPlayerStyle(owner)
+            if victim:isDead()or victim:isOnFloor()or victim:isKnockedDown()or state.remaining==0 or state.hardEnd and t>=state.hardEnd then H.releaseStun(victim,victim:isDead()and"death"or(victim:isOnFloor()or victim:isKnockedDown())and"landed"or"timeout")
+            elseif owner and(owner:isDead()or not state.remote and(owner:getPrimaryHandItem()~=state.weapon or state.style~=""and(not style or style.id~=state.style)))then H.releaseStun(victim,"owner_changed")
             else H.holdStun(victim)end
         end
     end
@@ -264,13 +331,25 @@ function H.holdStun(victim)
         if name:find("hitreaction",1,true)or name:find("stagger",1,true)then victim:changeState(ZombieIdleState.instance())end
     end
 end
-function H.stun(victim)
+function H.stun(victim,response,attacker)
+    if not victim or victim:isDead()or victim:isOnFloor()or victim:isKnockedDown()then return false end
     if victim.GetVariable and victim:GetVariable("ProjectYakuzaHeatRushVictim")=="true"then return false end
+    response=response or{}
+    local duration=response.durationMs or 250;local maximum=response.maxDurationMs
+    if type(duration)~="number"or duration~=duration or duration<50 or duration>5000 or maximum~=nil and(type(maximum)~="number"or maximum~=maximum or maximum<duration or maximum>10000)then return false end
+    local presentation=response.presentation or"";local style=response.style or""
+    if type(presentation)~="string"or #presentation>100 or presentation~=""and not presentation:match("^[%w_.-]+$")or type(style)~="string"or style~=""and not ProjectYakuza.getStyle(style)then return false end
+    if ProjectYakuza.Juggling and ProjectYakuza.Juggling.get(victim)then ProjectYakuza.Juggling.finish(victim,"interrupted",false)end
+    if ProjectYakuza.AerialCombat then ProjectYakuza.AerialCombat.release(victim)end
     local state=H.stuns[victim]
+    if state and(state.owner~=attacker or state.style~=style or state.presentation~=presentation)then H.releaseStun(victim,"replaced");state=nil end
+    local fresh=state==nil;local time=getTimestampMs()
     if not state then
-        state={useless=victim:isUseless(),ignore=victim:getIgnoreMovement(),deferred=victim:isDeferredMovementEnabled(),ignoreStagger=victim.isIgnoreStaggerBack and victim:isIgnoreStaggerBack()};H.stuns[victim]=state
+        state={owner=attacker,weapon=attacker and attacker:getPrimaryHandItem(),style=style,presentation=presentation,useless=victim:isUseless(),ignore=victim:getIgnoreMovement(),deferred=victim:isDeferredMovementEnabled(),ignoreStagger=victim.isIgnoreStaggerBack and victim:isIgnoreStaggerBack(),hardEnd=maximum and time+maximum};H.stuns[victim]=state
     end
-    state.untilAt=getTimestampMs()+250;state.remaining=250
+    if state.hardEnd and time>=state.hardEnd then H.releaseStun(victim,"timeout");return false end
+    state.untilAt=math.min(time+duration,state.hardEnd or(time+duration));state.remaining=state.untilAt-time;state.lastTick=time
+    victim:setVariable("ProjectYakuzaStunned",true);victim:setVariable("ProjectYakuzaStunStyle",style);victim:setVariable("ProjectYakuzaStunPresentation",presentation)
     victim:setUseless(true);victim:setIgnoreMovement(true);victim:setDeferredMovementEnabled(false)
     H.holdStun(victim);victim:setAttackOutcome("fail")
     if not H.stunHooked then Events.OnTick.Add(H.tickStuns);H.stunHooked=true end
@@ -279,6 +358,8 @@ function H.stun(victim)
         if Events.OnMainMenuEnter then Events.OnMainMenuEnter.Add(H.clearStuns)end
         H.stunCleanup=true
     end
+    state.remote=response.remote==true;state.sequence=state.remote and response.sequence or ProjectYakuza.VictimSync.next()
+    if ProjectYakuza.emit then ProjectYakuza.emit(fresh and"stunStarted"or"stunRefreshed",attacker,victim,{seq=state.sequence,style=style,presentation=presentation,remaining=state.remaining,localOnly=state.remote})end
     return true
 end
 function H.nativeHit(attacker,victim,item,amount,move)
@@ -297,7 +378,7 @@ end
 function H.apply(attacker,victim,response)
     if not response or not H.valid(response.kind,response.force) or not attacker or not victim
         or victim:isDead() or victim:isOnFloor() or victim:isKnockedDown() then return false end
-    if response.kind=="stun"then return H.stun(victim)end
+    if response.kind=="stun"then return H.stun(victim,response,attacker)end
     local dx,dy=victim:getX()-attacker:getX(),victim:getY()-attacker:getY()
     local length=math.sqrt(dx*dx+dy*dy);if length<.001 then return false end
     victim:getHitDir():set(dx/length,dy/length)
@@ -351,7 +432,7 @@ function S.actionAllowed(style,kind,move)
     return true
 end
 end
-ProjectYakuza.VERSION = "1.1.4"
+ProjectYakuza.VERSION = "1.2.3"
 ProjectYakuza.API_VERSION = 3
 ProjectYakuza.styles = ProjectYakuza.styles or {}
 ProjectYakuza.styleOrder = ProjectYakuza.styleOrder or {}
@@ -396,8 +477,14 @@ function ProjectYakuza.validateStyle(style)
         else for key,profile in pairs(style.hitResponses) do
             local path="hitResponses."..tostring(key)
             if not text(key) or type(profile)~="table" or not H.valid(profile.kind,profile.force) then
-                problem(path.." requires kind flinch/stagger/knockdown and force 0..1.5")
-            elseif profile.fullChargeAt~=nil or profile.fullChargeKind~=nil or profile.fullChargeForce~=nil then
+                problem(path.." requires kind flinch/stagger/knockdown/stun and force 0..1.5")
+            end
+            if type(profile)=="table"then
+                if profile.durationMs~=nil and(profile.kind~="stun"and profile.fullChargeKind~="stun"or not number(profile.durationMs)or profile.durationMs<50 or profile.durationMs>5000)then problem(path..".durationMs requires a stun and 50..5000ms")end
+                if profile.maxDurationMs~=nil and(profile.kind~="stun"and profile.fullChargeKind~="stun"or not number(profile.maxDurationMs)or profile.maxDurationMs<(number(profile.durationMs)and profile.durationMs or 250)or profile.maxDurationMs>10000)then problem(path..".maxDurationMs must bound the configured stun within 10000ms")end
+                if profile.presentation~=nil and(profile.kind~="stun"and profile.fullChargeKind~="stun"or not text(profile.presentation)or #profile.presentation>100 or not profile.presentation:match("^[%w_.-]+$"))then problem(path..".presentation requires a namespaced stun presentation")end
+            end
+            if type(profile)=="table"and(profile.fullChargeAt~=nil or profile.fullChargeKind~=nil or profile.fullChargeForce~=nil)then
                 if not number(profile.fullChargeAt) or profile.fullChargeAt<0 or profile.fullChargeAt>1
                     or not H.valid(profile.fullChargeKind,profile.fullChargeForce) then problem(path.." requires a fullChargeAt 0..1 and valid full-charge kind/force") end
             end
@@ -484,6 +571,7 @@ function ProjectYakuza.validateStyle(style)
             end
             if type(prompts)=="table"and value.qteStages~=true then for i=1,#prompts do if not mapped[i]then problem(path..".contacts is missing a QTE prompt")end end end
         end
+        if value.combatVoiceLine~=nil and value.combatVoiceLine~=false and(not text(value.combatVoiceLine)or #value.combatVoiceLine>80 or not value.combatVoiceLine:match("^Combat[%w_]+$"))then problem(path..".combatVoiceLine must name a Combat voice entry or be false")end
         if value.hitResponse~=nil and value.hitResponse~=false
             and (not text(value.hitResponse) or type(style.hitResponses)~="table" or not style.hitResponses[value.hitResponse]) then problem(path..".hitResponse must name a hitResponses profile or be false") end
         if value.juggle~=nil and value.juggle~=false then
@@ -492,6 +580,7 @@ function ProjectYakuza.validateStyle(style)
             else
                 if j.kind~="launch" and j.kind~="followup" and j.kind~="ender" then problem(path..".juggle.kind must be launch/followup/ender") end
                 if value.groundAttack then problem(path..".juggle is not allowed for ground attacks") end
+                if j.requiresWindow~=nil and(type(j.requiresWindow)~="boolean"or j.requiresWindow and j.kind=="launch")then problem(path..".juggle.requiresWindow is only valid for followup/ender moves")end
                 if j.windowMs~=nil and (not number(j.windowMs) or j.windowMs<50 or j.windowMs>2000 or j.windowMs>(number(c.maxDurationMs) and c.maxDurationMs or 1800)) then problem(path..".juggle.windowMs is outside allowed duration") end
             end
         end
@@ -562,6 +651,11 @@ function ProjectYakuza.validateStyle(style)
     for _,key in ipairs({"attackSpeed","runningKneeSpeed"}) do
         if style[key]~=nil and (not number(style[key]) or style[key]<=0) then problem(key.." must be positive") end
     end
+    if style.heatAuraColor~=nil then
+        local color=style.heatAuraColor
+        if type(color)~="table"or #color~=3 then problem("heatAuraColor requires three RGB components")
+        else for _,value in ipairs(color)do if not number(value)or value<0 or value>1 then problem("heatAuraColor components must be 0..1")end end end
+    end
     if style.reactionPools~=nil then
         if type(style.reactionPools)~="table"then problem("reactionPools must be a table")
         else for family,pool in pairs(style.reactionPools)do
@@ -613,6 +707,11 @@ function ProjectYakuza.validateStyle(style)
             for key,value in pairs(cfg.moves)do count=count+1;if key~="left"and key~="right"and key~="rear"then problem("invalid directional move key")end;move(value,"directionalAttacks.moves."..tostring(key),true)end
             if count==0 then problem("directionalAttacks requires at least one move")end
         end
+    end
+    if style.crouchedTaunts~=nil then
+        local cfg=style.crouchedTaunts;local slot=type(style.actions)=="table"and style.actions.taunt
+        if type(cfg)~="table"or type(cfg.enabled)~="boolean"or not number(cfg.radius)or cfg.radius<.5 or cfg.radius>6 then problem("crouchedTaunts requires enabled and radius .5..6")
+        elseif cfg.enabled and(type(slot)~="table"or slot.enabled~=true or type(slot.variants)~="table"or type(slot.variants.default)~="table"or type(slot.variants.crouched)~="table"or slot.variants.crouched.enabled==false or not number(slot.variants.crouched.duration)or slot.variants.crouched.duration<=0 or slot.variants.crouched.duration>10)then problem("crouchedTaunts requires default and crouched taunt variants with a duration up to 10 seconds")end
     end
     if style.tauntReactions~=nil then
         local cfg=style.tauntReactions
@@ -710,6 +809,7 @@ function ProjectYakuza.validateStyle(style)
         if type(style.sounds)~="table" then problem("sounds must be false or a cue-name table")
         else for key,value in pairs(style.sounds) do if not text(value) then problem("sounds."..tostring(key).." must name an existing sound") end end end
     end
+    if style.finisherChains~=nil and style.finisherChains~=false and(not ProjectYakuza.FinisherChains or not ProjectYakuza.FinisherChains.valid(style))then problem("finisherChains requires unique enabled same-branch sequences of 2..8 finisher variants")end
     return #errors==0,errors
 end
 function ProjectYakuza.registerStyle(style)
@@ -739,6 +839,7 @@ function ProjectYakuza.getPlayerStyle(player)
     local id = data.ProjectYakuzaStyle or "dragon_of_dojima"
     local style=ProjectYakuza.styles[id]
     style=ProjectYakuza.Weapons and ProjectYakuza.Weapons.forPlayer(player,style) or style
+    if ProjectYakuza.StyleViews then style=ProjectYakuza.StyleViews.forPlayer(player,style)end
     if style and not style.weaponProfile and style.extremeLightAttacks and ProjectYakuza.Heat and ProjectYakuza.Heat.states and ProjectYakuza.Heat.states[player] and ProjectYakuza.Heat.states[player].extreme then
         ProjectYakuza.extremeViews=ProjectYakuza.extremeViews or setmetatable({}, {__mode="k"})
         local view=ProjectYakuza.extremeViews[style]
@@ -763,6 +864,7 @@ function ProjectYakuza.selectStyle(player, id, feedback)
     if ProjectYakuza.isBusy and ProjectYakuza.isBusy(player) then return false, "busy" end
     player:getModData().ProjectYakuzaStyle = id
     if ProjectYakuza.resetPlayer then ProjectYakuza.resetPlayer(player, "style_changed") end
+    if ProjectYakuza.Weapons then ProjectYakuza.Weapons.sync(player) end
     ProjectYakuza.emit("styleChanged", player, id, feedback~=false)
     return true
 end

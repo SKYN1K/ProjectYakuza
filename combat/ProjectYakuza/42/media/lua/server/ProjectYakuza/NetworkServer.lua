@@ -21,9 +21,23 @@ function S.fanout(p,command,args)
         if math.abs(other:getZ()-z)<2 and (other:getX()-x)^2+(other:getY()-y)^2<=rangeSquared then reply(other,command,args) end
     end
 end
+function S.clearVictims(p)
+    for victim,entry in pairs(ProjectYakuza.Juggling.states)do if entry.owner==p and not entry.remote then ProjectYakuza.Juggling.finish(victim,"owner_changed",false)end end
+    for victim,entry in pairs(ProjectYakuza.HitResponses.stuns)do if entry.owner==p and not entry.remote then ProjectYakuza.HitResponses.releaseStun(victim,"owner_changed")end end
+end
+function S.syncVictims(p,recipient)
+    local peer=S.players[p:getOnlineID()];if not peer or peer.player~=p then return end
+    local function send(command,victim,packet)
+        if not packet or packet.remaining<=0 or recipient and not P.near(recipient,p,P.range)then return end
+        local args={player=p:getOnlineID(),zombie=victim:getOnlineID(),event=packet.seq,session=peer.session};args[command]=packet
+        if recipient then reply(recipient,command,args)else S.fanout(p,command,args)end
+    end
+    for victim,entry in pairs(ProjectYakuza.Juggling.states)do if entry.owner==p then send("juggle",victim,ProjectYakuza.Juggling.snapshot(victim))end end
+    for victim,entry in pairs(ProjectYakuza.HitResponses.stuns)do if entry.owner==p then send("stun",victim,ProjectYakuza.HitResponses.snapshot(victim))end end
+end
 local function state(p)
     local id=p:getOnlineID();local s=S.players[id]
-    if s and s.player~=p then S.restoreProtection(s.player,s);S.release(s.player)end
+    if s and s.player~=p then S.restoreProtection(s.player,s);S.clearVictims(s.player);S.release(s.player)end
     if not s or s.player~=p then S.nextSession=S.nextSession+1;s={player=p,seq=-1,event=-1,swings={},session=S.nextSession};S.players[id]=s end
     return s
 end
@@ -85,7 +99,9 @@ function S.snapshot(p,a,s)
     if not ProjectYakuza.HeatSpeed.allowed(style,a.attackHeatSpeed,a.extreme==true)then return end
     local old=s.packet
     if old and old.style==a.style and old.weaponProfile==(profile or"")and old.clip~=""and clip and old.clip==clip.id and old.move==a.move and old.swing==a.swing and old.action==(a.action or 0)and (old.attackHeatSpeed or 1)~=(a.attackHeatSpeed or 1)then return end
+    if ProjectYakuza.FinisherChains and not ProjectYakuza.FinisherChains.allowSwing(s,style,move,a.swing,now())then return end
     if clip then kind,activation=P.kind(a.style,clip.id) end
+    if kind and kind~="finisher"then s.finisherProof=nil end
     if not equipped or kind~="heatActivation" then S.restoreProtection(p,s);s.wasActivation=false
     elseif not s.wasActivation then
         s.wasActivation=true
@@ -118,7 +134,7 @@ function S.snapshot(p,a,s)
     s.seq=a.seq;s.packet=packet;s.seen=now()
     if ProjectYakuza.HeatRushServer then ProjectYakuza.HeatRushServer.input(s,packet,style,move)end
     p:getModData().ProjectYakuzaStyle=a.style;p:getModData().ProjectYakuzaHeat=packet.heat
-    if not equipped then S.release(p) end
+    if not equipped then s.finisherProof=nil;S.release(p) end
     S.fanout(p,"state",packet)
     S.tauntUpdate(p,packet,s,style,kind,activation,previous)
 end
@@ -171,6 +187,7 @@ function S.equip(p,a,s)
         if created or a.item~=item:getID() then sendAddItemToContainer(inventory,item) end
         p:setSecondaryHandItem(nil);p:setPrimaryHandItem(item)
     elseif ProjectYakuza.isStyleToken(p:getPrimaryHandItem()) then p:setPrimaryHandItem(nil) end
+    if p:getModData().ProjectYakuzaStyle~=a.style then S.clearVictims(p)end
     p:getModData().ProjectYakuzaStyle=a.style
     s.extremeFinisher=nil
     if ProjectYakuza.StyleItem then ProjectYakuza.StyleItem.removeUnused(p,not armed and item or nil) end
@@ -217,6 +234,7 @@ end
 function S.damage(p,z,amount,knock,kill,s,hitMove,hitStyle,jugglePlan,swing,quiet)
     local item=token(p);if not item then return end
     local move=hitMove or P.move(hitStyle or s.packet.style,s.packet.move)
+    if not ProjectYakuza.Juggling.canHit(p,z,hitStyle or s.packet.style,move)then return end
     local dx,dy=z:getX()-p:getX(),z:getY()-p:getY();local n=math.sqrt(dx*dx+dy*dy)
     if n<.001 then return end
     z:setAttackedBy(p);z:getHitDir():set(dx/n,dy/n)
@@ -233,7 +251,7 @@ function S.damage(p,z,amount,knock,kill,s,hitMove,hitStyle,jugglePlan,swing,quie
     local juggle,juggling=ProjectYakuza.Juggling.hit(p,z,not kill and not knock and (jugglePlan or ProjectYakuza.Juggling.plan(style,move)) or nil,swing)
     if response and not juggling then ProjectYakuza.HitResponses.apply(p,z,response) end
     S.fanout(p,"damage",{player=p:getOnlineID(),event=s.result,zombie=z:getOnlineID(),health=math.max(0,z:getHealth()),amount=amount,quiet=quiet==true,knock=knock==true,kill=kill==true,landed=hitMove and hitMove.grabThrow==true or false,
-        dx=dx/n,dy=dy/n,force=z:getHitForce(),hitReaction=z:getHitReaction() or "ShotBelly",reaction=ProjectYakuza.HitResponses.reaction(style,move,ProjectYakuza.HitResponses.reactionSeed(z,swing))or "",style=styleId,sourceSwing=swing,impactFeedback=style and style.impactFeedback,strong=move and ((style.weaponStandaloneHeavy and style.actions.finisher.variants.default.nodeValue==move.nodeValue)or move.neutralHeavy==true or move.afterLight~=nil or move.chargedHeavy==true or move.heatRush==true or move.weaponHeat==true),charged=move and move.chargedHeavy==true,juggle=juggle,responseKind=response and response.kind,responseForce=response and response.force})
+          dx=dx/n,dy=dy/n,force=z:getHitForce(),hitReaction=z:getHitReaction() or "ShotBelly",reaction=ProjectYakuza.HitResponses.reaction(style,move,ProjectYakuza.HitResponses.reactionSeed(z,swing))or "",style=styleId,sourceSwing=swing,impactFeedback=style and style.impactFeedback,strong=move and ((style.weaponStandaloneHeavy and style.actions.finisher.variants.default.nodeValue==move.nodeValue)or move.neutralHeavy==true or move.afterLight~=nil or move.chargedHeavy==true or move.heatRush==true or move.weaponHeat==true),charged=move and move.chargedHeavy==true,juggle=juggle,stun=response and response.kind=="stun"and ProjectYakuza.HitResponses.snapshot(z)or nil,responseKind=response and response.kind,responseForce=response and response.force,responseDurationMs=response and response.durationMs,responseMaxDurationMs=response and response.maxDurationMs,responsePresentation=response and response.presentation})
     return true
 end
 function S.command(module,command,p,a)
@@ -242,7 +260,7 @@ function S.command(module,command,p,a)
     if command=="equip" then S.equip(p,a,s);return end
     if command=="hello" then
         if t<(s.nextHello or 0) then return end;s.nextHello=t+2000
-        for _,other in pairs(S.players) do if other.packet and other.player~=p and P.near(p,other.player,P.range) then reply(p,"state",other.packet) end end
+        for _,other in pairs(S.players) do if other.packet and P.near(p,other.player,P.range) then if other.player~=p then reply(p,"state",other.packet)end;S.syncVictims(other.player,p)end end
         return
     end
     if command=="state" then S.snapshot(p,a,s);return end
@@ -362,13 +380,14 @@ function S.command(module,command,p,a)
             if evidence and t-evidence.time<2000 and P.near(p,evidence.z,1.65) and P.path(p,evidence.z:getX(),evidence.z:getY()) then z=evidence.z end
         end
         if not z then return end
+        if not ProjectYakuza.Juggling.canHit(p,z,job.style,job.move)then return end
         if command=="extra" and ((z:isOnFloor() or z:isKnockedDown())~=(job.move.groundAttack==true)) then return end
         job.seen[a.zombie]=true;job.count=job.count+1
         if command=="impact" then
             if ProjectYakuza.HeatRushServer then ProjectYakuza.HeatRushServer.record(p,s,job,z,a.swing)end
             local response=ProjectYakuza.HitResponses.resolve(view,job.move)
             local packet={player=p:getOnlineID(),event=a.event,zombie=a.zombie,style=job.style,impactFeedback=job.feedback,reaction=ProjectYakuza.HitResponses.reaction(view,job.move,ProjectYakuza.HitResponses.reactionSeed(z,a.swing))or "",strong=job.heavy or job.move.neutralHeavy==true or job.move.afterLight~=nil or job.move.chargedHeavy==true,charged=job.move.chargedHeavy==true,
-                responseKind=response and response.kind,responseForce=response and response.force}
+                responseKind=response and response.kind,responseForce=response and response.force,responseDurationMs=response and response.durationMs,responseMaxDurationMs=response and response.maxDurationMs,responsePresentation=response and response.presentation}
             if response or job.juggle or ProjectYakuza.Juggling.get(z) then
 
                 if #S.reactions<128 then S.reactions[#S.reactions+1]={player=p,zombie=z,response=response,packet=packet,at=t,juggle=job.juggle,swing=a.swing}
@@ -395,10 +414,12 @@ function S.tick()
             local juggle,juggling=ProjectYakuza.Juggling.hit(job.player,z,job.juggle,job.swing)
             job.packet.juggle=juggle
             if not juggling then ProjectYakuza.HitResponses.apply(job.player,z,job.response) end
+            if job.response and job.response.kind=="stun"then job.packet.stun=ProjectYakuza.HitResponses.snapshot(z)end
             S.fanout(job.player,"impact",job.packet)
         end
     end
     local online={};local players=getOnlinePlayers();for i=0,players:size()-1 do online[players:get(i)]=true end
+    local syncVictims=t>=(S.nextVictimSync or 0);if syncVictims then S.nextVictimSync=t+500 end
     if ProjectYakuza.HeatRushServer then ProjectYakuza.HeatRushServer.tick(t,online)end
     for id,s in pairs(S.players) do
         local p=s.player
@@ -409,6 +430,8 @@ function S.tick()
         for key,job in pairs(s.swings) do if t>job.expires then s.swings[key]=nil end end
         for key,entry in pairs(s.evidence or {}) do if t-entry.time>2500 then s.evidence[key]=nil end end
         if not online[p] or not alive(p) or t-(s.seen or 0)>5000 then
+            s.finisherProof=nil
+            S.clearVictims(p)
             S.release(p)
             if s.packet and s.packet.equipped then s.packet.equipped=false;s.packet.clip="";S.fanout(p,"state",s.packet) end
             if not online[p] then S.players[id]=nil end
@@ -442,6 +465,7 @@ function S.tick()
                         moving=not lease.breaking and s.packet.grabMoving,direction=s.packet.grabDirection,useless=lease.useless,ignore=lease.ignore,deferred=lease.deferred,locked=lease.locked,grabId=lease.id}) end
             end
         end
+        if syncVictims and online[p]and alive(p)and s.packet and s.packet.equipped then S.syncVictims(p)end
     end
 end
 Events.OnClientCommand.Add(S.command)
@@ -451,6 +475,17 @@ Events.OnWeaponHitCharacter.Add(function(p,z,weapon)
     local s=state(p);s.evidence=s.evidence or {};s.evidence[z:getOnlineID()]={z=z,time=now()}
 end)
 
-ProjectYakuza.on("juggleEnded",function(p,z,a)
-    if not a.fromHit and p and z then S.fanout(p,"juggle",{player=p:getOnlineID(),zombie=z:getOnlineID(),event=a.seq,juggle=a}) end
-end)
+local function juggleResult(p,z,a)
+    if not a.localOnly and p and z then S.fanout(p,"juggle",{player=p:getOnlineID(),zombie=z:getOnlineID(),event=a.seq,juggle=a})end
+end
+ProjectYakuza.on("juggleStarted",juggleResult)
+ProjectYakuza.on("juggleHit",juggleResult)
+ProjectYakuza.on("juggleEnded",juggleResult)
+local function stunResult(p,z,a)
+    if a.localOnly or not p or not z or not p.getOnlineID then return end
+    local packet=a.active==false and a or ProjectYakuza.HitResponses.snapshot(z)
+    if packet then S.fanout(p,"stun",{player=p:getOnlineID(),zombie=z:getOnlineID(),event=packet.seq,stun=packet})end
+end
+ProjectYakuza.on("stunStarted",stunResult)
+ProjectYakuza.on("stunRefreshed",stunResult)
+ProjectYakuza.on("stunEnded",stunResult)

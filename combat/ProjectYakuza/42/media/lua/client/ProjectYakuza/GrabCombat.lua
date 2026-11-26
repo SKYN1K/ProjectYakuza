@@ -23,7 +23,7 @@ function G.candidate(p,force)
     if pose and PY.HeatRules.canAfford(PY.actionHeat(p,move),(move.heatStocks or 0)*PY.Heat.stockSize(p))then return c.target,move,pose,variant end
 end
 function G.present(p,z)
-    local move={contacts={{cue="punchImpact",voice="CombatLightAttack",strong=false}}}
+    local move={contacts={{cue="punchImpact",voice="CombatGrabAttack",strong=false}}}
     PY.HeatRush.present(p,z,move,1,true)
     if not p:isLocalPlayer()and PY.Feedback then PY.Feedback.play(p,PY.Feedback.sound(p,"punchImpact"),.55)end
 end

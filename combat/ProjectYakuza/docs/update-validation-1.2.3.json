@@ -1,0 +1,68 @@
+{
+  "version": "1.2.3",
+  "gameLaunched": false,
+  "originalAttackSpeedPreserved": true,
+  "rootSupportOnly": true,
+  "maximumGroundingLift": 0.10883677888661622,
+  "checks": {
+    "productionAkiyamaAndFirstSwitchRunningHeavy": 182,
+    "multiplayerAuthority": 2110,
+    "nativeSourceFrameAndGrounding": 40320,
+    "nativeAnimationImports": 53,
+    "nativeSelectors": 274,
+    "hudScaleAndGeometry": 144,
+    "nativeHudEmblemPixels": 1936,
+    "sourceAudioPcmPreserved": true,
+    "nativeSoundDefinitions": 2,
+    "limbParticlesAndProjection": 48910,
+    "styleEntry": 40,
+    "styleSelector": 178,
+    "phone": 81898,
+    "native120HzFootMinimum": 0.00995639,
+    "nativeGroundTolerance": 0.0001,
+    "weaponLifecycle": 179,
+    "grabLifecycle": 3279,
+    "chargedUi": 203,
+    "addonLuaFiles": 8,
+    "filteredCoreLuaFiles": 95,
+    "playerReleaseChecks": 126,
+    "installerTests": 6,
+    "comments": 0,
+    "sourceFilesScanned": 1427,
+    "assetCleanupPassed": true
+  },
+  "installation": {
+    "status": "installed",
+    "version": "1.2.3",
+    "localAndWorkshopBytesVerified": true,
+    "subscribedSteamCoreBytesVerified": true,
+    "nativeWorkshopValidation": true,
+    "changedFilesBackedUp": 151,
+    "writtenFiles": 155,
+    "steamUpload": false,
+    "workshopMetadataPreserved": true
+  },
+  "github": {
+    "status": "pending user approval for public destination",
+    "requiredDestination": "private SKYN1K/ProjectYakuza",
+    "observedVisibility": "public",
+    "localCommitPrepared": true
+  },
+  "oldBuildArchive": "F:/ProjectYakuza-build-archive",
+  "package": {
+    "coreRuntimeFiles": 1206,
+    "addonRuntimeFiles": 346,
+    "bytes": 106993584,
+    "sha256": "fa2f44600df854cffeb6ecf2445e416c92b5f5d51b4e26ed26b99b079489f88a",
+    "runtimeOnly": true,
+    "privacyScanPassed": true
+  },
+  "phone": {
+    "version": "0.1.16",
+    "files": 47,
+    "verified": true,
+    "sharedInstalledEffectsVerified": true,
+    "written": 3,
+    "backedUp": 3
+  }
+}

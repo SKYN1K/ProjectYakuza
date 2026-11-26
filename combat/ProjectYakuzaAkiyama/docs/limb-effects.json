@@ -1,0 +1,392 @@
+{
+  "operation": "Numeric FK sampled from ground-supported original Akiyama clips at 120 Hz; contact-local relative foot movement selects striking leg; existing smoke and spark textures only",
+  "clips": [
+    {
+      "animation": "ProjectYakuza_Akiyama_Air01",
+      "sourceSha256": "38f05bb5a37a623b28b9bd968e22e0b90877e2465e370da599d8c23fe800686a",
+      "samples": 61,
+      "contact": 0.0666666666665,
+      "limb": "leftLeg",
+      "scores": [
+        0.3632248930648224,
+        0.12744471686429115
+      ]
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_Air02",
+      "sourceSha256": "4cbdcd9bb62e794edc4979d7f00b6a130ec1ddd4b82dc3217a102336bffc49d5",
+      "samples": 69,
+      "contact": 0.06666666588261962,
+      "limb": "leftLeg",
+      "scores": [
+        0.47845133495097525,
+        0.22941921076252716
+      ]
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_Air03",
+      "sourceSha256": "93c08c11d7bc53ec7e16613c3406b2567a1eebb36ef2cf26b330759a54f53965",
+      "samples": 77,
+      "contact": 0.0666666631580614,
+      "limb": "rightLeg",
+      "scores": [
+        0.3391855999828324,
+        0.5122822785573825
+      ]
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_Air04",
+      "sourceSha256": "772e692a279c5431670072eb37e8a70cf2a7e2174c64da1bfccd30f5a879a368",
+      "samples": 93,
+      "contact": 0.23333332826090292,
+      "limb": "leftLeg",
+      "scores": [
+        0.7555338158709874,
+        0.1925450483162316
+      ]
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_AirEnd",
+      "sourceSha256": "6da948587a40fc0638e61e8a0d7330fd84390b2bc6c0d4565729ef6d4395307b",
+      "samples": 97,
+      "contact": 0.1666666666664,
+      "limb": "rightLeg",
+      "scores": [
+        0.22893526080610813,
+        0.3354841665946487
+      ]
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_Double01",
+      "sourceSha256": "c503ea9c427980896fda3b39bfa549e42fc9050f2ca5aeb4a159d073a866a633",
+      "samples": 161,
+      "contact": 0.300000015,
+      "limb": "leftLeg",
+      "scores": [
+        0.1497197985054914,
+        0.03654223287765167
+      ]
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_Double02",
+      "sourceSha256": "27415cd260a24e8fbfe5f065cd8868737bfa0853812fa043fc718b8f18b5b576",
+      "samples": 157,
+      "contact": 0.16666666666649999,
+      "limb": "leftLeg",
+      "scores": [
+        0.1449746047380925,
+        0.11601194780888487
+      ]
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_Double03",
+      "sourceSha256": "687b579d482cf4645379e56936032d200acb865c097dd985f679e9ad27ef0d9e",
+      "samples": 177,
+      "contact": 0.43333334318248484,
+      "limb": "rightLeg",
+      "scores": [
+        0.201376449520538,
+        0.35318108035271234
+      ]
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_Double04",
+      "sourceSha256": "e834fce16dead8d80abd6799ded0b29dd3a1d86fab592f147d8db10c136a8af7",
+      "samples": 185,
+      "contact": 0.19999999565264057,
+      "limb": "rightLeg",
+      "scores": [
+        0.07104535453026709,
+        0.17524876539895595
+      ]
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_Finisher01",
+      "sourceSha256": "0206da07909e0b7abb0c2f1261d65549a48e69aed7dddc7b73082a6772fce8a8",
+      "samples": 169,
+      "contact": 0.33333333333299997,
+      "limb": "rightLeg",
+      "scores": [
+        0.20738312005185702,
+        0.3726069769476486
+      ]
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_Finisher02",
+      "sourceSha256": "0a31c70cb6a49b343c1e28bb3ac13f89a72c68cfe86ddcc66a17e35d1631c16e",
+      "samples": 145,
+      "contact": 0.2666666666664,
+      "limb": "leftLeg",
+      "scores": [
+        0.27432391251621874,
+        0.2714711380199753
+      ]
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_Finisher03",
+      "sourceSha256": "c8dd31877ea334b16d2d7fbb570b872c3df9d09d17c47633eb5a438220a39611",
+      "samples": 161,
+      "contact": 0.13333334,
+      "limb": "leftLeg",
+      "scores": [
+        0.3155198026645664,
+        0.18007385911226623
+      ]
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_Finisher04",
+      "sourceSha256": "fde6a4366ea00c0ed9d4dd1ee2b5de7fb69f9ef153bd723f913e4057192340ce",
+      "samples": 169,
+      "contact": 0.13333333333334,
+      "limb": "leftLeg",
+      "scores": [
+        0.31642771069876874,
+        0.19033100434553665
+      ]
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_Ground",
+      "sourceSha256": "e67629ff2077c9b2ec8a84eef826ef0b85e4adf08d800f6f52da6a6a484d4a77",
+      "samples": 137,
+      "contact": 0.2666666588234628,
+      "limb": "rightLeg",
+      "scores": [
+        0.1899657943601635,
+        0.9412152843780055
+      ]
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_Launcher",
+      "sourceSha256": "066550a599d70349c870d565182214b3e19e2619e0ae49b4c0b4238f82d42342",
+      "samples": 93,
+      "contact": 0.29999999347819417,
+      "limb": "rightLeg",
+      "scores": [
+        0.15991301085693943,
+        0.42128997775579097
+      ]
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_Light01",
+      "sourceSha256": "be72a999c7af76218b537ebfe7af46b8a176eb17cb293e4ab65fb50bc96e9300",
+      "samples": 105,
+      "contact": 0.20000000769210768,
+      "limb": "leftLeg",
+      "scores": [
+        0.7681921483943283,
+        0.0659551903977808
+      ]
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_Light02",
+      "sourceSha256": "ff455a425aa034ed85f8f9bd5ff6dbf1d328260179f7b3635c523c197802f0af",
+      "samples": 125,
+      "contact": 0.299999990322414,
+      "limb": "rightLeg",
+      "scores": [
+        0.1544549980711926,
+        0.7599838559863922
+      ]
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_Light03",
+      "sourceSha256": "062701a156254ae8baef0293734d7d8ca407b29fbd38f294e1e6c6b082890c30",
+      "samples": 117,
+      "contact": 0.36666665655212416,
+      "limb": "rightLeg",
+      "scores": [
+        0.07101709942773306,
+        1.4041350642769295
+      ]
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_Light04",
+      "sourceSha256": "84515039c1ab1f9cdf43daed504d1aa9c28ee580dfa1ac59400d2fa6109ef4e4",
+      "samples": 129,
+      "contact": 0.40000001250000006,
+      "limb": "leftLeg",
+      "scores": [
+        0.49512648596567704,
+        0.18916521336678752
+      ]
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_Light05",
+      "sourceSha256": "512ca2b3d16fd0a38759c731c8b09ca9e930e0a8c38f4aad57b43026411cdc55",
+      "samples": 101,
+      "contact": 0.16666666000000002,
+      "limb": "leftLeg",
+      "scores": [
+        0.5788087668377803,
+        0.06491588549084037
+      ]
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_Light06",
+      "sourceSha256": "1be6e6af55c644074eb3cb90d1d47ca0fb4375fa07282b768069bfa343aa637d",
+      "samples": 85,
+      "contact": 0.16666666666649999,
+      "limb": "leftLeg",
+      "scores": [
+        0.8260282786134409,
+        0.04449450911188309
+      ]
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_Light07",
+      "sourceSha256": "931a7e742d148d5818ec94e7c2e22e25e2b01bbfc31d92a7cfcce84165cd98f4",
+      "samples": 93,
+      "contact": 0.1333333304345826,
+      "limb": "leftLeg",
+      "scores": [
+        0.8132297957063823,
+        0.10909038779349964
+      ]
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_Light08",
+      "sourceSha256": "950b572716e2dd93bb52f00a18267c156f835635313ae3ef4ebc5f8ad3e4f7dc",
+      "samples": 101,
+      "contact": 0.16666666000000002,
+      "limb": "leftLeg",
+      "scores": [
+        0.47046892887452807,
+        0.07615877543320283
+      ]
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_QuickstepAttack01",
+      "sourceSha256": "43ea83e324c65e89851c4ebd22b41129cb1c4b02a8b16ffe72bd6f98a787e9cb",
+      "samples": 121,
+      "contact": 0.166666666667,
+      "limb": "leftLeg",
+      "scores": [
+        0.5025822384007751,
+        0.25182959027583546
+      ]
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_QuickstepAttack02",
+      "sourceSha256": "835e96b1eb3389513296f8784faa2994b996ca03c48ccf0f4be676812193c518",
+      "samples": 121,
+      "contact": 0.0333333333333,
+      "limb": "leftLeg",
+      "scores": [
+        0.3478092472471902,
+        0.09292422078273467
+      ]
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_QuickstepAttack03",
+      "sourceSha256": "1d56b51e890bbe69e651df043092728aa10bd30d42db6cd404fc078ff39afefb",
+      "samples": 129,
+      "contact": 0.1333333375,
+      "limb": "rightLeg",
+      "scores": [
+        0.26947283592314214,
+        0.7148701101893101
+      ]
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_QuickstepAttack04",
+      "sourceSha256": "8803ba802f084f8f91a5bf2155e05f17568001eec104654fa0751fc9ee114696",
+      "samples": 129,
+      "contact": 0.1333333375,
+      "limb": "leftLeg",
+      "scores": [
+        0.5848906651478007,
+        0.24728761089486823
+      ]
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_Reverse01",
+      "sourceSha256": "ec8217bdf71b625df30fa9bcb76275768c6831a276b32126dd734768862557c0",
+      "samples": 177,
+      "contact": 0.43333334318248484,
+      "limb": "rightLeg",
+      "scores": [
+        0.23553795368025487,
+        0.527516490053586
+      ]
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_Reverse02",
+      "sourceSha256": "fe6a1ce21ba65012a3ea8466387721f1e65a9167c5ab7f8ab2a6466629f9a5d3",
+      "samples": 153,
+      "contact": 0.30000000789453685,
+      "limb": "rightLeg",
+      "scores": [
+        0.1775902008705656,
+        0.2419028913126305
+      ]
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_Reverse03",
+      "sourceSha256": "55eead1a34d38f900aeae0c1e30bc814f45c18ebd6fb994164a26c7a83139820",
+      "samples": 169,
+      "contact": 0.19999999999979998,
+      "limb": "leftLeg",
+      "scores": [
+        0.28382546545989373,
+        0.1480606012958412
+      ]
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_Reverse04",
+      "sourceSha256": "28063deac8be998df78558c8e77bc174d36092d705d1842fce7fb20049105521",
+      "samples": 177,
+      "contact": 0.20000000454598788,
+      "limb": "leftLeg",
+      "scores": [
+        0.4385827847784812,
+        0.3014020762097184
+      ]
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_RunKnee",
+      "sourceSha256": "622964569bb2e2dfdaea4b7e0c82a3f7cb35e75fbef5437535e5524004aad291",
+      "samples": 101,
+      "contact": 0.09999999600000001,
+      "limb": "leftLeg",
+      "scores": [
+        0.39947418158280185,
+        0.11043081158498377
+      ]
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_RunLeft",
+      "sourceSha256": "0a4d4455502ff8eb38685a76bc0efa99c7c6619d6d5bcc66c771d56d2bac6dc1",
+      "samples": 121,
+      "contact": 0.133333333333,
+      "limb": "rightLeg",
+      "scores": [
+        0.39750064113938116,
+        0.46833751579679683
+      ]
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_RunRight",
+      "sourceSha256": "a5aeb0ee6c90b566c90e46160499bed421f461c1505787e24ff040031c381b07",
+      "samples": 109,
+      "contact": 0.0999999999999,
+      "limb": "rightLeg",
+      "scores": [
+        0.5715901053759944,
+        0.740691198286461
+      ]
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_Triple04",
+      "sourceSha256": "127bbf159a22d81eb675a56c08280a9222f21f5a750b21e444ce65f61eadc1a7",
+      "samples": 137,
+      "contact": 0.3333333235296118,
+      "limb": "leftLeg",
+      "scores": [
+        0.2611900200459022,
+        0.23684906416556256
+      ]
+    }
+  ],
+  "output": "42/media/lua/client/ProjectYakuza/AkiyamaEffects.lua",
+  "sha256": "651de16ce5052b15109be048f588f1df5409b83fb013928a11eb4572464ef7d6"
+}

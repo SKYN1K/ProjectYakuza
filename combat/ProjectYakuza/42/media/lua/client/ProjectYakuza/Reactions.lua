@@ -37,7 +37,7 @@ function R.queue(attacker,victim,response,before,juggle,stamp,clip)
     R.pending[victim]={attacker=attacker,response=response,before=before,juggle=juggle,stamp=stamp,clip=clip,at=getTimestampMs()};hook()
 end
 
-function R.confirmed(attacker,victim,kind,force,clip)
+function R.confirmed(attacker,victim,kind,force,clip,details)
     if R.protected(victim)then R.clear(victim);return false end
     if PY.Juggling.get(victim) then R.clear(victim);return true end
     if not PY.HitResponses.valid(kind,force) then return false end
@@ -45,7 +45,9 @@ function R.confirmed(attacker,victim,kind,force,clip)
         if PY.HitResponses.stuns[victim]or victim.isStaggerBack and victim:isStaggerBack()then return false end
         if clip and not R.remote(victim,clip)then return false end
     else R.clear(victim)end
-    R.queue(attacker,victim,{kind=kind,force=force});return true
+    local response={kind=kind,force=force}
+    if kind=="stun"and type(details)=="table"then response.durationMs=details.responseDurationMs;response.maxDurationMs=details.responseMaxDurationMs;response.presentation=details.responsePresentation;response.style=details.style end
+    R.queue(attacker,victim,response);return true
 end
 function R.onHit(attacker,victim,weapon,damage)
     if not victim or not instanceof(victim,"IsoZombie") then return end
@@ -71,8 +73,10 @@ function R.onHit(attacker,victim,weapon,damage)
     elseif not clip then R.clear(victim)end
 
     if response and response.kind=="stun"then
-        PY.HitResponses.apply(attacker,victim,response)
-        R.queue(attacker,victim,response,nil,PY.Juggling.plan(style,move),stamp)
+        if not isClient()or isServer and isServer()then
+            PY.HitResponses.apply(attacker,victim,response)
+            R.queue(attacker,victim,response,nil,PY.Juggling.plan(style,move),stamp)
+        end
     elseif not isClient()then R.queue(attacker,victim,response,victim:getHealth(),PY.Juggling.plan(style,move),stamp,clip)end
 end
 function R.update(zombie,time)

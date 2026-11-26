@@ -1,5 +1,7 @@
 # Create a fighting-style addon
 
+Project Yakuza 1.2.0 provides [shared finisher sequences, aerial juggling/presentation, configurable stun states and contextual crouched taunts](STYLE_MECHANICS.md). Configure those core controllers from an add-on; supply the style's original assets and native nodes separately.
+
 A style is a shared definition plus native animation nodes and optional client/server code. A move is a configured animation within it. An action kind is the controller/lifecycle for a class of moves. A table entry alone does not implement input, collision, playback or network authority.
 
 ## 1. Activate the starter
@@ -88,3 +90,5 @@ While aiming, the bound quickstep input can cancel DoD lights after their native
 ## Style-specific weapons
 
 Register optional [weapon profiles](WEAPONS.md) after the base style. Profiles map explicit item IDs to equipment-specific lights, ground strikes and action slots, while keeping the same style identity, HUD and playlist. No other style inherits the DoD bat profile. Supply source assets and isolated owner/observer nodes; registration creates no animation or model.
+
+Styles can opt into the core’s existing unarmed reach/hold/strike/throw data by assigning ProjectYakuza.sharedGrab() to actions.grab. Each call returns a new action table; original core clips and path samples are reused. Styles supplying their own moves still configure actions.grab directly. Reused action clips need style-scoped network owner and observer registrations.

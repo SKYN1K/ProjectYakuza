@@ -1,10 +1,30 @@
 require "ProjectYakuza/NetworkProtocol"
 local PY=ProjectYakuza;local R={offsets={}}
 PY.TauntReactions=R
+function R.crouchedConfig(style)
+    local cfg=style and style.crouchedTaunts;local slot=style and style.actions and style.actions.taunt
+    local move=slot and slot.variants and slot.variants.crouched
+    if type(cfg)~="table"or cfg.enabled~=true or not slot or slot.enabled~=true or not move or move.enabled==false then return end
+    if not PY.NetworkProtocol.number(cfg.radius,.5,6)then return end
+    return cfg,move
+end
+function R.grounded(p,z,cfg)
+    return z and instanceof(z,"IsoZombie")and not z:isDead()and(z:isOnFloor()or z:isKnockedDown())and PY.NetworkProtocol.near(p,z,cfg.radius)
+end
+function R.crouchedTarget(p,style)
+    local cfg=R.crouchedConfig(style);if not cfg then return end
+    return R.targets(p,{radius=cfg.radius,maxTargets=1},nil,R.grounded)[1]
+end
+function R.select(p,style)
+    local target=R.crouchedTarget(p,style)
+    if target then return "crouched",target end
+    return "default"
+end
 function R.config(style)
     local cfg=style and style.tauntReactions;local slot=style and style.actions and style.actions.taunt
     if type(cfg)~="table"or not slot or slot.enabled~=true then return end
-    if not PY.NetworkProtocol.number(slot.duration,.05,10)then return end
+    local move=slot.variants and slot.variants.default or slot
+    if not move or not PY.NetworkProtocol.number(move.duration,.05,10)then return end
     if not PY.NetworkProtocol.number(cfg.radius,1,6)or not PY.NetworkProtocol.integer(cfg.maxTargets,1,8)then return end
     if cfg.requireThreat~=nil and type(cfg.requireThreat)~="boolean"then return end
     return cfg

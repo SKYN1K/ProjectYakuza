@@ -1,6 +1,7 @@
 require "ProjectYakuza/Runtime"
 require "ProjectYakuza/HeatOutline"
 require "ProjectYakuza/WorldEffects"
+require "ProjectYakuza/VisualStability"
 local ProjectYakuza=ProjectYakuza
 local A={states=setmetatable({}, {__mode="k"}),fadeInMs=350,flashMs=450,flashes=setmetatable({}, {__mode="k"})}
 ProjectYakuza.HeatAura=A
@@ -125,7 +126,7 @@ function A.syncRenderHook()
 end
 function A.draw(p,s)
     local tile=Core.getTileScale()
-    local color=s.extreme and A.extremeColor or A.color
+    local color=s.extreme and A.extremeColor or s.color or A.color
     local x,y,z=p:getX(),p:getY(),p:getZ()
     local offsetX,offsetY=p:getOffsetX()+tile,p:getOffsetY()-89*tile
     local paused=isGamePaused()
@@ -158,7 +159,7 @@ function A.renderBody()
         A.smokeColor=A.extremeColor
     end
     local time=getTimestampMs()
-    local hidden=A.mapOpen()
+    local hidden=A.mapOpen()or ProjectYakuza.VisualStability and not ProjectYakuza.VisualStability.ready()
     for p,s in pairs(A.states) do
         if not p:isDead() and s.fadeElapsed then
             local elapsed=math.max(0,time-s.fadeLast);s.fadeLast=time
@@ -225,6 +226,10 @@ function A.update(player)
     if not wanted then A.clear(player);return end
     local s=A.states[player]
     if not s then s={emitters={}};A.states[player]=s end
+    local tint=ProjectYakuza.getPlayerStyle(player).heatAuraColor
+    if s.tint~=tint then
+        s.tint=tint;s.color=tint and ColorInfo.new(tint[1],tint[2],tint[3],1)or nil
+    end
     local firstActivation=activating and not s.activating
     s.flashing=flashing;s.activating=activating;s.extreme=activating or ProjectYakuza.Heat.isExtreme(player)
     if firstActivation then

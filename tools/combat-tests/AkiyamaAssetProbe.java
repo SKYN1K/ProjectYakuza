@@ -1,0 +1,50 @@
+import java.nio.file.*;
+import java.util.*;
+import javax.xml.parsers.*;
+import org.w3c.dom.*;
+import jassimp.*;
+public class AkiyamaAssetProbe {
+ public static void main(String[]args)throws Exception {
+  Path media=Path.of(args[0]);int clips=0,nodes=0;
+  Jassimp.setLibraryLoader(new JassimpLibraryLoader(){public void loadLibrary(){System.load("F:/SteamLibrary/steamapps/common/ProjectZomboid/jassimp64.dll");}});
+  Class<?> paramsType=Class.forName("zombie.core.skinnedmodel.model.jassimp.ProcessedAiSceneParams"),processedType=Class.forName("zombie.core.skinnedmodel.model.jassimp.ProcessedAiScene");
+  Class mode=Class.forName("zombie.core.skinnedmodel.model.jassimp.JAssImpImporter$LoadMode");
+  try(var paths=Files.walk(media.resolve("anims_X/Bob"))){for(Path path:paths.filter(p->p.toString().endsWith(".x")).toList()){
+   AiScene scene=Jassimp.importFile(path.toString(),EnumSet.of(AiPostProcessSteps.MAKE_LEFT_HANDED,AiPostProcessSteps.REMOVE_REDUNDANT_MATERIALS));
+   if(scene.getNumAnimations()!=1)throw new AssertionError(path);
+   String name=path.getFileName().toString().replace(".x","");AiAnimation animation=scene.getAnimations().get(0);
+   if(!animation.getName().equals(name)||animation.getDuration()<=0||animation.getNumChannels()!=35)throw new AssertionError(path);
+   Object params=paramsType.getMethod("create").invoke(null);paramsType.getField("scene").set(params,scene);paramsType.getField("mode").set(params,Enum.valueOf(mode,"AnimationOnly"));
+   Object processed=processedType.getMethod("process",paramsType).invoke(null,params);var skeletonField=processedType.getDeclaredField("skeleton");skeletonField.setAccessible(true);Object skeleton=skeletonField.get(processed);
+   var clipsField=skeleton.getClass().getDeclaredField("clips");clipsField.setAccessible(true);Map<?,?> nativeClips=(Map<?,?>)clipsField.get(skeleton);
+   if(nativeClips.size()!=1||!nativeClips.containsKey(name))throw new AssertionError("Native clip identity "+path);clips++;
+  }}
+  Class<?> nodeType=Class.forName("zombie.core.skinnedmodel.advancedanimation.AnimNode"),stateType=Class.forName("zombie.core.skinnedmodel.advancedanimation.AnimState"),variables=Class.forName("zombie.core.skinnedmodel.advancedanimation.AnimationVariableSource"),source=Class.forName("zombie.core.skinnedmodel.advancedanimation.IAnimationVariableSource");
+  var set=variables.getMethod("setVariable",String.class,String.class);
+  try(var paths=Files.walk(media.resolve("AnimSets"))){for(Path path:paths.filter(p->p.toString().endsWith(".xml")).toList()){
+   Document doc=DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(path.toFile());
+   Object parsed=nodeType.getMethod("Parse",String.class).invoke(null,path.toAbsolutePath().toString());if(parsed==null)throw new AssertionError(path);
+   Object state=stateType.getConstructor().newInstance(),vars=variables.getConstructor().newInstance();stateType.getMethod("addNode",nodeType).invoke(state,parsed);
+   NodeList conditions=doc.getElementsByTagName("m_Conditions");
+   for(int i=0;i<conditions.getLength();i++){Element c=(Element)conditions.item(i);set.invoke(vars,c.getElementsByTagName("m_Name").item(0).getTextContent(),c.getElementsByTagName("m_Value").item(0).getTextContent());}
+   if(((List<?>)stateType.getMethod("getAnimNodes",source,List.class).invoke(state,vars,new ArrayList<>())).size()!=1)throw new AssertionError("Matching selector "+path);
+   if(path.getFileName().toString().equals("ProjectYakuza_Akiyama_Idle.xml")){
+    for(String moving:new String[]{"false","true"}){
+     set.invoke(vars,"Moving",moving);set.invoke(vars,"ProjectYakuzaMove","akiyama_y5_light01");
+     if(((List<?>)stateType.getMethod("getAnimNodes",source,List.class).invoke(state,vars,new ArrayList<>())).size()!=1)throw new AssertionError("Idle requires empty queued move "+moving);
+    }
+    set.invoke(vars,"ProjectYakuzaMove","");
+   }
+   boolean observer=path.getFileName().toString().contains("_Observer_");
+   if(path.toString().contains("zombie")){
+    set.invoke(vars,"ProjectYakuzaAerialStyle","tests.other_style");
+    if(!((List<?>)stateType.getMethod("getAnimNodes",source,List.class).invoke(state,vars,new ArrayList<>())).isEmpty())throw new AssertionError("Aerial style leak "+path);
+    set.invoke(vars,"ProjectYakuzaAerialStyle","akiyama_y5");
+   }
+   set.invoke(vars,observer?"ProjectYakuzaRemoteClip":path.toString().contains("zombie")?"ProjectYakuzaAerialVictim":"ProjectYakuzaStyle",observer?"":"dragon_of_dojima");
+   if(!((List<?>)stateType.getMethod("getAnimNodes",source,List.class).invoke(state,vars,new ArrayList<>())).isEmpty())throw new AssertionError("Style selector leak "+path);nodes++;
+  }}
+  if(clips!=53||nodes<200)throw new AssertionError("Incomplete add-on");
+  System.out.println("PASS "+clips+" native animation imports and "+nodes+" native isolated owner/victim/observer selectors");
+ }
+}

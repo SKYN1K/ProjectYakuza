@@ -1,7 +1,7 @@
 require "ProjectYakuza/Registry"
 local PY=ProjectYakuza
 
-local J={states=setmetatable({}, {__mode="k"}),cooldowns=setmetatable({}, {__mode="k"}),received=setmetatable({}, {__mode="k"}),sequence=0,maxTargets=64}
+local J={states=setmetatable({}, {__mode="k"}),cooldowns=setmetatable({}, {__mode="k"}),received=setmetatable({}, {__mode="k"}),receivedOwners=setmetatable({}, {__mode="k"}),sequence=0,maxTargets=64}
 PY.Juggling=J
 local function now()return getTimestampMs() end
 local function activeCount()local n=0;for _ in pairs(J.states) do n=n+1 end;return n end
@@ -23,10 +23,16 @@ local function unhook()
     if activeCount()==0 and J.hooked then J.tickEvent.Remove(J.tick);J.hooked=false end
 end
 local function packet(s,phase,reason)
-    J.sequence=J.sequence+1
+    J.sequence=PY.VictimSync.next();s.sequence=J.sequence
     return {seq=J.sequence,style=s.style,phase=phase,reason=reason or "",hits=s.hits,
         relaunches=s.relaunches,remaining=math.max(0,s.expires-now()),hardRemaining=math.max(0,s.hardEnd-now()),
         presentation=s.presentation}
+end
+function J.snapshot(victim)
+    local s=J.states[victim]
+    if not s or s.remote or not s.sequence then return nil end
+    return {seq=s.sequence,style=s.style,phase=s.phase,reason="",hits=s.hits,relaunches=s.relaunches,
+        remaining=math.max(0,s.expires-now()),hardRemaining=math.max(0,s.hardEnd-now()),presentation=s.presentation}
 end
 local function emit(p,z,a)
     PY.emit(a.phase=="launch" and "juggleStarted" or a.phase=="end" and "juggleEnded" or "juggleHit",p,z,a)
@@ -43,10 +49,20 @@ function J.get(victim)
     return {owner=s.owner,style=s.style,phase=s.phase,hits=s.hits,relaunches=s.relaunches,
         remaining=math.max(0,s.expires-now()),hardRemaining=math.max(0,s.hardEnd-now()),presentation=s.presentation}
 end
+function J.canHit(player,victim,styleId,move)
+    local cfg=move and move.juggle
+    if type(cfg)~="table"or not cfg.requiresWindow then return true end
+    local state=J.states[victim];local time=now()
+    return state~=nil and state.owner==player and state.style==styleId and time<state.expires and time<state.hardEnd
+        and not victim:isDead()and not victim:isOnFloor()and not victim:isKnockedDown()
+end
 function J.finish(z,reason,fromHit)
     local s=J.states[z];if not s then return nil end
     J.states[z]=nil;J.cooldowns[z]=now()+s.cooldown;flags(z,nil);unhook()
-    local a=packet(s,"end",reason);a.fromHit=fromHit==true
+    local a
+    if s.remote then a={seq=s.sequence or 0,style=s.style,phase="end",reason=reason or"",hits=s.hits,relaunches=s.relaunches,remaining=0,hardRemaining=0,presentation=s.presentation,localOnly=true}
+    else a=packet(s,"end",reason)end
+    a.fromHit=fromHit==true
     emit(s.owner,z,a);return a
 end
 function J.hit(p,z,plan,stamp)
@@ -62,9 +78,10 @@ function J.hit(p,z,plan,stamp)
     if plan.kind=="ender" then return J.finish(z,"ender",true),false end
     if not s then
         if plan.kind~="launch" or t<(J.cooldowns[z] or 0) or activeCount()>=J.maxTargets then return nil,false end
+        PY.HitResponses.releaseStun(z,"aerial")
         s={owner=p,style=plan.style,phase="launch",hits=0,relaunches=0,expires=t+plan.windowMs,
             hardEnd=t+plan.maxDurationMs,maxHits=plan.maxHits,maxRelaunches=plan.maxRelaunches,
-            cooldown=plan.landingCooldownMs,presentation=plan.presentation,lastStamp=stamp,lastTick=t}
+            cooldown=plan.landingCooldownMs,presentation=plan.presentation,lastStamp=stamp,lastTick=t,weapon=p:getPrimaryHandItem()}
         J.states[z]=s;flags(z,s);hook()
         local a=packet(s,"launch");emit(p,z,a);return a,true
     end
@@ -79,8 +96,8 @@ function J.hit(p,z,plan,stamp)
 end
 local function integer(v,lo,hi)return type(v)=="number" and v==v and v>=lo and v<=hi and v==math.floor(v) end
 local function duration(v)return type(v)=="number" and v==v and v>=0 and v<=6000 end
-function J.receive(p,z,a)
-    if type(a)~="table" or not integer(a.seq,1,1000000000) or type(a.style)~="string"
+function J.receive(p,z,a,delayMs)
+    if not p or not z or type(a)~="table" or not integer(a.seq,1,1000000000) or type(a.style)~="string"
         or not PY.getStyle(a.style) or not integer(a.hits,0,12) or not integer(a.relaunches,0,3)
         or not duration(a.remaining) or not duration(a.hardRemaining)
         or type(a.presentation)~="string" or #a.presentation>100
@@ -88,15 +105,25 @@ function J.receive(p,z,a)
         or type(a.reason)~="string" or #a.reason>40 then return false end
     local style=PY.getStyle(a.style);local c=style.juggling
     if type(c)~="table" or c.enabled==false or a.presentation~=(c.presentation or "") then return false end
+    if a.hits>(c.maxHits or 4)or a.relaunches>(c.maxRelaunches or 1)or a.hardRemaining>(c.maxDurationMs or 1800)then return false end
     if a.phase~="end" and not J.states[z] and activeCount()>=J.maxTargets then return false end
+    local existing=J.states[z]
+    if existing and not existing.remote and isServer and isServer()then return true end
     if a.seq<=(J.received[z] or 0) then return J.states[z]~=nil end
+    if not PY.VictimSync.accept(p,z,a.seq,"juggle")then return J.states[z]~=nil end
+    if PY.HitResponses.stuns[z]and PY.HitResponses.stuns[z].remote then PY.HitResponses.releaseStun(z,"aerial")end
     J.received[z]=a.seq
-    if a.phase=="end" or z:isDead() or z:isOnFloor() or z:isKnockedDown() then
+    J.receivedOwners[z]=p.getOnlineID and p:getOnlineID()or p
+    local received={};for key,value in pairs(a)do received[key]=value end;received.localOnly=true;a=received
+    local delay=type(delayMs)=="number"and delayMs==delayMs and math.max(0,math.min(10000,delayMs))or 0
+    local remaining=math.max(0,a.remaining-delay);local hardRemaining=math.max(0,a.hardRemaining-delay)
+    if a.phase=="end" or remaining==0 or hardRemaining==0 or z:isDead() or z:isOnFloor() or z:isKnockedDown() then
+        if a.phase~="end"then local copy={};for key,value in pairs(a)do copy[key]=value end;copy.phase="end";copy.reason="timeout";copy.localOnly=true;a=copy end
         J.states[z]=nil;flags(z,nil);unhook();emit(p,z,a);return false
     end
     local t=now();J.states[z]={owner=p,style=a.style,phase=a.phase,hits=a.hits,relaunches=a.relaunches,
-        expires=t+math.min(a.remaining,a.hardRemaining,2000,c.maxDurationMs or 1800),hardEnd=t+math.min(a.hardRemaining,c.maxDurationMs or 1800),
-        cooldown=c.landingCooldownMs or 500,presentation=a.presentation,remote=true,lastTick=t}
+        expires=t+math.min(remaining,hardRemaining,2000,c.maxDurationMs or 1800),hardEnd=t+math.min(hardRemaining,c.maxDurationMs or 1800),
+        cooldown=c.landingCooldownMs or 500,presentation=a.presentation,remote=true,sequence=a.seq,lastTick=t}
     flags(z,J.states[z]);hook();emit(p,z,a);return true
 end
 function J.tick()
@@ -105,13 +132,14 @@ function J.tick()
         local dt=math.max(0,t-s.lastTick);s.lastTick=t
         if paused then s.expires=s.expires+dt;s.hardEnd=s.hardEnd+dt
         elseif z:isDead() or z:isOnFloor() or z:isKnockedDown() then J.finish(z,"landed",false)
-        elseif not s.owner or s.owner:isDead() or not PY.isEquipped(s.owner) or PY.getPlayerStyle(s.owner).id~=s.style then J.finish(z,"owner_changed",false)
+        elseif not s.owner or s.owner:isDead()then J.finish(z,"owner_changed",false)
+        elseif not s.remote and(s.owner:getPrimaryHandItem()~=s.weapon or not PY.isEquipped(s.owner)or not PY.getPlayerStyle(s.owner)or PY.getPlayerStyle(s.owner).id~=s.style)then J.finish(z,"owner_changed",false)
         elseif t>=s.expires or t>=s.hardEnd then J.finish(z,"timeout",false) end
     end
 end
 function J.clearAll()
     for z in pairs(J.states) do J.finish(z,"world_exit",false) end
-    J.cooldowns=setmetatable({}, {__mode="k"});J.received=setmetatable({}, {__mode="k"});unhook()
+    J.cooldowns=setmetatable({}, {__mode="k"});J.received=setmetatable({}, {__mode="k"});J.receivedOwners=setmetatable({}, {__mode="k"});PY.VictimSync.clear();unhook()
 end
 if Events.OnSave then Events.OnSave.Add(J.clearAll) end
 if Events.OnMainMenuEnter then Events.OnMainMenuEnter.Add(J.clearAll) end

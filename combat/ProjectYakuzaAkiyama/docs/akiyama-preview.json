@@ -1,0 +1,19 @@
+{
+  "source": "User-supplied Y6_-_Character_Profile_-_Shun_Akiyama.jpg",
+  "sourceSha256": "5ba340455cc4403626549062b1c92ea00aa7aaf68914a4a9040f5bc85da57987",
+  "sourceSize": [
+    1920,
+    1080
+  ],
+  "output": "42/media/textures/ProjectYakuza/AkiyamaPreview.png",
+  "size": [
+    512,
+    288
+  ],
+  "bytes": 170504,
+  "sha256": "da6ff97bc40e8fc3f32f5d822a45df353eb857d797a042d542630bb0e1f98604",
+  "rgbSha256": "5ecce6e458253e567fa61b74c356c97f7554198e6f4dc1610e7d438cc3773958",
+  "conversion": "Lanczos downsample, lossless 8-bit RGB PNG compression 9; no metadata or generated artwork",
+  "mode": "RGB",
+  "bitDepth": 8
+}

@@ -1,0 +1,32 @@
+{
+  "operation": "Exact native-resolution crop of original Y5 HUD emblem; no invented art or upscaling",
+  "outer": {
+    "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\2dpar\\ui_en.par",
+    "name": "pjd_life02.par",
+    "offset": 4229120,
+    "size": 18432,
+    "plain": 18432,
+    "flags": 0,
+    "packedSha256": "447bddd2ef656fcc439c8f31c158e0f580641635ddd0f266726e10e3e8526df3",
+    "sha256": "447bddd2ef656fcc439c8f31c158e0f580641635ddd0f266726e10e3e8526df3"
+  },
+  "inner": {
+    "archive": "tools\\y5-hud-reference\\pjd_life02.par",
+    "name": "2d_jm_life02.dds",
+    "offset": 4096,
+    "size": 12433,
+    "plain": 65664,
+    "flags": 2147483648,
+    "packedSha256": "dfd60e3699158c1b05cbea16b16ade22c0b02e4bb00c4f8d888ef8f105a130b3",
+    "sha256": "78cb15bdef7f5c681bd7efe91c1460b08ab355d19121effbf19bd72b56fde5c8"
+  },
+  "crop": [
+    2,
+    83,
+    46,
+    127
+  ],
+  "output": "combat\\ProjectYakuzaAkiyama\\42\\media\\textures\\ProjectYakuza\\AkiyamaHUD\\2d_jm_life02_emblem.png",
+  "sha256": "d8299ab83b6b06419877b540d168668114d154f973670fa239ca6c80b6b89990",
+  "rgbaSha256": "59ff85a6db3846be9a903aeebb26e028685eec6b2b579ba6102b1d06cbfe8b1a"
+}

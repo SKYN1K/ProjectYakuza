@@ -7,6 +7,7 @@ public class StunRushProbe {
   for(String n:new String[]{"setPushBackMod","setKnockdownMod"})weapon.getMethod(n,float.class);
   for(String n:new String[]{"setKnockBackOnNoDeath","setAlwaysKnockdown"})weapon.getMethod(n,boolean.class);
   var player=Class.forName("zombie.characters.IsoPlayer");var actor=Class.forName("zombie.characters.IsoGameCharacter");
+  actor.getMethod("faceThisObject",Class.forName("zombie.iso.IsoObject"));
   actor.getMethod("setIgnoreStaggerBack",boolean.class);actor.getMethod("isIgnoreStaggerBack");actor.getMethod("changeState",Class.forName("zombie.ai.State"));
   Class.forName("zombie.iso.IsoMovingObject").getMethod("setOnFloor",boolean.class);
   Class.forName("zombie.ai.states.ZombieIdleState").getMethod("instance");Class.forName("zombie.ai.states.ZombieOnGroundState").getMethod("instance");

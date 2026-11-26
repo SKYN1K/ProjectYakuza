@@ -1,0 +1,13 @@
+{
+  "sourceFile": "06. Affected Fight.mp3",
+  "sourceSha256": "1901395cc91eb4d55f03fd1b28a2e2a0790973685c6f8faef1556dd0c0abcc14",
+  "output": "42/media/sound/ProjectYakuzaAkiyama/AffectedFight.mp3",
+  "sha256": "3bb09b2dc046fb147491589cc21695899dd52dd17ba4306deffaba4be4294bb2",
+  "decodedPcmSha256": "SHA256=bf02a8e9bbd30aacd0af3d15b10301d75d2a53bac5ba11033f392c620cfeabd6",
+  "operation": "Original supplied MP3 audio packets copied without re-encoding; all metadata excluded",
+  "sound": "ProjectYakuza_Akiyama_AffectedFight",
+  "title": "Affected Fight",
+  "artist": "Mitsuharu Fukuyama",
+  "album": "Ryu ga Gotoku 5 Yume, Kanaeshi Mono Original Soundtrack",
+  "duration": 170.6439
+}

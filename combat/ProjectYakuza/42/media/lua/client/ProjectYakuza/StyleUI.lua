@@ -1,7 +1,8 @@
 require "ProjectYakuza/Registry"
 require "ProjectYakuza/InputPrompts"
+require "ProjectYakuza/VisualStability"
 local PY=ProjectYakuza
-local U={providers={},sessions=setmetatable({}, {__mode="k"}),textures={}}
+local U={providers={},sessions=setmetatable({}, {__mode="k"}),textures={},retryAt={}}
 PY.StyleUI=U
 local channels={heat=true,status=true,selector=true,selectorSlot=true,setup=true,encounter=true,heatAction=true}
 
@@ -37,8 +38,16 @@ function PY.unregisterStyleUI(id)
     return true
 end
 function U.texture(path)
-    if not U.textures[path] then U.textures[path]=getTexture(path) or false end
-    return U.textures[path] or nil
+    local texture=U.textures[path]
+    if not texture then
+        local now=getTimestampMs()
+        if U.retryAt[path]and now<U.retryAt[path]then return end
+        texture=getTexture(path);U.textures[path]=texture;U.retryAt[path]=now+250
+    end
+    if PY.VisualStability then
+        if PY.VisualStability.texture(texture)then return texture end
+        if texture and(texture.isDestroyed and texture:isDestroyed()or texture.isFailure and texture:isFailure()or Texture and Texture.getErrorTexture and texture==Texture.getErrorTexture())then U.textures[path]=nil end
+    elseif texture and(not texture.isReady or texture:isReady())then return texture end
 end
 function U.release(host,key)
     local list=U.sessions[host];local session=list and list[key]
@@ -60,6 +69,7 @@ function U.releaseAll(host)
 end
 function U.render(channel,p,host,extra)
     assert(channels[channel],"unknown UI channel")
+    if PY.VisualStability and not PY.VisualStability.ready()then return true end
     local style
     if channel=="selectorSlot" then style=extra and extra.style
     else style=extra and extra.style or (p and PY.getPlayerStyle(p)) end
@@ -113,7 +123,7 @@ end
 function U.clear()
     local hosts={};for host in pairs(U.sessions) do hosts[#hosts+1]=host end
     for _,host in ipairs(hosts) do U.releaseAll(host) end
-    U.textures={}
+    U.textures={};U.retryAt={}
 end
 Events.OnSave.Add(U.clear)
 Events.OnMainMenuEnter.Add(U.clear)

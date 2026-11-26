@@ -10,7 +10,7 @@ from locomotion_math import read,locals_at,world,blocks,write
 from weapon_hold_geometry import fit_arms
 
 def provenance():
-    paths=[root/'tools/combat-tests'/name for name in ['y5_retarget.py','retarget_locomotion.py','weapon_hold_geometry.py','locomotion_math.py']]+[root/'extracted/bicycle-heat-097/c_cm_bone.gmd']
+    paths=[root/'tools/combat-tests'/name for name in ['y5_retarget.py','retarget_locomotion.py','weapon_hold_geometry.py','locomotion_math.py','animation_support.py']]+[root/'extracted/bicycle-heat-097/c_cm_bone.gmd']
     return [{'path':str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}for p in paths]
 
 def source_context(name,source,prefix=False):
@@ -31,5 +31,8 @@ def convert(name,source,out):
         pose=dict(context['srcposes'][frame])
         for old,new in [('mune_n','mune_c_n'),('ketu_n','ketu_c_n'),('kosi_n','kosi_c_n'),('face','face_c_n')]:pose[new]=pose[old]
         values[frame],_=fit_arms(bones,values[frame],pose,context['bind'],fingers)
+    if name.startswith('ProjectYakuza_Akiyama_')and not name.startswith('ProjectYakuza_Akiyama_Victim'):
+        from animation_support import ground_poses
+        ground_poses(bones,values)
     out=Path(out);out.parent.mkdir(parents=True,exist_ok=True);write(out,text,spans,blocks(bones,values,times,None),name)
     return context,raw

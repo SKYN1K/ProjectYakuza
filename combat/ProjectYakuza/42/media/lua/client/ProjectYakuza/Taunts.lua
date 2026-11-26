@@ -47,6 +47,12 @@ end
 function A:start()
     local p=self.character
     if not ProjectYakuza.TauntReactions.canTaunt(p,self.context.style)then self:forceStop();return end
+    if self.context.variant=="crouched"then
+        local cfg=ProjectYakuza.TauntReactions.crouchedConfig(self.context.style)
+        local target=self.context.target
+        if not cfg or not ProjectYakuza.TauntReactions.grounded(p,target,cfg)or not ProjectYakuza.NetworkProtocol.path(p,target:getX(),target:getY())then self:forceStop();return end
+        p:faceThisObject(target)
+    end
     self.started=true;self.startedAt=now();self.lastAt=self.startedAt
     self.oldBlock=p:isBlockMovement();self.oldIgnore=p:getIgnoreMovement()
     self.oldDeferred=p:isDeferredMovementEnabled()
@@ -58,7 +64,7 @@ function A:start()
     self.action:setOverrideHandModelsObject(p:getPrimaryHandItem(),nil,false)
     T.active[p]=self
     if not T.hooked then Events.OnTick.Add(T.holdPositions);T.hooked=true end
-    ProjectYakuza.emit("tauntStarted",p)
+    ProjectYakuza.emit("tauntStarted",p,self.context)
 end
 function A:cleanup(completed)
     if self.cleaned then return end
@@ -114,6 +120,13 @@ function A:new(c)
 end
 ProjectYakuza.registerActionHandler("taunt",{
     canStart=function(c)
+        local variant,target=ProjectYakuza.TauntReactions.select(c.player,c.style)
+        if c.variant=="crouched"and variant~="crouched"then return false,"grounded_target_required"end
+        if c.variant==nil or c.variant=="default"or c.variant=="crouched"then
+            c.variant=variant;c.target=target
+            local slot=c.style.actions.taunt
+            c.action=slot.variants and slot.variants[variant]or slot
+        end
         if type(c.action.duration)~="number" or c.action.duration<=0 then return false,"animation_duration_required" end
         if not ProjectYakuza.Defense.ready(c.player)then return false,"not_ready"end
         return ProjectYakuza.TauntReactions.canTaunt(c.player,c.style),"nearby_threat_required"

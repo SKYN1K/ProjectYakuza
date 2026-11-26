@@ -127,4 +127,21 @@ do
  M.toggleFavorite(p,playlist[2].sound);check(not M.preferences(p).favorites[playlist[2].sound],'favorite toggle removes its stored entry')
  prefs.shuffle=nil;prefs.repeatMode='all';check(not M.shuffled(p,true)and M.shuffled(p,false),'unset defaults preserve sequential manual listening and shuffled combat')
 end
+do
+ M.clear();local prefs=M.preferences(p);prefs.shuffle=false;prefs.repeatMode='all'
+ local own=M.playlist(p)
+ local extra={id='tests_music_style',name='Akiyama test',music={{sound='tests_SpeedStar',title='Speed Star',duration=165},{sound=own[1].sound,title=own[1].title}}}
+ PY.styles[extra.id]=extra;M.registerStyle(extra)
+ check(#M.playlists()==3 and M.playlists()[1].id=='all','registered style playlists are listed with All first')
+ check(#M.library('all')==#own+1 and #M.library(extra.id)==2,'all styles deduplicates shared tracks while individual lists retain their tracks')
+ check(M.play(p,1,true,extra.id)and M.theme.sound=='tests_SpeedStar','another registered style can be played without equipping it')
+ check(M.current(p).playlistId==extra.id and #M.playlist(p)==2,'manual playback owns its selected playlist')
+ clock=clock+100;M.tick();check(M.sound and M.manual,'stationary manual playback keeps the selected style playlist')
+ M.onHit(p,z,nil,1);check(M.theme.sound=='tests_SpeedStar','combat does not replace a manually selected other-style theme')
+ M.skip(p,1);check(M.theme.sound==own[1].sound,'next navigates within the selected playlist')
+ M.toggleFavorite(p,'tests_SpeedStar');check(M.preferences(p).favorites.tests_SpeedStar,'favorites accept library tracks outside the equipped style')
+ M.automatic(p);check(M.manualPlaylistId==nil and M.playlist(p)==own,'automatic mode restores equipped-style selection')
+ M.clear();PY.styles[extra.id]=nil;M.registerStyle({id=extra.id,music=false})
+ check(#M.playlists()==2 and #M.library('all')==#own,'removing a style invalidates cached playlist options')
+end
 return true,'PASS '..checks..' heavy-button Tiger Drop window/cooldown/MP age and independent combat music gain checks'

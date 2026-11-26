@@ -1,0 +1,81 @@
+{
+  "operation": "Original supplied Yakuza 5 health/Heat gauge DDS pixels converted at original dimensions. Existing original character portrait reused; UI geometry drawn in Lua. No invented artwork.",
+  "assets": [
+    {
+      "entry": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\2dpar\\sprite.par",
+        "name": "2d_cf_life_gauge_life2.dds",
+        "offset": 210819,
+        "size": 100,
+        "plain": 192,
+        "flags": 2147483648,
+        "packedSha256": "7a2520b87e65667d7b1e724315b6f3f868bd7b61b3924c49e92ec3cb3986c207",
+        "sha256": "281b36f00508f5f711ac714c624699bd7f09271f9d09316b1c0ed342fb46e560"
+      },
+      "output": "42/media/textures/ProjectYakuza/AkiyamaHUD/2d_cf_life_gauge_life2.png",
+      "size": [
+        8,
+        8
+      ],
+      "sha256": "4d1f630ccace5d1e17e7775e205d05c9520207d9f007df9a575d02b8d93abed2",
+      "rgbaSha256": "d53ff6d3ea8da7af622ed8902f34a7f491a9902f8e9abf007c5f7f003a8add03"
+    },
+    {
+      "entry": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\2dpar\\sprite.par",
+        "name": "2d_cf_heat_begin.dds",
+        "offset": 176128,
+        "size": 156,
+        "plain": 384,
+        "flags": 2147483648,
+        "packedSha256": "6e8e18cae699f342f3aa3cbcfdfabd63ee9a5281aabd067728e5c7726c799a50",
+        "sha256": "40446ae946ae13381164f9f7bae92b0c92bc135b1b7b89f20db8b0c07bf47ae5"
+      },
+      "output": "42/media/textures/ProjectYakuza/AkiyamaHUD/2d_cf_heat_begin.png",
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "7ef057885ee5bb67c4df2f7a75f80333cb304a1001652c3f54f391db7258059c",
+      "rgbaSha256": "2bed940176d27286329f235702be91096b33bceda89926882947ebae3ae76af5"
+    },
+    {
+      "entry": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\2dpar\\sprite.par",
+        "name": "2d_cf_heat.dds",
+        "offset": 175767,
+        "size": 213,
+        "plain": 1152,
+        "flags": 2147483648,
+        "packedSha256": "c04e4bdcf897c7b628b69b5c9b0f781bf58a83565249413482113c06984ee3c7",
+        "sha256": "927dc174b0186e66c8c8a098d2715a5bdcd0fdd35ce58c5b4422adcd124dfb44"
+      },
+      "output": "42/media/textures/ProjectYakuza/AkiyamaHUD/2d_cf_heat.png",
+      "size": [
+        64,
+        16
+      ],
+      "sha256": "c78901c7114ad0ec90daf105d4e26862d3b39984928922cf4690a6d9911e7b8d",
+      "rgbaSha256": "760aee93d8a3bd51142f757b185adb770caf77838a595ebdeacec855c9722fef"
+    },
+    {
+      "entry": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\2dpar\\sprite.par",
+        "name": "2d_cf_heat_end.dds",
+        "offset": 176284,
+        "size": 151,
+        "plain": 384,
+        "flags": 2147483648,
+        "packedSha256": "a90042bfc3f5e23eea1e7b7b0b5ebe91187150b37181d029527db9214df68423",
+        "sha256": "494012ff18869f92a3e68f2201e601ef0a7287f898f8326ba545481ef071cf80"
+      },
+      "output": "42/media/textures/ProjectYakuza/AkiyamaHUD/2d_cf_heat_end.png",
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "1902febbccb24e409612de36107f7785d416c042dc49e6a37974253a7ae9df75",
+      "rgbaSha256": "75b9b8df79da12c38e25c343ba2993a6b80270263a0a9884a8508b802d8efac2"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "version": "1.2.0",
+  "apiVersion": 3,
+  "multiplayerProtocol": 2,
+  "offlineOnly": true,
+  "gameLaunched": false,
+  "coreMechanics": {
+    "finisherStages": "2..8, native completion and ordered server state",
+    "aerialController": "shared style-configured presentation and cleanup",
+    "stunStates": "bounded duration, refresh cap, native flags, owner cleanup and replicated metadata",
+    "styleViews": "validated per-player move selection",
+    "crouchedTaunts": "per-style opt-in, living grounded target, bounded radius, clear path, supplied variant and separate optional voice",
+    "victimReplication": "shared revisions, authoritative remaining timers, late snapshots, deferred age, session reset and missed-launch recovery"
+  },
+  "addons": {
+    "ProjectYakuzaAkiyama": {
+      "separateEnableSwitch": true,
+      "requires": "ProjectYakuza",
+      "version": "1.2.0",
+      "originalYakuza5Clips": 53,
+      "thirdFinisherBranch": 4,
+      "cinematicHeatActions": false,
+      "grabs": false,
+      "ragdollPhysics": false,
+      "crouchedTauntSource": "P_AKI_provoke_down"
+    }
+  },
+  "validation": {
+    "nativeClipImports": 53,
+    "nativeScopedNodes": 239,
+    "sourceFrameBodyChecks": 40320,
+    "kahluaStyleMechanicsChecks": 151,
+    "kahluaMultiplayerChecks": 2110,
+    "kahluaExtensionApiChecks": 42,
+    "kahluaStarterChecks": 9,
+    "kahluaSelectorChecks": 178,
+    "kahluaChargedUiChecks": 203,
+    "kahluaReleaseChecks": 126,
+    "filteredCoreLuaModulesCompiled": 92,
+    "addonLuaModulesCompiled": 5,
+    "pythonBundlePackageInstallRegressions": 21,
+    "sourceFilesCheckedForComments": 1382,
+    "sourceComments": 0,
+    "nativeWorkshopValidation": true,
+    "nativeStunApiValidation": true,
+    "runtimePrivacyAndBytes": true,
+    "kahluaCombatVoiceChecks": 123,
+    "kahluaTauntChecks": 257,
+    "nativeCrouchedFacingApi": true
+  },
+  "package": {
+    "coreRuntimeFiles": 1203,
+    "addonRuntimeFiles": 299,
+    "totalRuntimeFiles": 1502,
+    "installZip": "ProjectYakuza-B42-v1.2.0.zip",
+    "installZipBytes": 95618396,
+    "installZipSha256": "a7e830daea845dcbe370d43db57c0517163167ef9204ca808ee71a706fa555ab",
+    "workshopZip": "ProjectYakuza-Workshop-v1.2.0.zip",
+    "workshopZipSha256": "85c6b8882caaa66bdb1ea347e568a1f73fb40f1d5850172bcb48a2ea24e0c641"
+  },
+  "installation": {
+    "status": "installed",
+    "installedCoreVersion": "1.2.0",
+    "installedAddonVersion": "1.2.0",
+    "localAndUploadStageVerified": true,
+    "subscribedSteamCoreVerified": true,
+    "changedFilesBackedUp": 15,
+    "workshopItemId": 3843019266,
+    "steamUploaded": false
+  },
+  "sourceControl": {
+    "status": "pending",
+    "reason": "Release publisher stopped before staging or committing because the configured private destination is public"
+  },
+  "publication": {
+    "status": "awaiting_user_choice",
+    "reason": "AGENTS.md requires a private destination; SKYN1K/ProjectYakuza currently reports private=false",
+    "pushed": false,
+    "tagCreated": false,
+    "releaseCreated": false
+  },
+  "liveValidation": "Animation appearance, balance and real host/client latency remain untested.",
+  "voiceIntegration": {
+    "reservedEntries": 28,
+    "crouchedTauntEntry": "CombatCrouchedTaunt",
+    "crouchedRecordingFallback": false,
+    "selectedCharacterPrefix": true,
+    "localOwnerOnly": true,
+    "newAudioAssets": 0,
+    "separateVoicePacksModified": false
+  },
+  "akiyamaSelectionFix": {
+    "cause": "Subscribed core 1.1.3 overrode local 1.2.0; missing StyleViews, FinisherChains and AerialCombat prevented addon registration",
+    "fix": "Update explicitly selected already-installed subscribed core and verify its complete runtime bytes",
+    "checks": {
+      "kahluaStyleAndSlotAssertions": 155,
+      "kahluaMultiplayerAssertions": 2110,
+      "phoneStyleListAndPreviewResolution": true,
+      "bundleInstallerTests": 6,
+      "filteredCoreKahluaAssertions": 126,
+      "nativeWorkshopContent": true,
+      "nativePortraitImageDecode": true,
+      "playerZipHasNoMarkdownOrInstructions": true,
+      "comments": 0
+    },
+    "portrait": {
+      "width": 512,
+      "height": 288,
+      "mode": "8-bit RGB PNG",
+      "bytes": 170504,
+      "provenance": "ProjectYakuzaAkiyama/docs/akiyama-preview.json"
+    },
+    "gameLaunched": false
+  }
+}

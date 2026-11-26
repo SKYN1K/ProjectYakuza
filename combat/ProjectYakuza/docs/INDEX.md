@@ -1,6 +1,6 @@
 # Framework documentation
 
-Current release: **[v1](https://github.com/SKYN1K/ProjectYakuza/releases/tag/v1)** · version **1.0.0** · Lua API **3** · multiplayer protocol **2**.
+Source build: **1.2.2** with the optional [Akiyama add-on](../../ProjectYakuzaAkiyama/README.md). Latest published download: [v1.1.4](https://github.com/SKYN1K/ProjectYakuza/releases/tag/v1.1.4). Lua API **3**, multiplayer protocol **2**.
 
 ## Start here
 
@@ -18,6 +18,7 @@ Current release: **[v1](https://github.com/SKYN1K/ProjectYakuza/releases/tag/v1)
 | System | Documentation |
 | --- | --- |
 | Custom action kinds and cleanup | [Actions and lifecycle](ACTIONS.md) |
+| Triple/longer finishers, aerial controllers and stun states | [Shared style mechanics](STYLE_MECHANICS.md) |
 | Native animation nodes, collisions and markers | [Animation contracts](ANIMATIONS.md) |
 | Equipment-specific move sets | [Weapon profiles](WEAPONS.md) |
 | Grabs, strikes, throws and held-target actions | [Grabs](GRABS.md) |

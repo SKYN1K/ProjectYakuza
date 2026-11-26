@@ -6,6 +6,7 @@ ProjectYakuza.CombatMusic=M
 function M.registerStyle(style)
     local playlist=style.music
     M.themes[style.id]=type(playlist)=="table" and #playlist>0 and playlist or nil
+    M.libraries={};M.playlistOptions=nil
 end
 for _,style in pairs(ProjectYakuza.styles) do M.registerStyle(style) end
 ProjectYakuza.on("styleRegistered",M.registerStyle)
@@ -14,9 +15,13 @@ local function optionVolume()return math.max(0,math.min(1,getCore():getOptionMus
 local function musicLevel()
     return ProjectYakuza.SoundSettings and ProjectYakuza.SoundSettings.musicLevel and ProjectYakuza.SoundSettings.musicLevel() or 1
 end
-local function eligible(p)
+local function playable(p)
     if not p or not instanceof(p,"IsoPlayer") or not p:isLocalPlayer() or p:isDead()
         or not ProjectYakuza.isEquipped(p) or p:getVehicle() then return nil end
+    return true
+end
+local function eligible(p)
+    if not playable(p)then return nil end
     local style=ProjectYakuza.getPlayerStyle(p)
     return style and M.themes[style.id]
 end
@@ -32,7 +37,7 @@ function M.stop()
         getSoundManager():setMusicVolume(baseVolume())
     end
     M.sound=nil;M.owner=nil;M.theme=nil;M.mix=0;M.lastGain=nil;M.lastDuck=nil
-    M.originalMusic=nil;M.originalOption=nil;M.manual=false;M.elapsedMs=0
+    M.originalMusic=nil;M.originalOption=nil;M.manual=false;M.manualPlaylistId=nil;M.elapsedMs=0
     if M.ticking then Events.OnTick.Remove(M.tick);if Events.OnTickEvenPaused then Events.OnTickEvenPaused.Remove(M.pauseTick)end;M.ticking=false end
 end
 function M.prepare()
@@ -67,7 +72,32 @@ function M.contains(playlist,theme)
     for _,entry in ipairs(playlist) do if entry.sound==theme.sound then return true end end
     return false
 end
+function M.playlists()
+    if M.playlistOptions then return M.playlistOptions end
+    local styles={}
+    for id in pairs(M.themes)do
+        local style=ProjectYakuza.styles[id]
+        styles[#styles+1]={id=id,name=style and style.name or id}
+    end
+    table.sort(styles,function(a,b)local an,bn=string.lower(a.name),string.lower(b.name);if an~=bn then return an<bn end;return a.id<b.id end)
+    table.insert(styles,1,{id="all",name="All styles"});M.playlistOptions=styles;return styles
+end
+function M.library(styleId)
+    styleId=styleId or "all"
+    M.libraries=M.libraries or {}
+    if M.libraries[styleId]then return M.libraries[styleId]end
+    local result,seen={},{}
+    for _,entry in ipairs(M.playlists())do
+        if entry.id~="all"and(styleId=="all"or entry.id==styleId)then
+            for _,track in ipairs(M.themes[entry.id])do
+                if not seen[track.sound]then result[#result+1]=track;seen[track.sound]=true end
+            end
+        end
+    end
+    M.libraries[styleId]=result;return result
+end
 function M.playlist(p)
+    if M.manual and M.owner==p and M.manualPlaylistId and playable(p)then return M.library(M.manualPlaylistId)end
     return eligible(p)or {}
 end
 function M.preferences(p)
@@ -98,8 +128,9 @@ function M.setRepeat(p,value)
     M.preferences(p).repeatMode=value;return true
 end
 function M.toggleFavorite(p,sound)
-    local allowed=false;for _,track in ipairs(M.playlist(p))do if track.sound==sound then allowed=true;break end end
-    if not allowed then return false,"Choose a song from the equipped style."end
+    if not playable(p)then return false,"Equip a style with a local player first."end
+    local allowed=false;for _,track in ipairs(M.library())do if track.sound==sound then allowed=true;break end end
+    if not allowed then return false,"Choose a song from an available playlist."end
     local favorites=M.preferences(p).favorites;favorites[sound]=not favorites[sound]or nil;return true
 end
 function M.current(p)
@@ -112,7 +143,7 @@ function M.current(p)
     if duration then elapsed=math.min(elapsed,duration*1000)end
     local settings=M.preferences(p)
     return {playing=active,track=selected,position=elapsed/1000,duration=duration,manual=active and M.manual==true,automatic=M.blockedOwner~=p,estimated=true,
-        shuffle=M.shuffled(p,not active or M.manual==true),repeatMode=settings.repeatMode,favorite=selected and settings.favorites[selected.sound]==true or false}
+        playlistId=active and M.manualPlaylistId or nil,shuffle=M.shuffled(p,not active or M.manual==true),repeatMode=settings.repeatMode,favorite=selected and settings.favorites[selected.sound]==true or false}
 end
 function M.order(p,playlist,manual)
     local names={};for _,track in ipairs(playlist)do names[#names+1]=track.sound end
@@ -157,15 +188,17 @@ function M.candidate(p,direction,natural,manual)
     if #order.bag==0 then return index end
     return locate(order.bag[ZombRand(#order.bag)+1])
 end
-local function playSelected(p,index,manual,navigation)
-    local playlist=M.playlist(p)
-    if type(index)~="number"or index~=math.floor(index)or not playlist[index]then return false,"Choose a song from the equipped style."end
+local function playSelected(p,index,manual,navigation,playlistId)
+    if not playable(p)then return false,"Equip a style with a local player first."end
+    local scope=manual~=false and(playlistId or(M.manual and M.owner==p and M.manualPlaylistId))or nil
+    local playlist=scope and M.library(scope)or manual==false and(eligible(p)or {})or M.playlist(p)
+    if type(index)~="number"or index~=math.floor(index)or not playlist[index]then return false,"Choose a song from an available playlist."end
     if M.owner and M.owner~=p then return false,"Another local player owns music playback."end
     if not M.start(p,playlist[index],now(),M.sound~=nil)then return false,"Music is muted or could not start."end
-    M.manual=manual~=false;M.blockedOwner=nil;M.remember(p,playlist,M.manual,playlist[index],navigation)
+    M.manual=manual~=false;M.manualPlaylistId=scope;M.blockedOwner=nil;M.remember(p,playlist,M.manual,playlist[index],navigation)
     return true
 end
-function M.play(p,index,manual)return playSelected(p,index,manual)end
+function M.play(p,index,manual,playlistId)return playSelected(p,index,manual,nil,playlistId)end
 function M.skip(p,direction)
     if direction~=-1 and direction~=1 then return false,"Invalid track direction."end
     local manual=not M.sound or M.manual==true
@@ -179,10 +212,11 @@ function M.userStop(p)
 end
 function M.automatic(p)
     if M.owner and M.owner~=p then return false,"Another local player owns music playback."end
-    M.blockedOwner=nil;M.manual=false;return true
+    M.blockedOwner=nil;M.manual=false;M.manualPlaylistId=nil;M.orders[p]=nil;return true
 end
 function M.onHit(p,victim,weapon,damage)
     local theme=eligible(p)
+    if M.sound and M.owner==p and M.manual and M.manualPlaylistId then return end
     if M.blockedOwner==p or not theme or not victim or not instanceof(victim,"IsoZombie") or type(damage)~="number" or damage<=0 then return end
     local t=now()
     if M.sound then
@@ -194,7 +228,7 @@ function M.onHit(p,victim,weapon,damage)
 end
 function M.tick()
     if not M.sound then return end
-    local theme=eligible(M.owner)
+    local theme=M.manual and M.manualPlaylistId and playable(M.owner)and M.library(M.manualPlaylistId)or eligible(M.owner)
     if not theme or not M.contains(theme,M.theme) or musicLevel()<=0 then M.stop();return end
     M.emitter:tick()
     local t=now();local elapsed=math.max(0,t-M.lastTick);M.lastTick=t

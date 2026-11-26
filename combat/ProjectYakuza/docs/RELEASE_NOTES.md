@@ -1,3 +1,61 @@
+# v1.2.3
+
+The first attack after a style switch keeps its requested move. The framework now refreshes the equipment/style snapshot during selection, preventing a late first-swing equipment refresh from clearing a running heavy or other pending attack. A production regression reproduces the old first-M1 substitution and verifies running Heavy immediately after switching to both Dragon and Akiyama.
+
+Akiyama’s RMB stance accepts the framework’s queued move selector. His running-heavy knee retains the running-attack flag required for non-aiming input and movement ownership. Grounded light-chain handoffs become available at the later of two source frames after contact or 32 percent of the clip, preserving the original animation speed and native contact timing. Regular Heavy blends toward the ready stance over its final 220 ms, after its collision, rather than ending at full pose weight.
+
+Retargeted player poses receive only the upward root translation needed to keep their lowest toe/ankle at least 0.01 native units above the floor. The maximum adjustment is 0.10884 native units. Rotations, local limb motion, frame order, airborne movement and contact timing remain intact. The support envelope covers native interpolation at 120 Hz without adding animation frames. Per-frame adjustments and original source hashes are recorded separately; attack effect tracks are resampled from the corrected clips.
+
+Akiyama’s attached attack smoke, released fragments and normal Heat aura use light blue. Style authors can set heatAuraColor to an RGB triple; attack-effect configs can set color independently of inertia.color. The reusable inertial controller emits four smaller fragments with independently varied velocity, curved flight, drag and lifetime. It is bounded to 24 particles per actor and 144 total, with the existing cleanup and pause/map rules.
+
+The Yakuza 5 HUD uses a compact original circular emblem, thin yellow health bar, shorter cyan Heat bar and Strength–Focus–Spirit visual strip, replacing the large portrait panel. It shares Kiryu’s scaled top-left anchor and keeps cooldown rows below the gauge. The strip is presentation text, not a new set of gameplay stats. Original DDS emblem pixels are cropped at native resolution. Akiyama’s playlist gains Affected Fight as its second track, copying the supplied MP3 audio without re-encoding. The optional local phone build lists it with the existing Yakuza 5 cover.
+
+Validation uses the actual Kahlua runtime, native animation and texture importers, original source/frame checks, first-input style-switch regressions, HUD scaling checks and runtime package privacy checks. PZ is not launched; final rendered blending and appearance require an in-game check after restart.
+
+# v1.2.2
+
+Akiyama’s attacks retain their original speed, contact frames and durations. Queued combo handoffs become available earlier after contact through the existing shared recovery-cancel controller, with 80 ms incoming and 100 ms outgoing blending. Finishers expose an explicit post-contact followup marker. Unchained attacks and finishers no longer request an early animation exit. Explicit combo and quickstep cancel windows remain. His original stance entry plays at 0.7× speed, approximately 0.571 seconds. Standing RMB aim uses the full original stance; moving aim keeps an upper-body mask for native locomotion.
+
+All 35 attacks receive native 120 Hz striking-leg samples and attached layered smoke. A reusable bounded Lua particle controller releases additional smoke and sparks with measured limb velocity, drag, gravity, rotation and independent world anchors. Existing original smoke/spark assets are reused. Particles are capped at 12 per actor and 96 total, stop emitting while paused or hidden, and clean up on interruption, death, style changes and expiry. Original animation and texture bytes are unchanged by this effect controller.
+
+Akiyama has a running-heavy knee through the existing Heavy binding. It uses his supplied running-knee motion with a distinct native move ID, stronger damage and finisher reaction. Light running variants keep all three existing choices. His style opts into the reusable shared unarmed grab preset, including reach, hold, strikes, release and throw. These reuse existing core animations and spacing, with style-scoped owner and multiplayer observer nodes; they are not presented as original Yakuza 5 Akiyama grab motions.
+
+The style enables original game combat cues and the shared Heat aura. Its HUD provider uses original Yakuza 5 health and Heat gauge textures, the approved character portrait, a continuous Heat bar, HUD scaling and the existing Quickstep cooldown row. Source DDS pixels are preserved; panel geometry and labels are drawn in Lua. No new artwork or sound was synthesized.
+
+Rendering waits briefly while a resolution change settles. Style UI sessions and cached HUD texture references are refreshed, and pending, failed, destroyed or error textures are rejected before drawing. Limb effects, Heat aura and Heat screen effects share the resolution guard. Offline validation does not establish the final GPU appearance or live animation blending; restart PZ before checking the changes.
+
+# v1.2.1
+
+Akiyama uses the supplied Speed Star recording as his battle theme. MP3 audio packets are copied without re-encoding; decoded PCM matches the supplied original. Embedded artwork and metadata are excluded from the runtime audio. The cue uses the existing music category and volume controls.
+
+The shared music API exposes cached all-style and per-style libraries. All-style browsing deduplicates identical sound IDs. Explicit manual playback retains its selected library for next/previous, shuffle and repeat; Auto returns to the equipped style’s combat playlist. Favorites use registered sound IDs across the library. Registration changes invalidate library caches. The optional local phone development build offers a cycling Playlist filter and P shortcut without interrupting the current recording.
+
+Akiyama’s upper-body idle yields while a combat move is selected, and active full-body nodes have higher blend priority than idle. The original motion files, animation speed, attack contact frames and multiplayer observer clips are unchanged. His existing original P_AKI_stand_btl_st motion remains the style-entry animation. The selector uses an approved 128×128 crop of his original Yakuza 5 character portrait; no dedicated fighting-style badge was found in the checked UI archives.
+
+Offline checks cover actual native selector isolation while stationary or moving, original imports and frame preservation, pose sampling with a stationary base, music playback lifecycles, phone filtering and input bounds, PNG decoding, original audio equality and runtime package privacy. PZ was not launched; live animation behavior and sound balance still require confirmation after restarting the game.
+
+# v1.2.0
+
+Akiyama has a supplied 512×288, lossless 8-bit RGB PNG style preview (170,504 bytes). The phone reads the registered preview path through its existing style presentation API. Player archives contain runtime files only, with no Markdown files, author instructions, tools or provenance reports.
+
+The local installer can update an explicitly selected, already-installed Steam Workshop core copy as well as local mods and upload staging. This prevents an older subscribed core from masking the new framework and making Akiyama fail to register in both settings and the phone. Only matching mod IDs are touched; changed files are backed up and installed bytes are verified. Steam can replace this local repair on a later download until the Workshop item is updated.
+
+The main download now bundles Project Yakuza - Akiyama (Yakuza 5) as a separately enableable mod with require=ProjectYakuza. Enable both mods, then assign Akiyama through the style wheel's bottom settings slot. Combat and Workshop ZIPs contain both runtime folders; standalone emotes and the separate voice pack remain excluded.
+
+Akiyama uses 53 supplied original Yakuza 5 motions for eight grounded kicks, four normal/double/reverse finisher branches plus the fourth branch's original third finisher, a neutral launcher, four Air Strike followups and an ender, floor kick, four directional quicksteps and counter kicks, three running kicks, guard, stance, entry, standing and crouched taunts. Original frame order and 30 fps timing are preserved through the existing Y5 retargeter. Original MEP attack windows or documented source-foot contact calibration drive one native collision per strike. No artwork, textures, audio or body motion was generated.
+
+Air Strike selects a player-specific move view after a confirmed owned launch. Supplied attacker/victim animations provide aerial presentation on the native ground plane. Followups expire after 1.4 seconds, cannot extend the six-second absolute deadline and cannot relaunch indefinitely. Captured victim movement/AI flags are restored on landing, timeout, death, interruption, style change and world exit. Server supplemental aerial damage and primary confirmations require the matching owned window. Native primary damage retains the framework's existing client-owned architecture.
+
+The optional add-on does not register cinematic Heat Actions, grabs, Extreme Heat, weapon profiles, music or voice recordings. Its airborne presentation does not add ragdoll physics or change floor Z. The standard running-heavy/dropkick route is unconfigured. See the add-on README for controls and adaptation limits.
+
+The core supplies configurable 2..8-stage finisher sequences, a shared aerial presentation/cleanup controller, validated scoped style views, configurable stun duration/presentation and an optional requiresWindow flag for aerial followup/ender definitions. Akiyama only registers style data and supplied assets; the reusable mechanics also serve future styles. Server checks reject skipped finisher stages and preserve stun metadata through confirmed results. Styles without these opt-ins keep their existing move selection and hit eligibility. Core and add-on version metadata use 1.2.0. The bundle installer preserves Workshop metadata, backs up only changed files and verifies both installed runtime payloads byte for byte.
+
+Styles can opt into crouched taunts in the core framework. The existing taunt input selects a living grounded enemy within a configured radius and clear path, faces the target and plays the supplied crouched variant. Akiyama enables it with his original P_AKI_provoke_down motion. CombatCrouchedTaunt has its own voice entry; missing recordings remain silent. All 28 reserved CVF entries and the author manifest now include separate finisher stages, aerial roles, stuns, ground/running/quickstep attacks, grabs, throws, counters, charged attacks and guard cues. Playback uses the selected character and owning client. No separate voice pack was modified.
+
+Preventive multiplayer fixes preserve authoritative aerial/stun deadlines while equipment snapshots are delayed, recover a missed launch from later hits, send current victim snapshots to late observers, age deferred packets and order aerial/stun transitions with shared revisions. Session reset cleans replica ownership. No live multiplayer defect was reported; these cases are covered by offline regressions.
+
+Offline validation covers native imports/selectors, supplied archive and retarget hashes, original body tracks, event-free observers, production input/juggle lifecycles, server ownership gates, runtime privacy filtering and bundle installation regressions. Detailed counts and publication/install status are recorded in update-validation-1.2.0.json. PZ was not launched; live appearance, balance and real host/client timing still need confirmation.
+
 # v1.1.4
 
 The movement controller ends travel when the actual animation track reaches the second footstep, so a faster animation clock cannot leave a trailing push.
@@ -201,4 +259,4 @@ Dragon of Dojima demonstrates combo/finisher routing, charged attacks, quickstep
 
 Use the named B42 ZIP for local installation or the Workshop ZIP for upload preparation. The mod metadata and package filenames use version 1.0.0 (v1). GitHub's automatic Source code archives contain developer material and are not player packages. Server and clients need matching framework and add-on versions.
 
-[Workshop guide](https://github.com/SKYN1K/ProjectYakuza/blob/main/docs/WORKSHOP.md) ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· [Controls](https://github.com/SKYN1K/ProjectYakuza/blob/main/combat/ProjectYakuza/docs/CONTROLS.md) ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· [Validation coverage](https://github.com/SKYN1K/ProjectYakuza/blob/main/combat/ProjectYakuza/docs/VALIDATION.md)
+[Workshop guide](https://github.com/SKYN1K/ProjectYakuza/blob/main/docs/WORKSHOP.md) · [Controls](https://github.com/SKYN1K/ProjectYakuza/blob/main/combat/ProjectYakuza/docs/CONTROLS.md) · [Validation coverage](https://github.com/SKYN1K/ProjectYakuza/blob/main/combat/ProjectYakuza/docs/VALIDATION.md)

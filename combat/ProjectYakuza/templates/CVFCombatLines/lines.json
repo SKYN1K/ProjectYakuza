@@ -1,120 +1,200 @@
 {
-
   "lines": [
-
     {
-
       "modId": "ProjectYakuza",
-
       "id": "CombatLightAttack",
-
       "label": "Combat - Light attack",
-
       "wheel": false,
-
       "cooldown": 0.25
-
     },
-
     {
-
       "modId": "ProjectYakuza",
-
       "id": "CombatHeavyAttack",
-
       "label": "Combat - Heavy attack",
-
       "wheel": false,
-
       "cooldown": 0.5
-
     },
-
     {
-
       "modId": "ProjectYakuza",
-
       "id": "CombatSpecialMove",
-
       "label": "Combat - Special move",
-
       "wheel": false,
-
       "cooldown": 0.75
-
     },
-
     {
-
       "modId": "ProjectYakuza",
-
       "id": "CombatTaunt",
-
       "label": "Combat - Taunt",
-
       "wheel": false,
-
       "cooldown": 3.0
-
     },
-
     {
-
       "modId": "ProjectYakuza",
-
+      "id": "CombatCrouchedTaunt",
+      "label": "Combat - Crouched taunt",
+      "wheel": false,
+      "cooldown": 3.0
+    },
+    {
+      "modId": "ProjectYakuza",
       "id": "CombatExtremeHeatActivation",
-
       "label": "Combat - Extreme Heat activation",
-
       "wheel": false,
-
       "cooldown": 5.0
-
     },
-
     {
-
       "modId": "ProjectYakuza",
-
       "id": "CombatStanceEntry",
-
       "label": "Combat - Stance entry",
-
       "wheel": false,
-
       "cooldown": 2.0
-
     },
-
     {
-
       "modId": "ProjectYakuza",
-
       "id": "CombatGettingHit",
-
       "label": "Combat - Getting hit",
-
       "wheel": false,
-
       "cooldown": 0.6
-
     },
-
     {
-
       "modId": "ProjectYakuza",
-
       "id": "CombatGettingStunned",
-
       "label": "Combat - Getting stunned",
-
       "wheel": false,
-
       "cooldown": 1.25
-
+    },
+    {
+      "modId": "ProjectYakuza",
+      "id": "CombatFinisher",
+      "label": "Combat - Finisher",
+      "wheel": false,
+      "cooldown": 0.5
+    },
+    {
+      "modId": "ProjectYakuza",
+      "id": "CombatDoubleFinisher",
+      "label": "Combat - Double finisher",
+      "wheel": false,
+      "cooldown": 0.5
+    },
+    {
+      "modId": "ProjectYakuza",
+      "id": "CombatTripleFinisher",
+      "label": "Combat - Triple finisher",
+      "wheel": false,
+      "cooldown": 0.6
+    },
+    {
+      "modId": "ProjectYakuza",
+      "id": "CombatFinisherFollowup",
+      "label": "Combat - Further finisher",
+      "wheel": false,
+      "cooldown": 0.5
+    },
+    {
+      "modId": "ProjectYakuza",
+      "id": "CombatLaunchAttack",
+      "label": "Combat - Launcher",
+      "wheel": false,
+      "cooldown": 0.5
+    },
+    {
+      "modId": "ProjectYakuza",
+      "id": "CombatAerialAttack",
+      "label": "Combat - Aerial attack",
+      "wheel": false,
+      "cooldown": 0.25
+    },
+    {
+      "modId": "ProjectYakuza",
+      "id": "CombatAerialFinisher",
+      "label": "Combat - Aerial finisher",
+      "wheel": false,
+      "cooldown": 0.5
+    },
+    {
+      "modId": "ProjectYakuza",
+      "id": "CombatStunAttack",
+      "label": "Combat - Stun attack",
+      "wheel": false,
+      "cooldown": 0.5
+    },
+    {
+      "modId": "ProjectYakuza",
+      "id": "CombatGroundAttack",
+      "label": "Combat - Ground attack",
+      "wheel": false,
+      "cooldown": 0.5
+    },
+    {
+      "modId": "ProjectYakuza",
+      "id": "CombatRunningAttack",
+      "label": "Combat - Running attack",
+      "wheel": false,
+      "cooldown": 0.6
+    },
+    {
+      "modId": "ProjectYakuza",
+      "id": "CombatQuickstep",
+      "label": "Combat - Quickstep",
+      "wheel": false,
+      "cooldown": 0.4
+    },
+    {
+      "modId": "ProjectYakuza",
+      "id": "CombatQuickstepAttack",
+      "label": "Combat - Quickstep attack",
+      "wheel": false,
+      "cooldown": 0.5
+    },
+    {
+      "modId": "ProjectYakuza",
+      "id": "CombatGuardHit",
+      "label": "Combat - Guard impact",
+      "wheel": false,
+      "cooldown": 0.6
+    },
+    {
+      "modId": "ProjectYakuza",
+      "id": "CombatGuardBreak",
+      "label": "Combat - Guard break",
+      "wheel": false,
+      "cooldown": 1.25
+    },
+    {
+      "modId": "ProjectYakuza",
+      "id": "CombatGrab",
+      "label": "Combat - Grab",
+      "wheel": false,
+      "cooldown": 0.6
+    },
+    {
+      "modId": "ProjectYakuza",
+      "id": "CombatGrabAttack",
+      "label": "Combat - Grab attack",
+      "wheel": false,
+      "cooldown": 0.25
+    },
+    {
+      "modId": "ProjectYakuza",
+      "id": "CombatThrow",
+      "label": "Combat - Throw",
+      "wheel": false,
+      "cooldown": 0.75
+    },
+    {
+      "modId": "ProjectYakuza",
+      "id": "CombatCounterAttack",
+      "label": "Combat - Counter attack",
+      "wheel": false,
+      "cooldown": 0.75
+    },
+    {
+      "modId": "ProjectYakuza",
+      "id": "CombatChargedAttack",
+      "label": "Combat - Charged attack",
+      "wheel": false,
+      "cooldown": 0.5
     }
-
   ]
-
 }
-

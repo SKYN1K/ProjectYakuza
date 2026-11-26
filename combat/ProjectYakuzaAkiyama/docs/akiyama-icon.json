@@ -1,0 +1,26 @@
+{
+  "archiveEntry": {
+    "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\2dpar\\ui.par",
+    "name": "2d_yk_z_common_akiyama.dds",
+    "offset": 51183616,
+    "size": 207007,
+    "plain": 524416,
+    "flags": 2147483648,
+    "packedSha256": "c2950c03bc7bd8ae0d7cb564d86d1f1ebeed259b99a94e9cf7afdb9dd5743c94",
+    "sha256": "b57d0816a035fa21ecbdbed9f47971b46aa0d0c7ab6ee197a66687247c436000"
+  },
+  "crop": [
+    32,
+    0,
+    476,
+    444
+  ],
+  "size": [
+    128,
+    128
+  ],
+  "output": "42/media/textures/ProjectYakuza/AkiyamaIcon.png",
+  "sha256": "49b2fb350a63d33d38aeb4a1e8d1fbf32e83b9e1c2773eeea668cb84c442555e",
+  "rgbaSha256": "071ef0ab6f2c2f47bde2f839f349d107f3ae17590544688ce9330f61dab1bfd3",
+  "operation": "User-approved crop and Lanczos downsample of original Yakuza 5 character portrait; no generated artwork"
+}
