@@ -3,6 +3,7 @@ import sys,json,hashlib,subprocess,math,xml.etree.ElementTree as E
 root=Path(__file__).resolve().parents[2];work=Path(__file__).parent;mod=root/'combat/ProjectYakuzaAkiyama';media=mod/'42/media'
 report=json.loads((mod/'docs/akiyama-y5-assets.json').read_text())
 reactions=json.loads((mod/'docs/y5-reactions.json').read_text())
+airHeight=json.loads((mod/'docs/airborne-root-height.json').read_text())
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 sys.path.insert(0,str(work))
 from y5_source_assets import entry
@@ -17,12 +18,13 @@ for c in reactions['clips']:
     _,actual=entry(c['source']['archive'],c['source']['name']);assert actual==c['source']
     assert sha(c['extracted'])==c['source']['sha256']and sha(c['retarget'])==c['retargetSha256']and sha(mod/c['output'])==c['sha256']
 for r in reactions['retargetProvenance']:assert sha(r['path'])==r['sha256']
+for r in airHeight['clips']:assert sha(r['originalClip'])==r['originalSha256']and sha(mod/r['output'])==r['sha256']
 owners=[];observers=[];victims=[]
 for path in(media/'AnimSets').rglob('*.xml'):
     node=E.parse(path).getroot();name=node.findtext('m_AnimName');assert (media/'anims_X/Bob'/(name+'.x')).is_file()or (root/'combat/ProjectYakuza/42/media/anims_X/Bob'/(name+'.x')).is_file()
     events=node.findall('m_Events');conditions={c.findtext('m_Name'):c.findtext('m_Value')for c in node.findall('m_Conditions')}
     if '_Observer_'in path.name:
-        assert not events and conditions['ProjectYakuzaRemoteObserver']=='true';observers.append(path)
+        assert not events and not node.findall('m_Transitions')and conditions['ProjectYakuzaRemoteObserver']=='true';observers.append(path)
     elif 'zombie'in path.parts:
         if path.relative_to(mod).as_posix()in reactions['nodes']:assert conditions['ProjectYakuzaEnemyReaction']=='true'and conditions['ProjectYakuzaEnemyHitClip'].startswith('akiyama_y5_reaction_')
         else:assert 'ProjectYakuzaAerialVictim'in conditions and conditions.get('ProjectYakuzaAerialStyle')=='akiyama_y5'
@@ -35,11 +37,12 @@ for path in(media/'AnimSets').rglob('*.xml'):
             collisions=[e for e in events if e.findtext('m_EventName')=='AttackCollisionCheck'];assert len(collisions)==1
             c=next(c for c in report['clips']if c['output'].endswith('/'+name+'.x'))
             assert abs(float(collisions[0].findtext('m_TimePc'))-c['contactFrame']/(c['frames']-1))<1e-10
-assert len(report['clips'])==53 and len(reactions['clips'])==6 and len(owners)==60 and len(observers)==190 and len(victims)==36
+assert len(report['clips'])==53 and len(reactions['clips'])==6 and len(owners)==61 and len(observers)==190 and len(victims)==36
 if '--inside-blender'in sys.argv:
     from locomotion_math import read,locals_at,world
     from y5_retarget import read_gmt
     grounding={r['label']:r for r in json.loads((mod/'docs/grounding.json').read_text())['clips']}
+    offsets={r['label']:r['rootHeightY']for r in airHeight['clips']}
     samples=0;airHeights=[]
     for c in report['clips']:
         source=read_gmt(c['source']).animation;assert source.end_frame+1==c['frames']and source.frame_rate==c['fps']==30
@@ -48,6 +51,11 @@ if '--inside-blender'in sys.argv:
             for keys in channels.values():assert len(keys)==c['frames']and all(t==i*160 and all(math.isfinite(v)for v in values)for i,(t,values)in enumerate(keys))
         for frame in range(c['frames']):
             pose=locals_at(bones,anim,frame*160);original=locals_at(rawBones,raw,frame*160)
+            if c['label']in offsets:
+                from mathutils import Vector
+                height=offsets[c['label']][frame];parent=bones['Bip01']['parent'];delta=Vector((0,height,0))
+                if parent:delta=world(rawBones,original)[parent].inverted().to_3x3()@delta
+                original['Bip01'].translation+=delta
             if c['label']in grounding:
                 from mathutils import Vector
                 lift=grounding[c['label']]['liftY'][frame];parent=bones['Bip01']['parent']

@@ -391,7 +391,7 @@ function H.apply(attacker,victim,response)
         victim:setHitReaction("")
         victim:setStaggerBack(true)
         if response.kind=="knockdown" then victim:setFallOnFront(false);victim:setKnockedDown(true) end
-    end
+    else victim:setStaggerBack(false)end
     return true
 end
 
@@ -435,7 +435,7 @@ function S.actionAllowed(style,kind,move)
     return true
 end
 end
-ProjectYakuza.VERSION = "1.2.5"
+ProjectYakuza.VERSION = "1.2.6"
 ProjectYakuza.API_VERSION = 3
 ProjectYakuza.styles = ProjectYakuza.styles or {}
 ProjectYakuza.styleOrder = ProjectYakuza.styleOrder or {}
@@ -655,6 +655,11 @@ function ProjectYakuza.validateStyle(style)
         if style[key]~=nil and (not number(style[key]) or style[key]<=0) then problem(key.." must be positive") end
     end
     if style.hudScale~=nil and(not number(style.hudScale)or style.hudScale<.5 or style.hudScale>2)then problem("hudScale must be 0.5..2")end
+    if style.inertialParticles~=nil then
+        local c=style.inertialParticles
+        if type(c)~="table"or not number(c.intervalMs)or c.intervalMs<20 or c.intervalMs>200 or not number(c.scale)or c.scale<.08 or c.scale>.5 or type(c.color)~="table"or #c.color~=3 then problem("invalid inertialParticles configuration")
+        else for _,v in ipairs(c.color)do if not number(v)or v<0 or v>1 then problem("invalid inertialParticles color")end end end
+    end
     if style.heatAuraColor~=nil then
         local color=style.heatAuraColor
         if type(color)~="table"or #color~=3 then problem("heatAuraColor requires three RGB components")

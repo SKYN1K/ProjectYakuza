@@ -1,3 +1,19 @@
+# v1.2.6
+
+Akiyama’s HUD is 15 percent smaller, including when viewport fitting limits its size. The Yakuza 5 reference drives the compact dark plate and original grey emblem, thin orange health fill, cyan Heat fill and abbreviated Str / Fcs / Spr strip. The nine small Heat progress bars remain as a thin row below the main Heat bar. Cooldowns sit below the compact block without overlapping it. Style scale reductions now apply after viewport fitting; enlargements remain limited by the viewport. No texture bytes or gameplay Heat values change.
+
+Nine finisher-to-followup handoffs use the post-contact original source frame nearest the next clip’s opening pose, measured from native 120 Hz joint data. Native transition blends are 140 ms, or 240 ms for reverse finishers. Finishers also gate movement during playback and fade out over 220 ms after their contact frame. Original animation frames, contact timing and playback speed are unchanged. The measured frame choices and pose errors are recorded in the Akiyama provenance report. Observer generation removes owner transitions as well as events, so replicas cannot transition into gameplay nodes.
+
+While stationary with Akiyama equipped, the character uses the original combat idle even without RMB. The native idle selector yields to aiming, movement, sneaking, turning and timed actions; it does not force aim or limit ordinary movement. A separate source loop specifically identified as unlocked/non-lock-on has not been verified, so this reuses the supplied Akiyama combat loop.
+
+Confirmed regular hits can replace a vanilla stagger flag created by that same hit, instead of silently losing their custom flinch. A reaction already in the native hit state no longer dispatches a second wasHit event. Launches and followups may supersede a newly imposed native knockdown only with pre-hit standing evidence and an eligible juggle window; dead or already-on-floor targets remain excluded. Expired network snapshots and blocked launch cooldowns do not clear legitimate knockdowns. Server evidence records pre-hit standing state.
+
+Airborne presentation owns a native idle state with the original victim poses, rather than repeatedly requesting ordinary hit reactions. The user-authorized victim-root adaptation supplies the missing vertical movement: rise by 0.65 native model units over 0.28 seconds, remain elevated through the followups, then descend over 0.43 seconds in the original landing clip. Limb poses, rotations, horizontal motion, frame counts and timing remain intact. Its poses retain weight until the next phase. Late native stagger/knockdown flags no longer cancel an otherwise active held juggle; the real floor, death, timeout and interruption checks remain. No extra damage, victim teleport or floor-Z changes are added.
+
+Drifting fragments are 25 percent larger and emit eight particles rather than six. Caps are 48 per actor and 288 globally, with the existing drag, gravity, curved flight, rotation, expiry and cleanup. Dragon opts into the shared controller with white fragments; Akiyama retains light blue. Styles can provide an inertialParticles configuration without duplicating effect catalogs.
+
+Offline validation covers real-layout viewport fitting, guarded native reaction/juggle lifecycle, standing-hit and late-flag regressions, original source-frame preservation, native imports and idle/observer selectors, measured post-contact handoffs, particle color/size/caps and runtime package privacy. PZ is not launched, so final rendered transitions and visual juggle alignment still need in-game confirmation after restart.
+
 # v1.2.5
 
 Akiyama’s Yakuza 5 HUD now occupies approximately the same space as Dragon’s HUD instead of enlarging the small layout with a separate 1.25 multiplier. Both styles use the same user-scale and viewport-fitting calculation, top-left bounds, health-bar position/length and cooldown-row positions.

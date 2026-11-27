@@ -1,0 +1,113 @@
+{
+  "operation": "Original native 120 Hz joint positions select post-contact source-frame handoffs nearest the next original motion opening pose. Original clips, playback speeds and contact frames are unchanged. Native transition blends and movement gates are used. Unlocked idle reuses the original supplied Akiyama combat loop; no separate unlocked-specific asset has been verified.",
+  "pairs": [
+    {
+      "source": "Finisher01",
+      "target": "Double01",
+      "contactFrame": 10,
+      "handoffFrame": 25,
+      "sourceEndFrame": 42,
+      "previousFrame": 27,
+      "previousPoseError": 0.05257746313527748,
+      "poseError": 0.04588152270773877,
+      "sourceSha256": "0206da07909e0b7abb0c2f1261d65549a48e69aed7dddc7b73082a6772fce8a8",
+      "targetSha256": "c503ea9c427980896fda3b39bfa549e42fc9050f2ca5aeb4a159d073a866a633"
+    },
+    {
+      "source": "Reverse01",
+      "target": "Double01",
+      "contactFrame": 13,
+      "handoffFrame": 15,
+      "sourceEndFrame": 44,
+      "previousFrame": 29,
+      "previousPoseError": 0.5097329439864864,
+      "poseError": 0.2549977655901083,
+      "sourceSha256": "ec8217bdf71b625df30fa9bcb76275768c6831a276b32126dd734768862557c0",
+      "targetSha256": "c503ea9c427980896fda3b39bfa549e42fc9050f2ca5aeb4a159d073a866a633"
+    },
+    {
+      "source": "Finisher02",
+      "target": "Double02",
+      "contactFrame": 8,
+      "handoffFrame": 17,
+      "sourceEndFrame": 36,
+      "previousFrame": 23,
+      "previousPoseError": 0.029203732589902658,
+      "poseError": 0.0005890481826039744,
+      "sourceSha256": "0a31c70cb6a49b343c1e28bb3ac13f89a72c68cfe86ddcc66a17e35d1631c16e",
+      "targetSha256": "27415cd260a24e8fbfe5f065cd8868737bfa0853812fa043fc718b8f18b5b576"
+    },
+    {
+      "source": "Reverse02",
+      "target": "Double02",
+      "contactFrame": 9,
+      "handoffFrame": 11,
+      "sourceEndFrame": 38,
+      "previousFrame": 25,
+      "previousPoseError": 0.35831067769855407,
+      "poseError": 0.19048492893012955,
+      "sourceSha256": "fe6a1ce21ba65012a3ea8466387721f1e65a9167c5ab7f8ab2a6466629f9a5d3",
+      "targetSha256": "27415cd260a24e8fbfe5f065cd8868737bfa0853812fa043fc718b8f18b5b576"
+    },
+    {
+      "source": "Finisher03",
+      "target": "Double03",
+      "contactFrame": 4,
+      "handoffFrame": 17,
+      "sourceEndFrame": 40,
+      "previousFrame": 26,
+      "previousPoseError": 0.30340824378606474,
+      "poseError": 0.006660386865828874,
+      "sourceSha256": "c8dd31877ea334b16d2d7fbb570b872c3df9d09d17c47633eb5a438220a39611",
+      "targetSha256": "687b579d482cf4645379e56936032d200acb865c097dd985f679e9ad27ef0d9e"
+    },
+    {
+      "source": "Reverse03",
+      "target": "Double03",
+      "contactFrame": 6,
+      "handoffFrame": 35,
+      "sourceEndFrame": 42,
+      "previousFrame": 27,
+      "previousPoseError": 0.5100870049330688,
+      "poseError": 0.35094035572760096,
+      "sourceSha256": "55eead1a34d38f900aeae0c1e30bc814f45c18ebd6fb994164a26c7a83139820",
+      "targetSha256": "687b579d482cf4645379e56936032d200acb865c097dd985f679e9ad27ef0d9e"
+    },
+    {
+      "source": "Finisher04",
+      "target": "Double04",
+      "contactFrame": 4,
+      "handoffFrame": 15,
+      "sourceEndFrame": 42,
+      "previousFrame": 27,
+      "previousPoseError": 0.32755373036133134,
+      "poseError": 0.0008278860171216951,
+      "sourceSha256": "fde6a4366ea00c0ed9d4dd1ee2b5de7fb69f9ef153bd723f913e4057192340ce",
+      "targetSha256": "e834fce16dead8d80abd6799ded0b29dd3a1d86fab592f147d8db10c136a8af7"
+    },
+    {
+      "source": "Reverse04",
+      "target": "Double04",
+      "contactFrame": 6,
+      "handoffFrame": 8,
+      "sourceEndFrame": 44,
+      "previousFrame": 29,
+      "previousPoseError": 0.46309822114262544,
+      "poseError": 0.37129682091534494,
+      "sourceSha256": "28063deac8be998df78558c8e77bc174d36092d705d1842fce7fb20049105521",
+      "targetSha256": "e834fce16dead8d80abd6799ded0b29dd3a1d86fab592f147d8db10c136a8af7"
+    },
+    {
+      "source": "Double04",
+      "target": "Triple04",
+      "contactFrame": 6,
+      "handoffFrame": 14,
+      "sourceEndFrame": 46,
+      "previousFrame": 30,
+      "previousPoseError": 0.25664224743891895,
+      "poseError": 0.00033494340202265625,
+      "sourceSha256": "e834fce16dead8d80abd6799ded0b29dd3a1d86fab592f147d8db10c136a8af7",
+      "targetSha256": "127bbf159a22d81eb675a56c08280a9222f21f5a750b21e444ce65f61eadc1a7"
+    }
+  ]
+}

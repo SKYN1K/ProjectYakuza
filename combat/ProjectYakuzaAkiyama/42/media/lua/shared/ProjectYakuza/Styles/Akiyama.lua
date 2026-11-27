@@ -7,7 +7,7 @@ require "ProjectYakuza/SoundVariety"
 local PY=ProjectYakuza
 assert(PY.StyleViews and PY.sharedGrab,"Akiyama requires Project Yakuza 1.2.4 or newer")
 local M=PY.AkiyamaMoves
-PY.AkiyamaVersion="1.2.5"
+PY.AkiyamaVersion="1.2.6"
 for name,count in pairs({Impact=6,Special=3,Swing=3,Guard=2,Throw=4,Finish=2})do PY.SoundVariety.registerPool("ProjectYakuza_Akiyama_"..name,count)end
 local finishers={default=M.Launcher}
 local lights={}
@@ -40,7 +40,7 @@ local base=PY.registerStyle({
     attackSpeed=1,runningKneeSpeed=1,comboResetMs=500,lightBufferLimit=1,finisherBranches=4,
     directionalFinishers={minimumDegrees=145,prefix="reverse_"},quickstepCancelLights=true,
     finisherChains={fourth={"after_4","double_after_4","triple_after_4"}},
-    heatHud="yakuza5",hudScale=1,heatAura="kiryu",heatAuraColor={.38,.74,1},hitEffects="yakuza6",ui={heat="ProjectYakuza.akiyamaY5Heat"},
+    heatHud="yakuza5",hudScale=.85,heatAura="kiryu",heatAuraColor={.38,.74,1},hitEffects="yakuza6",ui={heat="ProjectYakuza.akiyamaY5Heat"},
     heat=true,heatConfig={maxStocks=3,secondaryTargetGain=.25},combatVoices=true,quickstepVoices=true,
     exertion={},impactFeedback="unarmed",music={{sound="ProjectYakuza_Akiyama_SpeedStar",title="Speed Star",artist="Hidenori Shoji",album="Yakuza 4 Original Soundtrack Vol.1",duration=165.105442},{sound="ProjectYakuza_Akiyama_AffectedFight",title="Affected Fight",artist="Mitsuharu Fukuyama",album="Ryu ga Gotoku 5 Yume, Kanaeshi Mono Original Soundtrack",duration=170.6439}},sounds={kickImpact="ProjectYakuza_Akiyama_Impact",kickSwing="ProjectYakuza_Akiyama_Swing",punchImpact="ProjectYakuza_Akiyama_Impact",punchSwing="ProjectYakuza_Akiyama_Swing",finisher="ProjectYakuza_Akiyama_Special",doubleFinisher="ProjectYakuza_Akiyama_Special",heavyImpact="ProjectYakuza_Akiyama_Finish",grab="ProjectYakuza_Akiyama_Grab",grabSwing="ProjectYakuza_Akiyama_Swing",throwImpact="ProjectYakuza_Akiyama_Throw",guardHit="ProjectYakuza_Akiyama_Guard",heatGain="ProjectYakuza_Y6_HeatGain",heatFull="ProjectYakuza_Y6_HeatFull"},
     crouchedTaunts={enabled=true,radius=3},

@@ -142,4 +142,35 @@ do
  local active=R.states[victim];client.command(P.module,'impact',packet);check(R.states[victim]==active,'duplicate network impact cannot restart the original reaction')
  R.clearAll();combo.active=false;combo.finisherMove=nil
 end
+do
+ local st=ProjectYakuza.getStyle('akiyama_y5');local R=ProjectYakuza.Reactions;local J=ProjectYakuza.Juggling;local A=ProjectYakuza.AerialCombat
+ local actor=player(993,0);actor.localPlayer=true;actor.equipped=true;actor.data.ProjectYakuzaStyle=st.id
+ local victim=zombie(9993,actor.x+1);victim.health=10
+ function victim:isStaggerBack()return self.stagger==true end
+ function victim:isKnockedDown()return self.knock==true end
+ function victim:isOnFloor()return self.floor==true end
+ local combo=ProjectYakuza.stateFor(actor);combo.active=true;combo.activeLightMove=st.lightAttacks[1];combo.step=1;combo.finisherMove=nil;combo.multiHitToken={}
+ local savedClient=isClient;isClient=function()return false end
+ R.clearAll();R.onHit(actor,victim,actor:getPrimaryHandItem(),.1)
+ victim.health=victim.health-.1;victim.stagger=true;victim.state='ZombieHitReactionState'
+ local events=victim.events or 0;R.tick()
+ check(not victim.stagger and R.states[victim]and victim.vars.ProjectYakuzaEnemyHitClip:find('akiyama_y5_reaction_',1,true),'post-native stagger flag cannot suppress an authenticated regular flinch')
+ check((victim.events or 0)==events,'regular flinch already in native hit-reaction state does not dispatch a second wasHit event')
+ R.clearAll();victim.state='idle';combo.activeLightMove=nil;combo.finisherMove=st.actions.finisher.variants.default;combo.multiHitToken={}
+ R.onHit(actor,victim,actor:getPrimaryHandItem(),.1);victim.health=victim.health-.1;victim.knock=true;victim.stagger=true;victim.state='StaggerBackState'
+ local oldIdle=ZombieIdleState;ZombieIdleState={instance=function()return 'fixture_idle'end}
+ function victim:changeState(state)self.state='ZombieIdleState';self.changed=state end
+ local health=victim.health;R.tick()
+ check(J.get(victim)and A.victims[victim]and not victim.knock and not victim.stagger,'standing-before-hit proof supersedes a new native knockdown and starts the launcher')
+ check(victim.state=='ZombieIdleState'and victim.vars.ProjectYakuzaAerialVictim=='launch'and victim.ignore and not victim.deferred,'launch presents its original pose in an owned idle state')
+ check(victim.health==health,'launcher presentation never adds damage')
+ victim.knock=true;victim.stagger=true;clock=clock+20;J.tick();A.tick()
+ check(J.get(victim)and not victim.knock and not victim.stagger,'held airborne presentation survives late native hit flags')
+ local packet=J.snapshot(victim);J.finish(victim,'fixture_end',false);victim.knock=true
+ check(not select(2,J.hit(actor,victim,J.plan(st,st.actions.finisher.variants.default),{},true))and victim.knock,'launch cooldown does not clear a legitimate knockdown')
+ check(not J.receive(actor,victim,packet,packet.remaining+1)and victim.knock,'expired aerial snapshot cannot clear a later legitimate knockdown')
+ victim.knock=false;victim.floor=true
+ check(not select(2,J.hit(actor,victim,J.plan(st,st.actions.finisher.variants.default),{},true))and victim.floor,'standing-before proof cannot lift a victim already on the floor')
+ victim.floor=false;ZombieIdleState=oldIdle;isClient=savedClient;R.clearAll();A.clear();combo.active=false;combo.finisherMove=nil
+end
 return 'PASS '..count..' MP authority checks including optional Akiyama owned aerial contacts'

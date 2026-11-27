@@ -496,7 +496,7 @@ function F.drawLimb(p,s,time,window,paused,hidden,trackName)
         local color=s.tintColor or(extreme and F.extreme or F.normal)
         local fade=math.max(0,math.min(1,(time-window.from)/.04,(window.to+.03-time)/.04))*s.poseWeight
         s.lastEmission=s.clock;s.lastColor=s.tintColor or(extreme and F.smokeExtreme or F.smokeNormal);s.lastWeight=fade
-        if animate and s.config.inertia then PY.LimbParticles.emit(p,s,joints[7],joints[8],joints[9],fade)end
+        if animate then PY.LimbParticles.emit(p,s,joints[7],joints[8],joints[9],fade)end
         for i=1,11 do
             local t=(i-1)/10;local x,y,z=F.armPoint(joints,t)
             local ox,oy,oz,pulse=F.swirl(s,i,t,s.clock,.35)

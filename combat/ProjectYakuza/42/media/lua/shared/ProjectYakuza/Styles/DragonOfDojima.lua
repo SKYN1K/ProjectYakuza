@@ -26,6 +26,7 @@ ProjectYakuza.registerStyle({
     heatHud="yakuza6",
     heatAura="kiryu",
     hitEffects="yakuza6",
+    inertialParticles={intervalMs=40,scale=.16,color={1,1,1}},
     impactFeedback="unarmed",
     bloodEffects="yakuza6",
     ui={encounter="ProjectYakuza.y6Encounter"},

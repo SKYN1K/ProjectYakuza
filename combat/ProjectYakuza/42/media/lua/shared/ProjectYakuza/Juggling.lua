@@ -65,9 +65,12 @@ function J.finish(z,reason,fromHit)
     a.fromHit=fromHit==true
     emit(s.owner,z,a);return a
 end
-function J.hit(p,z,plan,stamp)
+function J.hit(p,z,plan,stamp,standingBefore)
     if isClient and isClient() and not (isServer and isServer()) then return nil,false end
     local s=J.states[z];local t=now()
+    local start=plan and not s and plan.kind=="launch"and z and t>=(J.cooldowns[z]or 0)and activeCount()<J.maxTargets
+    local follow=plan and s and s.owner==p and s.style==plan.style and t<s.expires and t<s.hardEnd and(plan.kind=="followup"or plan.kind=="launch"and s.relaunches<s.maxRelaunches)
+    if standingBefore==true and(start or follow)and p and not p:isDead()and z and not z:isDead()and not z:isOnFloor()then z:setKnockedDown(false);z:setStaggerBack(false)end
     if not p or p:isDead() or not z or z:isDead() or z:isOnFloor() or z:isKnockedDown() then
         return z and J.finish(z,"landed",true) or nil,false
     end
@@ -117,6 +120,7 @@ function J.receive(p,z,a,delayMs)
     local received={};for key,value in pairs(a)do received[key]=value end;received.localOnly=true;a=received
     local delay=type(delayMs)=="number"and delayMs==delayMs and math.max(0,math.min(10000,delayMs))or 0
     local remaining=math.max(0,a.remaining-delay);local hardRemaining=math.max(0,a.hardRemaining-delay)
+    if a.phase~="end"and remaining>0 and hardRemaining>0 and not z:isDead()and not z:isOnFloor()then z:setKnockedDown(false);z:setStaggerBack(false)end
     if a.phase=="end" or remaining==0 or hardRemaining==0 or z:isDead() or z:isOnFloor() or z:isKnockedDown() then
         if a.phase~="end"then local copy={};for key,value in pairs(a)do copy[key]=value end;copy.phase="end";copy.reason="timeout";copy.localOnly=true;a=copy end
         J.states[z]=nil;flags(z,nil);unhook();emit(p,z,a);return false
@@ -130,6 +134,7 @@ function J.tick()
     local t=now();local paused=isGamePaused and isGamePaused()
     for z,s in pairs(J.states) do
         local dt=math.max(0,t-s.lastTick);s.lastTick=t
+        if not paused and PY.AerialCombat and PY.AerialCombat.victims[z]and not z:isDead()and not z:isOnFloor()then z:setKnockedDown(false);z:setStaggerBack(false)end
         if paused then s.expires=s.expires+dt;s.hardEnd=s.hardEnd+dt
         elseif z:isDead() or z:isOnFloor() or z:isKnockedDown() then J.finish(z,"landed",false)
         elseif not s.owner or s.owner:isDead()then J.finish(z,"owner_changed",false)

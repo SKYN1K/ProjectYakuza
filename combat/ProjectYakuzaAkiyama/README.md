@@ -1,6 +1,6 @@
 # Project Yakuza - Akiyama (Yakuza 5)
 
-Version 1.2.5. Mod ID: ProjectYakuzaAkiyama. Required mod: ProjectYakuza 1.2.4 or newer. This optional style ships in the main Project Yakuza download and has its own checkbox in PZ's Mods list.
+Version 1.2.6. Mod ID: ProjectYakuzaAkiyama. Required mod: ProjectYakuza 1.2.4 or newer. This optional style ships in the main Project Yakuza download and has its own checkbox in PZ's Mods list.
 
 Enable both mods. Hold Z, open the wheel's bottom settings slot, assign Akiyama (Yakuza 5) to a style slot and select that slot. The add-on uses the existing configurable Project Yakuza controls. Every multiplayer peer and the server need both mods enabled with matching versions.
 
@@ -29,3 +29,5 @@ Version 1.2.3 corrects non-aiming running Heavy, queued-selector RMB stance and 
 Version 1.2.4 adds original Yakuza 5 damage/stagger animations and 21 original combat sound waveforms. Queued grounded light attacks hand off one source frame after contact at original speed. The HUD is 25 percent larger and includes nine small Heat progress bars; Heat gain and costs are unchanged. Released particles are denser but bounded.
 
 Version 1.2.5 resizes the emblem, gauges and labels to occupy approximately Dragon’s HUD area, using identical health-bar and cooldown positions and the shared user-scale/viewport fit.
+
+Version 1.2.6 uses a compact Y5 reference layout at 85 percent scale, measured finisher handoffs, stationary unlocked combat idle, guarded native flinch/launcher fixes and larger drifting particles. Original clips and speeds remain unchanged. Run build_akiyama_handoffs.py after rebuilding the original base assets and numeric effect samples. Then run build_akiyama_air_height.py in Blender for the authorized victim-root rise/hold/landing adaptation.

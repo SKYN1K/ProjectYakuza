@@ -88,3 +88,11 @@ A style may set `hudScale` between 0.5 and 2 to multiply its default presentatio
 Enemy reaction pools may include `stagger`, in addition to the punch, kick, blade and blunt families. With `enemyReactions` enabled, a move whose resolved hit response is stagger selects from this pool. Supply matching zombie staggerback nodes keyed by `ProjectYakuzaEnemyReaction` and `ProjectYakuzaEnemyHitClip`. The core applies native stagger physics first and retains the animation until the reaction state exits. Omit the pool to retain native stumble animations. Knockdown, stun and aerial responses retain priority.
 
 Detached limb fragments now emit six per sample and are bounded to 36 per actor and 216 globally.
+
+Styles may set `inertialParticles` with `intervalMs` (20–200), `scale` (0.08–0.5) and an RGB `color` table (three components in 0–1). This supplies a default for effect configurations without their own inertia setting. Existing per-effect inertia settings retain priority. Emission is eight fragments per accepted sample, capped at 48 per actor and 288 globally.
+
+The optional fifth argument to `Juggling.hit` is pre-hit standing evidence. Pass true only when the victim was standing before a confirmed hit. It permits an eligible launch or owned followup to supersede a knockdown flag imposed by that hit; it never overrides death, the real floor, launch cooldown or juggle limits. The server records this evidence from its native hit hook.
+
+Aerial presentation holds the original pose in native idle with deferred locomotion disabled. It clears transient stagger and knockdown flags while the owned presentation is active, and yields on real floor/death, expiry or interruption. Native clip weight remains until phase replacement.
+
+The observer generator strips owner transitions, preventing remote cosmetic nodes from targeting gameplay nodes. Use observer blend times for visual handoffs. Reducing hudScale below 1 now happens after viewport fitting, preserving the requested percentage reduction at small resolutions.

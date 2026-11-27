@@ -1,0 +1,90 @@
+{
+  "version": "1.2.6",
+  "gameLaunched": false,
+  "changes": [
+    "Compact Y5 HUD at 85 percent scale",
+    "Measured finisher handoffs and movement gates",
+    "Stationary combat idle without RMB",
+    "Guarded regular flinch and launcher repair",
+    "Original held aerial poses in native idle",
+    "Larger eight-fragment inertia emission and white Dragon configuration"
+  ],
+  "checks": {
+    "productionAkiyama": 247,
+    "mpAndNativeHitRegressions": 2127,
+    "hudGeometry": 1093,
+    "viewportScaleCombinations": 35,
+    "particleAndProjection": 48963,
+    "sourceAttackBodyFrames": 40320,
+    "sourceReactionBodyFrames": 3360,
+    "nativeAnimationImports": 59,
+    "nativeSelectors": 287,
+    "measuredPostContactHandoffs": 9,
+    "sharedGrab": 3279,
+    "chargedHudAndScreen": 203,
+    "styleEntry": 40,
+    "counterAndMusic": 111,
+    "filteredCoreLuaCompilation": 95,
+    "playerReleaseChecks": 126,
+    "nativeMissingItemChecks": 2,
+    "installerChecks": 6,
+    "comments": 0,
+    "sourceFilesScanned": 1445,
+    "observerBuilderTestsPassed": true,
+    "native120HzAirHeightVerified": true,
+    "nativeAirborneWorldJointChecks": 5082,
+    "nativeAirborneMaxError": 7.270000000891841e-07,
+    "nativeWorkshopPackagePassed": true
+  },
+  "installation": {
+    "status": "complete",
+    "version": "1.2.6",
+    "mods": {
+      "ProjectYakuza": 1206,
+      "ProjectYakuzaAkiyama": 388
+    },
+    "written": 228,
+    "backedUp": 226,
+    "verified": true,
+    "workshopMetadataPreserved": true,
+    "packageSha256": "c73b0762640f5df23eba90d6db04cd5447c5b81efe2e17062137170ff77440c7",
+    "gameLaunched": false,
+    "steamUpload": false,
+    "targets": [
+      "local core",
+      "local Akiyama addon",
+      "Workshop upload stage",
+      "existing subscribed Steam core"
+    ]
+  },
+  "github": {
+    "status": "pending private destination",
+    "observedVisibility": "public"
+  },
+  "originalBodyPosesAndSpeedsPreserved": true,
+  "authorizedVictimRootHeightAdaptation": true,
+  "airHeightNativePelvis": {
+    "originalLaunch": [
+      0.509,
+      0.483
+    ],
+    "adaptedLaunch": [
+      0.509,
+      1.133
+    ],
+    "adaptedLandingEnd": 0.483
+  },
+  "localBuildRetention": {
+    "keep": [
+      "1.2.6",
+      "1.2.5",
+      "1.2.4",
+      "1.2.3",
+      "1.2.2"
+    ],
+    "deletedZips": 2,
+    "deletedWorkshopFolders": 1,
+    "retainedZipCount": 10,
+    "retainedHashesVerified": true
+  }
+}

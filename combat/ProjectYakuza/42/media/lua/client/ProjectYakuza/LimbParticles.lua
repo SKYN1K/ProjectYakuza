@@ -1,7 +1,7 @@
 require "ProjectYakuza/WorldEffects"
 require "ProjectYakuza/SparkEffects"
 local PY=ProjectYakuza
-local P={motes={},maxParticles=216,maxPerActor=36,serial=0}
+local P={motes={},maxParticles=288,maxPerActor=48,serial=0}
 PY.LimbParticles=P
 function P.setting(value,fallback,minimum,maximum)
     if type(value)~="number"or value~=value then return fallback end
@@ -23,7 +23,8 @@ function P.motion(m,t)
     return m.x+m.vx*travel-m.vy*curl,m.y+m.vy*travel+m.vx*curl,math.max(math.floor(m.z)+.005,m.z+m.vz*travel-.5*m.gravity*t*t)
 end
 function P.emit(actor,state,x,y,z,alpha)
-    local config=state.config.inertia
+    local style=PY.getPlayerStyle(actor)
+    local config=state.config.inertia or style and style.inertialParticles
     if type(config)~="table"or alpha<.12 then return end
     local at=state.clock;local prior=state.particleSample
     state.particleSample={x=x,y=y,z=z,at=at}
@@ -39,7 +40,7 @@ function P.emit(actor,state,x,y,z,alpha)
     P.load()
     local color=type(config.color)=="table"and config.color or {}
     local tint=ColorInfo.new(P.setting(color[1],1,0,1),P.setting(color[2],.65,0,1),P.setting(color[3],.68,0,1),1)
-    for i=1,6 do
+    for i=1,8 do
         local count=0;for _,m in ipairs(P.motes)do if m.owner==actor then count=count+1 end end
         if #P.motes>=P.maxParticles or count>=P.maxPerActor then
             for index,m in ipairs(P.motes)do if count<P.maxPerActor or m.owner==actor then P.dispose(m);table.remove(P.motes,index);break end end
@@ -51,7 +52,7 @@ function P.emit(actor,state,x,y,z,alpha)
         m.life=170+random(m)*180;m.drag=1.6+random(m)*2.4;m.curl=(random(m)-.5)*1.4
         local inherited=.5+random(m)*.4
         m.vx=vx*inherited+(random(m)-.5)*.9;m.vy=vy*inherited+(random(m)-.5)*.9;m.vz=vz*inherited+.08+random(m)*.4
-        m.scale=P.setting(config.scale,.16,.08,.5)*Core.getTileScale()*(.36+random(m)*.32)
+        m.scale=P.setting(config.scale,.16,.08,.5)*Core.getTileScale()*(.45+random(m)*.40)
         m.isSpark=i>2 and random(m)>.25
         if m.isSpark then m.gravity=1.5;m.opacity=m.opacity*.8
         else m.instance=PY.WorldEffects.detached(P.smoke,m.scale,.6+random(m)*.5);PY.WorldEffects.phase(m.instance,random(m)*30,.8)end

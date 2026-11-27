@@ -65,8 +65,8 @@ function H:layout(p)
     local desiredHeight=100+98*.9+12+2*(rowHeight+5)+4
     local requested=ProjectYakuza.HUDSettings and ProjectYakuza.HUDSettings.scale()or 1
     local style=ProjectYakuza.getPlayerStyle and ProjectYakuza.getPlayerStyle(p)
-    requested=requested*(style and style.hudScale or 1)
-    local factor=math.min(requested,math.max(1,width-2*margin)/desiredWidth,math.max(1,height-2*margin)/desiredHeight)
+    local styleScale=style and style.hudScale or 1
+    local factor=math.min(requested*math.max(1,styleScale),math.max(1,width-2*margin)/desiredWidth,math.max(1,height-2*margin)/desiredHeight)*math.min(1,styleScale)
     self.factor=factor;H.scale=.9*factor;H.originX=110*factor;H.originY=100*factor
     self.healthBarWidth=H.healthLength*factor
     self.cooldownX=H.originX-64*H.scale;self.cooldownY=H.originY+98*H.scale+12*factor

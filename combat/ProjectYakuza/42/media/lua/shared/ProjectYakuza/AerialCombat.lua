@@ -5,6 +5,13 @@ local PY=ProjectYakuza
 local A={styles={},targets=setmetatable({}, {__mode="k"}),victims=setmetatable({}, {__mode="k"})}
 PY.AerialCombat=A
 local function now()return getTimestampMs()end
+function A.hold(victim)
+    victim:setStaggerBack(false);victim:setKnockedDown(false);victim:setHitReaction("")
+    if ZombieIdleState and victim.changeState then
+        local current=string.lower(tostring(victim:getCurrentStateName()))
+        if current~="idle"and current~="zombieidlestate"then victim:changeState(ZombieIdleState.instance())end
+    end
+end
 local function unhook()
     for _ in pairs(A.victims)do return end
     if A.hooked then A.event.Remove(A.tick);A.hooked=false end
@@ -31,7 +38,7 @@ local function present(owner,victim,styleId,value,landing)
     state.updated=now();state.last=state.updated;state.landing=landing
     victim:setVariable("ProjectYakuzaAerialVictimDone","");victim:setVariable("ProjectYakuzaAerialStyle",styleId);victim:setVariable("ProjectYakuzaAerialVictim",value)
     victim:setUseless(true);victim:setIgnoreMovement(true);victim:setDeferredMovementEnabled(false);victim:setTarget(nil)
-    victim:setHitFromBehind(false);victim:setHitReaction("HeadLeft");victim:reportEvent("wasHit")
+    victim:setHitFromBehind(false);A.hold(victim)
     if not A.hooked then A.event=Events.OnTickEvenPaused or Events.OnTick;A.event.Add(A.tick);A.hooked=true end
 end
 function A.register(styleId,definition)
@@ -79,9 +86,10 @@ function A.tick()
         local elapsed=math.max(0,time-state.last);state.last=time
         local cfg=A.styles[state.style]
         if paused then state.updated=state.updated+elapsed
-        elseif not cfg or victim:isDead()or victim:isOnFloor()or victim:isKnockedDown()
+        elseif not cfg or victim:isDead()or victim:isOnFloor()
             or state.landing and(time-state.updated>=cfg.landingMs or victim:GetVariable("ProjectYakuzaAerialVictimDone")==cfg.landing)then A.release(victim)
-        elseif not state.landing and not PY.Juggling.get(victim)then A.release(victim)end
+        elseif not state.landing and not PY.Juggling.get(victim)then A.release(victim)
+        else A.hold(victim)end
     end
 end
 function A.cancel(owner,reason)

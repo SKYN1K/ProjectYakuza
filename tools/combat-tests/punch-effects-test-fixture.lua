@@ -559,9 +559,9 @@ do
  local state={style=style.id,config=cfg,clock=0}
  P.emit(p,state,0,0,.5,1);check(#P.motes==0,'inertial particles wait for a measured limb velocity')
  state.clock=50;clock=clock+50;P.emit(p,state,.1,0,.5,1)
- check(#P.motes==6,'moving limb sheds six independently simulated fragments')
+ check(#P.motes==8,'moving limb sheds eight independently simulated fragments')
  check(P.motes[1].life~=P.motes[2].life and P.motes[1].curl~=P.motes[2].curl,'fragments vary lifetime and curved flight')
- for _,particle in ipairs(P.motes)do check(particle.scale<.16*Core.getTileScale()*.7,'inertial fragments stay smaller than the previous smoke blobs')end
+ for _,particle in ipairs(P.motes)do check(particle.scale<.16*Core.getTileScale()*.86,'larger inertial fragments retain a bounded scale')end
  local m=P.motes[1];local x,y,z=P.motion(m,.1);check(x>m.x,'released smoke inherits limb momentum')
  local initial=m.x;p.x=p.x+1;local same=P.motion(m,0);check(same==initial,'released particles retain world anchors after the limb moves')
  p.x=p.x-1;local age=m.age;clock=clock+30;P.draw(clock,true,true);check(m.age==age,'paused particle physics preserves lifetime')
@@ -569,6 +569,11 @@ do
  check(#P.motes<=P.maxPerActor,'per-actor emission cap bounds limb particle cost')
  clock=clock+1000;P.draw(clock,false,true);check(#P.motes==0,'hidden expired particles release their instances')
  F.clearAll();check(allocated==disposed,'inertial and attached effects release all pooled instances')
+ local previous=style.inertialParticles;style.inertialParticles={intervalMs=40,scale=.16,color={1,1,1}}
+ local dragon={style=style.id,config={},clock=0};P.emit(p,dragon,0,0,.5,1);dragon.clock=50;P.emit(p,dragon,.1,0,.5,1)
+ check(#P.motes==8 and P.motes[1].color.r==1 and P.motes[1].color.g==1 and P.motes[1].color.b==1,'style-level Dragon configuration emits eight white inertial fragments without rewriting shared catalogs')
+ P.clear(p);style.inertialParticles=previous
+ check(allocated==disposed,'style-level drifting particles release all sprites')
 end
 do
  local V=ProjectYakuza.VisualStability;local previous=getCore;local width,height=1920,1080

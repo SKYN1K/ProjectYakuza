@@ -51,6 +51,8 @@ local function zombie()
  function z:isDead()return self.dead==true end
  function z:isOnFloor()return self.floor==true end
  function z:isKnockedDown()return self.down==true end
+ function z:setKnockedDown(v)self.down=v end
+ function z:setStaggerBack(v)self.stagger=v end
  function z:getX()return self.x end;function z:getY()return self.y end;function z:getZ()return 0 end
  function z:isUseless()return self.useless end;function z:setUseless(v)self.useless=v end
  function z:getIgnoreMovement()return self.ignore end;function z:setIgnoreMovement(v)self.ignore=v end
@@ -212,7 +214,8 @@ do
 end
 do
  local H=PY.HitResponses;local st=style
- check(st.enemyReactions and st.soundVariety and st.hudScale==1 and st.bloodEffects=='yakuza6','Akiyama opts into original enemy reactions, matched contact blood, varied sounds and enlarged HUD')
+ check(st.enemyReactions and st.soundVariety and st.hudScale==.85 and st.bloodEffects=='yakuza6','Akiyama opts into original enemy reactions, matched contact blood, varied sounds and compact HUD')
+ check(baseline.inertialParticles and baseline.inertialParticles.color[1]==1 and baseline.inertialParticles.color[2]==1 and baseline.inertialParticles.color[3]==1,'Dragon opts into shared white inertial particles')
  for i,move in ipairs(st.lightAttacks)do
   check(move.speed==1 and move.chainAt>move.impact and move.chainAt-move.impact<.08,'rush handoff follows contact by one source frame '..i)
   check(PY.NetworkProtocol.reaction(st.id,H.reaction(st,move,i)),'server authorizes the style-owned original light reaction '..i)

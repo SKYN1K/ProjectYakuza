@@ -51,7 +51,7 @@ def build(mod_root, style_id, prefix, dry_run=False):
             for target_group in (("actions", group) if group != "actions" else ("actions",)):
                 for cycle in ("0", "1"):
                     observer = copy.deepcopy(node)
-                    for tag in ("m_Conditions", "m_Events"):
+                    for tag in ("m_Conditions", "m_Events", "m_Transitions"):
                         for child in list(observer.findall(tag)):
                             observer.remove(child)
                     name = prefix + "Observer_" + target_group + "_" + identifier + "_" + cycle

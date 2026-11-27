@@ -390,7 +390,7 @@ function S.command(module,command,p,a)
                 responseKind=response and response.kind,responseForce=response and response.force,responseDurationMs=response and response.durationMs,responseMaxDurationMs=response and response.maxDurationMs,responsePresentation=response and response.presentation}
             if response or job.juggle or ProjectYakuza.Juggling.get(z) then
 
-                if #S.reactions<128 then S.reactions[#S.reactions+1]={player=p,zombie=z,response=response,packet=packet,at=t,juggle=job.juggle,swing=a.swing}
+                if #S.reactions<128 then S.reactions[#S.reactions+1]={player=p,zombie=z,response=response,packet=packet,at=t,juggle=job.juggle,swing=a.swing,move=job.move}
                 else packet.responseKind=nil;packet.responseForce=nil;S.fanout(p,"impact",packet) end
             else S.fanout(p,"impact",packet) end
         else
@@ -411,7 +411,9 @@ function S.tick()
     for _,job in ipairs(reactions) do
         local z=job.zombie
         if t-job.at<=1000 and alive(job.player) and P.near(job.player,z,2.5) then
-            local juggle,juggling=ProjectYakuza.Juggling.hit(job.player,z,job.juggle,job.swing)
+            local evidence=state(job.player).evidence
+            local proof=evidence and evidence[z:getOnlineID()]
+            local juggle,juggling=ProjectYakuza.Juggling.hit(job.player,z,job.juggle,job.swing,proof and proof.standing==true and proof.move==job.move.nodeValue and t-proof.time<2000)
             job.packet.juggle=juggle
             if not juggling then ProjectYakuza.HitResponses.apply(job.player,z,job.response) end
             if job.response and job.response.kind=="stun"then job.packet.stun=ProjectYakuza.HitResponses.snapshot(z)end
@@ -472,7 +474,7 @@ Events.OnClientCommand.Add(S.command)
 Events.OnTick.Add(S.tick)
 Events.OnWeaponHitCharacter.Add(function(p,z,weapon)
     if S.processing or not p or not instanceof(p,"IsoPlayer") or not z or not instanceof(z,"IsoZombie") or not token(p) then return end
-    local s=state(p);s.evidence=s.evidence or {};s.evidence[z:getOnlineID()]={z=z,time=now()}
+    local s=state(p);s.evidence=s.evidence or {};s.evidence[z:getOnlineID()]={z=z,time=now(),standing=not z:isOnFloor()and not z:isKnockedDown(),move=s.packet and s.packet.move}
 end)
 
 local function juggleResult(p,z,a)
