@@ -1,0 +1,62 @@
+{
+  "operation": "Approved conversion of original Yakuza 5 gauge DDS files to lossless PNG at native dimensions. No resized, synthesized or recolored asset pixels. Original Heat begin/end caps are reused. Frame layout and readable stat labels remain runtime UI geometry and native text, since no single finished HUD image or label strip was found.",
+  "assets": [
+    {
+      "entry": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\2dpar\\sprite.par",
+        "name": "2d_cf_life_gauge_life.dds",
+        "offset": 210630,
+        "size": 100,
+        "plain": 192,
+        "flags": 2147483648,
+        "packedSha256": "070e06c085d4a1f5bb91ee85ecaa09f19b3a5e77fbaa7607759515be2c90d9c6",
+        "sha256": "b96f6e6a955b8af6c2e191e77a946617fe8d52c77fa6ede9e0ba60c961925440"
+      },
+      "output": "42/media/textures/ProjectYakuza/AkiyamaHUD/2d_cf_life_gauge_life.png",
+      "size": [
+        8,
+        8
+      ],
+      "sha256": "d3a0d7aa22ec97d834eaa4cd2ebb198cc6c0f30fd2462bb24f87f26b5d9c2a21",
+      "rgbaSha256": "8162194044d3b336be96d9ff2d0ca6721ae201e7e55139102c5de57cd33b4472"
+    },
+    {
+      "entry": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\2dpar\\sprite.par",
+        "name": "2d_cf_life_gauge_life02.dds",
+        "offset": 210730,
+        "size": 89,
+        "plain": 192,
+        "flags": 2147483648,
+        "packedSha256": "80d00ac8d9561d5f0af526ad4ef4e9c3c295341c6ae2177236ffdb45256fbda4",
+        "sha256": "77586d308fc28736ee3347816a258962eb02922ba6b0031c8afb088babf55dcb"
+      },
+      "output": "42/media/textures/ProjectYakuza/AkiyamaHUD/2d_cf_life_gauge_life02.png",
+      "size": [
+        8,
+        8
+      ],
+      "sha256": "73403edaa2a50f189d3c6b4d3b5ca21e41fef0995f45f6da1f53b5c07bb2c8b5",
+      "rgbaSha256": "b604a37a884e36bedeacb23de44ac00aa9e2f96fff585c716d275e0f0687cfdd"
+    },
+    {
+      "entry": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\2dpar\\sprite.par",
+        "name": "2d_cf_life_gauge_life_end.dds",
+        "offset": 210944,
+        "size": 192,
+        "plain": 312,
+        "flags": 2147483648,
+        "packedSha256": "0c19d061ada45956e7d1d5aeb35ac5eb5d3703d5ed2f6726193ab544b59959e1",
+        "sha256": "95b27f4a5a13dabfd2f97e12e6177d214b056308cd8e773cbf10c18f1d1fec92"
+      },
+      "output": "42/media/textures/ProjectYakuza/AkiyamaHUD/2d_cf_life_gauge_life_end.png",
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "bc5eb504f9c6db091ea6bc1b6400537164764b0cecbbb9f7c644258149a5b448",
+      "rgbaSha256": "8a111da343f362df0dde97d5dfb3c62e0a62f72ac1245cf9fe150e516f8a327e"
+    }
+  ]
+}

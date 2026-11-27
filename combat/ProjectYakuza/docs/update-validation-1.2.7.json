@@ -1,0 +1,71 @@
+{
+  "version": "1.2.7",
+  "gameLaunched": false,
+  "checks": {
+    "styleEntryLifecycle": 44,
+    "productionAkiyamaRouting": 256,
+    "mpAuthority": 2127,
+    "nativeEntryFadeUpdates": 378,
+    "nativeRushFadeUpdates": 984,
+    "nativeDragonIdleExclusions": 12,
+    "nativeDragonIdleSamples": 1441,
+    "nativeAddonImports": 59,
+    "nativeAddonSelectors": 287,
+    "nativeHudTextureDecodes": 8,
+    "originalGaugePixelEquality": 3,
+    "coreObserverSelectors": 454,
+    "weaponRouting": 179,
+    "directionalRouting": 430,
+    "chargedHud": 203,
+    "heatRush": 1485,
+    "hudGeometry": 13798,
+    "viewportScaleCombinations": 35,
+    "sourceFilesScanned": 1449,
+    "comments": 0,
+    "filteredCoreLuaCompilation": 95,
+    "playerReleaseChecks": 126,
+    "nativeMissingItemChecks": 2,
+    "nativeWorkshopPackagePassed": true,
+    "nativeWeaponSwingPrecedesAnimationSelection": true
+  },
+  "installation": {
+    "version": "1.2.7",
+    "mods": {
+      "ProjectYakuza": 1207,
+      "ProjectYakuzaAkiyama": 391
+    },
+    "written": 122,
+    "backedUp": 113,
+    "verified": true,
+    "workshopMetadataPreserved": true,
+    "packageSha256": "c019a400a5c0704b0bc388ab23b31d3612b55b440065f59d9a34e94654c32007",
+    "gameLaunched": false,
+    "steamUpload": false,
+    "status": "complete",
+    "targets": [
+      "local core",
+      "local Akiyama addon",
+      "Workshop upload stage",
+      "existing subscribed Steam core"
+    ]
+  },
+  "github": {
+    "status": "pending private destination",
+    "observedVisibility": "public"
+  },
+  "originalMotionBytesAndSpeedsUnchanged": true,
+  "approvedOriginalHudConversion": true,
+  "localBuildRetention": {
+    "keep": [
+      "1.2.7",
+      "1.2.6",
+      "1.2.5",
+      "1.2.4",
+      "1.2.3"
+    ],
+    "deletedZips": 2,
+    "deletedWorkshopFolders": 1,
+    "retainedZipCount": 10,
+    "retainedHashesVerified": true
+  }
+}

@@ -146,4 +146,8 @@ check(ending.completed and p:GetVariable('PerformingAction')==''and not p.block 
 local blankEntry=begin();p:setVariable('PerformingAction','');p:setVariable('IsPerformingAnAction',true);blankEntry:perform()
 check(not p:hasTimedActions() and not p.block and not p.ignore,'entry releases native busy flag when the selector already ended')
 local nextAction,nextContext=begin();p:setVariable('ProjectYakuzaStyleEntry','started');nextAction:update();p:setVariable('PerformingAction','AnotherNativeAction');nextAction:cleanup(false);check(p:GetVariable('PerformingAction')=='AnotherNativeAction','entry cleanup cannot erase another native action')
+local faded=begin();p:setVariable('ProjectYakuzaStyleEntry','done');faded:update()
+check(faded.completed and not p.block and not p.ignore,'a native fade marker received before the first Lua update completes cleanly without requiring an earlier started sample')
+local tail=begin();p:setVariable('ProjectYakuzaStyleEntry','started');tail:update();clock=clock+2200;p:setVariable('ProjectYakuzaStyleEntry','done');tail:update()
+check(tail.completed and p:GetVariable('PerformingAction')==''and not p:hasTimedActions(),'native pre-end fade releases the action selector so idle can blend while the outgoing track keeps playing')
 return 'PASS '..checks..' locked style entry, vulnerability, completion and cleanup checks'

@@ -1,3 +1,15 @@
+# v1.2.7
+
+Dragon and Akiyama style entries now use the native early-fade event, allowing the original last frames to keep playing as the stance takes over. Playback speeds and animation bytes are unchanged. The shared entry controller also handles a completion marker delivered before its first Lua update, so a short or delayed entry cannot remain locked waiting for a missed start marker. Owner and observer nodes share the fade settings.
+
+Dragon has a stationary combat idle without RMB, using the existing original combat loop with its full body pose. It yields to aiming, movement, sneaking, turning, attacks and timed actions, and only applies to the unarmed Dragon profile. The prior RMB aim and strafe selectors remain unchanged.
+
+The core combat controller clears a completed attack's animation selector immediately, instead of rearming an old kick or the first rush attack while the native state is leaving melee. Pending and active attacks still select their proper moves. Akiyama's eight rush kicks now share complementary 120 ms incoming/outgoing blends. Contact markers, combo cancel windows and playback speeds are unchanged; observer nodes inherit the same settings.
+
+Akiyama's HUD uses more original Yakuza 5 gauge assets: the orange health fill, grey gauge texture, diagonal health tip and original Heat begin/end caps. The three additional PNGs retain the supplied DDS pixels and dimensions exactly. The 15 percent scale reduction and small Heat progress bars remain. The backing layout and stat labels are still runtime geometry and native text; a finished frame image or Str/Fcs/Spr image strip was not found in the checked HUD atlases.
+
+Offline validation covers native live-tail fade weights and early-event arming, entry cancellation and missed-start delivery, native idle selection and exclusions, production attack/finisher/aerial routing, MP authority, viewport and empty/full-gauge bounds, original gauge pixel equality and native PNG decoding. PZ is not launched; final visual blending still needs confirmation after restarting the game.
+
 # v1.2.6
 
 Akiyama’s HUD is 15 percent smaller, including when viewport fitting limits its size. The Yakuza 5 reference drives the compact dark plate and original grey emblem, thin orange health fill, cyan Heat fill and abbreviated Str / Fcs / Spr strip. The nine small Heat progress bars remain as a thin row below the main Heat bar. Cooldowns sit below the compact block without overlapping it. Style scale reductions now apply after viewport fitting; enlargements remain limited by the viewport. No texture bytes or gameplay Heat values change.

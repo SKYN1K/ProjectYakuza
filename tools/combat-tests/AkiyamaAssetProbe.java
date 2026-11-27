@@ -52,7 +52,13 @@ public class AkiyamaAssetProbe {
    set.invoke(vars,observer?"ProjectYakuzaRemoteClip":path.toString().contains("zombie")?"ProjectYakuzaAerialVictim":"ProjectYakuzaStyle",observer?"":"dragon_of_dojima");
    if(!((List<?>)stateType.getMethod("getAnimNodes",source,List.class).invoke(state,vars,new ArrayList<>())).isEmpty())throw new AssertionError("Style selector leak "+path);nodes++;
   }}
-  if(clips!=59||nodes!=287)throw new AssertionError("Incomplete add-on");
-  System.out.println("PASS "+clips+" native animation imports and "+nodes+" native isolated owner/victim/observer selectors");
+  Class<?> image=Class.forName("zombie.core.textures.ImageData");int textures=0;
+  try(var paths=Files.list(media.resolve("textures/ProjectYakuza/AkiyamaHUD"))){for(Path path:paths.filter(p->p.toString().endsWith(".png")).toList()){
+   Object pixels;try(var input=Files.newInputStream(path)){pixels=image.getConstructor(java.io.InputStream.class,boolean.class).newInstance(input,false);}
+   if((Integer)image.getMethod("getWidth").invoke(pixels)<=0||(Integer)image.getMethod("getHeight").invoke(pixels)<=0||image.getMethod("getData").invoke(pixels)==null)throw new AssertionError("HUD PNG decode: "+path);
+   image.getMethod("dispose").invoke(pixels);textures++;
+  }}
+  if(clips!=59||nodes!=287||textures!=8)throw new AssertionError("Incomplete add-on");
+  System.out.println("PASS "+clips+" native animation imports, "+nodes+" native isolated owner/victim/observer selectors and "+textures+" native HUD texture decodes");
  }
 }

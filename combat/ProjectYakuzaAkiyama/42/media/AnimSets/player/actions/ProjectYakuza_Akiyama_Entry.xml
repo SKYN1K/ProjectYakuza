@@ -8,7 +8,7 @@
   <m_SpeedScale>.7</m_SpeedScale>
   <m_BlendTime>.16</m_BlendTime>
   <m_BlendOutTime>.18</m_BlendOutTime>
-  <m_EarlyTransitionOut>false</m_EarlyTransitionOut>
+  <m_EarlyTransitionOut>true</m_EarlyTransitionOut>
   <m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
   <m_SubStateBoneWeights>
     <boneName>Bip01</boneName>
@@ -35,4 +35,5 @@
     <m_ParameterValue>ProjectYakuzaStyleEntry=done</m_ParameterValue>
     <m_Time>End</m_Time>
   </m_Events>
+  <m_StopAnimOnExit>false</m_StopAnimOnExit>
 </animNode>

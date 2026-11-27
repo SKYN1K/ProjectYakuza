@@ -7,7 +7,7 @@ require "ProjectYakuza/SoundVariety"
 local PY=ProjectYakuza
 assert(PY.StyleViews and PY.sharedGrab,"Akiyama requires Project Yakuza 1.2.4 or newer")
 local M=PY.AkiyamaMoves
-PY.AkiyamaVersion="1.2.6"
+PY.AkiyamaVersion="1.2.7"
 for name,count in pairs({Impact=6,Special=3,Swing=3,Guard=2,Throw=4,Finish=2})do PY.SoundVariety.registerPool("ProjectYakuza_Akiyama_"..name,count)end
 local finishers={default=M.Launcher}
 local lights={}

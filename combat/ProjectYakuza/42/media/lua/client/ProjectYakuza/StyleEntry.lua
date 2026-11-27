@@ -86,7 +86,7 @@ function A:update()
     if not self:isValid() then self:forceStop();return end
     self:holdPosition()
     local marker=self.character:GetVariable("ProjectYakuzaStyleEntry") or ""
-    if marker=="started" then self.seenClip=true end
+    if marker=="started"or marker=="done"then self.seenClip=true end
     if self.seenClip and (marker=="done"or t-self.startedAt>=self.context.action.duration*1000)then self:forceComplete()
     elseif t-self.startedAt>self.context.action.duration*1000+800 or (t-self.startedAt>600 and not self.seenClip) then self:forceStop() end
 end

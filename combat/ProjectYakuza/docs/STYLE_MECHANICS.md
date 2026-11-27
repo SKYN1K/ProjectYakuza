@@ -96,3 +96,10 @@ The optional fifth argument to `Juggling.hit` is pre-hit standing evidence. Pass
 Aerial presentation holds the original pose in native idle with deferred locomotion disabled. It clears transient stagger and knockdown flags while the owned presentation is active, and yields on real floor/death, expiry or interruption. Native clip weight remains until phase replacement.
 
 The observer generator strips owner transitions, preventing remote cosmetic nodes from targeting gameplay nodes. Use observer blend times for visual handoffs. Reducing hudScale below 1 now happens after viewport fitting, preserving the requested percentage reduction at small resolutions.
+# Entry and idle handoffs
+
+Style entries use native early transition out with stop-on-exit disabled. Their end marker releases the timed action when the source track begins fading, so its remaining frames continue under the incoming stance. The shared controller accepts an end marker even if Lua did not sample the start marker. Keep entry duration and node playback speed consistent with the original clip; the native track scales the fade threshold by playback speed.
+
+Completed native attacks clear ProjectYakuzaMove instead of preselecting a first light attack during recovery. A pending or active attack supplies the next selector. Rush clips can use matching incoming and outgoing blend durations to maintain complementary weights without altering impact or cancel timing.
+
+The stance handoff builder applies entry fades, the original Dragon stationary idle and Akiyama rush blends after the base animation and observer builders. It changes selector configuration only. Original motion bytes are retained.

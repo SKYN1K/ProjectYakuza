@@ -83,12 +83,12 @@ function ProjectYakuza.prepareToken(token)
     return false
 end
 local function setReadyVariables(player, style, s)
-    local move = s.groundMove or s.finisherMove or s.pendingFinisher or s.activeLightMove or style.lightAttacks[s.step > 0 and s.step or 1] or style.lightAttacks[1]
-    ProjectYakuza.setVisual(player,true,move.nodeValue)
+    local move = s.groundMove or s.finisherMove or s.pendingFinisher or (s.active or s.starting)and(s.activeLightMove or style.lightAttacks[s.step > 0 and s.step or 1]or style.lightAttacks[1])
+    ProjectYakuza.setVisual(player,true,move and move.nodeValue or "")
     local visual=ProjectYakuza.visuals[player]
     local profile=style.weaponProfile or ""
     if visual.weaponProfile~=profile then player:setVariable("ProjectYakuzaWeaponProfile",profile);visual.weaponProfile=profile end
-    local linked=move.double==true and ProjectYakuza.finisherHandoffs[player]~=nil
+    local linked=move and move.double==true and ProjectYakuza.finisherHandoffs[player]~=nil or false
     if visual.linkedDouble~=linked then player:setVariable("ProjectYakuzaLinkedDouble",linked);visual.linkedDouble=linked end
     if visual.style~=style.id then player:setVariable("ProjectYakuzaStyle",style.id);visual.style=style.id end
     local enabled=style.groundAttacks~=nil
@@ -176,7 +176,7 @@ local function onFinished(player, weapon)
         if move.runningAttack and ProjectYakuza.RunningAttacks then ProjectYakuza.RunningAttacks.finish(player) end
         ProjectYakuza.completeAction(player)
         Combo.reset(s)
-        if move.quickstepAttack or move.chargedHeavy or move.neutralHeavy then setReadyVariables(player,ProjectYakuza.getPlayerStyle(player),s) end
+        setReadyVariables(player,ProjectYakuza.getPlayerStyle(player),s)
         if not move.neutralHeavy and not move.double and not move.quickstepAttack and not move.runningAttack and (not move.chargedHeavy or move.chargedFinisher) then
             s.finisherBranch, s.finisherFinishedAt = step, now()
             s.finisherExtreme=move.extremeHeat==true;s.finisherReverse=move.reverseFinisher==true
@@ -198,6 +198,7 @@ local function onFinished(player, weapon)
     if Combo.finish(s, now()) then
         if s.directionalLight then player:setBlockMovement(false);Combo.reset(s)end
         s.activeLightMove=nil
+        setReadyVariables(player,ProjectYakuza.getPlayerStyle(player),s)
         trace(player, "finished step=" .. s.step .. " queued=" .. s.queued)
         ProjectYakuza.emit("lightAttackFinished", player, s.step)
     end

@@ -429,3 +429,6 @@
 !/tools/combat-tests/build_akiyama_sounds.py
 !/tools/combat-tests/build_akiyama_handoffs.py
 !/tools/combat-tests/build_akiyama_air_height.py
+!/tools/combat-tests/StyleEntryFadeProbe.java
+!/tools/combat-tests/build_stance_handoffs.py
+!/tools/combat-tests/build_y5_hud_gauges.py

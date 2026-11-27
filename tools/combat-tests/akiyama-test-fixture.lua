@@ -39,11 +39,13 @@ for i=1,8 do
  local state=PY.stateFor(p);state.lastDown=false
  local move=swing();check(move==style.lightAttacks[i],'actual native swing selects grounded kick '..i)
  finish();clock=clock+20
+ check(p:GetVariable('ProjectYakuzaMove')=='','finished kick cannot re-arm a stale attack selector during the native return to stance')
 end
 PY.resetPlayer(p,'test_launcher')
 check(PY.queueFinisher(p),'neutral heavy starts the original launcher')
 check(PY.stateFor(p).finisherMove==style.actions.finisher.variants.default,'launcher reaches the production native controller')
 finish()
+check(p:GetVariable('ProjectYakuzaMove')=='','launcher completion cannot briefly select the first rush attack')
 local function zombie()
  local z={vars={},x=.7,y=0,useless=false,ignore=false,deferred=true,target=p,health=10}
  function z:setVariable(k,v)self.vars[k]=v end
