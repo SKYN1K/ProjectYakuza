@@ -212,7 +212,7 @@ do
 end
 do
  local H=PY.HitResponses;local st=style
- check(st.enemyReactions and st.soundVariety and st.hudScale==1.25 and st.bloodEffects=='yakuza6','Akiyama opts into original enemy reactions, matched contact blood, varied sounds and enlarged HUD')
+ check(st.enemyReactions and st.soundVariety and st.hudScale==1 and st.bloodEffects=='yakuza6','Akiyama opts into original enemy reactions, matched contact blood, varied sounds and enlarged HUD')
  for i,move in ipairs(st.lightAttacks)do
   check(move.speed==1 and move.chainAt>move.impact and move.chainAt-move.impact<.08,'rush handoff follows contact by one source frame '..i)
   check(PY.NetworkProtocol.reaction(st.id,H.reaction(st,move,i)),'server authorizes the style-owned original light reaction '..i)

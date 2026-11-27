@@ -1,3 +1,11 @@
+# v1.2.5
+
+Akiyama’s Yakuza 5 HUD now occupies approximately the same space as Dragon’s HUD instead of enlarging the small layout with a separate 1.25 multiplier. Both styles use the same user-scale and viewport-fitting calculation, top-left bounds, health-bar position/length and cooldown-row positions.
+
+The original circular Y5 emblem is drawn at 90 layout units instead of 26. The health gauge uses an 18-unit fill region, the continuous Heat gauge is 12 units high, and the nine small Heat bars are 10 units high. The Heat section is wider and the Strength–Focus–Spirit strip is larger and placed above the shared cooldown rows. The visible upper block extends roughly from y=29 to y=164 at default scale, comparable to Dragon’s body ending near y=162; both place cooldowns at y=200. Existing source pixels are scaled at render time without generating or editing assets.
+
+Offline checks use the actual core layout function across 35 combinations of viewport size and user scale, including a 320×240 viewport and 4K. They verify matching Dragon health/cooldown bounds, the larger emblem, Heat-segment geometry, label spacing, pending-texture handling and resolution fitting. Combat behavior, animation data, audio, Heat gain and costs are unchanged. PZ is not launched.
+
 # v1.2.4
 
 Akiyama enables the existing shared contact-blood effects and style-owned Yakuza 5 enemy reactions: four original head/body/leg flinches and two stronger head-stagger motions. Light hits use short flinches; finishing kicks, quickstep attacks and running lights use explicit native stagger forces. The running heavy uses knockdown. Original reaction motion plays at its source 30 fps with native-skeleton retargeting and upward-only floor support. Standing clips never override aerials, grabs, Heat Action victims, stuns, ground states or knockdowns.

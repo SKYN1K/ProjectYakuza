@@ -1,0 +1,48 @@
+{
+  "version": "1.2.5",
+  "gameLaunched": false,
+  "changes": [
+    "Akiyama HUD enlarged within Dragon footprint",
+    "Matching health and cooldown layout anchors",
+    "Larger original emblem, life/Heat fills and nine smaller Heat bars"
+  ],
+  "checks": {
+    "realCoreHudGeometryChecks": 1163,
+    "viewportScaleCombinations": 35,
+    "productionStyleChecks": 246,
+    "addonLuaCompilation": 8,
+    "filteredCoreLuaCompilation": 95,
+    "playerReleaseChecks": 126,
+    "comments": 0,
+    "sourceFilesScanned": 1442,
+    "nativeMissingItemChecks": 2
+  },
+  "installation": {
+    "status": "installed",
+    "version": "1.2.5",
+    "localAndWorkshopBytesVerified": true,
+    "subscribedSteamCoreBytesVerified": true,
+    "nativeWorkshopValidation": true,
+    "changedFilesBackedUp": 12,
+    "writtenFiles": 12,
+    "steamUpload": false,
+    "workshopMetadataPreserved": true
+  },
+  "github": {
+    "status": "pending private destination",
+    "observedVisibility": "public"
+  },
+  "package": {
+    "sha256": "335c7f5539b8736c63eb6b5bd5edcc4009adc73fb41f5e2cce2dc43ff08b526d",
+    "bytes": 108733922,
+    "runtimeOnly": true,
+    "privacyScanPassed": true
+  },
+  "localVersionRetention": [
+    "1.2.5",
+    "1.2.4",
+    "1.2.3",
+    "1.2.2",
+    "1.2.1"
+  ]
+}
