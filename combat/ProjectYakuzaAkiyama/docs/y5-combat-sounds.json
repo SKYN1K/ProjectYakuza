@@ -1,0 +1,426 @@
+{
+  "operation": "Unmixed original Yakuza 5 Akiyama battle-impact bank 266d and common combat bank 266c decoded to original-rate PCM. No voice assets, synthesized sound, mixing or resampling.",
+  "sounds": [
+    {
+      "source": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\soundpar\\sound.par",
+        "name": "266d.acb",
+        "offset": 152698880,
+        "size": 137216,
+        "plain": 137216,
+        "flags": 0,
+        "packedSha256": "06ce10d8c0b8bf0393ea767405e91f63ebe08740db33f91f7430543025d97323",
+        "sha256": "06ce10d8c0b8bf0393ea767405e91f63ebe08740db33f91f7430543025d97323"
+      },
+      "group": "Impact",
+      "streamIndex": 1,
+      "cue": "atk_k_high; atk_k_low; atk_p_high; atk_p_low",
+      "samples": 21688,
+      "sampleRate": 38000,
+      "channels": 1,
+      "output": "42/media/sound/ProjectYakuzaAkiyama/Impact1.wav",
+      "sha256": "c7ee3b6bfaffe4bf7e7a207ecb7f840f9073cf20a6fdb933ab23879fae2ece95"
+    },
+    {
+      "source": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\soundpar\\sound.par",
+        "name": "266d.acb",
+        "offset": 152698880,
+        "size": 137216,
+        "plain": 137216,
+        "flags": 0,
+        "packedSha256": "06ce10d8c0b8bf0393ea767405e91f63ebe08740db33f91f7430543025d97323",
+        "sha256": "06ce10d8c0b8bf0393ea767405e91f63ebe08740db33f91f7430543025d97323"
+      },
+      "group": "Impact",
+      "streamIndex": 2,
+      "cue": "atk_k_high; atk_k_low; atk_p_high; atk_p_low",
+      "samples": 29747,
+      "sampleRate": 38000,
+      "channels": 1,
+      "output": "42/media/sound/ProjectYakuzaAkiyama/Impact2.wav",
+      "sha256": "a14e7109960e603934568c848492a3a0bbbcc6d6481910acac683ca5688baaec"
+    },
+    {
+      "source": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\soundpar\\sound.par",
+        "name": "266d.acb",
+        "offset": 152698880,
+        "size": 137216,
+        "plain": 137216,
+        "flags": 0,
+        "packedSha256": "06ce10d8c0b8bf0393ea767405e91f63ebe08740db33f91f7430543025d97323",
+        "sha256": "06ce10d8c0b8bf0393ea767405e91f63ebe08740db33f91f7430543025d97323"
+      },
+      "group": "Impact",
+      "streamIndex": 3,
+      "cue": "atk_k_high; atk_k_low; atk_p_high; atk_p_low",
+      "samples": 26042,
+      "sampleRate": 38000,
+      "channels": 1,
+      "output": "42/media/sound/ProjectYakuzaAkiyama/Impact3.wav",
+      "sha256": "9391beae507ae3c6e923afb5580bf97693e34c5ebb2ada44d75fe5e3dddeabd1"
+    },
+    {
+      "source": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\soundpar\\sound.par",
+        "name": "266d.acb",
+        "offset": 152698880,
+        "size": 137216,
+        "plain": 137216,
+        "flags": 0,
+        "packedSha256": "06ce10d8c0b8bf0393ea767405e91f63ebe08740db33f91f7430543025d97323",
+        "sha256": "06ce10d8c0b8bf0393ea767405e91f63ebe08740db33f91f7430543025d97323"
+      },
+      "group": "Impact",
+      "streamIndex": 4,
+      "cue": "atk_k_high; atk_k_low; atk_p_high; atk_p_low",
+      "samples": 27567,
+      "sampleRate": 38000,
+      "channels": 1,
+      "output": "42/media/sound/ProjectYakuzaAkiyama/Impact4.wav",
+      "sha256": "998ffc21016f6773cd07b7e0c417ba207efcd94806d5fa7746144256d26ae44f"
+    },
+    {
+      "source": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\soundpar\\sound.par",
+        "name": "266d.acb",
+        "offset": 152698880,
+        "size": 137216,
+        "plain": 137216,
+        "flags": 0,
+        "packedSha256": "06ce10d8c0b8bf0393ea767405e91f63ebe08740db33f91f7430543025d97323",
+        "sha256": "06ce10d8c0b8bf0393ea767405e91f63ebe08740db33f91f7430543025d97323"
+      },
+      "group": "Impact",
+      "streamIndex": 5,
+      "cue": "atk_k_high; atk_k_low; atk_p_high; atk_p_low",
+      "samples": 23513,
+      "sampleRate": 38000,
+      "channels": 1,
+      "output": "42/media/sound/ProjectYakuzaAkiyama/Impact5.wav",
+      "sha256": "8abad9eb1ebdfe21bcf5e4351947105e93d660012b8faa3cc2636054502e75ab"
+    },
+    {
+      "source": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\soundpar\\sound.par",
+        "name": "266d.acb",
+        "offset": 152698880,
+        "size": 137216,
+        "plain": 137216,
+        "flags": 0,
+        "packedSha256": "06ce10d8c0b8bf0393ea767405e91f63ebe08740db33f91f7430543025d97323",
+        "sha256": "06ce10d8c0b8bf0393ea767405e91f63ebe08740db33f91f7430543025d97323"
+      },
+      "group": "Impact",
+      "streamIndex": 6,
+      "cue": "atk_k_high; atk_k_low; atk_p_high; atk_p_low",
+      "samples": 24472,
+      "sampleRate": 38000,
+      "channels": 1,
+      "output": "42/media/sound/ProjectYakuzaAkiyama/Impact6.wav",
+      "sha256": "f3f9039a8b8c6d4512962d78915a425b04506404f9d755050d0551c9f8611548"
+    },
+    {
+      "source": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\soundpar\\sound.par",
+        "name": "266d.acb",
+        "offset": 152698880,
+        "size": 137216,
+        "plain": 137216,
+        "flags": 0,
+        "packedSha256": "06ce10d8c0b8bf0393ea767405e91f63ebe08740db33f91f7430543025d97323",
+        "sha256": "06ce10d8c0b8bf0393ea767405e91f63ebe08740db33f91f7430543025d97323"
+      },
+      "group": "Special",
+      "streamIndex": 7,
+      "cue": "atk_s_01_akiyama",
+      "samples": 33162,
+      "sampleRate": 44100,
+      "channels": 2,
+      "output": "42/media/sound/ProjectYakuzaAkiyama/Special1.wav",
+      "sha256": "bded1e62aa8dfe87729d6c1555781fae83bf802deba3d68673367a3c941ab602"
+    },
+    {
+      "source": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\soundpar\\sound.par",
+        "name": "266d.acb",
+        "offset": 152698880,
+        "size": 137216,
+        "plain": 137216,
+        "flags": 0,
+        "packedSha256": "06ce10d8c0b8bf0393ea767405e91f63ebe08740db33f91f7430543025d97323",
+        "sha256": "06ce10d8c0b8bf0393ea767405e91f63ebe08740db33f91f7430543025d97323"
+      },
+      "group": "Special",
+      "streamIndex": 8,
+      "cue": "atk_s_02_akiyama",
+      "samples": 36736,
+      "sampleRate": 44100,
+      "channels": 2,
+      "output": "42/media/sound/ProjectYakuzaAkiyama/Special2.wav",
+      "sha256": "e22e809f58c2bfb72e0c21bcbc1d5a632129c2ffbe80f455fe22162f99cac781"
+    },
+    {
+      "source": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\soundpar\\sound.par",
+        "name": "266d.acb",
+        "offset": 152698880,
+        "size": 137216,
+        "plain": 137216,
+        "flags": 0,
+        "packedSha256": "06ce10d8c0b8bf0393ea767405e91f63ebe08740db33f91f7430543025d97323",
+        "sha256": "06ce10d8c0b8bf0393ea767405e91f63ebe08740db33f91f7430543025d97323"
+      },
+      "group": "Special",
+      "streamIndex": 9,
+      "cue": "atk_s_03_akiyama",
+      "samples": 44544,
+      "sampleRate": 44100,
+      "channels": 2,
+      "output": "42/media/sound/ProjectYakuzaAkiyama/Special3.wav",
+      "sha256": "2e12d30f78a972e2c6c90c0a251723d8edeff9c482377c2dbd971a977c0ceb10"
+    },
+    {
+      "source": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\soundpar\\sound.par",
+        "name": "266c.acb",
+        "offset": 152025088,
+        "size": 672640,
+        "plain": 672640,
+        "flags": 0,
+        "packedSha256": "52a786ac6065fa8722df8f99dee19d000ee6e423dfdf3e7ccc17ac9e2ef6d05b",
+        "sha256": "52a786ac6065fa8722df8f99dee19d000ee6e423dfdf3e7ccc17ac9e2ef6d05b"
+      },
+      "group": "Swing",
+      "streamIndex": 31,
+      "cue": "swing_kick_01",
+      "samples": 9162,
+      "sampleRate": 24000,
+      "channels": 1,
+      "output": "42/media/sound/ProjectYakuzaAkiyama/Swing1.wav",
+      "sha256": "6cb11512d52800dd79f5b4060c18b249cef13e325ebd76702705d71aec543d74"
+    },
+    {
+      "source": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\soundpar\\sound.par",
+        "name": "266c.acb",
+        "offset": 152025088,
+        "size": 672640,
+        "plain": 672640,
+        "flags": 0,
+        "packedSha256": "52a786ac6065fa8722df8f99dee19d000ee6e423dfdf3e7ccc17ac9e2ef6d05b",
+        "sha256": "52a786ac6065fa8722df8f99dee19d000ee6e423dfdf3e7ccc17ac9e2ef6d05b"
+      },
+      "group": "Swing",
+      "streamIndex": 32,
+      "cue": "swing_kick_02",
+      "samples": 8397,
+      "sampleRate": 24000,
+      "channels": 1,
+      "output": "42/media/sound/ProjectYakuzaAkiyama/Swing2.wav",
+      "sha256": "4d2b0bda47b31b297728278455f29930ca2787cbb6c7c17511d33df676379aeb"
+    },
+    {
+      "source": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\soundpar\\sound.par",
+        "name": "266c.acb",
+        "offset": 152025088,
+        "size": 672640,
+        "plain": 672640,
+        "flags": 0,
+        "packedSha256": "52a786ac6065fa8722df8f99dee19d000ee6e423dfdf3e7ccc17ac9e2ef6d05b",
+        "sha256": "52a786ac6065fa8722df8f99dee19d000ee6e423dfdf3e7ccc17ac9e2ef6d05b"
+      },
+      "group": "Swing",
+      "streamIndex": 33,
+      "cue": "swing_kick_03",
+      "samples": 9159,
+      "sampleRate": 24000,
+      "channels": 1,
+      "output": "42/media/sound/ProjectYakuzaAkiyama/Swing3.wav",
+      "sha256": "b24135050ad7b3e3eb02f8cf5297b3ec90e90f9d894be8ec62ac64f6b56a0397"
+    },
+    {
+      "source": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\soundpar\\sound.par",
+        "name": "266c.acb",
+        "offset": 152025088,
+        "size": 672640,
+        "plain": 672640,
+        "flags": 0,
+        "packedSha256": "52a786ac6065fa8722df8f99dee19d000ee6e423dfdf3e7ccc17ac9e2ef6d05b",
+        "sha256": "52a786ac6065fa8722df8f99dee19d000ee6e423dfdf3e7ccc17ac9e2ef6d05b"
+      },
+      "group": "Guard",
+      "streamIndex": 9,
+      "cue": "guard",
+      "samples": 4073,
+      "sampleRate": 24000,
+      "channels": 1,
+      "output": "42/media/sound/ProjectYakuzaAkiyama/Guard1.wav",
+      "sha256": "c81452de1dd3d2b41422580491a23a41e15c3ca01140bb2d0b1d3ac8a8b1725b"
+    },
+    {
+      "source": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\soundpar\\sound.par",
+        "name": "266c.acb",
+        "offset": 152025088,
+        "size": 672640,
+        "plain": 672640,
+        "flags": 0,
+        "packedSha256": "52a786ac6065fa8722df8f99dee19d000ee6e423dfdf3e7ccc17ac9e2ef6d05b",
+        "sha256": "52a786ac6065fa8722df8f99dee19d000ee6e423dfdf3e7ccc17ac9e2ef6d05b"
+      },
+      "group": "Guard",
+      "streamIndex": 10,
+      "cue": "guard",
+      "samples": 4587,
+      "sampleRate": 24000,
+      "channels": 1,
+      "output": "42/media/sound/ProjectYakuzaAkiyama/Guard2.wav",
+      "sha256": "a2dbb27453ee28fab41c0daa0bc22958e712390be413675f6d59ac72fd4723ca"
+    },
+    {
+      "source": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\soundpar\\sound.par",
+        "name": "266c.acb",
+        "offset": 152025088,
+        "size": 672640,
+        "plain": 672640,
+        "flags": 0,
+        "packedSha256": "52a786ac6065fa8722df8f99dee19d000ee6e423dfdf3e7ccc17ac9e2ef6d05b",
+        "sha256": "52a786ac6065fa8722df8f99dee19d000ee6e423dfdf3e7ccc17ac9e2ef6d05b"
+      },
+      "group": "Grab",
+      "streamIndex": 35,
+      "cue": "tukami",
+      "samples": 6536,
+      "sampleRate": 24000,
+      "channels": 1,
+      "output": "42/media/sound/ProjectYakuzaAkiyama/Grab1.wav",
+      "sha256": "f1c09191f729aa9980564361abf112f00cebd21223248c3194fae49208d7f2e8"
+    },
+    {
+      "source": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\soundpar\\sound.par",
+        "name": "266c.acb",
+        "offset": 152025088,
+        "size": 672640,
+        "plain": 672640,
+        "flags": 0,
+        "packedSha256": "52a786ac6065fa8722df8f99dee19d000ee6e423dfdf3e7ccc17ac9e2ef6d05b",
+        "sha256": "52a786ac6065fa8722df8f99dee19d000ee6e423dfdf3e7ccc17ac9e2ef6d05b"
+      },
+      "group": "Throw",
+      "streamIndex": 5,
+      "cue": "down_01",
+      "samples": 19253,
+      "sampleRate": 28000,
+      "channels": 1,
+      "output": "42/media/sound/ProjectYakuzaAkiyama/Throw1.wav",
+      "sha256": "da5e0cc1ded3c6dddaaebbe944f794dcdeefec50faae6bf349271680d0727fae"
+    },
+    {
+      "source": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\soundpar\\sound.par",
+        "name": "266c.acb",
+        "offset": 152025088,
+        "size": 672640,
+        "plain": 672640,
+        "flags": 0,
+        "packedSha256": "52a786ac6065fa8722df8f99dee19d000ee6e423dfdf3e7ccc17ac9e2ef6d05b",
+        "sha256": "52a786ac6065fa8722df8f99dee19d000ee6e423dfdf3e7ccc17ac9e2ef6d05b"
+      },
+      "group": "Throw",
+      "streamIndex": 6,
+      "cue": "down_02",
+      "samples": 23375,
+      "sampleRate": 28000,
+      "channels": 1,
+      "output": "42/media/sound/ProjectYakuzaAkiyama/Throw2.wav",
+      "sha256": "efaa78da21f87c896c38faeac804f9fe51fd37e70c1f6044f72dd086ef80beea"
+    },
+    {
+      "source": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\soundpar\\sound.par",
+        "name": "266c.acb",
+        "offset": 152025088,
+        "size": 672640,
+        "plain": 672640,
+        "flags": 0,
+        "packedSha256": "52a786ac6065fa8722df8f99dee19d000ee6e423dfdf3e7ccc17ac9e2ef6d05b",
+        "sha256": "52a786ac6065fa8722df8f99dee19d000ee6e423dfdf3e7ccc17ac9e2ef6d05b"
+      },
+      "group": "Throw",
+      "streamIndex": 7,
+      "cue": "down_03",
+      "samples": 18691,
+      "sampleRate": 28000,
+      "channels": 1,
+      "output": "42/media/sound/ProjectYakuzaAkiyama/Throw3.wav",
+      "sha256": "ed7f8136b9c837592cc671d0a81d1d67dbdf04c1d301057e2770b59501e40aaa"
+    },
+    {
+      "source": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\soundpar\\sound.par",
+        "name": "266c.acb",
+        "offset": 152025088,
+        "size": 672640,
+        "plain": 672640,
+        "flags": 0,
+        "packedSha256": "52a786ac6065fa8722df8f99dee19d000ee6e423dfdf3e7ccc17ac9e2ef6d05b",
+        "sha256": "52a786ac6065fa8722df8f99dee19d000ee6e423dfdf3e7ccc17ac9e2ef6d05b"
+      },
+      "group": "Throw",
+      "streamIndex": 8,
+      "cue": "down_04",
+      "samples": 11039,
+      "sampleRate": 28000,
+      "channels": 1,
+      "output": "42/media/sound/ProjectYakuzaAkiyama/Throw4.wav",
+      "sha256": "e5008bf1263172e7aea044b8c6694e9ec925517d015046f474f716ab7e977002"
+    },
+    {
+      "source": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\soundpar\\sound.par",
+        "name": "266c.acb",
+        "offset": 152025088,
+        "size": 672640,
+        "plain": 672640,
+        "flags": 0,
+        "packedSha256": "52a786ac6065fa8722df8f99dee19d000ee6e423dfdf3e7ccc17ac9e2ef6d05b",
+        "sha256": "52a786ac6065fa8722df8f99dee19d000ee6e423dfdf3e7ccc17ac9e2ef6d05b"
+      },
+      "group": "Finish",
+      "streamIndex": 46,
+      "cue": "atk_finish",
+      "samples": 129533,
+      "sampleRate": 32000,
+      "channels": 2,
+      "output": "42/media/sound/ProjectYakuzaAkiyama/Finish1.wav",
+      "sha256": "4c0a29112c99907fba42ec769d8a8c8110048a1742c4489ba37b81ad9fe9b76a"
+    },
+    {
+      "source": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\soundpar\\sound.par",
+        "name": "266c.acb",
+        "offset": 152025088,
+        "size": 672640,
+        "plain": 672640,
+        "flags": 0,
+        "packedSha256": "52a786ac6065fa8722df8f99dee19d000ee6e423dfdf3e7ccc17ac9e2ef6d05b",
+        "sha256": "52a786ac6065fa8722df8f99dee19d000ee6e423dfdf3e7ccc17ac9e2ef6d05b"
+      },
+      "group": "Finish",
+      "streamIndex": 61,
+      "cue": "finish_blow",
+      "samples": 60286,
+      "sampleRate": 42000,
+      "channels": 2,
+      "output": "42/media/sound/ProjectYakuzaAkiyama/Finish2.wav",
+      "sha256": "01701e18da615d55da363ea0c00a741eb03baa73591b0c7c848e63856898837a"
+    }
+  ],
+  "scriptSha256": "c07eb9606b0491e9cfd23ce500a94f0043ee856aea8dbea35f11580ee26caf32"
+}

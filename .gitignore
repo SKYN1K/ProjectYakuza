@@ -425,3 +425,5 @@
 !/tools/combat-tests/animation_support.py
 !/tools/combat-tests/build_akiyama_effects.py
 !/tools/combat-tests/build_akiyama_hud_tests.py
+!/tools/combat-tests/build_akiyama_reactions.py
+!/tools/combat-tests/build_akiyama_sounds.py

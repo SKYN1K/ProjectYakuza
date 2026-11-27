@@ -11,6 +11,12 @@ H.originY=100
 H.healthLength=337.5
 H.glowColor={0.35,0.75,1}
 H.extremeGlowColor={.52,.22,1}
+function H.heatSegments(heat,count)
+    local total=math.max(0,math.min(100,tonumber(heat)or 0))*count/100
+    local segments={}
+    for i=1,count do segments[i]=math.max(0,math.min(1,total-i+1))end
+    return segments
+end
 function H.loadAssets()
     if H.assets then return H.assets end
     local base="media/textures/ProjectYakuza/HeatHUD/"
@@ -58,6 +64,8 @@ function H:layout(p)
     if self.stackedCooldownText then rowHeight=math.max(rowHeight,font*2+12)end
     local desiredHeight=100+98*.9+12+2*(rowHeight+5)+4
     local requested=ProjectYakuza.HUDSettings and ProjectYakuza.HUDSettings.scale()or 1
+    local style=ProjectYakuza.getPlayerStyle and ProjectYakuza.getPlayerStyle(p)
+    requested=requested*(style and style.hudScale or 1)
     local factor=math.min(requested,math.max(1,width-2*margin)/desiredWidth,math.max(1,height-2*margin)/desiredHeight)
     self.factor=factor;H.scale=.9*factor;H.originX=110*factor;H.originY=100*factor
     self.healthBarWidth=H.healthLength*factor

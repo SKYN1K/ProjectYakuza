@@ -1,0 +1,64 @@
+{
+  "version": "1.2.4",
+  "gameLaunched": false,
+  "originalAttackSpeedPreserved": true,
+  "heatGainAndStockCostsUnchanged": true,
+  "checks": {
+    "productionAkiyama": 246,
+    "multiplayerAuthorityAndReactions": 2118,
+    "hudScaleAndSegments": 536,
+    "limbPhysicsAndProjection": 48932,
+    "sharedSoundVariety": 1314,
+    "chargedHudAndScreen": 203,
+    "sourceAttackBodyFrames": 40320,
+    "sourceReactionBodyFrames": 3360,
+    "nativeAnimationImports": 59,
+    "nativeSelectors": 286,
+    "originalPcmWaveforms": 21,
+    "nativeCombatSoundCues": 7,
+    "sharedGrabLifecycle": 3279,
+    "styleEntry": 40,
+    "styleSelector": 178,
+    "addonLuaCompilation": 8,
+    "comments": 0,
+    "sourceFilesScanned": 1442,
+    "filteredCoreLuaCompilation": 95,
+    "playerReleaseChecks": 126,
+    "nativeMissingItemChecks": 2,
+    "installerChecks": 6,
+    "assetCleanupPassed": true,
+    "matchedContactBlood": true
+  },
+  "installation": {
+    "status": "installed",
+    "version": "1.2.4",
+    "localAndWorkshopBytesVerified": true,
+    "subscribedSteamCoreBytesVerified": true,
+    "nativeWorkshopValidation": true,
+    "changedFilesBackedUp": 39,
+    "writtenFiles": 121,
+    "steamUpload": false,
+    "workshopMetadataPreserved": true
+  },
+  "github": {
+    "status": "pending private destination",
+    "requiredDestination": "private SKYN1K/ProjectYakuza",
+    "previousObservedVisibility": "public",
+    "observedVisibility": "public"
+  },
+  "package": {
+    "coreRuntimeFiles": 1206,
+    "addonRuntimeFiles": 387,
+    "bytes": 108733912,
+    "sha256": "f8e67b6eb13870f6bf187c1cc17f9263043154f2e79d54a3170eeccb12e8f004",
+    "runtimeOnly": true,
+    "privacyScanPassed": true
+  },
+  "localVersionRetention": [
+    "1.2.4",
+    "1.2.3",
+    "1.2.2",
+    "1.2.1",
+    "1.2.0"
+  ]
+}

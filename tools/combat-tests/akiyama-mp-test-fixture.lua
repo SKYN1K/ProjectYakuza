@@ -117,4 +117,29 @@ do
  end
  run()
 end
+do
+ local st=ProjectYakuza.getStyle('akiyama_y5');local H=ProjectYakuza.HitResponses;local R=ProjectYakuza.Reactions
+ local actor=player(991,0);actor.localPlayer=true;actor.data.ProjectYakuzaStyle=st.id;actor.equipped=true
+ local victim=zombie(9991,actor.x+1);victim.health=10
+ function victim:isStaggerBack()return self.stagger==true end
+ local move=st.actions.finisher.variants.after_1;local combo=ProjectYakuza.stateFor(actor)
+ combo.active=true;combo.finisherMove=move;combo.multiHitToken={}
+ local previousClient=isClient;isClient=function()return false end
+ R.clearAll();local health=victim.health;local hits=victim.hits
+ R.onHit(actor,victim,actor:getPrimaryHandItem(),.2)
+ check(R.pending[victim]and not victim.stagger,'Akiyama native contact waits for damage before the authored stagger')
+ victim.health=health-.2;victim.state='StaggerBackState';R.tick()
+ local clip=victim.vars.ProjectYakuzaEnemyHitClip
+ check(victim.stagger and victim.force==.55 and clip and clip:find('akiyama_y5_reaction_stagger',1,true),'Akiyama finishing hit combines native stumble physics and original Y5 stagger motion')
+ check(victim.health==health-.2 and victim.hits==hits and victim.x==actor.x+1,'original victim animation cannot add damage or teleport the victim')
+ local started=R.states[victim].startedAt;R.onHit(actor,victim,actor:getPrimaryHandItem(),.2);check(not R.pending[victim]and R.states[victim].startedAt==started,'same-swing duplicate cannot restart Akiyama stumble')
+ R.update(victim,clock+100);check(R.states[victim]~=nil,'authored stumble persists while the native stagger state is active')
+ victim.state='idle';victim.stagger=false;R.update(victim,clock+200);R.update(victim,clock+300);check(not R.states[victim]and victim.vars.ProjectYakuzaEnemyHitClip=='','authored stumble cleans up after the native state exits')
+ R.clearAll();isClient=previousClient;client.acceptSession(actor.id,7654321)
+ local packet={player=actor.id,session=7654321,event=999191,zombie=victim.id,style=st.id,reaction=H.reaction(st,move,7),responseKind='stagger',responseForce=.55}
+ client.command(P.module,'impact',packet);R.tick()
+ check(victim.stagger and victim.vars.ProjectYakuzaEnemyHitClip==packet.reaction,'network-confirmed Akiyama stumble selects the same original clip')
+ local active=R.states[victim];client.command(P.module,'impact',packet);check(R.states[victim]==active,'duplicate network impact cannot restart the original reaction')
+ R.clearAll();combo.active=false;combo.finisherMove=nil
+end
 return 'PASS '..count..' MP authority checks including optional Akiyama owned aerial contacts'

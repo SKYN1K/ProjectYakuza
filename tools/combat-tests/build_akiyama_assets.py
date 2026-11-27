@@ -71,7 +71,7 @@ def clip(label,stem,attack=False):
     records.append(r);return name,end,r
 
 def strike(label,stem,damage=1,ground=False,juggle=None):
-    name,end,r=clip(label,stem,True);value='akiyama_y5_'+label.lower();impact=r['contactFrame'];chain=min(end-1,max(impact+(2 if label.startswith('Light')else 3),round(end*(.32 if label.startswith('Light')else .4))))
+    name,end,r=clip(label,stem,True);value='akiyama_y5_'+label.lower();impact=r['contactFrame'];chain=min(end-1,impact+1)if label.startswith('Light')else min(end-1,max(impact+3,round(end*.4)))
     move={'animation':name,'nodeValue':value,'duration':end/30,'speed':1,'impact':impact/end,'damageMultiplier':damage,'fullBody':True,'kick':True,'hitResponse':'light'if damage<1.2 else'finisher'}
     if juggle:
         move['juggle']={'kind':juggle}

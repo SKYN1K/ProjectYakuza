@@ -1978,9 +1978,9 @@
     },
     {
       "path": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\combat-tests\\build_akiyama_assets.py",
-      "sha256": "ddf4df971baa7f56e514334b8acb9d74c1d3938223363b7363f6ddd301722f53",
+      "sha256": "2a0f8b7fe5749d23d1f965192d13d2a065f7579b71317745e06d7c6ff1477df9",
       "previousSha256": "f211e2daaf99ae185b9aadc26d97e5c3b12cffdb8d5bd7fdff5b5bce28252195"
     }
   ],
-  "playbackMetadataRepair": "Original attack speed retained. Grounded rush handoffs at max(contact + 2 source frames, 32% of clip). Regular launcher blends into the ready stance over its last 220 ms, after contact. Idle selection accepts the framework queued attack selector. Root-only upward floor support is recorded in grounding.json."
+  "playbackMetadataRepair": "Original attack speed and contacts retained. In v1.2.4, grounded light handoffs use contact + one original source frame. Unqueued clips finish. Regular launcher retains the v1.2.3 220 ms return blend. Root-only upward floor support is recorded in grounding.json. Original Y5 victim reaction clips are separately recorded in y5-reactions.json."
 }

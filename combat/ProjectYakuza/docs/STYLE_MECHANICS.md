@@ -82,3 +82,9 @@ Both clips use ProjectYakuzaTaunt=started/done native markers and the normal tau
 CombatCrouchedTaunt is a separate optional CVF entry, played once by the owning client when the crouched clip starts. Missing recordings remain silent; regular CombatTaunt recordings are not substituted. Supply recordings through the selected character's voice pack. Project Yakuza registers the entry and supplies no new audio. Akiyama demonstrates this framework using the original P_AKI_provoke_down motion.
 
 Normal Heat aura tint can be configured with `heatAuraColor`, a three-component RGB table with values from 0 to 1. Omit it to retain the shared original palette. Limb-effect catalog configurations accept `color` for attached smoke and sparks and `inertia.color` for detached fragments. These settings do not change other styles. Detached fragments remain limited to 24 per actor and 144 globally.
+
+A style may set `hudScale` between 0.5 and 2 to multiply its default presentation size; the player setting and viewport fitting still apply. HUD providers can use `ProjectYakuza.HeatUI.heatSegments(heat, count)` to draw bounded subdivisions of a 0–100 Heat value without altering gameplay stocks.
+
+Enemy reaction pools may include `stagger`, in addition to the punch, kick, blade and blunt families. With `enemyReactions` enabled, a move whose resolved hit response is stagger selects from this pool. Supply matching zombie staggerback nodes keyed by `ProjectYakuzaEnemyReaction` and `ProjectYakuzaEnemyHitClip`. The core applies native stagger physics first and retains the animation until the reaction state exits. Omit the pool to retain native stumble animations. Knockdown, stun and aerial responses retain priority.
+
+Detached limb fragments now emit six per sample and are bounded to 36 per actor and 216 globally.

@@ -37,14 +37,15 @@ public class AkiyamaAssetProbe {
    }
    boolean observer=path.getFileName().toString().contains("_Observer_");
    if(path.toString().contains("zombie")){
-    set.invoke(vars,"ProjectYakuzaAerialStyle","tests.other_style");
+    boolean damage=path.getFileName().toString().contains("Reaction");String styleVar=damage?"ProjectYakuzaEnemyHitClip":"ProjectYakuzaAerialStyle";
+    set.invoke(vars,styleVar,"tests.other_style");
     if(!((List<?>)stateType.getMethod("getAnimNodes",source,List.class).invoke(state,vars,new ArrayList<>())).isEmpty())throw new AssertionError("Aerial style leak "+path);
-    set.invoke(vars,"ProjectYakuzaAerialStyle","akiyama_y5");
+    if(!damage)set.invoke(vars,styleVar,"akiyama_y5");
    }
    set.invoke(vars,observer?"ProjectYakuzaRemoteClip":path.toString().contains("zombie")?"ProjectYakuzaAerialVictim":"ProjectYakuzaStyle",observer?"":"dragon_of_dojima");
    if(!((List<?>)stateType.getMethod("getAnimNodes",source,List.class).invoke(state,vars,new ArrayList<>())).isEmpty())throw new AssertionError("Style selector leak "+path);nodes++;
   }}
-  if(clips!=53||nodes<200)throw new AssertionError("Incomplete add-on");
+  if(clips!=59||nodes!=286)throw new AssertionError("Incomplete add-on");
   System.out.println("PASS "+clips+" native animation imports and "+nodes+" native isolated owner/victim/observer selectors");
  }
 }

@@ -1,0 +1,189 @@
+{
+  "operation": "Original Y5 common damage reactions at original speed and frame count, native-skeleton retarget with upward-only floor support. Native stagger physics remains authoritative; no victim tile teleport or extra damage.",
+  "retargetProvenance": [
+    {
+      "path": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\combat-tests\\y5_retarget.py",
+      "sha256": "52f61ccb478a52e5e5f788ac6757f213414cdf25e6c75a5aef83dc6260fd246b"
+    },
+    {
+      "path": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\combat-tests\\retarget_locomotion.py",
+      "sha256": "00f64d571a350f795aa49b81876c4e010313e9f6a44b88b72b163611b3fbab42"
+    },
+    {
+      "path": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\combat-tests\\weapon_hold_geometry.py",
+      "sha256": "e843459e1cd180860610b5d84b2e686f8648854ed8b8cd2ca040d995375821ef"
+    },
+    {
+      "path": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\combat-tests\\locomotion_math.py",
+      "sha256": "27b395c349b1120133b35188e3bd76a505d8e546fc173d8b8bd07b62ae68fa6c"
+    },
+    {
+      "path": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\combat-tests\\animation_support.py",
+      "sha256": "c96ea4d836c20ae4af6bfbccc57c2bd38ffcdc75c6f709ffc77ac1ecf96cfc22"
+    },
+    {
+      "path": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\bicycle-heat-097\\c_cm_bone.gmd",
+      "sha256": "05e66f39357a99c04693840027c24401e0cb0f5cda11196815deb0cf476d785f"
+    }
+  ],
+  "clips": [
+    {
+      "label": "HeadLeft",
+      "kind": "flinch",
+      "id": "akiyama_y5_reaction_headleft",
+      "source": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\motion\\BattleCommon.par",
+        "name": "C_DAM_head_lv01_L.gmt",
+        "offset": 149504,
+        "size": 3786,
+        "plain": 6144,
+        "flags": 2147483648,
+        "packedSha256": "f6361b39147aabca0931fefb2a46589fee8d376c010d13e5ce3bfae5adadaeb1",
+        "sha256": "782450f43d9e3050ca06bf3045c121f87d8d2a5344474192ecfc631cfe1711de"
+      },
+      "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-feedback\\C_DAM_head_lv01_L.gmt",
+      "animation": "ProjectYakuza_Akiyama_ReactionHeadLeft",
+      "frames": 19,
+      "fps": 30,
+      "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_ReactionHeadLeft.x",
+      "retargetSha256": "45862c025d32fd7616eab37226524fc74b407329c4119f242747a1d558292649",
+      "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_ReactionHeadLeft.x",
+      "sha256": "f2cb3aa3832432545593cf5bf71299771b96027e6779bf38fe89377c18e405a7",
+      "native120HzFootMinimum": 0.009999998845160007
+    },
+    {
+      "label": "HeadRight",
+      "kind": "flinch",
+      "id": "akiyama_y5_reaction_headright",
+      "source": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\motion\\BattleCommon.par",
+        "name": "C_DAM_head_lv01_R.gmt",
+        "offset": 153600,
+        "size": 3814,
+        "plain": 6144,
+        "flags": 2147483648,
+        "packedSha256": "aa9cc89ce0a8e2e64486e8bd9d794952be96dacf00c505c5abbf58cd51aa70a5",
+        "sha256": "d35dae3845c38c21ea33921820fb9791eae7cc87c942a72b5eaef194a9b1dcd9"
+      },
+      "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-feedback\\C_DAM_head_lv01_R.gmt",
+      "animation": "ProjectYakuza_Akiyama_ReactionHeadRight",
+      "frames": 19,
+      "fps": 30,
+      "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_ReactionHeadRight.x",
+      "retargetSha256": "a0d35c639f825ce6a45d98deff43c88f0d784f3818cbc9f1035ffd85ad100ba3",
+      "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_ReactionHeadRight.x",
+      "sha256": "9d1ed77dc15c7cd48d04807943327871169896c6db8927a442f5ba5af3951f35",
+      "native120HzFootMinimum": 0.009999940171837807
+    },
+    {
+      "label": "Body",
+      "kind": "flinch",
+      "id": "akiyama_y5_reaction_body",
+      "source": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\motion\\BattleCommon.par",
+        "name": "C_DAM_body_lv01_F.gmt",
+        "offset": 79872,
+        "size": 3839,
+        "plain": 6144,
+        "flags": 2147483648,
+        "packedSha256": "66a2fd6262fe043fcdd212f2db464d3d560f88c8971a5cd48f96236dafcbbd5c",
+        "sha256": "2da05dd8bfa99dac1926771a4406a2b03a001f2442981fe7d2c914438eb0c62b"
+      },
+      "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-feedback\\C_DAM_body_lv01_F.gmt",
+      "animation": "ProjectYakuza_Akiyama_ReactionBody",
+      "frames": 19,
+      "fps": 30,
+      "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_ReactionBody.x",
+      "retargetSha256": "f2f9b3356a34db840bc4e0beeb4b6fb100f324bb9df7f11e71c09457506d46c5",
+      "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_ReactionBody.x",
+      "sha256": "5d7b59b252135eb407a422b54668cc9213f8d83fc4d592b5a4b2e1b7e8bc1377",
+      "native120HzFootMinimum": 0.009999952279031277
+    },
+    {
+      "label": "Leg",
+      "kind": "flinch",
+      "id": "akiyama_y5_reaction_leg",
+      "source": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\motion\\BattleCommon.par",
+        "name": "C_DAM_leg_lv01_F.gmt",
+        "offset": 186368,
+        "size": 3578,
+        "plain": 6144,
+        "flags": 2147483648,
+        "packedSha256": "55ab1ba80f9a9796a35540a124bbd0a35af5b72b1e15a429701c69b882e3f4a7",
+        "sha256": "0b1913b94f1872dc15fe2ffdf4c1bfcb9a004eab42fe996d348b0bf6cd29224d"
+      },
+      "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-feedback\\C_DAM_leg_lv01_F.gmt",
+      "animation": "ProjectYakuza_Akiyama_ReactionLeg",
+      "frames": 17,
+      "fps": 30,
+      "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_ReactionLeg.x",
+      "retargetSha256": "3234e781e99c405a60d5c5e5706aac39f5572c5c39c1c6e9da721fde832da6b5",
+      "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_ReactionLeg.x",
+      "sha256": "5886e71864467ea4a4356731c5a1648d9ad6ebd834671081bbcdd3c8de42d351",
+      "native120HzFootMinimum": 0.009999994188547134
+    },
+    {
+      "label": "StaggerLeft",
+      "kind": "stagger",
+      "id": "akiyama_y5_reaction_staggerleft",
+      "source": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\motion\\BattleCommon.par",
+        "name": "C_DAM_head_lv02_L.gmt",
+        "offset": 169984,
+        "size": 5385,
+        "plain": 8192,
+        "flags": 2147483648,
+        "packedSha256": "e0255291890d6d2a26be150934e67038e888c6bef6d45769d68f5a4f224bc002",
+        "sha256": "aa91e24e71e3108961bfe153a9e1298d6969573f6b4ec2c107cc17ad9d66fe6e"
+      },
+      "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-feedback\\C_DAM_head_lv02_L.gmt",
+      "animation": "ProjectYakuza_Akiyama_ReactionStaggerLeft",
+      "frames": 33,
+      "fps": 30,
+      "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_ReactionStaggerLeft.x",
+      "retargetSha256": "acddab7b38256cc7febea7809d234e039c42a11d1867b9431517709980e1c5e4",
+      "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_ReactionStaggerLeft.x",
+      "sha256": "76c4420d09c076dcabc9109bc7efefeee7e90b5b7438ceaa311b6c4017cb24dd",
+      "native120HzFootMinimum": 0.009999798610806465
+    },
+    {
+      "label": "StaggerRight",
+      "kind": "stagger",
+      "id": "akiyama_y5_reaction_staggerright",
+      "source": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\motion\\BattleCommon.par",
+        "name": "C_DAM_head_lv02_R.gmt",
+        "offset": 176128,
+        "size": 5360,
+        "plain": 8192,
+        "flags": 2147483648,
+        "packedSha256": "6cdd06d51b5d41b1e9e6675d5c74d3fb489b0b5eb64f633188a6168288b460ee",
+        "sha256": "167d6d2dc5fc07a9e16eb0b4cdd0dfa052885037b2237a66c20d8172e8ccc7c8"
+      },
+      "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-feedback\\C_DAM_head_lv02_R.gmt",
+      "animation": "ProjectYakuza_Akiyama_ReactionStaggerRight",
+      "frames": 33,
+      "fps": 30,
+      "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_ReactionStaggerRight.x",
+      "retargetSha256": "abaf580c8bfa8d941e00cdb7f9cef71306ec3432c1ca5839f49bb1bc591f1078",
+      "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_ReactionStaggerRight.x",
+      "sha256": "b97e6f89a8cc9b925a5564a3b3c4bbbe4686bd10dd3d77fd8f67445a12bd8f60",
+      "native120HzFootMinimum": 0.00999986007809639
+    }
+  ],
+  "nodes": [
+    "42/media/AnimSets/zombie/hitreaction/ProjectYakuza_Akiyama_ReactionHeadLeft.xml",
+    "42/media/AnimSets/zombie/hitreaction-hit/ProjectYakuza_Akiyama_ReactionHeadLeft.xml",
+    "42/media/AnimSets/zombie/hitreaction/ProjectYakuza_Akiyama_ReactionHeadRight.xml",
+    "42/media/AnimSets/zombie/hitreaction-hit/ProjectYakuza_Akiyama_ReactionHeadRight.xml",
+    "42/media/AnimSets/zombie/hitreaction/ProjectYakuza_Akiyama_ReactionBody.xml",
+    "42/media/AnimSets/zombie/hitreaction-hit/ProjectYakuza_Akiyama_ReactionBody.xml",
+    "42/media/AnimSets/zombie/hitreaction/ProjectYakuza_Akiyama_ReactionLeg.xml",
+    "42/media/AnimSets/zombie/hitreaction-hit/ProjectYakuza_Akiyama_ReactionLeg.xml",
+    "42/media/AnimSets/zombie/staggerback/ProjectYakuza_Akiyama_ReactionStaggerLeft.xml",
+    "42/media/AnimSets/zombie/hitreaction/ProjectYakuza_Akiyama_ReactionStaggerLeft.xml",
+    "42/media/AnimSets/zombie/staggerback/ProjectYakuza_Akiyama_ReactionStaggerRight.xml",
+    "42/media/AnimSets/zombie/hitreaction/ProjectYakuza_Akiyama_ReactionStaggerRight.xml"
+  ]
+}

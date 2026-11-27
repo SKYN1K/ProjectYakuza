@@ -2,6 +2,7 @@ from pathlib import Path
 import sys,json,hashlib,subprocess,math,xml.etree.ElementTree as E
 root=Path(__file__).resolve().parents[2];work=Path(__file__).parent;mod=root/'combat/ProjectYakuzaAkiyama';media=mod/'42/media'
 report=json.loads((mod/'docs/akiyama-y5-assets.json').read_text())
+reactions=json.loads((mod/'docs/y5-reactions.json').read_text())
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 sys.path.insert(0,str(work))
 from y5_source_assets import entry
@@ -12,6 +13,10 @@ for r in report['targetProvenance']:assert sha(r['path'])==r['sha256']
 for c in report['clips']:
     assert sha(c['source'])==c['sourceSha256']and sha(c['retarget'])==c['retargetSha256']and sha(mod/c['output'])==c['sha256']
     if 'mep'in c:assert sha(c['mep'])==c['mepSha256']
+for c in reactions['clips']:
+    _,actual=entry(c['source']['archive'],c['source']['name']);assert actual==c['source']
+    assert sha(c['extracted'])==c['source']['sha256']and sha(c['retarget'])==c['retargetSha256']and sha(mod/c['output'])==c['sha256']
+for r in reactions['retargetProvenance']:assert sha(r['path'])==r['sha256']
 owners=[];observers=[];victims=[]
 for path in(media/'AnimSets').rglob('*.xml'):
     node=E.parse(path).getroot();name=node.findtext('m_AnimName');assert (media/'anims_X/Bob'/(name+'.x')).is_file()or (root/'combat/ProjectYakuza/42/media/anims_X/Bob'/(name+'.x')).is_file()
@@ -19,7 +24,9 @@ for path in(media/'AnimSets').rglob('*.xml'):
     if '_Observer_'in path.name:
         assert not events and conditions['ProjectYakuzaRemoteObserver']=='true';observers.append(path)
     elif 'zombie'in path.parts:
-        assert 'ProjectYakuzaAerialVictim'in conditions and conditions.get('ProjectYakuzaAerialStyle')=='akiyama_y5';assert not any(e.findtext('m_EventName')=='AttackCollisionCheck'for e in events);victims.append(path)
+        if path.relative_to(mod).as_posix()in reactions['nodes']:assert conditions['ProjectYakuzaEnemyReaction']=='true'and conditions['ProjectYakuzaEnemyHitClip'].startswith('akiyama_y5_reaction_')
+        else:assert 'ProjectYakuzaAerialVictim'in conditions and conditions.get('ProjectYakuzaAerialStyle')=='akiyama_y5'
+        assert not any(e.findtext('m_EventName')=='AttackCollisionCheck'for e in events);victims.append(path)
     else:
         assert conditions['ProjectYakuzaStyle']=='akiyama_y5';owners.append(path)
         if name=='ProjectYakuza_Akiyama_Idle':assert int(node.findtext('m_Priority'))==4 and 'ProjectYakuzaMove'not in conditions
@@ -28,7 +35,7 @@ for path in(media/'AnimSets').rglob('*.xml'):
             collisions=[e for e in events if e.findtext('m_EventName')=='AttackCollisionCheck'];assert len(collisions)==1
             c=next(c for c in report['clips']if c['output'].endswith('/'+name+'.x'))
             assert abs(float(collisions[0].findtext('m_TimePc'))-c['contactFrame']/(c['frames']-1))<1e-10
-assert len(report['clips'])==53 and len(owners)==60 and len(observers)==190 and len(victims)==24
+assert len(report['clips'])==53 and len(reactions['clips'])==6 and len(owners)==60 and len(observers)==190 and len(victims)==36
 if '--inside-blender'in sys.argv:
     from locomotion_math import read,locals_at,world
     from y5_retarget import read_gmt
@@ -55,6 +62,25 @@ if '--inside-blender'in sys.argv:
             if c['label']=='VictimAir01':airHeights.append(world(bones,pose)['Bip01_Pelvis'].translation.y)
     assert max(airHeights)-min(airHeights)>.02
     print('PASS',samples,'source-frame/native-body preservation checks; original airborne pelvis track retained')
+    samples=0
+    for c in reactions['clips']:
+        source=read_gmt(c['extracted']).animation;assert source.end_frame+1==c['frames']and source.frame_rate==c['fps']==30
+        _,bones,anim,_=read(mod/c['output']);_,rawBones,raw,_=read(c['retarget'])
+        for channels in anim.values():
+            for keys in channels.values():assert len(keys)==c['frames']and all(t==i*160 and all(math.isfinite(v)for v in values)for i,(t,values)in enumerate(keys))
+        for frame in range(c['frames']):
+            pose=locals_at(bones,anim,frame*160);original=locals_at(rawBones,raw,frame*160)
+            for name,matrix in pose.items():
+                if any(part in name for part in ['Clavicle','UpperArm','Forearm','Hand','Finger']):continue
+                if name=='Bip01':
+                    assert max(abs(matrix[a][b]-original[name][a][b])for a in range(3)for b in range(3))<1e-5
+                    delta=world(bones,pose)[name].translation-world(rawBones,original)[name].translation
+                    assert abs(delta.x)<1e-5 and abs(delta.z)<1e-5 and delta.y>=-1e-5
+                else:assert max(abs(matrix[a][b]-original[name][a][b])for a in range(4)for b in range(4))<1e-5
+                samples+=1
+        lowest=min(world(bones,locals_at(bones,anim,t*40))[foot].translation.y for t in range((c['frames']-1)*4+1)for foot in ['Bip01_L_Foot','Bip01_R_Foot','Bip01_L_Toe0','Bip01_R_Toe0'])
+        assert lowest>.0099 and abs(lowest-c['native120HzFootMinimum'])<1e-6
+    print('PASS',samples,'original Y5 reaction body/rotation/frame checks and 120 Hz native support envelope')
 else:
     commands=[['F:/SteamLibrary/steamapps/common/Blender/blender.exe','-b','--factory-startup','-t','1','--python-exit-code','1','--python',str(Path(__file__).resolve()),'--','--inside-blender'],['E:/Java/bin/javac.exe','-cp','F:/SteamLibrary/steamapps/common/ProjectZomboid/*',str(work/'AkiyamaAssetProbe.java')],['F:/SteamLibrary/steamapps/common/ProjectZomboid/jre64/bin/java.exe','-Xmx256m','--enable-native-access=ALL-UNNAMED','-cp','.;F:/SteamLibrary/steamapps/common/ProjectZomboid/*','AkiyamaAssetProbe',str(media)]]
     for command in commands:

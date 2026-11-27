@@ -1,3 +1,19 @@
+# v1.2.4
+
+Akiyama enables the existing shared contact-blood effects and style-owned Yakuza 5 enemy reactions: four original head/body/leg flinches and two stronger head-stagger motions. Light hits use short flinches; finishing kicks, quickstep attacks and running lights use explicit native stagger forces. The running heavy uses knockdown. Original reaction motion plays at its source 30 fps with native-skeleton retargeting and upward-only floor support. Standing clips never override aerials, grabs, Heat Action victims, stuns, ground states or knockdowns.
+
+The shared reaction system accepts an optional stagger pool alongside existing contact-family pools. It applies native force and stagger state before selecting the supplied stagger clip, preserving native movement and avoiding extra damage, victim teleportation or repeated wasHit events. Multiplayer uses the existing authoritative response packet, registered reaction IDs and impact deduplication. Only styles supplying a stagger pool use these custom stumble clips.
+
+Seven positional combat sound events use 21 original PCM waveforms decoded from Yakuza 5’s Akiyama battle-impact bank and common combat bank. They cover regular impacts, special kicks, swing whooshes, guard hits, grabs, finishing hits and body falls. Randomized sound bags avoid adjacent repeats and retain the shared hit-volume slider and multiplayer cue validation. No voice-pack assets are changed.
+
+All eight grounded rush-chain handoffs become eligible one original source frame after collision, with original attack playback speed and blending preserved. Only a queued followup requests the earlier transition; an unqueued attack can finish. Incoming hit timing and gameplay hit count are unchanged.
+
+Akiyama’s HUD is 25 percent larger before the existing viewport and user-scale limits. Its Heat bar is thicker and gains nine smaller progress bars, three per full Heat stock. A small bar fills with 100/9 Heat, providing quicker visible progress without increasing gain or changing stock costs. Core style data can provide hudScale in the range 0.5 to 2. The shared heatSegments helper produces bounded segment fractions.
+
+Detached inertial fragments increase from four to six per emission, with modestly higher opacity and the previous small varied fragments, curled flight, drag, gravity and rotation. Limits rise from 24 to 36 per actor and from 144 to 216 globally. Existing pause, visibility, style-change and interruption cleanup remain.
+
+Offline validation covers original archive hashes, native PCM identity and script loading, source reaction body/frame preservation and 120 Hz support, native animation import and selector isolation, SP and MP reaction lifecycle/deduplication, original-speed rush handoffs, sound bags, Heat segment boundaries, HUD scaling, particle bounds and runtime-only package privacy. PZ is not launched; final visual blending and audio balance require an in-game check after restarting.
+
 # v1.2.3
 
 The first attack after a style switch keeps its requested move. The framework now refreshes the equipment/style snapshot during selection, preventing a late first-swing equipment refresh from clearing a running heavy or other pending attack. A production regression reproduces the old first-M1 substitution and verifies running Heavy immediately after switching to both Dragon and Akiyama.

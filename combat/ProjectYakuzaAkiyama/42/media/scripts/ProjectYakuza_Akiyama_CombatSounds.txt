@@ -1,0 +1,192 @@
+module Base
+{
+    sound ProjectYakuza_Akiyama_Impact
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaAkiyama/Impact1.wav,
+            volume = 0.85,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaAkiyama/Impact2.wav,
+            volume = 0.85,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaAkiyama/Impact3.wav,
+            volume = 0.85,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaAkiyama/Impact4.wav,
+            volume = 0.85,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaAkiyama/Impact5.wav,
+            volume = 0.85,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaAkiyama/Impact6.wav,
+            volume = 0.85,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Akiyama_Special
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaAkiyama/Special1.wav,
+            volume = 0.9,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaAkiyama/Special2.wav,
+            volume = 0.9,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaAkiyama/Special3.wav,
+            volume = 0.9,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Akiyama_Swing
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaAkiyama/Swing1.wav,
+            volume = 0.85,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaAkiyama/Swing2.wav,
+            volume = 0.85,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaAkiyama/Swing3.wav,
+            volume = 0.85,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Akiyama_Guard
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaAkiyama/Guard1.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaAkiyama/Guard2.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Akiyama_Grab
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaAkiyama/Grab1.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Akiyama_Throw
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaAkiyama/Throw1.wav,
+            volume = 0.85,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaAkiyama/Throw2.wav,
+            volume = 0.85,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaAkiyama/Throw3.wav,
+            volume = 0.85,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaAkiyama/Throw4.wav,
+            volume = 0.85,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Akiyama_Finish
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaAkiyama/Finish1.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaAkiyama/Finish2.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+}

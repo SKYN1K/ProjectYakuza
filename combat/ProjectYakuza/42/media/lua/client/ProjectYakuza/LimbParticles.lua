@@ -1,7 +1,7 @@
 require "ProjectYakuza/WorldEffects"
 require "ProjectYakuza/SparkEffects"
 local PY=ProjectYakuza
-local P={motes={},maxParticles=144,maxPerActor=24,serial=0}
+local P={motes={},maxParticles=216,maxPerActor=36,serial=0}
 PY.LimbParticles=P
 function P.setting(value,fallback,minimum,maximum)
     if type(value)~="number"or value~=value then return fallback end
@@ -39,13 +39,13 @@ function P.emit(actor,state,x,y,z,alpha)
     P.load()
     local color=type(config.color)=="table"and config.color or {}
     local tint=ColorInfo.new(P.setting(color[1],1,0,1),P.setting(color[2],.65,0,1),P.setting(color[3],.68,0,1),1)
-    for i=1,4 do
+    for i=1,6 do
         local count=0;for _,m in ipairs(P.motes)do if m.owner==actor then count=count+1 end end
         if #P.motes>=P.maxParticles or count>=P.maxPerActor then
             for index,m in ipairs(P.motes)do if count<P.maxPerActor or m.owner==actor then P.dispose(m);table.remove(P.motes,index);break end end
         end
         P.serial=P.serial+1
-        local m={owner=actor,style=state.style,x=x,y=y,z=z,age=0,last=getTimestampMs(),drag=2.8,gravity=.7,color=tint,opacity=math.min(.24,alpha*.28)}
+        local m={owner=actor,style=state.style,x=x,y=y,z=z,age=0,last=getTimestampMs(),drag=2.8,gravity=.7,color=tint,opacity=math.min(.28,alpha*.32)}
         PY.SparkEffects.assign(m,P.serial*7919+at)
         local random=PY.SparkEffects.random
         m.life=170+random(m)*180;m.drag=1.6+random(m)*2.4;m.curl=(random(m)-.5)*1.4

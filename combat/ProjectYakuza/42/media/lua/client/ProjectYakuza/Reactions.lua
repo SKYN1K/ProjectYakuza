@@ -21,14 +21,17 @@ end
 function R.protected(victim)
     return PY.GrabRules and PY.GrabRules.locks[victim]==true or victim.GetVariable and(victim:GetVariable("ProjectYakuzaGrabbed")=="true"or victim:GetVariable("ProjectYakuzaHeatRushVictim")=="true")
 end
-function R.remote(victim,clip)
+function R.remote(victim,clip,kind)
+    local stagger=kind=="stagger"
     if type(clip)~="string"or clip==""or victim:isDead()or victim:isOnFloor()or victim:isKnockedDown()or R.protected(victim)
-        or PY.HitResponses.stuns[victim]or victim.isStaggerBack and victim:isStaggerBack()then return false end
+        or PY.HitResponses.stuns[victim]or not stagger and victim.isStaggerBack and victim:isStaggerBack()then return false end
     local state=R.states[victim]
     if state and getTimestampMs()-state.startedAt<90 then return true end
     victim:setVariable("ProjectYakuzaEnemyReaction",true);victim:setVariable("ProjectYakuzaEnemyHitClip",clip)
-    R.states[victim]={clip=clip,startedAt=getTimestampMs(),seenReaction=false}
-    victim:setHitFromBehind(false);victim:setHitReaction("HeadLeft");victim:reportEvent("wasHit");hook()
+    R.states[victim]={clip=clip,kind=kind,startedAt=getTimestampMs(),seenReaction=false}
+    victim:setHitFromBehind(false)
+    if not stagger then victim:setHitReaction("HeadLeft");victim:reportEvent("wasHit")end
+    hook()
     return true
 end
 function R.queue(attacker,victim,response,before,juggle,stamp,clip)
@@ -47,7 +50,7 @@ function R.confirmed(attacker,victim,kind,force,clip,details)
     else R.clear(victim)end
     local response={kind=kind,force=force}
     if kind=="stun"and type(details)=="table"then response.durationMs=details.responseDurationMs;response.maxDurationMs=details.responseMaxDurationMs;response.presentation=details.responsePresentation;response.style=details.style end
-    R.queue(attacker,victim,response);return true
+    R.queue(attacker,victim,response,nil,nil,nil,kind=="stagger"and clip or nil);return true
 end
 function R.onHit(attacker,victim,weapon,damage)
     if not victim or not instanceof(victim,"IsoZombie") then return end
@@ -83,10 +86,11 @@ function R.update(zombie,time)
     local state=R.states[zombie];if not state then return end
     local elapsed=(time or getTimestampMs())-state.startedAt
     local reacting=string.find(string.lower(tostring(zombie:getCurrentStateName())),"hitreaction",1,true)~=nil
+    if state.kind=="stagger"then reacting=reacting or string.find(string.lower(tostring(zombie:getCurrentStateName())),"staggerback",1,true)~=nil end
     if reacting then state.seenReaction=true;state.leftAt=nil
     elseif state.seenReaction and not state.leftAt then state.leftAt=time or getTimestampMs()end
     if zombie:isDead() or zombie:isOnFloor() or zombie:isKnockedDown()or R.protected(zombie)
-        or PY.HitResponses.stuns[zombie]or zombie.isStaggerBack and zombie:isStaggerBack()
+        or PY.HitResponses.stuns[zombie]or state.kind~="stagger"and zombie.isStaggerBack and zombie:isStaggerBack()
         or (not reacting and(state.leftAt and(time or getTimestampMs())-state.leftAt>=80 or not state.seenReaction and elapsed>750))or elapsed>5000 then R.clear(zombie) end
 end
 function R.tick()
@@ -102,8 +106,8 @@ function R.tick()
         if not blocked and not R.protected(z)and time-job.at<=1000 and (not job.before or z:getHealth()<job.before) then
             local _,juggling=PY.Juggling.hit(job.attacker,z,job.juggle,job.stamp)
             if juggling then R.clear(z)else
-                if job.clip then R.remote(z,job.clip)end
                 PY.HitResponses.apply(job.attacker,z,job.response)
+                if job.clip then R.remote(z,job.clip,job.response and job.response.kind)end
             end
         end
     end

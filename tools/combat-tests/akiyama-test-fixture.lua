@@ -210,4 +210,27 @@ do
  end
  p.isAiming=aiming;p.getX=getX;mouse[2]=false;PY.resetPlayer(p,'switch_running_end')
 end
+do
+ local H=PY.HitResponses;local st=style
+ check(st.enemyReactions and st.soundVariety and st.hudScale==1.25 and st.bloodEffects=='yakuza6','Akiyama opts into original enemy reactions, matched contact blood, varied sounds and enlarged HUD')
+ for i,move in ipairs(st.lightAttacks)do
+  check(move.speed==1 and move.chainAt>move.impact and move.chainAt-move.impact<.08,'rush handoff follows contact by one source frame '..i)
+  check(PY.NetworkProtocol.reaction(st.id,H.reaction(st,move,i)),'server authorizes the style-owned original light reaction '..i)
+ end
+ check(H.resolve(st,st.actions.finisher.variants.after_1).kind=='stagger','finishing kicks retain native stumble physics')
+ check(H.resolve(st,st.actions.runningAttack.variants.dropkick).kind=='knockdown','running Heavy has native knockdown payoff')
+ check(not H.reaction(st,st.actions.runningAttack.variants.dropkick,1),'knockdowns cannot be overwritten by cosmetic standing reactions')
+ for _,move in pairs(st.actions.runningAttack.variants)do
+  if move.variant~='dropkick'then check(H.resolve(st,move).kind=='stagger','running lights explicitly stumble victims')end
+ end
+ local V=PY.SoundVariety;local last
+ ZombRand=function(n)return math.max(0,n-1)end
+ for _,key in ipairs({'kickImpact','kickSwing','finisher','guardHit','throwImpact'})do
+  local name=st.sounds[key];local seen={};last=nil
+  for i=1,V.pools[name]*2 do
+   local index=V.next(p,st,name);check(index and index~=last,'Akiyama original sound bag avoids adjacent repeats '..key);last=index;seen[index]=true
+  end
+  local n=0;for _ in pairs(seen)do n=n+1 end;check(n==V.pools[name],'Akiyama original sound bag covers every supplied waveform '..key)
+ end
+end
 return 'PASS '..checks..' production style registration, native input, grounded/aerial chains, catalogs and interruption checks'

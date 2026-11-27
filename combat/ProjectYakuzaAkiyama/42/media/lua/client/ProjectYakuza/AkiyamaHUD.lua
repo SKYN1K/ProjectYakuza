@@ -20,21 +20,29 @@ PY.registerStyleUI("ProjectYakuza.akiyamaY5Heat",{render=function(c,state)
     if hp>0 then panel:drawTextureScaled(fill,start,y+9*scale,w*hp,5*scale,1,1,1,1)end
     if hp<.25 then panel:drawRect(start,y+8*scale,w,7*scale,.24+.20*math.sin(c.time*9),1,.12,.04)end
     local hy=y+19*scale;local hw=w*.36
-    panel:drawRect(start-scale,hy-scale,hw+2*scale,5*scale,1,.30,.34,.37)
-    panel:drawRect(start,hy,hw,3*scale,1,.025,.045,.075)
-    if heat>0 then panel:drawTextureScaled(energy,start,hy,hw*heat,3*scale,1,.38,.80,1)end
+    panel:drawRect(start-scale,hy-scale,hw+2*scale,7*scale,1,.30,.34,.37)
+    panel:drawRect(start,hy,hw,5*scale,1,.025,.045,.075)
+    if heat>0 then panel:drawTextureScaled(energy,start,hy,hw*heat,5*scale,1,.38,.80,1)end
+    local segments=PY.HeatUI.heatSegments(c.heat,c.maxStocks*3)
+    local gap=3*scale;local sw=(hw-gap*(#segments-1))/#segments;local sy=hy+10*scale
+    for i,fraction in ipairs(segments)do
+        local sx=start+(i-1)*(sw+gap)
+        panel:drawRect(sx-scale,sy-scale,sw+2*scale,6*scale,.95,.26,.39,.46)
+        panel:drawRect(sx,sy,sw,4*scale,1,.025,.055,.085)
+        if fraction>0 then panel:drawTextureScaled(energy,sx,sy,sw*fraction,4*scale,1,.38,.80,1)end
+    end
     panel:drawTextureScaled(emblem,x,y,26*scale,26*scale,1,1,.25,.20)
     local manager=getTextManager and getTextManager()
-    local textY=y+29*scale
+    local textY=y+39*scale
     if manager and manager.DrawString and panel.getAbsoluteX then
         local tx=panel:getAbsoluteX()+start;local ty=panel:getAbsoluteY()+textY
-        local fontScale=scale*.62
+        local fontScale=scale*.8
         for _,label in ipairs({{"Strength",1,.87,.42},{"Focus",.44,.90,1},{"Spirit",1,.34,.30}})do
             manager:DrawString(UIFont.Small,tx,ty,fontScale,label[1],label[2],label[3],label[4],1)
             tx=tx+(manager:MeasureStringX(UIFont.Small,label[1])+9)*fontScale
         end
     else panel:cooldownText("Strength - Focus - Spirit",start,textY,.85,.90,.95)end
-    panel.cooldownX=x;panel.cooldownY=y+57*scale;panel.cooldownWidth=w+24*scale
+    panel.cooldownX=x;panel.cooldownY=y+67*scale;panel.cooldownWidth=w+24*scale
     panel:drawCooldowns(p)
     return true
 end})

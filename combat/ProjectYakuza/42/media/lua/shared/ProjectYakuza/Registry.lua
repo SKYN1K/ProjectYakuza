@@ -299,8 +299,11 @@ function H.reactionSeed(victim,swing)
 end
 function H.reaction(style,move,seed)
     if not style or not style.enemyReactions or not move or move.groundAttack or move.heatRush or move.noKnockback then return end
-    local response=H.resolve(style,move);if response and response.kind~="flinch"then return end
-    local pool=style.reactionPools and style.reactionPools[H.reactionFamily(style,move)]
+    local response=H.resolve(style,move)
+    local stagger=response and response.kind=="stagger"
+    if response and response.kind~="flinch"and not stagger then return end
+    local pool=style.reactionPools and style.reactionPools[stagger and "stagger"or H.reactionFamily(style,move)]
+    if stagger and not pool then return end
     if not pool or #pool==0 then return move.reaction end
     if type(seed)~="number"or seed~=seed or seed==math.huge or seed==-math.huge then seed=0 end
     return pool[math.floor(seed)%#pool+1]
@@ -432,7 +435,7 @@ function S.actionAllowed(style,kind,move)
     return true
 end
 end
-ProjectYakuza.VERSION = "1.2.3"
+ProjectYakuza.VERSION = "1.2.4"
 ProjectYakuza.API_VERSION = 3
 ProjectYakuza.styles = ProjectYakuza.styles or {}
 ProjectYakuza.styleOrder = ProjectYakuza.styleOrder or {}
@@ -651,6 +654,7 @@ function ProjectYakuza.validateStyle(style)
     for _,key in ipairs({"attackSpeed","runningKneeSpeed"}) do
         if style[key]~=nil and (not number(style[key]) or style[key]<=0) then problem(key.." must be positive") end
     end
+    if style.hudScale~=nil and(not number(style.hudScale)or style.hudScale<.5 or style.hudScale>2)then problem("hudScale must be 0.5..2")end
     if style.heatAuraColor~=nil then
         local color=style.heatAuraColor
         if type(color)~="table"or #color~=3 then problem("heatAuraColor requires three RGB components")
@@ -659,7 +663,7 @@ function ProjectYakuza.validateStyle(style)
     if style.reactionPools~=nil then
         if type(style.reactionPools)~="table"then problem("reactionPools must be a table")
         else for family,pool in pairs(style.reactionPools)do
-            if not({punch=true,kick=true,blade=true,blunt=true})[family]or type(pool)~="table"or #pool<1 or #pool>8 then problem("invalid reaction pool")
+            if not({punch=true,kick=true,blade=true,blunt=true,stagger=true})[family]or type(pool)~="table"or #pool<1 or #pool>8 then problem("invalid reaction pool")
             else local seen={};for _,clip in ipairs(pool)do if not text(clip)or not clip:match("^[%w_.-]+$")or seen[clip]then problem("reaction pool needs unique animation IDs")else seen[clip]=true end end end
         end end
     end

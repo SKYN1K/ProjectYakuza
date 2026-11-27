@@ -68,7 +68,7 @@
   <m_Events>
     <m_EventName>SetVariable</m_EventName>
     <m_ParameterValue>ProjectYakuzaChainReady=akiyama_y5_light04</m_ParameterValue>
-    <m_TimePc>0.4375</m_TimePc>
+    <m_TimePc>0.40625</m_TimePc>
   </m_Events>
   <m_Events>
     <m_EventName>SetVariable</m_EventName>
