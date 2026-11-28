@@ -1,0 +1,72 @@
+{
+  "version": "1.2.10",
+  "offlineOnly": true,
+  "gameLaunched": false,
+  "steamUpload": false,
+  "scope": [
+    "Akiyama HUD ten-percent reduction and background containment",
+    "Dragon and Akiyama RMB release during native turns",
+    "Slower original airborne reactions spanning the juggle window",
+    "Upright stumble launches and native deferred-movement state exits"
+  ],
+  "checks": {
+    "hudLayout": 191498,
+    "viewportScaleCases": 35,
+    "akiyamaSP": 283,
+    "akiyamaMP": 2138,
+    "nativeTurnSelections": 54,
+    "nativeAirborneLandingRates": 24,
+    "nativeAnimationImports": 71,
+    "nativeOwnerVictimObserverNodes": 302,
+    "nativeHudTextureDecodes": 9,
+    "coreRuntimeLuaCompile": 96,
+    "addonLuaCompile": 9,
+    "releaseProfile": 126,
+    "sourceCommentFiles": 1479,
+    "sourceComments": 0
+  },
+  "mediaFilesChanged": 0,
+  "nativeEvidence": "Original StaggerBackState.exit restores deferred movement. Aerial ownership reapplies suppression after exiting that state and captures the post-stagger restore value. Native turn actiongroup transitions are substates; idle selectors retain their style base pose beneath them.",
+  "guards": [
+    "Grounded, dead and genuinely falling victims cannot use the stumble exception",
+    "Launch cooldown and owner checks remain",
+    "Server hit evidence accepts upright stagger-back",
+    "Native stagger exit cannot drop aerial movement ownership",
+    "Move, sneak, action, weapon and style guards remain on unlocked idle selectors"
+  ],
+  "originalMotionBytesVerified": true,
+  "playerPackagesExcludeDevelopmentFiles": true,
+  "publishing": "Private repository required by project workflow; public destination previously blocked releases",
+  "limits": [
+    "No live PZ, multiplayer session, frame-time or GPU appearance check"
+  ],
+  "installation": {
+    "version": "1.2.10",
+    "runtimeFiles": {
+      "ProjectYakuza": 1208,
+      "ProjectYakuzaAkiyama": 420
+    },
+    "written": 69,
+    "changedFilesBackedUp": 69,
+    "installedBytesVerified": true,
+    "nativeWorkshopContentsValidated": true,
+    "workshopMetadataPreserved": true,
+    "packageSha256": "9b029df90fdb846240634a3b45a7714305783bda18cb411daee1a559e8c2571e",
+    "targets": [
+      "local core and Akiyama mods",
+      "Workshop staging core and Akiyama mods",
+      "subscribed Steam core"
+    ]
+  },
+  "retention": {
+    "versions": [
+      "1.2.10",
+      "1.2.9",
+      "1.2.8",
+      "1.2.7",
+      "1.2.6"
+    ],
+    "retainedZipCount": 10,
+    "hashesVerified": true
+  }
+}

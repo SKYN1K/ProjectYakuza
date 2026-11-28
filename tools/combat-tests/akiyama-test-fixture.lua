@@ -227,7 +227,7 @@ do
 end
 do
  local H=PY.HitResponses;local st=style
- check(st.enemyReactions and st.soundVariety and st.hudScale==1 and st.bloodEffects=='yakuza6','Akiyama opts into original enemy reactions, matched contact blood, varied sounds and compact HUD')
+ check(st.enemyReactions and st.soundVariety and st.hudScale==.9 and st.bloodEffects=='yakuza6','Akiyama opts into original enemy reactions, matched contact blood, varied sounds and compact HUD')
  check(baseline.inertialParticles and baseline.inertialParticles.color[1]==1 and baseline.inertialParticles.color[2]==1 and baseline.inertialParticles.color[3]==1,'Dragon opts into shared white inertial particles')
  for i,move in ipairs(st.lightAttacks)do
   check(move.speed==1 and move.chainAt>move.impact and move.chainAt-move.impact<.08,'rush handoff follows contact by one source frame '..i)
@@ -268,7 +268,7 @@ do
  getCell,instanceof,PY.NetworkProtocol.path=oldCell,oldInstance,oldPath
 end
 do
- check(style.hudScale==1,'Akiyama uses the same global HUD scale as Dragon')
+ check(style.hudScale==.9,'Akiyama keeps shared HUD settings with a ten-percent smaller base')
  check(math.abs(style.lightAttacks[1].damageMultiplier-.63)<.00001 and style.lightAttacks[1].damageMultiplier<baseline.lightAttacks[1].damageMultiplier,'Akiyama light damage is slightly below Dragon')
  for direction,move in pairs(style.actions.quickstep.variants)do
   local reference=baseline.actions.quickstep.variants[direction]

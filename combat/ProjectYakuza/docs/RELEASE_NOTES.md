@@ -1,3 +1,15 @@
+# v1.2.10
+
+Akiyama's whole HUD is 10 percent smaller at every shared scale and viewport setting. The main dark plate extends below the slanted Heat row, keeping health, Heat, flames and the separate stat strip on their backgrounds. Original textures and stock lengths are unchanged.
+
+Dragon and Akiyama keep their existing unarmed idle stance selected while native 90-degree and 180-degree turn substates run. Releasing RMB sideways no longer creates a gap in custom base-pose selection. Native turning feet and rotation remain, along with movement, crouching, action and weapon isolation.
+
+Existing airborne victim clips now move across the unchanged 1.4-second juggle input window instead of reaching their end early. Only native selector playback rates change: original rise and airborne hit samples remain intact, and landing keeps its original speed.
+
+Launchers accept an upright victim already in the native stagger-back state, including its temporary knockdown flag. Native hit evidence, launch cooldowns, ownership and floor/death checks still apply. Leaving native stagger-back re-enables deferred movement internally; aerial ownership now reapplies its movement override after that exit and restores the correct post-stagger value when released. This fixes a state handoff that could disrupt the rise.
+
+Offline checks cover 35 viewport/scale combinations with background containment and exact scale-ratio checks, native stance selection across side/back turns, airborne playback duration, native importing and source hashes, and SP/MP launch guards. PZ is not launched; live appearance and multiplayer latency still need an in-game check after restart.
+
 # v1.2.9
 
 Akiyama's HUD has a long main Heat stock and two shorter extensions, with diagonal ends and cuts. The main stock takes 62 percent of usable gauge length. Filled portions carry cyan fire from the existing original 64-frame Y6 sequence at 30 UI frames per second. Empty sections stay dark. The shared HUD scale setting remains; the original Y5 geometry is calibrated to Dragon's apparent base size and uses the shared health-gauge length. Cooldown text retains the common core scale. Fire, stat labels and cooldowns remain within viewport bounds without covering health. No texture or audio files are created or changed.

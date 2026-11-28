@@ -58,7 +58,7 @@ PY.registerStyleUI("ProjectYakuza.akiyamaY5Heat",{render=function(c,state)
     local x=PY.HeatUI.originX-64*PY.HeatUI.scale
     local y=PY.HeatUI.originY-79.4*PY.HeatUI.scale
     local start=x+50*f;local width=panel.healthBarWidth
-    backing(panel,x-32*f,y+6*f,width+88*f,34*f,f,.84)
+    backing(panel,x-32*f,y+6*f,width+88*f,36*f,f,.84)
     panel:drawRect(start,y+11*f,width,2*f,.42,.7,.72,.7)
     panel:drawRect(start,y+16*f,width,8*f,1,.055,.06,.055)
     if state.hp and hp<state.hp then state.echo=math.max(state.echo or 0,state.hp);state.damageAt=c.time end

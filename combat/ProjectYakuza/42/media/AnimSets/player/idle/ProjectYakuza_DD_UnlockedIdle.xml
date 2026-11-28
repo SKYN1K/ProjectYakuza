@@ -46,16 +46,6 @@
     <m_Value>false</m_Value>
   </m_Conditions>
   <m_Conditions>
-    <m_Name>isTurning90</m_Name>
-    <m_Type>BOOL</m_Type>
-    <m_Value>false</m_Value>
-  </m_Conditions>
-  <m_Conditions>
-    <m_Name>isTurningAround</m_Name>
-    <m_Type>BOOL</m_Type>
-    <m_Value>false</m_Value>
-  </m_Conditions>
-  <m_Conditions>
     <m_Name>AttackStarted</m_Name>
     <m_Type>BOOL</m_Type>
     <m_Value>false</m_Value>

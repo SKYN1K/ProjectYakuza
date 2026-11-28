@@ -4,6 +4,10 @@ local PY=ProjectYakuza
 local J={states=setmetatable({}, {__mode="k"}),cooldowns=setmetatable({}, {__mode="k"}),received=setmetatable({}, {__mode="k"}),receivedOwners=setmetatable({}, {__mode="k"}),sequence=0,maxTargets=64}
 PY.Juggling=J
 local function now()return getTimestampMs() end
+function J.stumbling(victim)
+    return victim and not victim:isDead()and not victim:isOnFloor()and victim.getCurrentStateName
+        and string.find(string.lower(tostring(victim:getCurrentStateName())),"staggerback",1,true)~=nil or false
+end
 local function activeCount()local n=0;for _ in pairs(J.states) do n=n+1 end;return n end
 local function flags(z,s)
     if s then z:setVariable("ProjectYakuzaEnemyReaction",false);z:setVariable("ProjectYakuzaEnemyHitClip","") end
@@ -87,7 +91,7 @@ function J.hit(p,z,plan,stamp,standingBefore)
     local s=J.states[z];local t=now()
     local start=plan and not s and plan.kind=="launch"and z and t>=(J.cooldowns[z]or 0)and activeCount()<J.maxTargets
     local follow=plan and s and s.owner==p and s.style==plan.style and t<s.expires and t<s.hardEnd and(plan.kind=="followup"or plan.kind=="ender"or plan.kind=="launch"and s.relaunches<s.maxRelaunches)
-    if standingBefore==true and(start or follow)and p and not p:isDead()and z and not z:isDead()and not z:isOnFloor()then z:setKnockedDown(false);z:setStaggerBack(false)end
+    if (standingBefore==true or start and J.stumbling(z))and(start or follow)and p and not p:isDead()and z and not z:isDead()and not z:isOnFloor()then z:setKnockedDown(false);z:setStaggerBack(false)end
     if not p or p:isDead() or not z or z:isDead() or z:isOnFloor() or z:isKnockedDown() then
         return z and J.finish(z,"landed",true) or nil,false
     end

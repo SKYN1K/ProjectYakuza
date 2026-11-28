@@ -20,14 +20,14 @@ put(idle,'m_Name','ProjectYakuza_DD_UnlockedIdle');put(idle,'m_BlendTime','.3');
 for node in list(idle.findall('m_SubStateBoneWeights')):idle.remove(node)
 for condition in idle.findall('m_Conditions'):
     if condition.findtext('m_Name')=='Aim':condition.find('m_Value').text='false'
-for name in ['Moving','sneaking','isTurning90','isTurningAround','AttackStarted','isPerformingAttackAnimation']:
+for name in ['Moving','sneaking','AttackStarted','isPerformingAttackAnimation']:
     condition=E.SubElement(idle,'m_Conditions')
     for key,value in [('m_Name',name),('m_Type','BOOL'),('m_Value','false')]:E.SubElement(condition,key).text=value
 destination=core/'42/media/AnimSets/player/idle/ProjectYakuza_DD_UnlockedIdle.xml';destination.parent.mkdir(exist_ok=True);save(destination,idle)
 for path in [destination,addon/'42/media/AnimSets/player/idle/ProjectYakuza_Akiyama_UnlockedIdle.xml']:
     node=E.parse(path).getroot()
     for condition in list(node.findall('m_Conditions')):
-        if condition.findtext('m_Name')in ['IsPerformingAnAction','ProjectYakuzaIdleBase']:node.remove(condition)
+        if condition.findtext('m_Name')in ['IsPerformingAnAction','ProjectYakuzaIdleBase','isTurning90','isTurningAround']:node.remove(condition)
     condition=E.SubElement(node,'m_Conditions')
     for key,value in [('m_Name','ProjectYakuzaIdleBase'),('m_Type','BOOL'),('m_Value','true')]:E.SubElement(condition,key).text=value
     save(path,node)

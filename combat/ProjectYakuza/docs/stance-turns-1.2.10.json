@@ -1,0 +1,14 @@
+{
+  "operation": "Keep original unarmed style idle clips selected in parent idle while native turning substates animate feet and rotation. Remove only the two turn exclusions; no motion or texture assets generated.",
+  "selectors": [
+    {
+      "selector": "combat/ProjectYakuza/42/media/AnimSets/player/idle/ProjectYakuza_DD_UnlockedIdle.xml",
+      "sha256": "17edb345941acd8c99043da4fad9b8f6c4e05b0d98bd1e0a1cba21e99c92a18b"
+    },
+    {
+      "selector": "combat/ProjectYakuzaAkiyama/42/media/AnimSets/player/idle/ProjectYakuza_Akiyama_UnlockedIdle.xml",
+      "sha256": "b50a80f6926557cca0becc16971e94f18eec1f6fbc66b202f7eb7127c52f44fa"
+    }
+  ],
+  "nativeSelectionChecks": 54
+}

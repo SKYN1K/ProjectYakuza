@@ -1,6 +1,6 @@
 # Project Yakuza - Akiyama (Yakuza 5)
 
-Version 1.2.9. Mod ID: ProjectYakuzaAkiyama. Requires ProjectYakuza 1.2.9 or newer. Enable both mods, then hold Z and assign Akiyama through the wheel's bottom settings slot. Multiplayer peers and the server need matching versions of both mods.
+Version 1.2.10. Mod ID: ProjectYakuzaAkiyama. Requires ProjectYakuza 1.2.10 or newer. Enable both mods, then hold Z and assign Akiyama through the wheel's bottom settings slot. Multiplayer peers and the server need matching versions of both mods.
 
 The style includes eight rush kicks, four finisher branches with double and reverse kicks, a third finisher after the fourth branch, a neutral launcher, an original jump-in and three further aerial kicks and an aerial ender, a ground kick, quicksteps and their attacks, three running kicks, a running-heavy knee, guards, stance entry and standing/crouched taunts. Original limb poses and source playback speed remain; post-contact cancel windows and native blends handle chained attacks. Entry runs at 0.7 times source speed. The complete add-on has 71 native clips, including its paired grab and enemy-reaction assets.
 
@@ -10,7 +10,7 @@ Grabs use original Y5 Akiyama lapel kicks and throw with original paired victim 
 
 Taunts require a nearby pursuing threat and attract eligible nearby zombies. A living grounded target within three tiles and a clear path selects the original crouched taunt. Shared core targeting and threat rules apply. The add-on does not register cinematic Heat Actions, Extreme Heat or new weapon profiles.
 
-The HUD uses original Y5 gauge textures, a long main Heat stock and two shorter slanted extension stocks with animated cyan fire and native italic Str/Fcs/Spr labels. User scaling and viewport fitting apply, with the same shared scale setting and gauge length as Dragon, plus calibrated Y5 base geometry. Regular aura and limb effects are light blue; original combat sounds and selected-character voice hooks are supplied through existing framework roles. No voice pack or CVF dependency is included.
+The HUD uses original Y5 gauge textures, a long main Heat stock and two shorter slanted extension stocks with animated cyan fire and native italic Str/Fcs/Spr labels. User scaling and viewport fitting apply, with the same shared scale setting and gauge length as Dragon, plus calibrated Y5 base geometry reduced by 10 percent. Health, Heat, flames and stat labels fit their dark backing. Regular aura and limb effects are light blue; original combat sounds and selected-character voice hooks are supplied through existing framework roles. No voice pack or CVF dependency is included.
 
 Speed Star and Affected Fight use the supplied original MP3s without re-encoding. The style preview is the supplied portrait reduced to 512 by 288; its selector icon is an approved crop of original Y5 UI artwork. Asset provenance and meaningful offline checks are in docs. Offline tests cover native importing, selectors, source preservation, actual blend poses, Kahlua combat lifecycle and MP authority. Final visual appearance and real network latency require in-game confirmation. PZ was not launched during validation.
 

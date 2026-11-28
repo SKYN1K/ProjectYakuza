@@ -1,0 +1,222 @@
+{
+  "operation": "Native selector rates stretch existing rise and airborne hit clips across the unchanged juggle window. Landing retains its source speed. Original animation bytes, samples and poses are unchanged.",
+  "windowSeconds": 1.4,
+  "selectors": [
+    {
+      "selector": "42/media/AnimSets/zombie/hitreaction/ProjectYakuza_Akiyama_VictimAir01.xml",
+      "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_VictimAirHead.x",
+      "sha256": "676746c8ab21091e58f148752067b642a9dca82684edd798f381a9a2c9cf7625",
+      "phase": "1",
+      "sourceSeconds": 0.6,
+      "speed": 0.4285714285714286,
+      "playbackSeconds": 1.4
+    },
+    {
+      "selector": "42/media/AnimSets/zombie/hitreaction/ProjectYakuza_Akiyama_VictimAir02.xml",
+      "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_VictimAirBody.x",
+      "sha256": "68f3108a5dcd52535efefa65805879ab7e6ccfcbedb70a62cb171d796ab7966a",
+      "phase": "2",
+      "sourceSeconds": 0.6,
+      "speed": 0.4285714285714286,
+      "playbackSeconds": 1.4
+    },
+    {
+      "selector": "42/media/AnimSets/zombie/hitreaction/ProjectYakuza_Akiyama_VictimAir03.xml",
+      "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_VictimAirHead.x",
+      "sha256": "676746c8ab21091e58f148752067b642a9dca82684edd798f381a9a2c9cf7625",
+      "phase": "3",
+      "sourceSeconds": 0.6,
+      "speed": 0.4285714285714286,
+      "playbackSeconds": 1.4
+    },
+    {
+      "selector": "42/media/AnimSets/zombie/hitreaction/ProjectYakuza_Akiyama_VictimAir04.xml",
+      "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_VictimAirBody.x",
+      "sha256": "68f3108a5dcd52535efefa65805879ab7e6ccfcbedb70a62cb171d796ab7966a",
+      "phase": "4",
+      "sourceSeconds": 0.6,
+      "speed": 0.4285714285714286,
+      "playbackSeconds": 1.4
+    },
+    {
+      "selector": "42/media/AnimSets/zombie/hitreaction/ProjectYakuza_Akiyama_VictimLand.xml",
+      "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_VictimLand.x",
+      "sha256": "4aef3db3c4d029e096f75541657ebe24b2e02d05a0feedc3ec5133248f1be1b4",
+      "phase": "land",
+      "sourceSeconds": 1.5333333333333334,
+      "speed": 1,
+      "playbackSeconds": 1.5333333333333334
+    },
+    {
+      "selector": "42/media/AnimSets/zombie/hitreaction/ProjectYakuza_Akiyama_VictimLaunch.xml",
+      "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_VictimLaunch.x",
+      "sha256": "79ab76bbda82433dd73d7412681040af8d124a2e23d2a67d05e0821e2783f8e0",
+      "phase": "launch",
+      "sourceSeconds": 0.5,
+      "speed": 0.35714285714285715,
+      "playbackSeconds": 1.4
+    },
+    {
+      "selector": "42/media/AnimSets/zombie/hitreaction-hit/ProjectYakuza_Akiyama_VictimAir01.xml",
+      "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_VictimAirHead.x",
+      "sha256": "676746c8ab21091e58f148752067b642a9dca82684edd798f381a9a2c9cf7625",
+      "phase": "1",
+      "sourceSeconds": 0.6,
+      "speed": 0.4285714285714286,
+      "playbackSeconds": 1.4
+    },
+    {
+      "selector": "42/media/AnimSets/zombie/hitreaction-hit/ProjectYakuza_Akiyama_VictimAir02.xml",
+      "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_VictimAirBody.x",
+      "sha256": "68f3108a5dcd52535efefa65805879ab7e6ccfcbedb70a62cb171d796ab7966a",
+      "phase": "2",
+      "sourceSeconds": 0.6,
+      "speed": 0.4285714285714286,
+      "playbackSeconds": 1.4
+    },
+    {
+      "selector": "42/media/AnimSets/zombie/hitreaction-hit/ProjectYakuza_Akiyama_VictimAir03.xml",
+      "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_VictimAirHead.x",
+      "sha256": "676746c8ab21091e58f148752067b642a9dca82684edd798f381a9a2c9cf7625",
+      "phase": "3",
+      "sourceSeconds": 0.6,
+      "speed": 0.4285714285714286,
+      "playbackSeconds": 1.4
+    },
+    {
+      "selector": "42/media/AnimSets/zombie/hitreaction-hit/ProjectYakuza_Akiyama_VictimAir04.xml",
+      "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_VictimAirBody.x",
+      "sha256": "68f3108a5dcd52535efefa65805879ab7e6ccfcbedb70a62cb171d796ab7966a",
+      "phase": "4",
+      "sourceSeconds": 0.6,
+      "speed": 0.4285714285714286,
+      "playbackSeconds": 1.4
+    },
+    {
+      "selector": "42/media/AnimSets/zombie/hitreaction-hit/ProjectYakuza_Akiyama_VictimLand.xml",
+      "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_VictimLand.x",
+      "sha256": "4aef3db3c4d029e096f75541657ebe24b2e02d05a0feedc3ec5133248f1be1b4",
+      "phase": "land",
+      "sourceSeconds": 1.5333333333333334,
+      "speed": 1,
+      "playbackSeconds": 1.5333333333333334
+    },
+    {
+      "selector": "42/media/AnimSets/zombie/hitreaction-hit/ProjectYakuza_Akiyama_VictimLaunch.xml",
+      "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_VictimLaunch.x",
+      "sha256": "79ab76bbda82433dd73d7412681040af8d124a2e23d2a67d05e0821e2783f8e0",
+      "phase": "launch",
+      "sourceSeconds": 0.5,
+      "speed": 0.35714285714285715,
+      "playbackSeconds": 1.4
+    },
+    {
+      "selector": "42/media/AnimSets/zombie/idle/ProjectYakuza_Akiyama_VictimAir01.xml",
+      "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_VictimAirHead.x",
+      "sha256": "676746c8ab21091e58f148752067b642a9dca82684edd798f381a9a2c9cf7625",
+      "phase": "1",
+      "sourceSeconds": 0.6,
+      "speed": 0.4285714285714286,
+      "playbackSeconds": 1.4
+    },
+    {
+      "selector": "42/media/AnimSets/zombie/idle/ProjectYakuza_Akiyama_VictimAir02.xml",
+      "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_VictimAirBody.x",
+      "sha256": "68f3108a5dcd52535efefa65805879ab7e6ccfcbedb70a62cb171d796ab7966a",
+      "phase": "2",
+      "sourceSeconds": 0.6,
+      "speed": 0.4285714285714286,
+      "playbackSeconds": 1.4
+    },
+    {
+      "selector": "42/media/AnimSets/zombie/idle/ProjectYakuza_Akiyama_VictimAir03.xml",
+      "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_VictimAirHead.x",
+      "sha256": "676746c8ab21091e58f148752067b642a9dca82684edd798f381a9a2c9cf7625",
+      "phase": "3",
+      "sourceSeconds": 0.6,
+      "speed": 0.4285714285714286,
+      "playbackSeconds": 1.4
+    },
+    {
+      "selector": "42/media/AnimSets/zombie/idle/ProjectYakuza_Akiyama_VictimAir04.xml",
+      "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_VictimAirBody.x",
+      "sha256": "68f3108a5dcd52535efefa65805879ab7e6ccfcbedb70a62cb171d796ab7966a",
+      "phase": "4",
+      "sourceSeconds": 0.6,
+      "speed": 0.4285714285714286,
+      "playbackSeconds": 1.4
+    },
+    {
+      "selector": "42/media/AnimSets/zombie/idle/ProjectYakuza_Akiyama_VictimLand.xml",
+      "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_VictimLand.x",
+      "sha256": "4aef3db3c4d029e096f75541657ebe24b2e02d05a0feedc3ec5133248f1be1b4",
+      "phase": "land",
+      "sourceSeconds": 1.5333333333333334,
+      "speed": 1,
+      "playbackSeconds": 1.5333333333333334
+    },
+    {
+      "selector": "42/media/AnimSets/zombie/idle/ProjectYakuza_Akiyama_VictimLaunch.xml",
+      "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_VictimLaunch.x",
+      "sha256": "79ab76bbda82433dd73d7412681040af8d124a2e23d2a67d05e0821e2783f8e0",
+      "phase": "launch",
+      "sourceSeconds": 0.5,
+      "speed": 0.35714285714285715,
+      "playbackSeconds": 1.4
+    },
+    {
+      "selector": "42/media/AnimSets/zombie/staggerback/ProjectYakuza_Akiyama_VictimAir01.xml",
+      "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_VictimAirHead.x",
+      "sha256": "676746c8ab21091e58f148752067b642a9dca82684edd798f381a9a2c9cf7625",
+      "phase": "1",
+      "sourceSeconds": 0.6,
+      "speed": 0.4285714285714286,
+      "playbackSeconds": 1.4
+    },
+    {
+      "selector": "42/media/AnimSets/zombie/staggerback/ProjectYakuza_Akiyama_VictimAir02.xml",
+      "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_VictimAirBody.x",
+      "sha256": "68f3108a5dcd52535efefa65805879ab7e6ccfcbedb70a62cb171d796ab7966a",
+      "phase": "2",
+      "sourceSeconds": 0.6,
+      "speed": 0.4285714285714286,
+      "playbackSeconds": 1.4
+    },
+    {
+      "selector": "42/media/AnimSets/zombie/staggerback/ProjectYakuza_Akiyama_VictimAir03.xml",
+      "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_VictimAirHead.x",
+      "sha256": "676746c8ab21091e58f148752067b642a9dca82684edd798f381a9a2c9cf7625",
+      "phase": "3",
+      "sourceSeconds": 0.6,
+      "speed": 0.4285714285714286,
+      "playbackSeconds": 1.4
+    },
+    {
+      "selector": "42/media/AnimSets/zombie/staggerback/ProjectYakuza_Akiyama_VictimAir04.xml",
+      "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_VictimAirBody.x",
+      "sha256": "68f3108a5dcd52535efefa65805879ab7e6ccfcbedb70a62cb171d796ab7966a",
+      "phase": "4",
+      "sourceSeconds": 0.6,
+      "speed": 0.4285714285714286,
+      "playbackSeconds": 1.4
+    },
+    {
+      "selector": "42/media/AnimSets/zombie/staggerback/ProjectYakuza_Akiyama_VictimLand.xml",
+      "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_VictimLand.x",
+      "sha256": "4aef3db3c4d029e096f75541657ebe24b2e02d05a0feedc3ec5133248f1be1b4",
+      "phase": "land",
+      "sourceSeconds": 1.5333333333333334,
+      "speed": 1,
+      "playbackSeconds": 1.5333333333333334
+    },
+    {
+      "selector": "42/media/AnimSets/zombie/staggerback/ProjectYakuza_Akiyama_VictimLaunch.xml",
+      "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_VictimLaunch.x",
+      "sha256": "79ab76bbda82433dd73d7412681040af8d124a2e23d2a67d05e0821e2783f8e0",
+      "phase": "launch",
+      "sourceSeconds": 0.5,
+      "speed": 0.35714285714285715,
+      "playbackSeconds": 1.4
+    }
+  ]
+}

@@ -63,11 +63,13 @@ function R.onHit(attacker,victim,weapon,damage)
     if attacker and instanceof(attacker,"IsoPlayer") and not attacker:isLocalPlayer() then return end
     if not attacker or not instanceof(attacker,"IsoPlayer") or not attacker:isLocalPlayer()
         or not weapon or not (PY.isStyleToken(weapon) or (PY.Weapons and PY.Weapons.matches(attacker,weapon))) or not PY.isEquipped(attacker) then R.clear(victim);return end
-    if victim:isDead() or victim:isOnFloor() or victim:isKnockedDown() then R.clear(victim);return end
+    if victim:isDead() or victim:isOnFloor() then R.clear(victim);return end
     if R.protected(victim)then R.clear(victim);return end
     local style=PY.getPlayerStyle(attacker);local s=PY.stateFor(attacker)
     local move=s.finisherMove or s.activeLightMove or style.lightAttacks[s.step]
     if not s.active or type(damage)~="number" or damage~=damage or damage<=0 or not move then return end
+    local juggle=PY.Juggling.plan(style,move)
+    if victim:isKnockedDown()and not(juggle and juggle.kind=="launch"and PY.Juggling.stumbling(victim))then R.clear(victim);return end
     local response=PY.HitResponses.resolve(style,move)
     local stamp=s.multiHitToken or s.startedAt
     local last=R.seen[victim]
@@ -84,9 +86,9 @@ function R.onHit(attacker,victim,weapon,damage)
     if response and response.kind=="stun"then
         if not isClient()or isServer and isServer()then
             PY.HitResponses.apply(attacker,victim,response)
-            R.queue(attacker,victim,response,nil,PY.Juggling.plan(style,move),stamp)
+            R.queue(attacker,victim,response,nil,juggle,stamp)
         end
-    elseif not isClient()then R.queue(attacker,victim,response,victim:getHealth(),PY.Juggling.plan(style,move),stamp,clip,true)end
+    elseif not isClient()then R.queue(attacker,victim,response,victim:getHealth(),juggle,stamp,clip,true)end
 end
 function R.update(zombie,time)
     local state=R.states[zombie];if not state then return end

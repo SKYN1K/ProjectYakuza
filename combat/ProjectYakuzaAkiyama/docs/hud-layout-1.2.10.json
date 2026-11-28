@@ -1,0 +1,15 @@
+{
+  "operation": "Existing HUD geometry scales uniformly by 0.9 under shared settings. Main backing grows from 34 to 36 local units to contain the complete 7-unit slanted Heat row and its fire. No media bytes change.",
+  "styleScale": 0.9,
+  "baseGeometryScale": 1.6,
+  "healthLength": 421.875,
+  "mainBackingTop": 6,
+  "mainBackingBottom": 42,
+  "heatTop": 34,
+  "heatBottom": 41,
+  "statBackingTop": 41,
+  "statBackingBottom": 75,
+  "cooldownTop": 80,
+  "viewportScaleCases": 35,
+  "layoutChecks": 191498
+}

@@ -19,6 +19,7 @@ function A.hold(victim)
         local current=string.lower(tostring(victim:getCurrentStateName()))
         if current~="idle"and current~="zombieidlestate"then victim:changeState(ZombieIdleState.instance())end
     end
+    victim:setDeferredMovementEnabled(false)
 end
 local function unhook()
     for _ in pairs(A.victims)do return end
@@ -43,7 +44,7 @@ local function present(owner,victim,styleId,value,landing)
     if state and(state.owner~=owner or state.style~=styleId)then A.release(victim);state=nil end
     if not state then
         PY.HitResponses.releaseStun(victim,"aerial")
-        state={owner=owner,style=styleId,useless=victim:isUseless(),ignore=victim:getIgnoreMovement(),deferred=victim:isDeferredMovementEnabled(),target=victim:getTarget()};A.victims[victim]=state
+        state={owner=owner,style=styleId,useless=victim:isUseless(),ignore=victim:getIgnoreMovement(),deferred=victim:isDeferredMovementEnabled()or PY.Juggling.stumbling(victim),target=victim:getTarget()};A.victims[victim]=state
     end
     state.updated=now();state.last=state.updated;state.landing=landing
     victim:setVariable("ProjectYakuzaAerialVictimDone","");victim:setVariable("ProjectYakuzaAerialStyle",styleId);victim:setVariable("ProjectYakuzaAerialVictim",value)

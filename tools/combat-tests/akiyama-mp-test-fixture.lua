@@ -187,4 +187,33 @@ do
  check(endReason=='missed_attack','server fall preserves the ordered missed-attack result')
  PY.AerialCombat.clear();isClient=savedClient
 end
+do
+ local savedClient=isClient;isClient=function()return false end
+ local PY=ProjectYakuza;local st=PY.getStyle('akiyama_y5');local R,J,A=PY.Reactions,PY.Juggling,PY.AerialCombat
+ local owner=player(1210,0);owner.localPlayer=true;owner.data.ProjectYakuzaStyle=st.id
+ local victim=zombie(12101,.7);victim.health=10;victim.knock=true;victim.stagger=true;victim.state='StaggerBackState';victim.deferred=false
+ function victim:isKnockedDown()return self.knock==true end
+ function victim:isOnFloor()return self.floor==true end
+ function victim:changeState(v)self.state='ZombieIdleState';self.deferred=true end
+ local oldIdle=ZombieIdleState;ZombieIdleState={instance=function()return 'fixture_idle'end}
+ local combo=PY.stateFor(owner);combo.active=true;combo.finisherMove=st.actions.finisher.variants.default;combo.multiHitToken={}
+ snapshot(owner,{style=st.id,clip=combo.finisherMove.animation,move=combo.finisherMove.nodeValue,swing=12100})
+ for fn in pairs(Events.OnWeaponHitCharacter)do if type(fn)=="function"then fn(owner,victim,owner:getPrimaryHandItem())end end
+ check(server.players[owner.id].evidence[victim.id].standing,'native MP hit evidence accepts an upright staggering victim')
+ R.onHit(owner,victim,owner:getPrimaryHandItem(),.1)
+ check(R.pending[victim]~=nil,'stumbling victim with a native knock flag still accepts a launcher contact')
+ victim.health=victim.health-.1;R.tick()
+ check(J.get(victim)and A.victims[victim]and not victim.knock,'authenticated stumble launch opens the original rise')
+ check(not victim.deferred,'native stagger-state exit cannot re-enable deferred movement during the rise')
+ J.finish(victim,'fixture_end',false)
+ check(victim.deferred,'release restores the native post-stagger movement state')
+ victim.knock=true;victim.stagger=true;victim.state='StaggerBackState'
+ check(not select(2,J.hit(owner,victim,J.plan(st,combo.finisherMove),{}))and victim.knock,'stumbling cannot bypass a launch cooldown')
+ local ground=zombie(12102,.7);ground.health=10;ground.state='StaggerBackState'
+ function ground:isKnockedDown()return true end;function ground:isOnFloor()return true end
+ check(not select(2,J.hit(owner,ground,J.plan(st,combo.finisherMove),{}))and ground:isOnFloor(),'grounded stumble cannot launch')
+ victim.state='ZombieFallDownState';clock=clock+801;combo.multiHitToken={};R.onHit(owner,victim,owner:getPrimaryHandItem(),.1)
+ check(not R.pending[victim],'real falling knockdown remains protected from the stumble exception')
+ ZombieIdleState=oldIdle;R.clearAll();J.clearAll();A.clear();isClient=savedClient
+end
 return 'PASS '..count..' MP authority checks including optional Akiyama owned aerial contacts'

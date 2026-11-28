@@ -475,7 +475,7 @@ Events.OnClientCommand.Add(S.command)
 Events.OnTick.Add(S.tick)
 Events.OnWeaponHitCharacter.Add(function(p,z,weapon)
     if S.processing or not p or not instanceof(p,"IsoPlayer") or not z or not instanceof(z,"IsoZombie") or not token(p) then return end
-    local s=state(p);s.evidence=s.evidence or {};s.evidence[z:getOnlineID()]={z=z,time=now(),standing=not z:isOnFloor()and not z:isKnockedDown(),move=s.packet and s.packet.move}
+    local s=state(p);s.evidence=s.evidence or {};s.evidence[z:getOnlineID()]={z=z,time=now(),standing=not z:isOnFloor()and(not z:isKnockedDown()or ProjectYakuza.Juggling.stumbling(z)),move=s.packet and s.packet.move}
 end)
 
 local function juggleResult(p,z,a)

@@ -81,3 +81,5 @@ print('PASS original enemy rise/head/body/landing instead of actor recovery; lau
 exec(compile((root/'tools/combat-tests/build_akiyama_aerial_entry.py').read_text(),'build_akiyama_aerial_entry.py','exec'))
 
 exec(compile((root/'tools/combat-tests/build_akiyama_mobility.py').read_text(),'build_akiyama_mobility.py','exec'))
+
+exec(compile((root/'tools/combat-tests/build_juggle_playback.py').read_text(),'build_juggle_playback.py','exec'))

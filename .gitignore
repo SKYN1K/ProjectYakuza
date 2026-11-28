@@ -447,3 +447,8 @@
 !/tools/combat-tests/audio-warmup-test-fixture.lua
 
 !/tools/combat-tests/build_akiyama_mobility.py
+
+!/tools/combat-tests/build_juggle_playback.py
+!/tools/combat-tests/StanceTurnProbe.java
+
+!/tools/combat-tests/akiyama-hud-test-fixture.lua
