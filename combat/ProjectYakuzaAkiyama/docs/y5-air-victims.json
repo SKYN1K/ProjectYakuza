@@ -1,0 +1,152 @@
+{
+  "operation": "Approved replacement with original Y5 common enemy damage motions and a different full original Akiyama heavy-air launch kick. Native bone samples and original frame ranges determine rise/hold/landing; source files and exact frame selection are recorded.",
+  "provenance": [
+    {
+      "path": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\combat-tests\\y5_retarget.py",
+      "sha256": "52f61ccb478a52e5e5f788ac6757f213414cdf25e6c75a5aef83dc6260fd246b"
+    },
+    {
+      "path": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\combat-tests\\retarget_locomotion.py",
+      "sha256": "00f64d571a350f795aa49b81876c4e010313e9f6a44b88b72b163611b3fbab42"
+    },
+    {
+      "path": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\combat-tests\\weapon_hold_geometry.py",
+      "sha256": "e843459e1cd180860610b5d84b2e686f8648854ed8b8cd2ca040d995375821ef"
+    },
+    {
+      "path": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\combat-tests\\locomotion_math.py",
+      "sha256": "27b395c349b1120133b35188e3bd76a505d8e546fc173d8b8bd07b62ae68fa6c"
+    },
+    {
+      "path": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\combat-tests\\animation_support.py",
+      "sha256": "c96ea4d836c20ae4af6bfbccc57c2bd38ffcdc75c6f709ffc77ac1ecf96cfc22"
+    },
+    {
+      "path": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\bicycle-heat-097\\c_cm_bone.gmd",
+      "sha256": "05e66f39357a99c04693840027c24401e0cb0f5cda11196815deb0cf476d785f"
+    }
+  ],
+  "victims": [
+    {
+      "label": "VictimLaunch",
+      "source": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\motion\\BattleCommon.par",
+        "name": "C_DWN_UPR_air_F.gmt",
+        "offset": 1277952,
+        "size": 7742,
+        "plain": 12288,
+        "flags": 2147483648,
+        "packedSha256": "2330354f68eac1de7637c05cf2fc17227706723898e2588893331b921b1cf1bd",
+        "sha256": "46e10e30ec6e197b8b68f6af217c43fb6f3f67095faf470ce2d5142855bbe5d9"
+      },
+      "sourceFrames": 61,
+      "usedFrames": 16,
+      "sourcePelvisY": [
+        0.07089375704526901,
+        0.9178568720817566
+      ],
+      "endPelvisY": 0.9178568720817566
+    },
+    {
+      "label": "VictimAirHead",
+      "source": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\motion\\BattleCommon.par",
+        "name": "C_DAM_UPR_head_lv02_F.gmt",
+        "offset": 458752,
+        "size": 5308,
+        "plain": 8192,
+        "flags": 2147483648,
+        "packedSha256": "9f3bd6359ad395deb6def0c8eaf6e10c4f1c49de6245844fc076adc64ea26a39",
+        "sha256": "fcb4421c7cf9e8458b2fed3d670928e12192eda8abaa99b84a77f52cccade4c7"
+      },
+      "sourceFrames": 37,
+      "usedFrames": 37,
+      "sourcePelvisY": [
+        0.3314119875431061,
+        0.4608094096183777
+      ],
+      "endPelvisY": 0.9178568720817566
+    },
+    {
+      "label": "VictimAirBody",
+      "source": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\motion\\BattleCommon.par",
+        "name": "C_DAM_UPR_body_lv02_F.gmt",
+        "offset": 452608,
+        "size": 5532,
+        "plain": 8192,
+        "flags": 2147483648,
+        "packedSha256": "e942db25eddad095b1351b183e5cb4a62161f6275c909b4506e133c7ad957f15",
+        "sha256": "dca97c3a9d7aa985f7fdd9281446ed48a54b020fe44dfc432a64a4861d48028e"
+      },
+      "sourceFrames": 33,
+      "usedFrames": 33,
+      "sourcePelvisY": [
+        0.38607969880104065,
+        0.5361341238021851
+      ],
+      "endPelvisY": 0.9178568720817566
+    },
+    {
+      "label": "VictimLand",
+      "source": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\motion\\BattleCommon.par",
+        "name": "C_DWN_air_DNB.gmt",
+        "offset": 655360,
+        "size": 6843,
+        "plain": 10240,
+        "flags": 2147483648,
+        "packedSha256": "8a4be8c6059c32ab913748b67c88585106b0cf00ab23ac4d351a06a117ec8982",
+        "sha256": "84b1162d80848898ccaadd6e8cc51c18a1c32c0d13298c3ba8d3ce841efaf737"
+      },
+      "sourceFrames": 47,
+      "usedFrames": 47,
+      "sourcePelvisY": [
+        0.05760118365287781,
+        0.9767908453941345
+      ],
+      "endPelvisY": 0.08418633788824081
+    }
+  ],
+  "launcher": {
+    "label": "Launcher",
+    "source": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-air-128\\P_AKI_ATK_heavy_f_air.gmt",
+    "sourceSha256": "465e1eebec3eae87a3df9737c0a630c4c4e334533b0ce62c9c7e12562f3fa186",
+    "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_Launcher.x",
+    "sha256": "185fcf2f6adfeaf285b39bbe39e6eb2a7a5d706ed6a8886e96a9a00ed0438df1",
+    "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_Launcher.x",
+    "retargetSha256": "e02f870b7f92d322da453fc3a7229b79eefa56e9aef3fbcb67c6c4baf9e547d8",
+    "frames": 49,
+    "fps": 30,
+    "mep": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-air-128\\P_AKI_ATK_heavy_f_air.mep",
+    "mepSha256": "5e58ef7c5822f396273aab6fc04339792036e83bcf7140414dcc5ad7d783337b",
+    "attackWindows": [
+      {
+        "kind": 26,
+        "start": 10.0,
+        "end": 16.0
+      },
+      {
+        "kind": 26,
+        "start": 9.0,
+        "end": 15.0
+      }
+    ],
+    "contactFrame": 6.0,
+    "contactPolicy": "First original MEP attack-window frame; one native collision per strike.",
+    "node": "akiyama_y5_launcher",
+    "events": [
+      {
+        "kind": 26,
+        "start": 6.0,
+        "end": 18.0
+      },
+      {
+        "kind": 26,
+        "start": 6.0,
+        "end": 18.0
+      }
+    ]
+  },
+  "landingMs": 1533.3333333333335
+}

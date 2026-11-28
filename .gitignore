@@ -432,3 +432,8 @@
 !/tools/combat-tests/StyleEntryFadeProbe.java
 !/tools/combat-tests/build_stance_handoffs.py
 !/tools/combat-tests/build_y5_hud_gauges.py
+
+!/tools/combat-tests/build_akiyama_grab_assets.py
+!/tools/combat-tests/build_akiyama_air_victims.py
+!/tools/combat-tests/validate_128_motions.py
+!/tools/combat-tests/StanceBaseProbe.java

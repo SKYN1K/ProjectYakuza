@@ -114,6 +114,7 @@ function G.sample(motion,time)
     return {forward=a[1]+(b[1]-a[1])*blend,right=a[2]+(b[2]-a[2])*blend}
 end
 function G.offset(slot,phase,moving,time)
+    if phase=="throw"and slot and slot.throwMotion then return G.sample(slot.throwMotion,time)end
     local strike=slot and slot.strikes and slot.strikes[tonumber(string.match(phase or "","^strike(%d)$"))]
     if strike and strike.pairMotion then return G.sample(strike.pairMotion,time)end
     local offset=phase=="throw"and slot and slot.throwOffset or strike and strike.pairOffset or slot and(moving and slot.walkOffset or slot.holdOffset)

@@ -275,7 +275,7 @@
     }
   },
   "selector": "42/media/AnimSets/player/actions/ProjectYakuza_DD_StyleEntry.xml",
-  "selectorSha256": "55614fb4d4f92830228152ff8035abf7ec8e67b6eaad751c1d97a7ad3e7b0aa9",
+  "selectorSha256": "d28e1ab039763cff1716737e0b4f8a4b921b5a48fa6615c19b6b28a7fbdc0bc9",
   "blendOut": 0.3,
   "ground": {
     "nativeFloor": -0.0015461695147678256,

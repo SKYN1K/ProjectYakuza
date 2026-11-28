@@ -205,7 +205,7 @@ function N.clearRemote(id)
     local p=s.actor or getPlayerByOnlineID(id)
     if s.grab then
         local z=s.grab;local restore=s.grabRestore or {}
-        z:setVariable("ProjectYakuzaGrabbed",false);z:setVariable("ProjectYakuzaGrabPhase","");z:setVariable("ProjectYakuzaGrabMoving",false)
+        z:setVariable("ProjectYakuzaGrabbed",false);z:setVariable("ProjectYakuzaGrabStyle","");z:setVariable("ProjectYakuzaGrabPhase","");z:setVariable("ProjectYakuzaGrabMoving",false)
         if z:GetVariable("ProjectYakuzaHeatRushVictim")~="true"then ProjectYakuza.GrabRules.restore(z,restore)end
         if z:getHitReaction()=="ProjectYakuzaGrabbed"then z:setHitReaction("");z:reportEvent("ActiveAnimFinishing")end
     end
@@ -382,7 +382,7 @@ function N.command(module,command,a,deferredAge)
             local state=N.remote[a.player]
             if state and state.grab==z and state.grabRestore and state.grabRestore.grabId==a.grabId and z:GetVariable("ProjectYakuzaGrabPhase")=="escape"then return end
             if state then state.grab=z;if not state.grabRestore or state.grabRestore.grabId~=a.grabId then state.grabRestore=a end end
-            ProjectYakuza.GrabRules.captureLock(z);z:setVariable("ProjectYakuzaGrabbed",true);z:setVariable("ProjectYakuzaGrabPhase","escape");z:setHitReaction("ProjectYakuzaGrabbed");z:reportEvent("wasHit");ProjectYakuza.GrabRules.keep(z)
+            ProjectYakuza.GrabRules.captureLock(z);z:setVariable("ProjectYakuzaGrabbed",true);z:setVariable("ProjectYakuzaGrabStyle",N.remote[a.player]and N.remote[a.player].packet and N.remote[a.player].packet.style or "");z:setVariable("ProjectYakuzaGrabPhase","escape");z:setHitReaction("ProjectYakuzaGrabbed");z:reportEvent("wasHit");ProjectYakuza.GrabRules.keep(z)
         end
         return
     end
@@ -413,7 +413,7 @@ function N.command(module,command,a,deferredAge)
             local s=N.remote[a.player];if s and s.grab==z and s.grabRestore and s.grabRestore.grabId==a.grabId then return end
             if s then s.grab=z;s.grabRestore=a end
             ProjectYakuza.GrabRules.captureLock(z)
-            z:setVariable("ProjectYakuzaGrabbed",true);z:setVariable("ProjectYakuzaGrabPhase","enter");z:setHitReaction("ProjectYakuzaGrabbed")
+            z:setVariable("ProjectYakuzaGrabbed",true);z:setVariable("ProjectYakuzaGrabStyle",N.remote[a.player]and N.remote[a.player].packet and N.remote[a.player].packet.style or "");z:setVariable("ProjectYakuzaGrabPhase","enter");z:setHitReaction("ProjectYakuzaGrabbed")
             z:reportEvent("wasHit");ProjectYakuza.GrabRules.keep(z)
         end
     elseif command=="grabEnd" then
@@ -424,7 +424,7 @@ function N.command(module,command,a,deferredAge)
         N.leases[p]=nil;N.grabStates[p]=nil
         if p:isLocalPlayer() then local c=ProjectYakuza.activeActions[p];if c and c.kind=="grab" then ProjectYakuza.cancelAction(p,"server_released") end end
         if not p:isLocalPlayer() then
-            z:setVariable("ProjectYakuzaGrabbed",false);z:setVariable("ProjectYakuzaGrabPhase","");z:setVariable("ProjectYakuzaGrabMoving",false)
+            z:setVariable("ProjectYakuzaGrabbed",false);z:setVariable("ProjectYakuzaGrabStyle","");z:setVariable("ProjectYakuzaGrabPhase","");z:setVariable("ProjectYakuzaGrabMoving",false)
             if z:GetVariable("ProjectYakuzaHeatRushVictim")~="true"then ProjectYakuza.GrabRules.restore(z,a)end
             if a.landed==true then ProjectYakuza.GrabRules.land(z)
             elseif z:getHitReaction()=="ProjectYakuzaGrabbed" then z:setHitReaction("");z:reportEvent("ActiveAnimFinishing") end
@@ -441,7 +441,7 @@ function N.command(module,command,a,deferredAge)
             if s then s.grab=z;s.grabRestore=a end
             ProjectYakuza.Defense.snapActor(z,a.x,a.y);p:setTargetAndCurrentDirection(a.fx,a.fy);z:setTargetAndCurrentDirection(-a.fx,-a.fy)
             ProjectYakuza.GrabRules.keep(z)
-            z:setVariable("ProjectYakuzaGrabbed",true)
+            z:setVariable("ProjectYakuzaGrabbed",true);z:setVariable("ProjectYakuzaGrabStyle",N.remote[a.player]and N.remote[a.player].packet and N.remote[a.player].packet.style or "")
             if not previous or previous.grabId~=a.grabId or previous.phase~=a.phase then z:setVariable("ProjectYakuzaGrabPhase",a.phase)end
             z:setVariable("ProjectYakuzaGrabMoving",a.moving==true);z:setVariable("ProjectYakuzaGrabWalkDirection",a.direction or "forward")
         end

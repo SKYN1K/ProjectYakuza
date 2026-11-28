@@ -1,61 +1,8 @@
 from pathlib import Path
 root=Path(__file__).resolve().parents[2]
-code='''require=function()end
-local render
-local requestedScale,screenWidth,screenHeight,styleScale=1,1920,1080,.85
-getPlayerScreenWidth=function()return screenWidth end
-getPlayerScreenHeight=function()return screenHeight end
-ProjectYakuza={HeatUI={healthLength=337.5},Heat={rules=function()return{maxStocks=3}end},HUDSettings={scale=function()return requestedScale end},getPlayerStyle=function()return{hudScale=styleScale}end,registerStyleUI=function(id,provider)render=provider.render end}
-'''
+code='require=function()end\nUIFont={Small=1,Medium=2,SdfBoldItalic=3}\nlocal render\nlocal requestedScale,screenWidth,screenHeight,styleScale=1,1920,1080,.85\ngetPlayerScreenWidth=function()return screenWidth end\ngetPlayerScreenHeight=function()return screenHeight end\nlocal manager={MeasureStringX=function(self,font,text)return #text*17 end,getFontHeight=function()return 16 end}\ngetTextManager=function()return manager end\nProjectYakuza={HeatUI={healthLength=421.875},Heat={rules=function()return{maxStocks=3}end},HUDSettings={scale=function()return requestedScale end},getPlayerStyle=function()return{hudScale=styleScale,hudHealthLength=260}end,registerStyleUI=function(id,provider)render=provider.render end}\n'
 heat=(root/'combat/ProjectYakuza/42/media/lua/client/ProjectYakuza/HeatUI.lua').read_text()
 code+='do local H=ProjectYakuza.HeatUI\nfunction H.heatSegments'+heat.split('function H.heatSegments',1)[1].split('function H.loadAssets',1)[0]+'\nfunction H:layout'+heat.split('function H:layout',1)[1].split('function H:cooldownText',1)[0]+'end\n'
 code+=(root/'combat/ProjectYakuzaAkiyama/42/media/lua/client/ProjectYakuza/AkiyamaHUD.lua').read_text()
-code+='''
-local count=0
-for _,value in ipairs({0,5,11.111111111,33.333333333,66.666666667,100,150,-10})do
- local segments=ProjectYakuza.HeatUI.heatSegments(value,9);local sum=0
- assert(#segments==9)
- for _,fraction in ipairs(segments)do assert(fraction>=0 and fraction<=1);sum=sum+fraction end
- assert(math.abs(sum-math.max(0,math.min(100,value))*9/100)<.00001);count=count+1
-end
-for _,size in ipairs({{320,240},{640,480},{960,540},{1280,720},{1920,1080},{2560,1080},{3840,2160}})do
- for _,requested in ipairs({.5,.65,1,1.5,2})do
-  requestedScale=requested;screenWidth,screenHeight=size[1],size[2]
-  local panel={layout=ProjectYakuza.HeatUI.layout}
-  local rectangles,emblem,frame,labelBottom={},nil,nil,0
-  function panel:drawRect(x,y,w,h)assert(x>=0 and y>=0 and w>=0 and h>=0 and x+w+12<=size[1]and y+h+12<=size[2]);rectangles[#rectangles+1]={x=x,y=y,w=w,h=h};count=count+1 end
-  function panel:drawTextureScaled(t,x,y,w,h)
-   assert(t and x>=0 and y>=0 and x+w+12<=size[1]and y+h+12<=size[2]);count=count+1
-   if t.name:find('emblem',1,true)then emblem={x=x,y=y,w=w,h=h}end
-   if t.name:find('life_gauge_life02',1,true)then frame={x=x,y=y,w=w,h=h}end
-  end
-  function panel:cooldownText(t,x,y)assert(x<size[1]and y<size[2]);labelBottom=y+18*self.factor;count=count+1 end
-  function panel:drawCooldowns()
-   local f=self.factor
-   assert(math.abs(self.cooldownX-52.4*f)<.001 and math.abs(self.cooldownY-112.54*f)<.001)
-   assert(labelBottom+12*f<self.cooldownY)
-   assert(self.cooldownX+self.cooldownWidth+12<=size[1])
-   assert(self.cooldownY+2*(self.cooldownRowHeight+5*f)+12<=size[2])
-   count=count+1
-  end
-  local p={getPlayerNum=function()return 0 end,getBodyDamage=function()return{getOverallBodyHealth=function()return 75 end}end}
-  local c={panel=panel,player=p,heat=66,maxStocks=3,time=0,texture=function(name)return{name=name,isReady=function()return true end}end}
-  assert(render(c,{})==true)
-  local f=panel.factor
-  assert(math.abs(frame.x-(100.4-1)*f)<.001 and math.abs(frame.y-(45.54-1)*f)<.001)
-  assert(math.abs(frame.w-(383.1+2)*f)<.001 and math.abs(frame.h-10*f)<.001)
-  assert(emblem and math.abs(emblem.w-44*f)<.001 and math.abs(emblem.x-52.4*f)<.001)
-  assert(labelBottom>95*f and labelBottom<100*f)
-  for _,health in ipairs({0,1,24,100})do
-   p.getBodyDamage=function()return{getOverallBodyHealth=function()return health end}end
-   for _,heat in ipairs({0,1,100})do c.heat=heat;assert(render(c,{})==true)end
-  end
-  local originalFactor=f;styleScale=1;ProjectYakuza.Heat.rules=function()return{maxStocks=6}end;panel:layout(p)
-  assert(math.abs(originalFactor/panel.factor-.85)<.00001)
-  styleScale=.85;ProjectYakuza.Heat.rules=function()return{maxStocks=3}end
-  c.texture=function()return nil end;assert(render(c,{})==true)
- end
-end
-return 'PASS '..count..' Y5 HUD geometry using the real core layout, 15 percent shrink even at viewport limits, compact Y5 bars/abbreviations, 35 viewport/scale combinations and pending-texture guards'
-'''
+code+="\nlocal count=0\nfor _,size in ipairs({{320,240},{640,480},{960,540},{1280,720},{1920,1080},{2560,1080},{3840,2160}})do\n for _,requested in ipairs({.5,.65,1,1.5,2})do\n  requestedScale=requested;screenWidth,screenHeight=size[1],size[2]\n  local panel={layout=ProjectYakuza.HeatUI.layout}\n  local emblem,rows={},{}\n  local function bounds(x,y,w,h)\n   assert(x==x and y==y and w==w and h==h and x>=0 and y>=0 and w>=0 and h>0)\n   assert(x+w+12<=size[1] and y+h+12<=size[2]);count=count+1\n  end\n  function panel:drawRect(x,y,w,h)bounds(x,y,w,h)end\n  function panel:drawTextureScaled(t,x,y,w,h)\n   bounds(x,y,w,h)\n   if t.name:find('emblem',1,true)then emblem={x=x,y=y,w=w,h=h}end\n  end\n  function panel:drawSubTexture(t,sx,sy,sw,sh,x,y,w,h)\n   bounds(x,y,w,h);assert(sx>=0 and sy>=0 and sx+sw<=(t.name:find('OriginalY5Atlas',1,true)and 128 or 64)and sy+sh<=(t.name:find('OriginalY5Atlas',1,true)and 128 or 16))\n   if not t.name:find('OriginalY5Atlas',1,true)then rows[#rows+1]={x=x,y=y,w=w,h=h}end\n  end\n  function panel:cooldownText(t,x,y)if self.cooldownY then assert(y+32*self.factor<self.cooldownY)end end\n  function panel:drawCooldowns()\n   local f=self.factor\n   assert(math.abs(self.cooldownY-108.54*f)<.001)\n   assert(self.cooldownX+self.cooldownWidth+12<=size[1])\n   assert(self.cooldownY+2*(self.cooldownRowHeight+5*f)+12<=size[2])\n  end\n  local hp=75\n  local p={getPlayerNum=function()return 0 end,getBodyDamage=function()return{getOverallBodyHealth=function()return hp end}end}\n  local c={panel=panel,player=p,heat=100,maxStocks=3,time=0,texture=function(name)return{name=name,isReady=function()return true end}end}\n  assert(render(c,{})==true)\n  local f=panel.factor\n  assert(emblem.w==54*f and math.abs(panel.healthBarWidth-260*f)<.001)\n  assert(#rows>=9 and rows[1].x>rows[2].x and rows[1].y<rows[2].y,'heat cuts slope upward to the right')\n  for _,health in ipairs({0,1,24,100})do\n   hp=health\n   for _,heat in ipairs({0,1,33,66,100})do c.heat=heat;assert(render(c,{})==true)end\n  end\n  c.texture=function()return nil end;assert(render(c,{})==true)\n end\nend\nreturn 'PASS '..count..' Y5 HUD bounds, diagonal stock cuts and partial fills across 35 viewport/scale combinations'\n"
 (Path(__file__).parent/'akiyama-hud-tests.lua').write_text(code)

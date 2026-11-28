@@ -9,6 +9,11 @@ require "ProjectYakuza/VisualStability"
 local PY=ProjectYakuza
 local F={states=setmetatable({}, {__mode="k"}),maxActors=8,maxTails=8,pointCount=48,historySize=24,trailMs=65,tails={},bursts={},maxBursts=24,maxActorBursts=4,serial=0,outerScale=.29,anchorScale=.17,dropFraction=.10}
 PY.AttackEffects=F
+function F.trailDuration(s)
+    local value=s.config.trailMs
+    if type(value)~="number"or value~=value then value=F.trailMs end
+    return math.max(F.trailMs,math.min(360,value))
+end
 local function valid(p,s)
     local style=PY.getPlayerStyle(p)
     return not p:isDead() and PY.isEquipped(p) and style and style.id==s.style
@@ -116,7 +121,7 @@ function F.clear(p)
 end
 function F.retire(p,s)
     local now=getTimestampMs();if not isGamePaused()then s.clock=s.clock+math.max(0,now-s.last)end;s.last=now
-    if s.lastEmission and s.clock-s.lastEmission<F.trailMs and valid(p,s)then
+    if s.lastEmission and s.clock-s.lastEmission<F.trailDuration(s)and valid(p,s)then
         if #F.tails>=F.maxTails then F.dispose(F.tails[1]);table.remove(F.tails,1)end
         F.dispose(s,true);s.owner=p;s.last=getTimestampMs();F.tails[#F.tails+1]=s
     else F.dispose(s)end
@@ -360,8 +365,34 @@ function F.resize(point,factor)
     local scale=point.baseScale*factor
     if point.scale~=scale then point.instance:setScale(scale*(point.widthScale or 1),scale);point.scale=scale end
 end
+function F.drawRibbon(s)
+    if not s.config.ribbon or s.historyCount<2 then return end
+    PY.SparkEffects.load();local texture=PY.SparkEffects.assets[1].texture
+    if not texture or texture.isReady and not texture:isReady()then return end
+    local life=F.trailDuration(s);local previous;local color=s.lastColor
+    if not color then return end
+    local r,g,b=color.getR and color:getR()or color.r,color.getG and color:getG()or color.g,color.getB and color:getB()or color.b
+    SpriteRenderer.instance:setDoAdditive(false)
+    for age=0,s.historyCount-1 do
+        local row=s.history[(s.historyHead-age-1+F.historySize)%F.historySize+1]
+        local elapsed=s.clock-row.at
+        if elapsed>=life then break end
+        local x=IsoUtils.XToScreenExact(row[7],row[8],row[9],0)
+        local y=IsoUtils.YToScreenExact(row[7],row[8],row[9],0)+F.coatOffset()
+        if previous then
+            local dx,dy=x-previous[1],y-previous[2];local length=math.sqrt(dx*dx+dy*dy)
+            if length>.25 and length<120*Core.getTileScale()then
+                local width=2.8*Core.getTileScale()*(1-elapsed/life);local nx,ny=-dy/length*width,dx/length*width
+                SpriteRenderer.instance:renderPoly(texture,previous[1]+nx,previous[2]+ny,previous[1]-nx,previous[2]-ny,x-nx,y-ny,x+nx,y+ny,r,g,b,.65*(1-elapsed/life)*(s.lastWeight or 1))
+            end
+        end
+        previous={x,y}
+    end
+end
 function F.drawHistory(p,s,animate)
-    if not s.lastEmission or s.clock-s.lastEmission>=F.trailMs then return end
+    if not s.lastEmission or s.clock-s.lastEmission>=F.trailDuration(s)then return end
+    F.drawRibbon(s)
+    if s.config.ribbon and s.clock-s.lastEmission>=F.trailMs then return end
     for i=15,38 do
         local t=((i-15)%12)/11;local lag=6+(i%6)*5;local target=s.clock-lag
         local cx,cy,cz=F.coatPoint(s.joints,t);local x,y,z=cx,cy,cz
@@ -560,11 +591,11 @@ function F.draw()
         local s=F.tails[i];local p=s.owner;local dt=math.max(0,now-s.last);s.last=now;if not paused then s.clock=s.clock+dt end
         local time,weight,location=s.time,s.weight,s.location
         if not paused then time,weight,location=F.findTrack(p,s.track.animation,s.location)end
-        if not valid(p,s)or s.clock-s.lastEmission>=F.trailMs or not time or F.attachmentWeight(weight)<.7 or (p:getX()-s.rootX)^2+(p:getY()-s.rootY)^2>1 or math.abs(p:getZ()-s.rootZ)>.5 then F.dispose(s);table.remove(F.tails,i)
+        if not valid(p,s)or s.clock-s.lastEmission>=F.trailDuration(s)or not s.config.ribbon and(not time or F.attachmentWeight(weight)<.7)or(p:getX()-s.rootX)^2+(p:getY()-s.rootY)^2>1 or math.abs(p:getZ()-s.rootZ)>.5 then F.dispose(s);table.remove(F.tails,i)
         else
-            s.time=time;s.weight=weight;s.location=location;s.lastWeight=math.min(s.lastWeight,F.attachmentWeight(weight))
+            s.time=time;s.weight=weight;s.location=location;if not s.config.ribbon then s.lastWeight=math.min(s.lastWeight,F.attachmentWeight(weight))end
             local animate=not paused and s.lastFlameClock~=s.clock
-            if not hidden then F.worldJoints(p,s,time,F.pose(p,s,time));F.drawHistory(p,s,animate)end
+            if not hidden then if time and not s.config.ribbon then F.worldJoints(p,s,time,F.pose(p,s,time))end;F.drawHistory(p,s,animate)end
             if animate then s.lastFlameClock=s.clock end
         end
     end
@@ -591,7 +622,7 @@ PY.on("runningAttackStarted",special)
 PY.on("quickstepAttackStarted",special)
 PY.on("chargedHeavyStarted",special)
 PY.on("groundAttackStarted",special)
-PY.on("throwStarted",function(p)F.start(p,PY.getPlayerStyle(p),0,{animation="ProjectYakuza_DD_Throw"})end)
+PY.on("throwStarted",function(p)local style=PY.getPlayerStyle(p);local slot=style.actions and style.actions.grab;if slot and slot.throwAnimation then F.start(p,style,0,{animation=slot.throwAnimation})end end)
 PY.on("lightAttackFinished",F.finish)
 PY.on("finisherFinished",F.finish)
 PY.on("runningAttackFinished",F.finish)

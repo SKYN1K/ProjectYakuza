@@ -7,7 +7,7 @@ function V.register(styleId,name,overrides)
     assert(base and type(name)=="string"and name~=""and type(overrides)=="table","registered style, view name and overrides required")
     local view={};for key,value in pairs(base)do view[key]=value end
     for key,value in pairs(overrides)do
-        assert(key=="lightAttacks"or key=="actions"or key=="comboResetMs"or key=="finisherBranches"or key=="finisherChains"or key=="quickstepCancelLights","unsupported style view field")
+        assert(key=="lightAttacks"or key=="actions"or key=="comboResetMs"or key=="finisherBranches"or key=="finisherChains"or key=="quickstepCancelLights"or key=="heatAuraColor","unsupported style view field")
         view[key]=value
     end
     view.combatMode=styleId..":"..name

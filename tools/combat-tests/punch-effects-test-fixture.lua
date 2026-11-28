@@ -11,13 +11,13 @@ Events={OnPlayerUpdate=event(),OnTick=event(),OnPostRender=event(),OnSave=event(
 Core={getTileScale=function()return 2 end}
 IsoDirections={N=0}
 ColorInfo={new=function(r,g,b,a)return {r=r,g=g,b=b,a=a}end}
-local sparkDraws={};local sparkRenders={}
+local sparkDraws={};local sparkRenders={};local ribbonMode=false
 IsoUtils={XToScreenExact=function(x,y,z)return (x-y)*64 end,YToScreenExact=function(x,y,z)return(x+y)*32-z*192 end}
 local additive=true
 SpriteRenderer={instance={getDoAdditive=function()return additive end,setDoAdditive=function(_,v)additive=v end}}
 function SpriteRenderer.instance:renderPoly(texture,x1,y1,x2,y2,x3,y3,x4,y4,r,g,b,a)
- check(texture and a>=0 and a<=.32,'rotated spark uses a ready original texture with restrained opacity')
- sparkDraws[#sparkDraws+1]={texture=texture,x1=x1,y1=y1,x2=x2,y2=y2,x3=x3,y3=y3,x4=x4,y4=y4,alpha=a,additive=additive}
+ check(texture and a>=0 and a<=(ribbonMode and .65 or .32),'rotated spark uses a ready original texture with restrained opacity')
+ sparkDraws[#sparkDraws+1]={texture=texture,x1=x1,y1=y1,x2=x2,y2=y2,x3=x3,y3=y3,x4=x4,y4=y4,alpha=a,additive=additive,r=r,g=g,b=b}
 end
 local allocated,disposed,updated,draws=0,0,0,{}
 local spriteCreates=0
@@ -417,7 +417,7 @@ for _,b in ipairs(F.bursts)do for _,point in ipairs(b.points)do if point.puff an
 clock=clock+40;draws={};sparkDraws={};sparkRenders={};F.render();local emittedPoint
 for _,b in ipairs(F.bursts)do for _,point in ipairs(b.points)do
  for _,draw in ipairs(draws)do if draw.instance==point.instance then
-  check(draw.alpha<=.32,'contact effects remain below the washed-out white opacity')
+  check(draw.alpha<=(ribbonMode and .65 or .32),'contact effects remain below the washed-out white opacity')
   if point.flash then check(not draw.additive and draw.scale<=.18*Core.getTileScale(),'contact flash uses a small normally blended translucent source')
   elseif point.additive then check(draw.additive and draw.alpha<=.22,'opaque-black spark sources stay additive at restrained opacity')
   else check(not draw.additive,'transparent contact sources do not accumulate a white additive glare')end
@@ -445,7 +445,7 @@ for i=1,30 do F.hit(actor(),nil,false,false,{x=0,y=0,z=.5})end
 check(#F.bursts==F.maxBursts,'crowd sparks have a fixed global budget')
 clock=clock+400;F.render();check(#F.bursts==0 and allocated==disposed,'all free sparks expire and return native instances')
 p.extreme=false;p.clip=nil;F.clearAll()
-emit('throwStarted',p);check(F.states[p]and F.states[p].track.limb=='leftArm','ordinary grab throw follows its gripping arm');F.clearAll()
+style.actions={grab={throwAnimation='ProjectYakuza_DD_Throw'}};emit('throwStarted',p);check(F.states[p]and F.states[p].track.limb=='leftArm','ordinary grab throw follows its gripping arm');F.clearAll()
 F.clearAll();p.clip=move.animation;p.time=.2;p.angle=0;p.x=0;p.y=0;p.weight=1
 F.start(p,style,1,move);F.tick();draws={};sparkDraws={};sparkRenders={};F.render()
 local cloud=F.states[p];local coreDraw,outerDraw
@@ -587,5 +587,14 @@ do
  check(not V.texture({isReady=function()return false end}),'pending textures are rejected before drawing')
  check(V.texture({isReady=function()return true end}),'ready original textures remain drawable')
  getCore=previous;V.width=nil;V.untilAt=nil
+end
+do
+ local s={config={ribbon=true,trailMs=220},historyCount=3,historyHead=3,clock=100,lastEmission=0,lastColor={r=1,g=.16,b=.08},lastWeight=1,history={{at=0,0,0,0,0,0,0,0,0,.5},{at=20,0,0,0,0,0,0,.05,0,.55},{at=40,0,0,0,0,0,0,.1,0,.6}}}
+ check(F.trailDuration({config={}})==65 and F.trailDuration(s)==220,'launcher line lasts longer than ordinary smoke')
+ ribbonMode=true;sparkDraws={};F.drawHistory(p,s,false)
+ check(#sparkDraws==2 and sparkDraws[1].r==1 and sparkDraws[1].g==.16 and not sparkDraws[1].additive,'red world-space line remains after smoke has expired')
+ local initial=sparkDraws[1].x1;p.x=p.x+2;sparkDraws={};F.drawRibbon(s)
+ check(sparkDraws[1].x1==initial,'lingering line retains historical foot path after actor moves');p.x=p.x-2
+ s.clock=261;sparkDraws={};F.drawHistory(p,s,false);check(#sparkDraws==0,'red line expires within its configured lifetime');ribbonMode=false
 end
 return 'PASS '..count..' original-punch tracking, world projection, lifecycle, bounded MP and source-clock audio checks'

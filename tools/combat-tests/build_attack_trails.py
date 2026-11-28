@@ -126,6 +126,13 @@ for animation,move in sorted(moves.items()):
    if other in tracks:secondary=tracks[other]
    else:tracks[other]=secondary;emit_track(secondary,animation,other,duration,frames)
   start=max(0,time-.06);end=min(duration,time+.12)
+  if move['kind']=='finisher'and move['profile']=='unarmed':
+   begin=max(1,frame-41);speeds=[]
+   for sample in range(begin,frame+1):
+    old,new=frames[sample-1],frames[sample]
+    speeds.append((sample,math.dist([new[b][j]-new[upper][j]for j in range(3)],[old[b][j]-old[upper][j]for j in range(3)])))
+   peak=max((v for _,v in speeds),default=0);onset=next((f/rate for (f,v),(_,following)in zip(speeds,speeds[1:])if peak>0 and v>=peak*.18 and following>=peak*.18),time-.22)
+   start=max(0,time-.34,min(time-.16,onset))
   if hit:start=max(start,(times[hit-1]+time)/2)
   if hit+1<len(times):end=min(end,(time+times[hit+1])/2)
   index=13 if animation=='ProjectYakuza_DD_HeatRushFail'else 6 if animation=='ProjectYakuza_DD_CrateHeatFail'else hit+1

@@ -98,7 +98,7 @@ for i in range(1,5):
     move,n,end=strike('Finisher%02d'%i,'P_AKI_CMB_%02d_fin'%i,1.25);move.update(enabled=True,afterLight=i)
     move,n,end=strike('Double%02d'%i,'P_AKI_CMB_%02d_finW'%i,1.4);move.update(enabled=True,afterLight=i,double=True)
     move,n,end=strike('Reverse%02d'%i,'P_AKI_CMB_%02d_finB'%i,1.25);move.update(enabled=True,afterLight=i,reverseFinisher=True)
-strike('Launcher','P_AKI_ATK_heavy_f_air_00',1.25,juggle='launch')[0].update(enabled=True,neutralHeavy=True,hitResponse=False)
+strike('Launcher','P_AKI_ATK_heavy_f_air',1.25,juggle='launch')[0].update(enabled=True,neutralHeavy=True,hitResponse=False)
 strike('Triple04','P_AKI_CMB_04_finWW',1.6)[0].update(enabled=True,afterLight=4,double=True)
 strike('Ground','P_AKI_ATK_down',1,ground=True)
 for i in range(1,5):strike('Air%02d'%i,'P_AKI_CMB_air_%02d'%i,.7,juggle='followup')
@@ -126,10 +126,6 @@ for label,stem,variable in [('Taunt','P_AKI_provoke','ProjectYakuzaTaunt'),('Cro
 name,end,r=clip('Idle','P_AKI_stand_btl_lp')
 for group in ['aim','aim-strafe']:
     n=node('Idle',name,'player/'+group,loop=True,upper=group=='aim-strafe');n.find('m_Priority').text='4';condition(n,'ProjectYakuzaActive',True);condition(n,'ProjectYakuzaStyle',style);condition(n,'Aim',True);condition(n,'Weapon','1handed');n.find('m_BlendTime').text='.18';save(n,'player/'+group)
-for label,stem,value in [('VictimLaunch','P_AKI_CMB_air_00_en','launch')]+[('VictimAir%02d'%i,'P_AKI_CMB_air_%02d_en'%i,str(i))for i in range(1,5)]+[('VictimLand','P_AKI_CMB_air_fin_en','land')]:
-    name,end,r=clip(label,stem)
-    for group in ['idle','hitreaction','hitreaction-hit','staggerback']:
-        n=node(label,name,'zombie/'+group);put(n,'m_ConditionPriority',600);condition(n,'ProjectYakuzaAerialVictim',value);condition(n,'ProjectYakuzaAerialStyle',style);event(n,'SetVariable','ProjectYakuzaAerialVictimDone='+value,'End');save(n,'zombie/'+group)
 (media/'lua/shared/ProjectYakuza/AkiyamaMoves.lua').write_text('require "ProjectYakuza/Registry"\nProjectYakuza.AkiyamaMoves='+literal(moves)+'\n',encoding='utf-8')
 report={'operation':'Original supplied Yakuza 5 Akiyama motions, all source frames in order at original 30 fps. Existing Y5 skeleton retarget and native limb lengths. No generated art, audio or body motion. Contacts use original MEP windows where present and documented foot-speed calibration otherwise. Air Strike uses original attacker/victim animation above the native ground plane; no floor-Z or ragdoll physics changes.','archiveEntries':list(entries.values()),'retargetProvenance':provenance(),'clips':records}
 targetSources=[Path('F:/SteamLibrary/steamapps/common/ProjectZomboid/media/models_X/Skinned/MaleBody.x'),Path('F:/SteamLibrary/steamapps/common/ProjectZomboid/media/anims_X/Bob/Bob_AttackBat01_Hit.x'),Path('C:/Users/Nik/Documents/Codex/2026-10-19/wo/work/bind.json'),Path(__file__).resolve()]
@@ -137,3 +133,5 @@ report['targetProvenance']=[{'path':str(path),'sha256':sha(path)}for path in tar
 (mod/'docs').mkdir(exist_ok=True)
 (mod/'docs/akiyama-y5-assets.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
 print('PASS',len(records),'original Akiyama clips and scoped native owner nodes')
+
+exec(compile((root/'tools/combat-tests/build_akiyama_air_victims.py').read_text(),'build_akiyama_air_victims.py','exec'))

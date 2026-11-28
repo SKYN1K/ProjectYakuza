@@ -1,6 +1,7 @@
 require "ProjectYakuza/Registry"
 require "ProjectYakuza/StyleViews"
 require "ProjectYakuza/Juggling"
+require "ProjectYakuza/GrabRules"
 local PY=ProjectYakuza
 local A={styles={},targets=setmetatable({}, {__mode="k"}),victims=setmetatable({}, {__mode="k"})}
 PY.AerialCombat=A
@@ -16,13 +17,15 @@ local function unhook()
     for _ in pairs(A.victims)do return end
     if A.hooked then A.event.Remove(A.tick);A.hooked=false end
 end
-function A.release(victim)
+function A.release(victim,landed)
     local state=A.victims[victim];if not state then return end
     A.victims[victim]=nil
     victim:setVariable("ProjectYakuzaAerialVictim","");victim:setVariable("ProjectYakuzaAerialStyle","");victim:setVariable("ProjectYakuzaAerialVictimDone","")
     victim:setUseless(state.useless);victim:setIgnoreMovement(state.ignore);victim:setDeferredMovementEnabled(state.deferred)
     if not victim:isDead()and victim:getTarget()==nil then victim:setTarget(state.target)end
     if A.targets[state.owner]==victim then A.targets[state.owner]=nil end
+    local cfg=A.styles[state.style]
+    if landed and cfg and cfg.landingKnockdown and PY.GrabRules and not(isClient and isClient()and victim.isRemoteZombie and victim:isRemoteZombie())then PY.GrabRules.land(victim)end
     unhook()
 end
 local function present(owner,victim,styleId,value,landing)
@@ -50,6 +53,8 @@ function A.register(styleId,definition)
     assert(type(landingMs)=="number"and landingMs==landingMs and landingMs>=50 and landingMs<=5000,"aerial landing duration must be 50..5000ms")
     local phases=definition.hitPhases or{"1","2","3","4"};assert(type(phases)=="table"and #phases>=1 and #phases<=12,"aerial hit phases require 1..12 supplied phases")
     local copy={view=definition.view,range=range,landingMs=landingMs,presentation=style.juggling.presentation or"",launch=definition.launchPhase or"launch",landing=definition.landingPhase or"land",hits={}}
+    assert(definition.landingKnockdown==nil or type(definition.landingKnockdown)=="boolean","landingKnockdown must be boolean")
+    copy.landingKnockdown=definition.landingKnockdown==true
     local function phase(value)return type(value)=="string"and #value>0 and #value<=80 and value:match("^[%w_.-]+$")end
     assert(phase(copy.launch)and phase(copy.landing),"invalid aerial launch/landing phase")
     for i,value in ipairs(phases)do assert(phase(value),"invalid aerial hit phase");copy.hits[i]=value end
@@ -86,8 +91,8 @@ function A.tick()
         local elapsed=math.max(0,time-state.last);state.last=time
         local cfg=A.styles[state.style]
         if paused then state.updated=state.updated+elapsed
-        elseif not cfg or victim:isDead()or victim:isOnFloor()
-            or state.landing and(time-state.updated>=cfg.landingMs or victim:GetVariable("ProjectYakuzaAerialVictimDone")==cfg.landing)then A.release(victim)
+        elseif not cfg or victim:isDead()or victim:isOnFloor()then A.release(victim)
+        elseif state.landing and(time-state.updated>=cfg.landingMs or victim:GetVariable("ProjectYakuzaAerialVictimDone")==cfg.landing)then A.release(victim,true)
         elseif not state.landing and not PY.Juggling.get(victim)then A.release(victim)
         else A.hold(victim)end
     end

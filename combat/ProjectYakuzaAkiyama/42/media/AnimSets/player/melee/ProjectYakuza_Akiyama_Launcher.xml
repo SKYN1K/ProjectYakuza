@@ -48,12 +48,12 @@
   <m_Events>
     <m_EventName>SetVariable</m_EventName>
     <m_ParameterValue>ProjectYakuzaHitMarker=akiyama_y5_launcher</m_ParameterValue>
-    <m_TimePc>0.391304347826087</m_TimePc>
+    <m_TimePc>0.125</m_TimePc>
   </m_Events>
   <m_Events>
     <m_EventName>AttackCollisionCheck</m_EventName>
     <m_ParameterValue>MeleeSwing</m_ParameterValue>
-    <m_TimePc>0.391304347826087</m_TimePc>
+    <m_TimePc>0.125</m_TimePc>
   </m_Events>
   <m_Events>
     <m_EventName>AttackAnim</m_EventName>

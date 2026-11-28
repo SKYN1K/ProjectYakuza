@@ -2,69 +2,83 @@ require "ProjectYakuza/StyleUI"
 require "ProjectYakuza/HeatUI"
 local PY=ProjectYakuza
 local base="media/textures/ProjectYakuza/AkiyamaHUD/"
+local function heatSection(panel,texture,atlas,x,y,w,h,filled,f,time,index)
+    local rows=math.max(1,math.ceil(h))
+    for row=0,rows-1 do
+        local top=row*h/rows;local bottom=(row+1)*h/rows
+        local cut=(1-(row+.5)/rows)*h*.7
+        local left=x+cut;local right=x+w+cut
+        panel:drawRect(left,y+top,w,bottom-top,.9,.035,.065,.065)
+        right=math.min(right,filled)
+        if right>left then
+            local pulse=.88+.12*math.sin(time*3.2+index*1.7+row*.4)
+            panel:drawSubTexture(texture,0,row*16/rows,64,16/rows,left,y+top,right-left,bottom-top,1,.25*pulse,pulse,1)
+            panel:drawSubTexture(atlas,73,65+row*20/rows,38,20/rows,left,y+top,right-left,bottom-top,.3*pulse,.1,1,1)
+        end
+    end
+end
+local function backing(panel,x,y,w,h,f,alpha)
+    local fade=28*f
+    for i=0,27 do
+        local a=(i+.5)/28*alpha
+        local left=math.floor(x+i*fade/28+.5);local right=math.floor(x+(i+1)*fade/28+.5)
+        if right>left then panel:drawRect(left,y,right-left,h,a,.025,.03,.03)end
+        left=math.floor(x+w-(i+1)*fade/28+.5);right=math.floor(x+w-i*fade/28+.5)
+        if right>left then panel:drawRect(left,y,right-left,h,a,.025,.03,.03)end
+    end
+    panel:drawRect(x+fade,y,w-2*fade,h,alpha,.025,.03,.03)
+end
 PY.registerStyleUI("ProjectYakuza.akiyamaY5Heat",{render=function(c,state)
     local panel,p=c.panel,c.player
     panel:layout(p)
     if panel.setWidth then panel:setWidth(panel.layoutWidth)end
-    local scale=panel.factor
+    local f=panel.factor
     local hp=math.max(0,math.min(100,p:getBodyDamage():getOverallBodyHealth()))/100
     local heat=math.max(0,math.min(1,c.heat/100))
-    local fill=c.texture(base.."2d_cf_life_gauge_life.png")
-    local frame=c.texture(base.."2d_cf_life_gauge_life02.png")
-    local tip=c.texture(base.."2d_cf_life_gauge_life_end.png")
+    local gold=c.texture(base.."2d_cf_life_gauge_life2.png")
+    local orange=c.texture(base.."2d_cf_life_gauge_life.png")
     local energy=c.texture(base.."2d_cf_heat.png")
-    local heatBegin=c.texture(base.."2d_cf_heat_begin.png")
-    local heatEnd=c.texture(base.."2d_cf_heat_end.png")
     local emblem=c.texture(base.."2d_jm_life02_emblem.png")
-    if not(fill and frame and tip and energy and heatBegin and heatEnd and emblem)then return true end
-    for _,texture in ipairs({fill,frame,tip,energy,heatBegin,heatEnd,emblem})do if texture.isReady and not texture:isReady()then return true end end
+    local atlas=c.texture(base.."OriginalY5Atlas.png")
+    if not(gold and orange and energy and emblem and atlas)then return true end
+    for _,texture in ipairs({gold,orange,energy,emblem,atlas})do if texture.isReady and not texture:isReady()then return true end end
     local x=PY.HeatUI.originX-64*PY.HeatUI.scale
     local y=PY.HeatUI.originY-79.4*PY.HeatUI.scale
-    local start=x+48*scale
-    local right=PY.HeatUI.originX+40*PY.HeatUI.scale+panel.healthBarWidth
-    local w=right-start;local healthY=y+17*scale
-    panel:drawRect(x-8*scale,y+7*scale,right-x+12*scale,35*scale,.72,.025,.03,.035)
-    panel:drawTextureScaled(frame,start-scale,healthY-scale,w+2*scale,10*scale,1,1,1,1)
-    panel:drawRect(start,healthY,w,8*scale,1,.035,.035,.035)
-    if hp>0 then
-        local filled=(w-2*scale)*hp;local cap=math.min(6*scale,filled)
-        if filled>cap then panel:drawTextureScaled(fill,start+scale,healthY+scale,filled-cap,6*scale,1,1,1,1)end
-        panel:drawTextureScaled(tip,start+scale+filled-cap,healthY+scale,cap,6*scale,1,1,.5,0)
-    end
-    if hp<.25 then panel:drawRect(start,healthY,w,8*scale,.24+.20*math.sin(c.time*9),1,.12,.04)end
-    local hy=healthY+14*scale;local hw=w*.84
-    panel:drawRect(start-scale,hy-scale,hw+2*scale,8*scale,1,.15,.22,.24)
-    panel:drawRect(start,hy,hw,6*scale,1,.025,.045,.055)
-    if heat>0 then
-        local filled=hw*heat;local cap=math.min(6*scale,filled*.5)
-        panel:drawTextureScaled(heatBegin,start,hy,cap,6*scale,1,.50,1,1)
-        if filled>2*cap then panel:drawTextureScaled(energy,start+cap,hy,filled-2*cap,6*scale,1,.50,1,1)end
-        panel:drawTextureScaled(heatEnd,start+filled-cap,hy,cap,6*scale,1,.50,1,1)
-    end
+    local start=x+50*f;local width=panel.healthBarWidth
+    backing(panel,x-32*f,y+6*f,width+122*f,34*f,f,.84)
+    panel:drawRect(start,y+11*f,width,2*f,.42,.7,.72,.7)
+    panel:drawRect(start,y+16*f,width,8*f,1,.055,.06,.055)
+    if state.hp and hp<state.hp then state.echo=math.max(state.echo or 0,state.hp);state.damageAt=c.time end
+    state.hp=hp;state.echo=math.max(hp,state.echo or hp)
+    if c.time-(state.damageAt or 0)>.7 then state.echo=math.max(hp,state.echo-(c.dt or 0)*.55)end
+    if state.echo>0 then panel:drawTextureScaled(orange,start,y+16*f,width*state.echo,8*f,1,1,1,1)end
+    if hp>0 then panel:drawTextureScaled(gold,start,y+16*f,width*hp,8*f,1,1,1,1)end
+    if hp<.25 then panel:drawRect(start,y+16*f,width,8*f,.12+.12*math.sin(c.time*9),1,.12,.04)end
+    local hy=y+28*f;local hw=width*.86;local filled=hw*heat
     local segments=PY.HeatUI.heatSegments(c.heat,c.maxStocks*3)
-    local gap=3*scale;local sw=(hw-gap*(#segments-1))/#segments;local sy=hy+10*scale
-    for i,fraction in ipairs(segments)do
-        local sx=start+(i-1)*(sw+gap)
-        panel:drawRect(sx,sy,sw,3*scale,.8,.08,.16,.18)
-        if fraction>0 then panel:drawTextureScaled(energy,sx,sy,sw*fraction,3*scale,1,.50,1,1)end
+    local segment=(hw-5.6*f)/#segments
+    for i=1,#segments do
+        local gap=i%3==0 and 3.2*f or 1.2*f
+        heatSection(panel,energy,atlas,start+(i-1)*segment,hy,segment-gap,8*f,start+filled,f,c.time,i)
     end
-    panel:drawTextureScaled(emblem,x,y,44*scale,44*scale,1,1,1,1)
-    local manager=getTextManager and getTextManager()
-    local textY=y+51*scale;local fontScale=scale*.9
-    local labels={{"Str",1,.85,.35},{"Fcs",.45,.92,1},{"Spr",1,.40,.35}}
-    local tx=start
-    local widths={}
-    for i,label in ipairs(labels)do widths[i]=(manager and manager.MeasureStringX and manager:MeasureStringX(UIFont.Small,label[1])or #label[1]*8)*.9*scale end
-    local stripWidth=widths[1]+widths[2]+widths[3]+78*scale
-    panel:drawRect(start-2*scale,textY-2*scale,stripWidth,20*scale,.72,.035,.04,.045)
+    panel:drawTextureScaled(emblem,x-5*f,y-5*f,54*f,54*f,1,1,1,1)
+    local manager=getTextManager and getTextManager();local font=UIFont.SdfBoldItalic or UIFont.Medium or UIFont.Small
+    local labels={{"Str",.98,.84,.27},{"Fcs",.40,.86,.95},{"Spr",.92,.29,.26}}
+    local tx=start;local textY=y+38*f;local fontScale=UIFont.SdfBoldItalic and 1 or 1.45;local scale=fontScale*f
+    local widths={};local strip=0
+    for i,label in ipairs(labels)do widths[i]=(manager and manager.MeasureStringX and manager:MeasureStringX(font,label[1])or 28)*fontScale*f;strip=strip+widths[i]+31*f end
+    backing(panel,start-12*f,textY-2*f,strip+24*f,34*f,f,.82)
     for i,label in ipairs(labels)do
         if manager and manager.DrawString and panel.getAbsoluteX then
-            manager:DrawString(UIFont.Small,panel:getAbsoluteX()+tx,panel:getAbsoluteY()+textY,fontScale,label[1],.96,.96,.92,1)
-        else panel:cooldownText(label[1],tx,textY,.96,.96,.92)end
-        panel:drawRect(tx+widths[i]+4*scale,textY+9*scale,16*scale,2*scale,1,label[2],label[3],label[4])
-        tx=tx+widths[i]+26*scale
+            manager:DrawString(font,panel:getAbsoluteX()+tx+.6*f,panel:getAbsoluteY()+textY+.6*f,scale,label[1],.08,.08,.07,1)
+            manager:DrawString(font,panel:getAbsoluteX()+tx,panel:getAbsoluteY()+textY,scale,label[1],.98,.98,.91,1)
+        else panel:cooldownText(label[1],tx,textY,.98,.98,.91)end
+        local equal=tx+widths[i]+4*f
+        panel:drawRect(equal,textY+18*f,22*f,4*f,1,label[2],label[3],label[4])
+        panel:drawRect(equal,textY+24*f,22*f,4*f,1,label[2],label[3],label[4])
+        tx=tx+widths[i]+31*f
     end
-    panel.cooldownX=x;panel.cooldownY=y+84*scale
+    panel.cooldownX=x;panel.cooldownY=y+80*f;panel.cooldownWidth=width+50*f
     panel:drawCooldowns(p)
     return true
 end})

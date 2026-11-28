@@ -8,7 +8,7 @@ ProjectYakuza.HeatUI=H
 H.scale=.9
 H.originX=110
 H.originY=100
-H.healthLength=337.5
+H.healthLength=421.875
 H.glowColor={0.35,0.75,1}
 H.extremeGlowColor={.52,.22,1}
 function H.heatSegments(heat,count)
@@ -26,7 +26,6 @@ function H.loadAssets()
     a.glass={266,1,68,68};a.core={266,72,68,68}
     a.stockGlass={76,0,37,37};a.stockRing={0,0,37,37}
     a.connector={339,63,77,62};a.tail={416,63,92,62}
-    a.glow={0,300,234,212};a.glowLink={314,218,78,137};a.glowTail={393,218,119,137}
     a.kanji={205,36,68,68}
 
     a.extremeBody={0,160,118,138};a.extremeHead={0,38,129,121}
@@ -55,20 +54,21 @@ function H:layout(p)
     local index=p:getPlayerNum();local width=getPlayerScreenWidth(index);local height=getPlayerScreenHeight and getPlayerScreenHeight(index)or 720
     local text=getTextManager and getTextManager();local font=text and text.getFontHeight and text:getFontHeight(UIFont.Small)or 16
     local margin=12;local rowHeight=math.max(29,font+12)
+    local style=ProjectYakuza.getPlayerStyle and ProjectYakuza.getPlayerStyle(p)
+    local healthLength=style and style.hudHealthLength or H.healthLength
     local capacity=(ProjectYakuza.Heat.rules and ProjectYakuza.Heat.rules(p)or ProjectYakuza.Heat.config).maxStocks
     local tail=330+77*(math.ceil(capacity/2)-3)
-    local desiredWidth=math.max(110+40*.9+H.healthLength,110+tail*.9)+12
-    local cooldownWidth=math.max(110+40*.9+H.healthLength,110+tail*.9)-(110-64*.9)
+    local desiredWidth=math.max(110+40*.9+healthLength,110+tail*.9)+12
+    local cooldownWidth=math.max(110+40*.9+healthLength,110+tail*.9)-(110-64*.9)
     local requiredText=text and text.MeasureStringX and text:MeasureStringX(UIFont.Small,"QUICKSTEP  3 / 3")+text:MeasureStringX(UIFont.Small,"15.0s")or font*15
     self.stackedCooldownText=requiredText>cooldownWidth-24
     if self.stackedCooldownText then rowHeight=math.max(rowHeight,font*2+12)end
     local desiredHeight=100+98*.9+12+2*(rowHeight+5)+4
     local requested=ProjectYakuza.HUDSettings and ProjectYakuza.HUDSettings.scale()or 1
-    local style=ProjectYakuza.getPlayerStyle and ProjectYakuza.getPlayerStyle(p)
     local styleScale=style and style.hudScale or 1
     local factor=math.min(requested*math.max(1,styleScale),math.max(1,width-2*margin)/desiredWidth,math.max(1,height-2*margin)/desiredHeight)*math.min(1,styleScale)
     self.factor=factor;H.scale=.9*factor;H.originX=110*factor;H.originY=100*factor
-    self.healthBarWidth=H.healthLength*factor
+    self.healthBarWidth=healthLength*factor
     self.cooldownX=H.originX-64*H.scale;self.cooldownY=H.originY+98*H.scale+12*factor
     self.cooldownWidth=cooldownWidth*factor;self.cooldownRowHeight=rowHeight*factor;self.cooldownFontHeight=font*factor
     self.layoutWidth=desiredWidth*factor
@@ -166,7 +166,7 @@ function H:drawGauge(p)
     local phase=self.frame or 0;local a=H.loadAssets()
     local healthWidth=self.healthBarWidth
     local healthX,healthY=H.originX+40*H.scale,H.originY-32*H.scale
-    if a.healthEmpty then self:drawTextureScaled(a.healthEmpty,healthX,healthY,healthWidth,18*H.scale,1,1,1,1)end
+    if a.healthEmpty then self:drawHealthFrame(a.healthEmpty,healthX,healthY,healthWidth,1,1,1,1)end
     local warning=math.sqrt(ProjectYakuza.LowHealthFeedback and ProjectYakuza.LowHealthFeedback.sample(p)or 0)
     local healthAlpha=1-warning*.72
     local fill=(healthWidth-4*H.scale)*self.health/100
@@ -178,8 +178,7 @@ function H:drawGauge(p)
         self:drawHealthFrame(a.healthFrame,healthX,healthY,healthWidth,1,1,1,1)
     end
     if warning>0 and a.healthFrame then
-        self:drawHealthFrame(a.healthFrame,healthX-3*H.scale,healthY-3*H.scale,healthWidth+6*H.scale,warning*.22,1,.08,.06)
-        self:drawHealthFrame(a.healthFrame,healthX-H.scale,healthY-H.scale,healthWidth+2*H.scale,warning*.62,1,.12,.1)
+        self:drawHealthFrame(a.healthFrame,healthX,healthY,healthWidth,warning*.8,1,.12,.1)
     end
     local capacity=(ProjectYakuza.Heat.rules and ProjectYakuza.Heat.rules(p)or ProjectYakuza.Heat.config).maxStocks
     local pairs=math.ceil(capacity/2)
@@ -187,15 +186,20 @@ function H:drawGauge(p)
 
     self.glowState=self.extreme and "extreme" or (self.heat>=99.999 and "ready" or "none")
     local glowAlpha
-    if self.extreme then glowAlpha=.38+.06*math.sin(phase*.4)
-    elseif self.heat>=99.999 then glowAlpha=.10+.025*math.sin(phase*.2) end
+    if self.extreme then glowAlpha=.20+.025*math.sin(phase*.2)
+    elseif self.heat>=99.999 then glowAlpha=.10+.015*math.sin(phase*.15) end
     if glowAlpha then
         local renderer=SpriteRenderer.instance
         local previous=renderer:getDoAdditive()
         renderer:setDoAdditive(false)
-        self:drawOriginal(a.glow,-102,-114,234,212,glowAlpha,nil,self.extreme and H.extremeGlowColor or H.glowColor,true)
-        for link=1,math.max(0,pairs-2)do self:drawOriginal(a.glowLink,55+77*link,-45.5,78,137,glowAlpha,nil,self.extreme and H.extremeGlowColor or H.glowColor,true)end
-        self:drawOriginal(a.glowTail,56+77*(pairs-1),-46.5,120,137,glowAlpha,nil,self.extreme and H.extremeGlowColor or H.glowColor,true)
+        local color=self.extreme and H.extremeGlowColor or H.glowColor
+        self:drawOriginal(a.core,-48,-48,96,96,glowAlpha,nil,color,true)
+        local centers={56,93,130,169,207,246}
+        for i=1,capacity do
+            local center=capacity==6 and centers[i]or 56+(i-1)*38.5
+            local fraction=math.max(0,math.min(1,self.visualHeat*capacity/100-(i-1)))
+            if fraction>0 then self:drawOriginal(a.core,center-25,0,50,50,glowAlpha*fraction,nil,color,true)end
+        end
         renderer:setDoAdditive(previous)
     end
     self:drawOriginal(a.glass,-34,-34,68,68)

@@ -69,7 +69,7 @@ function J.hit(p,z,plan,stamp,standingBefore)
     if isClient and isClient() and not (isServer and isServer()) then return nil,false end
     local s=J.states[z];local t=now()
     local start=plan and not s and plan.kind=="launch"and z and t>=(J.cooldowns[z]or 0)and activeCount()<J.maxTargets
-    local follow=plan and s and s.owner==p and s.style==plan.style and t<s.expires and t<s.hardEnd and(plan.kind=="followup"or plan.kind=="launch"and s.relaunches<s.maxRelaunches)
+    local follow=plan and s and s.owner==p and s.style==plan.style and t<s.expires and t<s.hardEnd and(plan.kind=="followup"or plan.kind=="ender"or plan.kind=="launch"and s.relaunches<s.maxRelaunches)
     if standingBefore==true and(start or follow)and p and not p:isDead()and z and not z:isDead()and not z:isOnFloor()then z:setKnockedDown(false);z:setStaggerBack(false)end
     if not p or p:isDead() or not z or z:isDead() or z:isOnFloor() or z:isKnockedDown() then
         return z and J.finish(z,"landed",true) or nil,false

@@ -14,12 +14,10 @@ for row in rows:
  code.append('},upperFrames={')
  for pose in frames:code.append('{'+','.join(format(v,'.8g')for v in pose[limb[3]])+'},')
  code.append('}}end)()');start=max(0,time-.18);end=min(d['duration'],time+.17)
- code.append('C['+json.dumps(a)+']={track='+json.dumps(key)+',duration='+str(d['duration'])+',from='+str(start)+',to='+str(end)+',color={.38,.74,1},inertia={intervalMs=40,scale=.16,color={.38,.74,1}}}')
+ color='{1,.16,.08}'if row['id'].startswith('Air')or row['id']=='Launcher'else'{.38,.74,1}'
+ extra=',trailMs=220,ribbon=true'if row['id']=='Launcher'else''
+ code.append('C['+json.dumps(a)+']={track='+json.dumps(key)+',duration='+str(d['duration'])+',from='+str(start)+',to='+str(end)+',color='+color+extra+',inertia={intervalMs=40,scale=.16,color='+color+'}}')
  records.append({'animation':a,'sourceSha256':d['sourceSha256'],'samples':len(frames),'contact':time,'limb':name,'scores':scores})
 p=mod/'42/media/lua/client/ProjectYakuza/AkiyamaEffects.lua';p.parent.mkdir(parents=True,exist_ok=True);p.write_text('\n'.join(code)+'\n',encoding='utf-8')
 p=mod/'42/media/lua/client/ProjectYakuza_Akiyama_Effects.lua';p.write_text('require "ProjectYakuza/Styles/Akiyama"\nrequire "ProjectYakuza/AkiyamaEffects"\nrequire "ProjectYakuza/AkiyamaHUD"\n',encoding='utf-8')
-(mod/'docs/limb-effects.json').write_text(json.dumps({'operation':'Numeric FK sampled from ground-supported original Akiyama clips at 120 Hz; contact-local relative foot movement selects striking leg; existing smoke and spark textures only','clips':records,'output':'42/media/lua/client/ProjectYakuza/AkiyamaEffects.lua','sha256':hashlib.sha256((mod/'42/media/lua/client/ProjectYakuza/AkiyamaEffects.lua').read_bytes()).hexdigest()},indent=2)+'\n')
-p=mod/'42/media/lua/client/ProjectYakuza/AkiyamaEffects.lua'
-with p.open('a',encoding='utf-8')as handle:handle.write('\nfor animation,config in pairs(ProjectYakuza.AttackEffectCatalog.dragon_of_dojima or {})do\n    if animation:find("Grab",1,true)or animation:find("Throw",1,true)then\n        local view={}\n        for key,value in pairs(config)do view[key]=value end\n        view.color={.38,.74,1};view.inertia={intervalMs=40,scale=.16,color={.38,.74,1}}\n        C[animation]=view\n    end\nend\n')
-p=mod/'docs/limb-effects.json';d=json.loads(p.read_text());d['sha256']=hashlib.sha256((mod/d['output']).read_bytes()).hexdigest();p.write_text(json.dumps(d,indent=2)+'\n')
-print('PASS',len(rows),'ground-supported original-speed light-blue native limb tracks')
+(mod/'docs/limb-effects.json').write_text(json.dumps({'operation':'Numeric FK sampled from ground-supported original Akiyama clips at 120 Hz; contact-local relative foot movement selects striking leg; existing smoke and spark textures only; original launch/aerial paths use red, launcher line lingers 220 ms and own grab hits use their original striking legs','clips':records,'output':'42/media/lua/client/ProjectYakuza/AkiyamaEffects.lua','sha256':hashlib.sha256((mod/'42/media/lua/client/ProjectYakuza/AkiyamaEffects.lua').read_bytes()).hexdigest()},indent=2)+'\n')

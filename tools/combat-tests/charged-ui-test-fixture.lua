@@ -331,7 +331,7 @@ function ISPanel:setHeight(height)self.height=height end
 function ISPanel:initialise()end;function ISPanel:setWantMouseEvents()end;function ISPanel:addToUIManager()end
 function ISPanel:drawSubTexture(texture,sx,sy,sw,sh,x,y,w,h,alpha,r,g,b)
  if self.failDraw then error('intentional native HUD draw failure') end
- hudDraws[#hudDraws+1]={source={sx,sy,sw,sh},alpha=alpha,r=r,g=g,b=b,path=texture.path,additive=additive}
+ hudDraws[#hudDraws+1]={source={sx,sy,sw,sh},alpha=alpha,r=r,g=g,b=b,path=texture.path,additive=additive,x=x,y=y,w=w,h=h}
 end
 local healthRects={}
 function ISPanel:drawTextureScaled()end
@@ -355,7 +355,7 @@ check(cropped(38,0,37,37)==6 and cropped(114,0,37,37)==6,'all six original dark 
 check(cropped(339,0,77,62)==2 and cropped(416,0,92,62)==1,'Extreme Heat uses the original matching dark connectors and tail')
 local colored=false;local stockFills=0
 for _,d in ipairs(hudDraws) do
- if d.source[1]==0 and d.source[2]==300 and d.r==.52 and d.g==.22 and d.b==1 then colored=true end
+ if d.source[1]==266 and d.source[2]==72 and d.r==.52 and d.g==.22 and d.b==1 then colored=true end
  if d.source[1]==266 and d.alpha==.9 then stockFills=stockFills+1 end
 end
 check(colored and stockFills==0,'original glow is purple-blue and six stock orbs stay dark during mode')
@@ -364,7 +364,7 @@ additive=true;hudDraws={};HUD.instance:prerender()
 local alphaOnly=true;local solidCores=0;local glowIndex,ringIndex
 for index,d in ipairs(hudDraws) do
  if d.additive then alphaOnly=false end
- if d.source[1]==0 and d.source[2]==300 then glowIndex=index end
+ if d.source[1]==266 and d.source[2]==72 then glowIndex=index end
  if d.source[1]==38 and d.source[2]==0 then ringIndex=ringIndex or index end
  if (d.source[1]==38 or d.source[1]==114) and d.source[2]==0 and d.alpha==1 then solidCores=solidCores+1 end
 end

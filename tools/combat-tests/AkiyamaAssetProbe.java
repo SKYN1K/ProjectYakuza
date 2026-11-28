@@ -36,7 +36,7 @@ public class AkiyamaAssetProbe {
     set.invoke(vars,"ProjectYakuzaMove","");
    }
    if(path.getFileName().toString().equals("ProjectYakuza_Akiyama_UnlockedIdle.xml")){
-    for(String flag:new String[]{"Aim","Moving","sneaking","isTurning90","isTurningAround","IsPerformingAnAction"}){
+    for(String flag:new String[]{"Aim","Moving","sneaking","isTurning90","isTurningAround"}){
      set.invoke(vars,flag,"true");
      if(!((List<?>)stateType.getMethod("getAnimNodes",source,List.class).invoke(state,vars,new ArrayList<>())).isEmpty())throw new AssertionError("Unlocked idle masks gameplay "+flag);
      set.invoke(vars,flag,"false");
@@ -44,12 +44,12 @@ public class AkiyamaAssetProbe {
    }
    boolean observer=path.getFileName().toString().contains("_Observer_");
    if(path.toString().contains("zombie")){
-    boolean damage=path.getFileName().toString().contains("Reaction");String styleVar=damage?"ProjectYakuzaEnemyHitClip":"ProjectYakuzaAerialStyle";
+    boolean damage=path.getFileName().toString().contains("Reaction");boolean grab=path.getFileName().toString().contains("VictimGrab");String styleVar=damage?"ProjectYakuzaEnemyHitClip":grab?"ProjectYakuzaGrabStyle":"ProjectYakuzaAerialStyle";
     set.invoke(vars,styleVar,"tests.other_style");
     if(!((List<?>)stateType.getMethod("getAnimNodes",source,List.class).invoke(state,vars,new ArrayList<>())).isEmpty())throw new AssertionError("Aerial style leak "+path);
     if(!damage)set.invoke(vars,styleVar,"akiyama_y5");
    }
-   set.invoke(vars,observer?"ProjectYakuzaRemoteClip":path.toString().contains("zombie")?"ProjectYakuzaAerialVictim":"ProjectYakuzaStyle",observer?"":"dragon_of_dojima");
+   set.invoke(vars,observer?"ProjectYakuzaRemoteClip":path.toString().contains("zombie")?(path.getFileName().toString().contains("VictimGrab")?"ProjectYakuzaGrabPhase":"ProjectYakuzaAerialVictim"):"ProjectYakuzaStyle",observer?"":"dragon_of_dojima");
    if(!((List<?>)stateType.getMethod("getAnimNodes",source,List.class).invoke(state,vars,new ArrayList<>())).isEmpty())throw new AssertionError("Style selector leak "+path);nodes++;
   }}
   Class<?> image=Class.forName("zombie.core.textures.ImageData");int textures=0;
@@ -58,7 +58,7 @@ public class AkiyamaAssetProbe {
    if((Integer)image.getMethod("getWidth").invoke(pixels)<=0||(Integer)image.getMethod("getHeight").invoke(pixels)<=0||image.getMethod("getData").invoke(pixels)==null)throw new AssertionError("HUD PNG decode: "+path);
    image.getMethod("dispose").invoke(pixels);textures++;
   }}
-  if(clips!=59||nodes!=287||textures!=8)throw new AssertionError("Incomplete add-on");
+  if(clips!=71||nodes!=302||textures!=9)throw new AssertionError("Incomplete add-on");
   System.out.println("PASS "+clips+" native animation imports, "+nodes+" native isolated owner/victim/observer selectors and "+textures+" native HUD texture decodes");
  }
 }

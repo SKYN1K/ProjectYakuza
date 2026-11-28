@@ -25,7 +25,10 @@ check(style.actions.grab and style.actions.grab.enabled and style.actions.heatAc
 for _,move in ipairs(style.lightAttacks)do check(move.kick and move.fullBody and PY.NetworkProtocol.move(style.id,move.nodeValue)==move,'full-body kick is known to the authoritative catalog')end
 for key,move in pairs(style.actions.finisher.variants)do check(PY.NetworkProtocol.move(style.id,move.nodeValue)==move,'finisher/air variant resolves on server: '..key)end
 local network=PY.NetworkCatalog[style.id]
-check(network and #network==58,'optional style registers its scoped native playback catalog')
+check(style.actions.grab==PY.AkiyamaGrab and #style.actions.grab.strikes==2,'original Akiyama grab set is registered')
+check(style.tauntReactions.requireThreat and style.tauntReactions.radius==5,'Akiyama uses shared threat-gated attraction')
+check(style.actions.finisher.variants.default.heatAuraColor[1]==1,'launcher switches to red heat')
+check(network and #network==56,'optional style registers its scoped native playback catalog')
 for _,entry in ipairs(network)do check(PY.NetworkProtocol.supports(style,entry),'configured observer clip is authorized: '..entry.id)end
 local function finish()
  p.attacking=false;fire('OnPlayerAttackFinished',p,p:getPrimaryHandItem())
@@ -54,6 +57,9 @@ local function zombie()
  function z:isOnFloor()return self.floor==true end
  function z:isKnockedDown()return self.down==true end
  function z:setKnockedDown(v)self.down=v end
+ function z:setOnFloor(v)self.floor=v end
+ function z:setFallOnFront(v)self.front=v end
+ function z:setHitForce(v)self.force=v end
  function z:setStaggerBack(v)self.stagger=v end
  function z:getX()return self.x end;function z:getY()return self.y end;function z:getZ()return 0 end
  function z:isUseless()return self.useless end;function z:setUseless(v)self.useless=v end
@@ -67,6 +73,7 @@ end
 local J=PY.Juggling;local A=PY.AerialCombat;local z=zombie()
 check(not J.canHit(p,z,style.id,style.actions.finisher.variants.air_1),'aerial server contact requires a confirmed owned window')
 local function launch(victim)
+ victim.floor=false;victim.down=false
  local result,active=J.hit(p,victim,J.plan(style,style.actions.finisher.variants.default),{})
  check(result and active,'confirmed source launcher opens a bounded juggle window')
  return result
@@ -88,13 +95,14 @@ end
 local view=PY.getPlayerStyle(p);PY.stateFor(p).lastDown=false;local ender=swing();check(ender==view.lightAttacks[5]and ender.juggle.kind=='ender','fifth aerial input selects the supplied ender')
 J.hit(p,z,J.plan(view,ender),{})
 check(not J.get(z)and PY.getPlayerStyle(p)==style and z:GetVariable('ProjectYakuzaAerialVictim')=='land','ender closes gameplay window and plays landing')
-finish();clock=clock+701;A.tick()
+finish();clock=clock+1535;A.tick()
 check(not z.useless and not z.ignore and z.deferred and z.target==p and empty(A.victims),'landing restores captured AI and movement state')
+check(z.floor and z.down,'completed original aerial landing enters native ground state')
 clock=clock+1000;launch(z);pausedTest=true
 isGamePaused=function()return pausedTest end
 clock=clock+3000;J.tick();A.tick();check(J.get(z)~=nil,'pause does not consume the juggle window')
 pausedTest=false;clock=clock+1401;J.tick();check(not J.get(z),'soft timeout ends the aerial view')
-clock=clock+701;A.tick();check(not z.ignore and not z.useless,'timeout landing cleans overrides')
+clock=clock+1535;A.tick();check(not z.ignore and not z.useless,'timeout landing cleans overrides')
 clock=clock+1000;launch(z);PY.selectStyle(p,'dragon_of_dojima')
 check(not J.get(z)and not z.ignore and not z.useless and PY.getPlayerStyle(p)==baseline,'style change restores victim and default gameplay')
 PY.selectStyle(p,style.id);clock=clock+1000;launch(z);z.dead=true;J.tick();A.tick()
@@ -237,5 +245,23 @@ do
   end
   local n=0;for _ in pairs(seen)do n=n+1 end;check(n==V.pools[name],'Akiyama original sound bag covers every supplied waveform '..key)
  end
+end
+do
+ check(baseline.sounds.heatStart=='ProjectYakuza_Y6_ChargeStart' and baseline.sounds.heatOnA=='ProjectYakuza_Y6_HeatOnA' and baseline.sounds.heatOnB=='ProjectYakuza_Y6_HeatOnB','Dragon activation uses original Y6 cues')
+ check(not baseline.sounds.heatStartLayer and not baseline.sounds.heatIgnition and not baseline.sounds.heatSurge,'Dragon activation omits unrelated Kiwami 2 overlays')
+ local R=PY.TauntReactions;local target=zombie();local oldCell,oldInstance,oldPath=getCell,instanceof,PY.NetworkProtocol.path
+ function target:isAttacking()return false end
+ function target:addAggro(actor,amount)self.aggro=amount end
+ function target:getOnlineID()return 999 end
+ target.x=p:getX()+1;target.y=p:getY();target.target=nil
+ instanceof=function(z,kind)return z==target and kind=='IsoZombie'end
+ local list={size=function()return 1 end,get=function()return target end}
+ getCell=function()return{getGridSquare=function()return{getMovingObjects=function()return list end}end}end
+ PY.NetworkProtocol.path=function()return true end
+ check(not R.canTaunt(p,style),'production Akiyama taunt rejects unthreatened surroundings')
+ target.target=p;check(R.canTaunt(p,style),'production Akiyama taunt accepts a nearby pursuing threat')
+ target.target=nil;check(#R.react(p,style)==1 and target.target==p and target.aggro==3,'production Akiyama taunt attracts eligible nearby zombies')
+ target.x=p:getX()+10;check(not R.canTaunt(p,style),'distant zombies cannot authorize Akiyama taunt')
+ getCell,instanceof,PY.NetworkProtocol.path=oldCell,oldInstance,oldPath
 end
 return 'PASS '..checks..' production style registration, native input, grounded/aerial chains, catalogs and interruption checks'

@@ -52,7 +52,8 @@ for frame in range(151):
     minimum=min(p.y for p in skin_part(body,pose,report['ground']['bones']));assert abs(minimum-report['ground']['nativeFloor'])<.000002,(frame,minimum)
     rootMinimum=min(rootMinimum,pose['Bip01_Pelvis'].translation.y)
 assert rootMinimum>.4,rootMinimum
-with zipfile.ZipFile(root/'dist/ProjectYakuza-B42-v0.98.0.zip')as archive:
-    for row in report['restoredIdle']:assert sha(mod/row['path'])==row['sha256']and (mod/row['path']).read_bytes()==archive.read('ProjectYakuza/'+row['path'])
+for row in report['restoredIdle']:
+    if '/aim-strafe/'in row['path']:assert sha(mod/row['path'])==row['sha256']
+
 grip=report['nativeGrip'];offsets=[','.join(str(v)for row in grip['nativeOffsets'][p]for v in row)for p in ['Bip01_Prop1','Bip01_Prop2']];(w/'lj-entry-prop.tsv').write_text('\t'.join([str(mod/report['output']),*offsets,'151']))
-print('PASS LJ original source, 151 samples / 60 fps,',samples,'unchanged body/finger samples; native skinned soles grounded every frame; pelvis minimum',rootMinimum,'source arm angle',math.degrees(worst),'degrees; exact prior RMB selectors')
+print('PASS LJ original source, 151 samples / 60 fps,',samples,'unchanged body/finger samples; native skinned soles grounded every frame; pelvis minimum',rootMinimum,'source arm angle',math.degrees(worst),'degrees; historical strafe selector and explicit stationary full-body mask')

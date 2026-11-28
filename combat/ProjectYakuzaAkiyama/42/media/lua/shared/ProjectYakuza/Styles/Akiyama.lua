@@ -1,13 +1,14 @@
-require "ProjectYakuza/SharedGrab"
+require "ProjectYakuza/AkiyamaGrab"
 require "ProjectYakuza/Registry"
 require "ProjectYakuza/StyleViews"
 require "ProjectYakuza/FinisherChains"
 require "ProjectYakuza/AkiyamaMoves"
 require "ProjectYakuza/SoundVariety"
 local PY=ProjectYakuza
-assert(PY.StyleViews and PY.sharedGrab,"Akiyama requires Project Yakuza 1.2.4 or newer")
+assert(PY.StyleViews and PY.AkiyamaGrab,"Akiyama requires Project Yakuza 1.2.8 or newer")
 local M=PY.AkiyamaMoves
-PY.AkiyamaVersion="1.2.7"
+M.Launcher.heatAuraColor={1,.16,.08}
+PY.AkiyamaVersion="1.2.8"
 for name,count in pairs({Impact=6,Special=3,Swing=3,Guard=2,Throw=4,Finish=2})do PY.SoundVariety.registerPool("ProjectYakuza_Akiyama_"..name,count)end
 local finishers={default=M.Launcher}
 local lights={}
@@ -40,17 +41,17 @@ local base=PY.registerStyle({
     attackSpeed=1,runningKneeSpeed=1,comboResetMs=500,lightBufferLimit=1,finisherBranches=4,
     directionalFinishers={minimumDegrees=145,prefix="reverse_"},quickstepCancelLights=true,
     finisherChains={fourth={"after_4","double_after_4","triple_after_4"}},
-    heatHud="yakuza5",hudScale=.85,heatAura="kiryu",heatAuraColor={.38,.74,1},hitEffects="yakuza6",ui={heat="ProjectYakuza.akiyamaY5Heat"},
+    heatHud="yakuza5",hudScale=.85,hudHealthLength=260,heatAura="kiryu",heatAuraColor={.38,.74,1},hitEffects="yakuza6",ui={heat="ProjectYakuza.akiyamaY5Heat"},
     heat=true,heatConfig={maxStocks=3,secondaryTargetGain=.25},combatVoices=true,quickstepVoices=true,
     exertion={},impactFeedback="unarmed",music={{sound="ProjectYakuza_Akiyama_SpeedStar",title="Speed Star",artist="Hidenori Shoji",album="Yakuza 4 Original Soundtrack Vol.1",duration=165.105442},{sound="ProjectYakuza_Akiyama_AffectedFight",title="Affected Fight",artist="Mitsuharu Fukuyama",album="Ryu ga Gotoku 5 Yume, Kanaeshi Mono Original Soundtrack",duration=170.6439}},sounds={kickImpact="ProjectYakuza_Akiyama_Impact",kickSwing="ProjectYakuza_Akiyama_Swing",punchImpact="ProjectYakuza_Akiyama_Impact",punchSwing="ProjectYakuza_Akiyama_Swing",finisher="ProjectYakuza_Akiyama_Special",doubleFinisher="ProjectYakuza_Akiyama_Special",heavyImpact="ProjectYakuza_Akiyama_Finish",grab="ProjectYakuza_Akiyama_Grab",grabSwing="ProjectYakuza_Akiyama_Swing",throwImpact="ProjectYakuza_Akiyama_Throw",guardHit="ProjectYakuza_Akiyama_Guard",heatGain="ProjectYakuza_Y6_HeatGain",heatFull="ProjectYakuza_Y6_HeatFull"},
-    crouchedTaunts={enabled=true,radius=3},
+    crouchedTaunts={enabled=true,radius=3},tauntReactions={radius=5,maxTargets=8,requireThreat=true},
     enemyReactions=true,soundVariety=true,bloodEffects="yakuza6",
     reactionPools={kick={"akiyama_y5_reaction_headleft","akiyama_y5_reaction_headright","akiyama_y5_reaction_body","akiyama_y5_reaction_leg"},punch={"akiyama_y5_reaction_headleft","akiyama_y5_reaction_headright","akiyama_y5_reaction_body"},stagger={"akiyama_y5_reaction_staggerleft","akiyama_y5_reaction_staggerright"}},
     hitResponses={light={kind="flinch",force=.2},finisher={kind="stagger",force=.55},doubleFinisher={kind="stagger",force=.7},running={kind="stagger",force=.5},runningHeavy={kind="knockdown",force=.75}},
     juggling={enabled=true,windowMs=1400,maxDurationMs=6000,maxHits=5,maxRelaunches=0,landingCooldownMs=800,presentation="ProjectYakuza.AkiyamaAirStrike"},
     lightAttacks=lights,groundAttacks={M.Ground},
     actions={
-        grab=PY.sharedGrab(),
+        grab=PY.AkiyamaGrab,
         finisher={enabled=true,variants=finishers},
         block={enabled=true,animation="ProjectYakuza_Akiyama_Guard",staminaPerHit=.08},
         quickstep={enabled=true,cooldownMs=140,variants=quicksteps},
@@ -64,4 +65,4 @@ local airActions={};for key,value in pairs(base.actions)do airActions[key]=value
 local airFinishers={default=M.AirEnd}
 for i=1,4 do airFinishers["after_"..i]=M.AirEnd end
 airActions.finisher={enabled=true,variants=airFinishers}
-PY.StyleViews.register(base.id,"air",{lightAttacks=airLights,actions=airActions,quickstepCancelLights=false,finisherChains=false})
+PY.StyleViews.register(base.id,"air",{lightAttacks=airLights,actions=airActions,quickstepCancelLights=false,finisherChains=false,heatAuraColor={1,.16,.08}})

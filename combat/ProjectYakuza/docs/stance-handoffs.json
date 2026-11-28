@@ -1,5 +1,5 @@
 {
-  "operation": "Native early fade keeps original entry tails playing into stance. Clips, contact frames and speeds are unchanged. The unarmed Dragon idle reuses the existing original combat loop only while stationary outside actions. Akiyama rush handoffs use complementary 120 ms native blends.",
+  "operation": "Native early fade keeps original entry tails playing into stance. Clips, contact frames and speeds are unchanged. The unarmed stationary stance remains warmed under style entry through ProjectYakuzaIdleBase. Explicit full-body bone weights prevent a vanilla base-pose contribution during return. Akiyama rush handoffs use complementary 120 ms native blends.",
   "entries": [
     {
       "clip": "ProjectYakuza_DD_StyleEntry",

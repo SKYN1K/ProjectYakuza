@@ -435,7 +435,7 @@ function S.actionAllowed(style,kind,move)
     return true
 end
 end
-ProjectYakuza.VERSION = "1.2.7"
+ProjectYakuza.VERSION = "1.2.8"
 ProjectYakuza.API_VERSION = 3
 ProjectYakuza.styles = ProjectYakuza.styles or {}
 ProjectYakuza.styleOrder = ProjectYakuza.styleOrder or {}
@@ -655,6 +655,7 @@ function ProjectYakuza.validateStyle(style)
         if style[key]~=nil and (not number(style[key]) or style[key]<=0) then problem(key.." must be positive") end
     end
     if style.hudScale~=nil and(not number(style.hudScale)or style.hudScale<.5 or style.hudScale>2)then problem("hudScale must be 0.5..2")end
+    if style.hudHealthLength~=nil and(not number(style.hudHealthLength)or style.hudHealthLength<120 or style.hudHealthLength>800)then problem("hudHealthLength must be 120..800")end
     if style.inertialParticles~=nil then
         local c=style.inertialParticles
         if type(c)~="table"or not number(c.intervalMs)or c.intervalMs<20 or c.intervalMs>200 or not number(c.scale)or c.scale<.08 or c.scale>.5 or type(c.color)~="table"or #c.color~=3 then problem("invalid inertialParticles configuration")
@@ -772,6 +773,7 @@ function ProjectYakuza.validateStyle(style)
                 if slot.attemptMotion~=nil and not motion(slot.attemptMotion,(slot.attemptDurationMs or 0)/1000,false)then problem("invalid grab attempt motion")end
                 for _,strike in ipairs(type(slot.strikes)=="table"and slot.strikes or {})do if type(strike)=="table"and strike.pairMotion~=nil and not motion(strike.pairMotion,strike.duration,true)then problem("invalid grab strike motion")end end
                 for _,strike in ipairs(type(slot.strikes)=="table"and slot.strikes or {})do if type(strike)=="table"and strike.returnMotion~=nil and not motion(strike.returnMotion,(slot.recoveryMs or 160)/1000,true)then problem("invalid grab return motion")end end
+                if slot.throwMotion~=nil and not motion(slot.throwMotion,slot.throwDuration,true)then problem("invalid grab throw motion")end
                 if slot.throwContactMs~=nil and(not number(slot.throwContactMs)or slot.throwContactMs<0 or not number(slot.throwDuration)or slot.throwDuration<=0 or slot.throwDuration>10 or slot.throwContactMs>=slot.throwDuration*1000)then problem("invalid grab throw contact timing")end
                 if slot.throwCrowd~=nil and slot.throwCrowd~=false then
                     local cfg=slot.throwCrowd

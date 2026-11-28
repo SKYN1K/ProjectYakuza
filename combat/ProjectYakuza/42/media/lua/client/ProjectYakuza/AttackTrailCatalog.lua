@@ -35772,7 +35772,7 @@ T["dd_trail_doublefinisher01_1"]=(function()return {animation="ProjectYakuza_DD_
     {-0.035347070,0.485822950,0.055136632},
     {-0.035342082,0.485861840,0.055133116},
 }}end)()
-C["ProjectYakuza_DD_DoubleFinisher01"]={animation="ProjectYakuza_DD_DoubleFinisher01",actionAnimation="ProjectYakuza_DD_DoubleFinisher01",track="dd_trail_doublefinisher01_1",duration=2.7333333333333334,from=0.8733333333333333,to=1.0533333333333332,windows={{index=1,track="dd_trail_doublefinisher01_1",from=0.8733333333333333,to=1.0533333333333332,contact=0.9333333333333333}}}
+C["ProjectYakuza_DD_DoubleFinisher01"]={animation="ProjectYakuza_DD_DoubleFinisher01",actionAnimation="ProjectYakuza_DD_DoubleFinisher01",track="dd_trail_doublefinisher01_1",duration=2.7333333333333334,from=0.5933333333333333,to=1.0533333333333332,windows={{index=1,track="dd_trail_doublefinisher01_1",from=0.5933333333333333,to=1.0533333333333332,contact=0.9333333333333333}}}
 T["dd_trail_doublefinisher02_1"]=(function()return {animation="ProjectYakuza_DD_DoubleFinisher02",fps=120,limb="rightLeg",duration=2.7,frames={
     {0.158111180,0.466344180,0.158152130,0.248338540,0.280600130,0.170042700,0.295388100,0.242937360,0.241155980},
     {0.156624570,0.463252930,0.163072940,0.246115940,0.276844300,0.168203740,0.292217080,0.237062530,0.238782380},
@@ -36426,7 +36426,7 @@ T["dd_trail_doublefinisher02_1"]=(function()return {animation="ProjectYakuza_DD_
     {-0.035291903,0.485795080,0.055178024},
     {-0.035273965,0.485866300,0.055181187},
 }}end)()
-C["ProjectYakuza_DD_DoubleFinisher02"]={animation="ProjectYakuza_DD_DoubleFinisher02",actionAnimation="ProjectYakuza_DD_DoubleFinisher02",track="dd_trail_doublefinisher02_1",duration=2.7,from=0.8733333333333333,to=1.0533333333333332,windows={{index=1,track="dd_trail_doublefinisher02_1",from=0.8733333333333333,to=1.0533333333333332,contact=0.9333333333333333}}}
+C["ProjectYakuza_DD_DoubleFinisher02"]={animation="ProjectYakuza_DD_DoubleFinisher02",actionAnimation="ProjectYakuza_DD_DoubleFinisher02",track="dd_trail_doublefinisher02_1",duration=2.7,from=0.65,to=1.0533333333333332,windows={{index=1,track="dd_trail_doublefinisher02_1",from=0.65,to=1.0533333333333332,contact=0.9333333333333333}}}
 T["dd_trail_doublefinisher03_1"]=(function()return {animation="ProjectYakuza_DD_DoubleFinisher03",fps=120,limb="leftLeg",duration=2.033333333333333,frames={
     {0.054814130,0.244356570,-0.057715848,0.033149816,0.044056848,-0.010877106,0.039946460,-0.021322980,-0.076972020},
     {0.055122030,0.244413970,-0.057296105,0.032133990,0.043835282,-0.012319654,0.038918816,-0.021529764,-0.078430280},
@@ -36920,7 +36920,7 @@ T["dd_trail_doublefinisher03_1"]=(function()return {animation="ProjectYakuza_DD_
     {0.043570300,0.487884370,-0.022094112},
     {0.043570300,0.487905400,-0.022094112},
 }}end)()
-C["ProjectYakuza_DD_DoubleFinisher03"]={animation="ProjectYakuza_DD_DoubleFinisher03",actionAnimation="ProjectYakuza_DD_DoubleFinisher03",track="dd_trail_doublefinisher03_1",duration=2.033333333333333,from=0.74,to=0.92,windows={{index=1,track="dd_trail_doublefinisher03_1",from=0.74,to=0.92,contact=0.8}}}
+C["ProjectYakuza_DD_DoubleFinisher03"]={animation="ProjectYakuza_DD_DoubleFinisher03",actionAnimation="ProjectYakuza_DD_DoubleFinisher03",track="dd_trail_doublefinisher03_1",duration=2.033333333333333,from=0.64,to=0.92,windows={{index=1,track="dd_trail_doublefinisher03_1",from=0.64,to=0.92,contact=0.8}}}
 T["dd_trail_doublefinisher04_1"]=(function()return {animation="ProjectYakuza_DD_DoubleFinisher04",fps=120,limb="rightLeg",duration=2.3666666666666667,frames={
     {0.165620270,0.557300500,0.115505666,0.353691370,0.501315500,0.050098144,0.432206060,0.459162180,0.077443680},
     {0.171644150,0.543062750,0.110404970,0.355513570,0.462994750,0.059765782,0.429104570,0.413434360,0.088355370},
@@ -37494,7 +37494,7 @@ T["dd_trail_doublefinisher04_1"]=(function()return {animation="ProjectYakuza_DD_
     {-0.035313750,0.485788230,0.055181827},
     {-0.035301240,0.485887470,0.055175110},
 }}end)()
-C["ProjectYakuza_DD_DoubleFinisher04"]={animation="ProjectYakuza_DD_DoubleFinisher04",actionAnimation="ProjectYakuza_DD_DoubleFinisher04",track="dd_trail_doublefinisher04_1",duration=2.3666666666666667,from=0.8066666666666666,to=0.9866666666666667,windows={{index=1,track="dd_trail_doublefinisher04_1",from=0.8066666666666666,to=0.9866666666666667,contact=0.8666666666666667}}}
+C["ProjectYakuza_DD_DoubleFinisher04"]={animation="ProjectYakuza_DD_DoubleFinisher04",actionAnimation="ProjectYakuza_DD_DoubleFinisher04",track="dd_trail_doublefinisher04_1",duration=2.3666666666666667,from=0.6416666666666667,to=0.9866666666666667,windows={{index=1,track="dd_trail_doublefinisher04_1",from=0.6416666666666667,to=0.9866666666666667,contact=0.8666666666666667}}}
 T["dd_trail_finisher01_1"]=(function()return {animation="ProjectYakuza_DD_Finisher01",fps=120,limb="rightArm",duration=1.9,frames={
     {-0.135905040,0.555631900,0.102157705,-0.107046045,0.654222850,0.011422709,-0.057468936,0.702184740,-0.036690947},
     {-0.136651080,0.554371600,0.099916940,-0.107236430,0.652953600,0.009350859,-0.057910923,0.700884500,-0.039051230},
@@ -37956,7 +37956,7 @@ T["dd_trail_finisher01_1"]=(function()return {animation="ProjectYakuza_DD_Finish
     {-0.063154290,0.744186940,0.102697365},
     {-0.063111340,0.744220300,0.102807970},
 }}end)()
-C["ProjectYakuza_DD_Finisher01"]={animation="ProjectYakuza_DD_Finisher01",actionAnimation="ProjectYakuza_DD_Finisher01",track="dd_trail_finisher01_1",duration=1.9,from=0.47333333333333333,to=0.6533333333333333,windows={{index=1,track="dd_trail_finisher01_1",from=0.47333333333333333,to=0.6533333333333333,contact=0.5333333333333333}}}
+C["ProjectYakuza_DD_Finisher01"]={animation="ProjectYakuza_DD_Finisher01",actionAnimation="ProjectYakuza_DD_Finisher01",track="dd_trail_finisher01_1",duration=1.9,from=0.1933333333333333,to=0.6533333333333333,windows={{index=1,track="dd_trail_finisher01_1",from=0.1933333333333333,to=0.6533333333333333,contact=0.5333333333333333}}}
 T["dd_trail_finisher02_1"]=(function()return {animation="ProjectYakuza_DD_Finisher02",fps=120,limb="rightLeg",duration=1.7666666666666666,frames={
     {-0.122828210,0.206720190,0.031504035,-0.232590930,0.157004740,0.199622020,-0.258189560,0.067609206,0.193111510},
     {-0.122739464,0.205013570,0.025285687,-0.230080250,0.157045800,0.195462690,-0.256833230,0.067852035,0.191221250},
@@ -38386,7 +38386,7 @@ T["dd_trail_finisher02_1"]=(function()return {animation="ProjectYakuza_DD_Finish
     {-0.035268743,0.485846100,0.055211756},
     {-0.035257276,0.485878850,0.055213970},
 }}end)()
-C["ProjectYakuza_DD_Finisher02"]={animation="ProjectYakuza_DD_Finisher02",actionAnimation="ProjectYakuza_DD_Finisher02",track="dd_trail_finisher02_1",duration=1.7666666666666666,from=0.74,to=0.92,windows={{index=1,track="dd_trail_finisher02_1",from=0.74,to=0.92,contact=0.8}}}
+C["ProjectYakuza_DD_Finisher02"]={animation="ProjectYakuza_DD_Finisher02",actionAnimation="ProjectYakuza_DD_Finisher02",track="dd_trail_finisher02_1",duration=1.7666666666666666,from=0.5416666666666666,to=0.92,windows={{index=1,track="dd_trail_finisher02_1",from=0.5416666666666666,to=0.92,contact=0.8}}}
 T["dd_trail_finisher03_1"]=(function()return {animation="ProjectYakuza_DD_Finisher03",fps=120,limb="rightArm",duration=2.033333333333333,frames={
     {0.111826670,0.556368800,0.142779530,-0.022586122,0.574239250,0.122786160,-0.090362580,0.573632400,0.072995126},
     {0.109909590,0.556549900,0.143216400,-0.024197988,0.573760450,0.120759260,-0.091952614,0.571703200,0.070979650},
@@ -38880,7 +38880,7 @@ T["dd_trail_finisher03_1"]=(function()return {animation="ProjectYakuza_DD_Finish
     {-0.063239610,0.744179500,0.102653794},
     {-0.063256250,0.744221200,0.102693620},
 }}end)()
-C["ProjectYakuza_DD_Finisher03"]={animation="ProjectYakuza_DD_Finisher03",actionAnimation="ProjectYakuza_DD_Finisher03",track="dd_trail_finisher03_1",duration=2.033333333333333,from=0.6066666666666667,to=0.7866666666666666,windows={{index=1,track="dd_trail_finisher03_1",from=0.6066666666666667,to=0.7866666666666666,contact=0.6666666666666666}}}
+C["ProjectYakuza_DD_Finisher03"]={animation="ProjectYakuza_DD_Finisher03",actionAnimation="ProjectYakuza_DD_Finisher03",track="dd_trail_finisher03_1",duration=2.033333333333333,from=0.3416666666666667,to=0.7866666666666666,windows={{index=1,track="dd_trail_finisher03_1",from=0.3416666666666667,to=0.7866666666666666,contact=0.6666666666666666}}}
 T["dd_trail_finisher04_1"]=(function()return {animation="ProjectYakuza_DD_Finisher04",fps=120,limb="rightLeg",duration=2.0,frames={
     {-0.177237120,0.214090590,0.104726590,-0.184528510,0.191153600,0.310162450,-0.183921840,0.109884060,0.355814700},
     {-0.177329750,0.214985850,0.107137610,-0.178315340,0.190235760,0.312490000,-0.180016030,0.106322150,0.353046660},
@@ -39366,7 +39366,7 @@ T["dd_trail_finisher04_1"]=(function()return {animation="ProjectYakuza_DD_Finish
     {-0.035291508,0.485829560,0.055175602},
     {-0.035279308,0.485883950,0.055188052},
 }}end)()
-C["ProjectYakuza_DD_Finisher04"]={animation="ProjectYakuza_DD_Finisher04",actionAnimation="ProjectYakuza_DD_Finisher04",track="dd_trail_finisher04_1",duration=2.0,from=0.74,to=0.92,windows={{index=1,track="dd_trail_finisher04_1",from=0.74,to=0.92,contact=0.8}}}
+C["ProjectYakuza_DD_Finisher04"]={animation="ProjectYakuza_DD_Finisher04",actionAnimation="ProjectYakuza_DD_Finisher04",track="dd_trail_finisher04_1",duration=2.0,from=0.575,to=0.92,windows={{index=1,track="dd_trail_finisher04_1",from=0.575,to=0.92,contact=0.8}}}
 T["dd_trail_grabstrike01_1"]=(function()return {animation="ProjectYakuza_DD_GrabStrike01",fps=120,limb="rightArm",duration=1.0,frames={
     {0.040221848,0.598921660,0.129915970,-0.041925326,0.489702170,0.140347150,-0.109299270,0.442896750,0.121822690},
     {0.042885610,0.598959740,0.131492700,-0.040415138,0.490731200,0.143029360,-0.107890340,0.444179620,0.124241516},
@@ -49724,7 +49724,7 @@ T["dd_trail_heavy_1"]=(function()return {animation="ProjectYakuza_DD_Heavy",fps=
     {-0.035407357,0.485876170,0.055115383},
     {-0.035325292,0.485881480,0.055159446},
 }}end)()
-C["ProjectYakuza_DD_Heavy"]={animation="ProjectYakuza_DD_Heavy",actionAnimation="ProjectYakuza_DD_Heavy",track="dd_trail_heavy_1",duration=1.6666666666666667,from=0.24,to=0.42,windows={{index=1,track="dd_trail_heavy_1",from=0.24,to=0.42,contact=0.3}}}
+C["ProjectYakuza_DD_Heavy"]={animation="ProjectYakuza_DD_Heavy",actionAnimation="ProjectYakuza_DD_Heavy",track="dd_trail_heavy_1",duration=1.6666666666666667,from=0.10833333333333334,to=0.42,windows={{index=1,track="dd_trail_heavy_1",from=0.10833333333333334,to=0.42,contact=0.3}}}
 T["dd_trail_katanaheat_1"]=(function()return {animation="ProjectYakuza_DD_KatanaHeat",fps=120,limb="rightArm",duration=4.666666666666667,frames={
     {-0.056959660,0.613889040,0.160429970,-0.129479740,0.497624460,0.163469120,-0.116600520,0.441015420,0.224318980},
     {-0.056862272,0.613875600,0.160511580,-0.129318360,0.497571950,0.163581040,-0.116438060,0.440963330,0.224431020},
@@ -57886,7 +57886,7 @@ T["dd_trail_linkeddoublefinisher01_1"]=(function()return {animation="ProjectYaku
     {-0.035347070,0.485822950,0.055136632},
     {-0.035342082,0.485861840,0.055133116},
 }}end)()
-C["ProjectYakuza_DD_LinkedDoubleFinisher01"]={animation="ProjectYakuza_DD_LinkedDoubleFinisher01",actionAnimation="ProjectYakuza_DD_DoubleFinisher01",track="dd_trail_linkeddoublefinisher01_1",duration=2.7333333333333334,from=0.8733333333333333,to=1.0533333333333332,windows={{index=1,track="dd_trail_linkeddoublefinisher01_1",from=0.8733333333333333,to=1.0533333333333332,contact=0.9333333333333333}}}
+C["ProjectYakuza_DD_LinkedDoubleFinisher01"]={animation="ProjectYakuza_DD_LinkedDoubleFinisher01",actionAnimation="ProjectYakuza_DD_DoubleFinisher01",track="dd_trail_linkeddoublefinisher01_1",duration=2.7333333333333334,from=0.5933333333333333,to=1.0533333333333332,windows={{index=1,track="dd_trail_linkeddoublefinisher01_1",from=0.5933333333333333,to=1.0533333333333332,contact=0.9333333333333333}}}
 T["dd_trail_linkeddoublefinisher02_1"]=(function()return {animation="ProjectYakuza_DD_LinkedDoubleFinisher02",fps=120,limb="rightLeg",duration=2.566666666666667,frames={
     {0.042594070,0.407303840,0.258210780,0.213774170,0.294898720,0.229131500,0.215381460,0.221576560,0.286668540},
     {0.028023534,0.392863570,0.257221130,0.201129320,0.282706000,0.231089950,0.195685980,0.208802730,0.287640040},
@@ -58508,7 +58508,7 @@ T["dd_trail_linkeddoublefinisher02_1"]=(function()return {animation="ProjectYaku
     {-0.035291906,0.485795080,0.055178035},
     {-0.035273965,0.485866300,0.055181187},
 }}end)()
-C["ProjectYakuza_DD_LinkedDoubleFinisher02"]={animation="ProjectYakuza_DD_LinkedDoubleFinisher02",actionAnimation="ProjectYakuza_DD_DoubleFinisher02",track="dd_trail_linkeddoublefinisher02_1",duration=2.566666666666667,from=0.74,to=0.92,windows={{index=1,track="dd_trail_linkeddoublefinisher02_1",from=0.74,to=0.92,contact=0.8}}}
+C["ProjectYakuza_DD_LinkedDoubleFinisher02"]={animation="ProjectYakuza_DD_LinkedDoubleFinisher02",actionAnimation="ProjectYakuza_DD_DoubleFinisher02",track="dd_trail_linkeddoublefinisher02_1",duration=2.566666666666667,from=0.5166666666666667,to=0.92,windows={{index=1,track="dd_trail_linkeddoublefinisher02_1",from=0.5166666666666667,to=0.92,contact=0.8}}}
 T["dd_trail_linkeddoublefinisher03_1"]=(function()return {animation="ProjectYakuza_DD_LinkedDoubleFinisher03",fps=120,limb="leftLeg",duration=2.033333333333333,frames={
     {0.057080057,0.246477430,-0.058782004,0.035342500,0.046407490,-0.011004787,0.042227100,-0.019025154,-0.077038230},
     {0.057305217,0.246463600,-0.058312476,0.034243263,0.046096772,-0.012438480,0.041096450,-0.019316174,-0.078494670},
@@ -59002,7 +59002,7 @@ T["dd_trail_linkeddoublefinisher03_1"]=(function()return {animation="ProjectYaku
     {0.043570300,0.487884370,-0.022094112},
     {0.043570300,0.487905400,-0.022094112},
 }}end)()
-C["ProjectYakuza_DD_LinkedDoubleFinisher03"]={animation="ProjectYakuza_DD_LinkedDoubleFinisher03",actionAnimation="ProjectYakuza_DD_DoubleFinisher03",track="dd_trail_linkeddoublefinisher03_1",duration=2.033333333333333,from=0.74,to=0.92,windows={{index=1,track="dd_trail_linkeddoublefinisher03_1",from=0.74,to=0.92,contact=0.8}}}
+C["ProjectYakuza_DD_LinkedDoubleFinisher03"]={animation="ProjectYakuza_DD_LinkedDoubleFinisher03",actionAnimation="ProjectYakuza_DD_DoubleFinisher03",track="dd_trail_linkeddoublefinisher03_1",duration=2.033333333333333,from=0.64,to=0.92,windows={{index=1,track="dd_trail_linkeddoublefinisher03_1",from=0.64,to=0.92,contact=0.8}}}
 T["dd_trail_linkeddoublefinisher04_1"]=(function()return {animation="ProjectYakuza_DD_LinkedDoubleFinisher04",fps=120,limb="rightLeg",duration=2.3,frames={
     {0.114992820,0.333851870,0.145327910,0.177015040,0.140374320,0.184094400,0.180297900,0.065321460,0.239280670},
     {0.115712740,0.327065860,0.143035140,0.172362950,0.130071450,0.170732050,0.175254570,0.053282753,0.223499150},
@@ -59560,7 +59560,7 @@ T["dd_trail_linkeddoublefinisher04_1"]=(function()return {animation="ProjectYaku
     {-0.035313750,0.485788230,0.055181827},
     {-0.035301240,0.485887470,0.055175110},
 }}end)()
-C["ProjectYakuza_DD_LinkedDoubleFinisher04"]={animation="ProjectYakuza_DD_LinkedDoubleFinisher04",actionAnimation="ProjectYakuza_DD_DoubleFinisher04",track="dd_trail_linkeddoublefinisher04_1",duration=2.3,from=0.74,to=0.92,windows={{index=1,track="dd_trail_linkeddoublefinisher04_1",from=0.74,to=0.92,contact=0.8}}}
+C["ProjectYakuza_DD_LinkedDoubleFinisher04"]={animation="ProjectYakuza_DD_LinkedDoubleFinisher04",actionAnimation="ProjectYakuza_DD_DoubleFinisher04",track="dd_trail_linkeddoublefinisher04_1",duration=2.3,from=0.575,to=0.92,windows={{index=1,track="dd_trail_linkeddoublefinisher04_1",from=0.575,to=0.92,contact=0.8}}}
 T["dd_trail_opengrabheat_1"]=(function()return {animation="ProjectYakuza_DD_OpenGrabHeat",fps=120,limb="rightLeg",duration=6.666666666666667,frames={
     {0.062818974,0.269687470,-0.099418210,0.028352648,0.083518475,-0.182702750,0.089940384,0.022908800,-0.147736370},
     {0.062871400,0.269670130,-0.099337530,0.028315537,0.083528474,-0.182645930,0.089913905,0.022914883,-0.147705120},
@@ -63332,7 +63332,7 @@ T["dd_trail_reversedoublefinisher01_1"]=(function()return {animation="ProjectYak
     {0.086311130,0.736770700,-0.034499314},
     {0.086224705,0.736799500,-0.034562220},
 }}end)()
-C["ProjectYakuza_DD_ReverseDoubleFinisher01"]={animation="ProjectYakuza_DD_ReverseDoubleFinisher01",actionAnimation="ProjectYakuza_DD_ReverseDoubleFinisher01",track="dd_trail_reversedoublefinisher01_1",duration=1.6666666666666667,from=0.7066666666666668,to=0.8866666666666667,windows={{index=1,track="dd_trail_reversedoublefinisher01_1",from=0.7066666666666668,to=0.8866666666666667,contact=0.7666666666666667}}}
+C["ProjectYakuza_DD_ReverseDoubleFinisher01"]={animation="ProjectYakuza_DD_ReverseDoubleFinisher01",actionAnimation="ProjectYakuza_DD_ReverseDoubleFinisher01",track="dd_trail_reversedoublefinisher01_1",duration=1.6666666666666667,from=0.4266666666666667,to=0.8866666666666667,windows={{index=1,track="dd_trail_reversedoublefinisher01_1",from=0.4266666666666667,to=0.8866666666666667,contact=0.7666666666666667}}}
 T["dd_trail_reversedoublefinisher02_1"]=(function()return {animation="ProjectYakuza_DD_ReverseDoubleFinisher02",fps=120,limb="leftLeg",duration=2.466666666666667,frames={
     {0.162685080,0.229528170,0.099788960,0.039949460,0.101608770,0.206352200,0.106108680,0.036101162,0.201775820},
     {0.166739050,0.228908600,0.096805070,0.041609360,0.101633176,0.201335740,0.107727095,0.036035545,0.197511170},
@@ -63930,7 +63930,7 @@ T["dd_trail_reversedoublefinisher02_1"]=(function()return {animation="ProjectYak
     {0.043575026,0.487882320,-0.022111911},
     {0.043550270,0.487914260,-0.022122953},
 }}end)()
-C["ProjectYakuza_DD_ReverseDoubleFinisher02"]={animation="ProjectYakuza_DD_ReverseDoubleFinisher02",actionAnimation="ProjectYakuza_DD_ReverseDoubleFinisher02",track="dd_trail_reversedoublefinisher02_1",duration=2.466666666666667,from=0.5066666666666666,to=0.6866666666666666,windows={{index=1,track="dd_trail_reversedoublefinisher02_1",from=0.5066666666666666,to=0.6866666666666666,contact=0.5666666666666667}}}
+C["ProjectYakuza_DD_ReverseDoubleFinisher02"]={animation="ProjectYakuza_DD_ReverseDoubleFinisher02",actionAnimation="ProjectYakuza_DD_ReverseDoubleFinisher02",track="dd_trail_reversedoublefinisher02_1",duration=2.466666666666667,from=0.375,to=0.6866666666666666,windows={{index=1,track="dd_trail_reversedoublefinisher02_1",from=0.375,to=0.6866666666666666,contact=0.5666666666666667}}}
 T["dd_trail_reversedoublefinisher03_1"]=(function()return {animation="ProjectYakuza_DD_ReverseDoubleFinisher03",fps=120,limb="rightLeg",duration=2.5,frames={
     {0.109513596,0.244118440,-0.180599730,-0.024246246,0.103562040,-0.252261040,0.041815750,0.038269572,-0.260131300},
     {0.113873130,0.241934980,-0.176274720,-0.023152240,0.104398414,-0.247624960,0.043020710,0.039058060,-0.254028770},
@@ -64536,7 +64536,7 @@ T["dd_trail_reversedoublefinisher03_1"]=(function()return {animation="ProjectYak
     {-0.035382178,0.485828200,0.055106003},
     {-0.035359340,0.485871730,0.055113530},
 }}end)()
-C["ProjectYakuza_DD_ReverseDoubleFinisher03"]={animation="ProjectYakuza_DD_ReverseDoubleFinisher03",actionAnimation="ProjectYakuza_DD_ReverseDoubleFinisher03",track="dd_trail_reversedoublefinisher03_1",duration=2.5,from=0.54,to=0.72,windows={{index=1,track="dd_trail_reversedoublefinisher03_1",from=0.54,to=0.72,contact=0.6}}}
+C["ProjectYakuza_DD_ReverseDoubleFinisher03"]={animation="ProjectYakuza_DD_ReverseDoubleFinisher03",actionAnimation="ProjectYakuza_DD_ReverseDoubleFinisher03",track="dd_trail_reversedoublefinisher03_1",duration=2.5,from=0.25999999999999995,to=0.72,windows={{index=1,track="dd_trail_reversedoublefinisher03_1",from=0.25999999999999995,to=0.72,contact=0.6}}}
 T["dd_trail_reversedoublefinisher04_1"]=(function()return {animation="ProjectYakuza_DD_ReverseDoubleFinisher04",fps=120,limb="rightArm",duration=1.3666666666666667,frames={
     {-0.139023470,0.535505800,-0.103664450,-0.133284630,0.428279820,-0.188844000,-0.130001720,0.349626480,-0.218441900},
     {-0.138886990,0.535382800,-0.102008110,-0.132056150,0.428467120,-0.187494670,-0.128206070,0.349891540,-0.217228400},
@@ -64870,7 +64870,7 @@ T["dd_trail_reversedoublefinisher04_1"]=(function()return {animation="ProjectYak
     {-0.063240790,0.744050260,0.102479770},
     {-0.063196320,0.744236200,0.102607920},
 }}end)()
-C["ProjectYakuza_DD_ReverseDoubleFinisher04"]={animation="ProjectYakuza_DD_ReverseDoubleFinisher04",actionAnimation="ProjectYakuza_DD_ReverseDoubleFinisher04",track="dd_trail_reversedoublefinisher04_1",duration=1.3666666666666667,from=0.44,to=0.62,windows={{index=1,track="dd_trail_reversedoublefinisher04_1",from=0.44,to=0.62,contact=0.5}}}
+C["ProjectYakuza_DD_ReverseDoubleFinisher04"]={animation="ProjectYakuza_DD_ReverseDoubleFinisher04",actionAnimation="ProjectYakuza_DD_ReverseDoubleFinisher04",track="dd_trail_reversedoublefinisher04_1",duration=1.3666666666666667,from=0.15999999999999998,to=0.62,windows={{index=1,track="dd_trail_reversedoublefinisher04_1",from=0.15999999999999998,to=0.62,contact=0.5}}}
 T["dd_trail_reversefinisher01_1"]=(function()return {animation="ProjectYakuza_DD_ReverseFinisher01",fps=120,limb="leftLeg",duration=2.2333333333333334,frames={
     {0.020534440,0.245735290,-0.178251240,0.140724780,0.080932840,-0.143935680,0.115857110,0.015540384,-0.205536480},
     {0.019419044,0.243833540,-0.177181560,0.148091550,0.083558604,-0.153976780,0.118629250,0.018477783,-0.213857500},
@@ -65412,7 +65412,7 @@ T["dd_trail_reversefinisher01_1"]=(function()return {animation="ProjectYakuza_DD
     {0.043510780,0.487865540,-0.022201726},
     {0.043509140,0.487921200,-0.022181263},
 }}end)()
-C["ProjectYakuza_DD_ReverseFinisher01"]={animation="ProjectYakuza_DD_ReverseFinisher01",actionAnimation="ProjectYakuza_DD_ReverseFinisher01",track="dd_trail_reversefinisher01_1",duration=2.2333333333333334,from=0.44,to=0.62,windows={{index=1,track="dd_trail_reversefinisher01_1",from=0.44,to=0.62,contact=0.5}}}
+C["ProjectYakuza_DD_ReverseFinisher01"]={animation="ProjectYakuza_DD_ReverseFinisher01",actionAnimation="ProjectYakuza_DD_ReverseFinisher01",track="dd_trail_reversefinisher01_1",duration=2.2333333333333334,from=0.15999999999999998,to=0.62,windows={{index=1,track="dd_trail_reversefinisher01_1",from=0.15999999999999998,to=0.62,contact=0.5}}}
 T["dd_trail_reversefinisher02_1"]=(function()return {animation="ProjectYakuza_DD_ReverseFinisher02",fps=120,limb="rightLeg",duration=1.8,frames={
     {-0.114435550,0.201407060,0.027927026,-0.220583530,0.155348570,0.199375120,-0.246170010,0.065941240,0.192979300},
     {-0.109677720,0.192872520,0.016766619,-0.210270260,0.149816440,0.192295880,-0.232778440,0.060140535,0.180427660},
@@ -65850,7 +65850,7 @@ T["dd_trail_reversefinisher02_1"]=(function()return {animation="ProjectYakuza_DD
     {-0.035293348,0.485838260,0.055168540},
     {-0.035302160,0.485874900,0.055177253},
 }}end)()
-C["ProjectYakuza_DD_ReverseFinisher02"]={animation="ProjectYakuza_DD_ReverseFinisher02",actionAnimation="ProjectYakuza_DD_ReverseFinisher02",track="dd_trail_reversefinisher02_1",duration=1.8,from=0.47333333333333333,to=0.6533333333333333,windows={{index=1,track="dd_trail_reversefinisher02_1",from=0.47333333333333333,to=0.6533333333333333,contact=0.5333333333333333}}}
+C["ProjectYakuza_DD_ReverseFinisher02"]={animation="ProjectYakuza_DD_ReverseFinisher02",actionAnimation="ProjectYakuza_DD_ReverseFinisher02",track="dd_trail_reversefinisher02_1",duration=1.8,from=0.20833333333333334,to=0.6533333333333333,windows={{index=1,track="dd_trail_reversefinisher02_1",from=0.20833333333333334,to=0.6533333333333333,contact=0.5333333333333333}}}
 T["dd_trail_reversefinisher03_1"]=(function()return {animation="ProjectYakuza_DD_ReverseFinisher03",fps=120,limb="rightLeg",duration=2.1666666666666665,frames={
     {-0.142059560,0.201149610,0.017450066,-0.150144000,0.103473544,0.199596100,-0.183154600,0.038048370,0.141984610},
     {-0.141301810,0.198871250,0.013582900,-0.149410020,0.102787666,0.196572940,-0.182412760,0.037358202,0.138961840},
@@ -66376,7 +66376,7 @@ T["dd_trail_reversefinisher03_1"]=(function()return {animation="ProjectYakuza_DD
     {-0.035330724,0.485878230,0.055163630},
     {-0.035320643,0.485869700,0.055154108},
 }}end)()
-C["ProjectYakuza_DD_ReverseFinisher03"]={animation="ProjectYakuza_DD_ReverseFinisher03",actionAnimation="ProjectYakuza_DD_ReverseFinisher03",track="dd_trail_reversefinisher03_1",duration=2.1666666666666665,from=0.30666666666666664,to=0.48666666666666664,windows={{index=1,track="dd_trail_reversefinisher03_1",from=0.30666666666666664,to=0.48666666666666664,contact=0.36666666666666664}}}
+C["ProjectYakuza_DD_ReverseFinisher03"]={animation="ProjectYakuza_DD_ReverseFinisher03",actionAnimation="ProjectYakuza_DD_ReverseFinisher03",track="dd_trail_reversefinisher03_1",duration=2.1666666666666665,from=0.14166666666666666,to=0.48666666666666664,windows={{index=1,track="dd_trail_reversefinisher03_1",from=0.14166666666666666,to=0.48666666666666664,contact=0.36666666666666664}}}
 T["dd_trail_reversefinisher04_1"]=(function()return {animation="ProjectYakuza_DD_ReverseFinisher04",fps=120,limb="leftLeg",duration=2.1333333333333333,frames={
     {0.108190520,0.278539300,-0.141331730,0.095855660,0.077725960,-0.093321465,0.101916570,0.012297928,-0.159440130},
     {0.108875820,0.277717020,-0.142272830,0.095542760,0.076908246,-0.094512254,0.101606510,0.011498354,-0.160648400},
@@ -66894,7 +66894,7 @@ T["dd_trail_reversefinisher04_1"]=(function()return {animation="ProjectYakuza_DD
     {0.043530180,0.487905000,-0.022219110},
     {0.043511495,0.487953040,-0.022192094},
 }}end)()
-C["ProjectYakuza_DD_ReverseFinisher04"]={animation="ProjectYakuza_DD_ReverseFinisher04",actionAnimation="ProjectYakuza_DD_ReverseFinisher04",track="dd_trail_reversefinisher04_1",duration=2.1333333333333333,from=0.34,to=0.52,windows={{index=1,track="dd_trail_reversefinisher04_1",from=0.34,to=0.52,contact=0.4}}}
+C["ProjectYakuza_DD_ReverseFinisher04"]={animation="ProjectYakuza_DD_ReverseFinisher04",actionAnimation="ProjectYakuza_DD_ReverseFinisher04",track="dd_trail_reversefinisher04_1",duration=2.1333333333333333,from=0.14166666666666666,to=0.52,windows={{index=1,track="dd_trail_reversefinisher04_1",from=0.14166666666666666,to=0.52,contact=0.4}}}
 T["dd_trail_runningattack01_1"]=(function()return {animation="ProjectYakuza_DD_RunningAttack01",fps=120,limb="rightLeg",duration=1.8333333333333333,frames={
     {-0.080498130,0.233470220,-0.027064899,-0.035618430,0.080898896,0.105188526,-0.058382980,0.010516137,0.048467500},
     {-0.078578964,0.228427740,-0.008588832,-0.034594122,0.083314700,0.132090600,-0.055632630,0.010421738,0.077931300},

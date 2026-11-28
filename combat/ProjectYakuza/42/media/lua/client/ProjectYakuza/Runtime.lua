@@ -54,6 +54,13 @@ function ProjectYakuza.setVisual(player, active, move)
     if not active and state.style~=nil then player:setVariable("ProjectYakuzaStyle","");state.style=nil end
     if move~=nil and state.move~=move then player:setVariable("ProjectYakuzaMove",move);state.move=move end
 end
+function ProjectYakuza.updateIdleBase(player)
+    local entry=ProjectYakuza.activeActions[player]
+    local action=player:GetVariable("IsPerformingAnAction")
+    local busy=player.hasTimedActions and player:hasTimedActions()or action==true or action=="true"
+    local allowed=ProjectYakuza.isEquipped(player)and(not busy or entry and entry.kind=="styleEntry")
+    player:setVariable("ProjectYakuzaIdleBase",allowed==true)
+end
 function ProjectYakuza.resetPlayer(player, reason,keepStance)
     local s = ProjectYakuza.stateFor(player)
     ProjectYakuza.releaseFinisherHandoff(player)
@@ -387,6 +394,7 @@ function ProjectYakuza.syncGroundAttack(player,style,s)
 end
 local function onUpdate(player)
     if not localPlayer(player) then return end
+    ProjectYakuza.updateIdleBase(player)
     if variable(player,"ProjectYakuzaHeatRushVictim")=="true"then return end
     if ProjectYakuza.TigerDrop then ProjectYakuza.TigerDrop.track(player) end
     local s = ProjectYakuza.stateFor(player)

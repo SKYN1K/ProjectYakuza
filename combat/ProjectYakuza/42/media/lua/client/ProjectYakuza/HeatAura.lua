@@ -226,7 +226,10 @@ function A.update(player)
     if not wanted then A.clear(player);return end
     local s=A.states[player]
     if not s then s={emitters={}};A.states[player]=s end
-    local tint=ProjectYakuza.getPlayerStyle(player).heatAuraColor
+    local style=ProjectYakuza.getPlayerStyle(player)
+    local combat=ProjectYakuza.stateFor and ProjectYakuza.stateFor(player)
+    local move=combat and(combat.finisherMove or combat.activeLightMove)
+    local tint=move and move.heatAuraColor or style.heatAuraColor
     if s.tint~=tint then
         s.tint=tint;s.color=tint and ColorInfo.new(tint[1],tint[2],tint[3],1)or nil
     end

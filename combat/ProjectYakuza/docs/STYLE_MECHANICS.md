@@ -103,3 +103,10 @@ Style entries use native early transition out with stop-on-exit disabled. Their 
 Completed native attacks clear ProjectYakuzaMove instead of preselecting a first light attack during recovery. A pending or active attack supplies the next selector. Rush clips can use matching incoming and outgoing blend durations to maintain complementary weights without altering impact or cancel timing.
 
 The stance handoff builder applies entry fades, the original Dragon stationary idle and Akiyama rush blends after the base animation and observer builders. It changes selector configuration only. Original motion bytes are retained.
+
+
+Styles may set `hudHealthLength` between 120 and 800 to size their health gauge independently of the default Dragon HUD. `ProjectYakuzaIdleBase` is owned by the core runtime: stationary style idle can remain present under a style-entry action, while other timed actions clear the gate. Full-body stationary selectors should explicitly include descendants of Bip01.
+
+A grab definition may provide `throwAnimation` and `throwMotion`. Throw motion uses the same validated numeric `{fps,frames}` pair-offset format as strike motion, sampled in original seconds. Victim nodes must require `ProjectYakuzaGrabStyle` along with their phase and ownership flags. Add-ons supply their own animation identifiers and paired data; core code does not assume a Dragon clip.
+
+Aerial presentation may enable `landingKnockdown` to enter PZ's ground state after the authored landing completes. Cancel, death and remote ownership guards still apply. Move views may override `heatAuraColor`; individual moves can override it while active. Attack-effect configurations may opt into `ribbon=true` with `trailMs` from 65 to 360. Ribbons retain bounded world-space limb history, reuse supplied textures and expire independently from the shorter smoke tail.

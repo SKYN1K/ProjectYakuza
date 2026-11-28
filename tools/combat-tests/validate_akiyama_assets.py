@@ -27,6 +27,7 @@ for path in(media/'AnimSets').rglob('*.xml'):
         assert not events and not node.findall('m_Transitions')and conditions['ProjectYakuzaRemoteObserver']=='true';observers.append(path)
     elif 'zombie'in path.parts:
         if path.relative_to(mod).as_posix()in reactions['nodes']:assert conditions['ProjectYakuzaEnemyReaction']=='true'and conditions['ProjectYakuzaEnemyHitClip'].startswith('akiyama_y5_reaction_')
+        elif 'VictimGrab'in path.name:assert conditions.get('ProjectYakuzaGrabStyle')=='akiyama_y5' and conditions.get('ProjectYakuzaGrabbed')=='true'
         else:assert 'ProjectYakuzaAerialVictim'in conditions and conditions.get('ProjectYakuzaAerialStyle')=='akiyama_y5'
         assert not any(e.findtext('m_EventName')=='AttackCollisionCheck'for e in events);victims.append(path)
     else:
@@ -37,7 +38,7 @@ for path in(media/'AnimSets').rglob('*.xml'):
             collisions=[e for e in events if e.findtext('m_EventName')=='AttackCollisionCheck'];assert len(collisions)==1
             c=next(c for c in report['clips']if c['output'].endswith('/'+name+'.x'))
             assert abs(float(collisions[0].findtext('m_TimePc'))-c['contactFrame']/(c['frames']-1))<1e-10
-assert len(report['clips'])==53 and len(reactions['clips'])==6 and len(owners)==61 and len(observers)==190 and len(victims)==36
+assert len(report['clips'])==51 and len(reactions['clips'])==6 and len(owners)==59 and len(observers)==186 and len(victims)==57
 if '--inside-blender'in sys.argv:
     from locomotion_math import read,locals_at,world
     from y5_retarget import read_gmt
@@ -45,12 +46,12 @@ if '--inside-blender'in sys.argv:
     offsets={r['label']:r['rootHeightY']for r in airHeight['clips']}
     samples=0;airHeights=[]
     for c in report['clips']:
-        source=read_gmt(c['source']).animation;assert source.end_frame+1==c['frames']and source.frame_rate==c['fps']==30
+        source=read_gmt(c['source']).animation;assert source.end_frame+1==c.get('sourceFrames',c['frames'])and source.frame_rate==c['fps']==30
         _,bones,anim,_=read(mod/c['output']);_,rawBones,raw,_=read(c['retarget'])
         for channels in anim.values():
             for keys in channels.values():assert len(keys)==c['frames']and all(t==i*160 and all(math.isfinite(v)for v in values)for i,(t,values)in enumerate(keys))
         for frame in range(c['frames']):
-            pose=locals_at(bones,anim,frame*160);original=locals_at(rawBones,raw,frame*160)
+            pose=locals_at(bones,anim,frame*160);original=locals_at(rawBones,raw,c.get('sourceIndices',list(range(c['frames'])))[frame]*160)
             if c['label']in offsets:
                 from mathutils import Vector
                 height=offsets[c['label']][frame];parent=bones['Bip01']['parent'];delta=Vector((0,height,0))
@@ -67,17 +68,17 @@ if '--inside-blender'in sys.argv:
                 if any(part in name for part in ['Clavicle','UpperArm','Forearm','Hand','Finger']):continue
                 assert max(abs(matrix[a][b]-original[name][a][b])for a in range(4)for b in range(4))<1e-5,(c['label'],frame,name)
                 samples+=1
-            if c['label']=='VictimAir01':airHeights.append(world(bones,pose)['Bip01_Pelvis'].translation.y)
+            if c['label']=='VictimLaunch':airHeights.append(world(bones,pose)['Bip01_Pelvis'].translation.y)
     assert max(airHeights)-min(airHeights)>.02
     print('PASS',samples,'source-frame/native-body preservation checks; original airborne pelvis track retained')
     samples=0
     for c in reactions['clips']:
-        source=read_gmt(c['extracted']).animation;assert source.end_frame+1==c['frames']and source.frame_rate==c['fps']==30
+        source=read_gmt(c['extracted']).animation;assert source.end_frame+1==c.get('sourceFrames',c['frames'])and source.frame_rate==c['fps']==30
         _,bones,anim,_=read(mod/c['output']);_,rawBones,raw,_=read(c['retarget'])
         for channels in anim.values():
             for keys in channels.values():assert len(keys)==c['frames']and all(t==i*160 and all(math.isfinite(v)for v in values)for i,(t,values)in enumerate(keys))
         for frame in range(c['frames']):
-            pose=locals_at(bones,anim,frame*160);original=locals_at(rawBones,raw,frame*160)
+            pose=locals_at(bones,anim,frame*160);original=locals_at(rawBones,raw,c.get('sourceIndices',list(range(c['frames'])))[frame]*160)
             for name,matrix in pose.items():
                 if any(part in name for part in ['Clavicle','UpperArm','Forearm','Hand','Finger']):continue
                 if name=='Bip01':

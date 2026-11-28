@@ -1,0 +1,31 @@
+{
+  "operation": "Approved lossless original 128x128 HUD atlas conversion. Original gauge texture is rendered as slanted stock sections with diagonal cuts, animated cyan surface tint and native italic Str/Fcs/Spr text. No generated artwork.",
+  "source": {
+    "archive": "tools\\y5-hud-reference\\pjd_life02.par",
+    "name": "2d_jm_life02.dds",
+    "offset": 4096,
+    "size": 12433,
+    "plain": 65664,
+    "flags": 2147483648,
+    "packedSha256": "dfd60e3699158c1b05cbea16b16ade22c0b02e4bb00c4f8d888ef8f105a130b3",
+    "sha256": "78cb15bdef7f5c681bd7efe91c1460b08ab355d19121effbf19bd72b56fde5c8"
+  },
+  "outer": {
+    "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\2dpar\\ui_en.par",
+    "name": "pjd_life02.par",
+    "offset": 4229120,
+    "size": 18432,
+    "plain": 18432,
+    "flags": 0,
+    "packedSha256": "447bddd2ef656fcc439c8f31c158e0f580641635ddd0f266726e10e3e8526df3",
+    "sha256": "447bddd2ef656fcc439c8f31c158e0f580641635ddd0f266726e10e3e8526df3"
+  },
+  "output": "42/media/textures/ProjectYakuza/AkiyamaHUD/OriginalY5Atlas.png",
+  "size": [
+    128,
+    128
+  ],
+  "sourceSha256": "78cb15bdef7f5c681bd7efe91c1460b08ab355d19121effbf19bd72b56fde5c8",
+  "sha256": "7ec7386cee1988c738fda440abf07b1914f77fcb5449d0a70bd607ab7c61d493",
+  "rgbaSha256": "53868a5555ebc86ac2c9de0d786ce127a7fdfaa03ef6c8b7768164e11e9b393c"
+}

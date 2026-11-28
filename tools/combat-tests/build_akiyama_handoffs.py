@@ -29,9 +29,11 @@ for path in(media/'AnimSets/player/melee').glob('ProjectYakuza_Akiyama_*.xml'):
 idle=E.parse(media/'AnimSets/player/aim/ProjectYakuza_Akiyama_Idle.xml').getroot();idle.find('m_Name').text='ProjectYakuza_Akiyama_UnlockedIdle';idle.find('m_BlendTime').text='.24';idle.find('m_BlendOutTime').text='.20'
 for c in idle.findall('m_Conditions'):
     if c.findtext('m_Name')=='Aim':c.find('m_Value').text='false'
-for name in ['Moving','sneaking','isTurning90','isTurningAround','IsPerformingAnAction']:
+for name in ['Moving','sneaking','isTurning90','isTurningAround']:
     c=E.SubElement(idle,'m_Conditions')
     for k,v in [('m_Name',name),('m_Type','BOOL'),('m_Value','false')]:E.SubElement(c,k).text=v
+c=E.SubElement(idle,'m_Conditions')
+for k,v in [('m_Name','ProjectYakuzaIdleBase'),('m_Type','BOOL'),('m_Value','true')]:E.SubElement(c,k).text=v
 path=media/'AnimSets/player/idle/ProjectYakuza_Akiyama_UnlockedIdle.xml';path.parent.mkdir(exist_ok=True);E.indent(idle,space='  ');E.ElementTree(idle).write(path,encoding='utf-8',xml_declaration=True)
 for path in(media/'AnimSets/zombie').rglob('ProjectYakuza_Akiyama_Victim*.xml'):
     tree=E.parse(path);n=tree.getroot();n.find('m_EarlyTransitionOut').text='false';E.indent(n,space='  ');tree.write(path,encoding='utf-8',xml_declaration=True)

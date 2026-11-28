@@ -1,7 +1,7 @@
 {
   "operation": "Native AnimationTrack.get sampled at 120 Hz with world-space forward kinematics, independent of character facing. Ordinary weapon swings use the wielding right arm. Every paired Heat Action has an explicit per-contact source-limb policy: knife stab/right kick, katana right slash/left punch/right thrust, crate right-arm placement/right-left-right-left kicks/right-arm ending, weapon-arm bottle/bat/bicycle contacts and original unarmed punches/kicks. The two-foot running dropkick has independent left-leg and right-leg tracks in the same contact window. Throw release uses the gripping arm. Paced QTE contact times map to actual clip time and original failure contact indices are retained. Repeated same-limb contacts share a track. Code-side numeric FK only from existing supplied PZ clips, including current paired contacts/endings and linked native finisher variants. Contacts use native collision events, authored Heat Action contacts or the documented parry fallback. Clips use contact-local endpoint/relative motion with verified original left-light and right-high-kick pose overrides, independent of charge-up pose. The high kick has right-foot height 0.721 versus planted left foot 0.093 at source frame 24; recovering arms can be faster than the striking leg. Runtime resolves the actual playing clip within the committed move family. No visual/audio/animation/model assets are generated or modified.",
   "catalog": "42/media/lua/client/ProjectYakuza/AttackTrailCatalog.lua",
-  "sha256": "e4437e14d5730cc125fff4803e337a01f934a2706482fca0ce3556d54123910b",
+  "sha256": "bda41632b5b26c493cb122a9380965862e8455709ce08e381848a08c136a8c40",
   "clips": [
     {
       "profile": "bat",
@@ -1587,7 +1587,7 @@
         {
           "index": 1,
           "track": "dd_trail_doublefinisher01_1",
-          "from": 0.8733333333333333,
+          "from": 0.5933333333333333,
           "to": 1.0533333333333332,
           "contact": 0.9333333333333333,
           "limb": "rightLeg",
@@ -1620,7 +1620,7 @@
         {
           "index": 1,
           "track": "dd_trail_doublefinisher02_1",
-          "from": 0.8733333333333333,
+          "from": 0.65,
           "to": 1.0533333333333332,
           "contact": 0.9333333333333333,
           "limb": "rightLeg",
@@ -1653,7 +1653,7 @@
         {
           "index": 1,
           "track": "dd_trail_doublefinisher03_1",
-          "from": 0.74,
+          "from": 0.64,
           "to": 0.92,
           "contact": 0.8,
           "limb": "leftLeg",
@@ -1686,7 +1686,7 @@
         {
           "index": 1,
           "track": "dd_trail_doublefinisher04_1",
-          "from": 0.8066666666666666,
+          "from": 0.6416666666666667,
           "to": 0.9866666666666667,
           "contact": 0.8666666666666667,
           "limb": "rightLeg",
@@ -1719,7 +1719,7 @@
         {
           "index": 1,
           "track": "dd_trail_finisher01_1",
-          "from": 0.47333333333333333,
+          "from": 0.1933333333333333,
           "to": 0.6533333333333333,
           "contact": 0.5333333333333333,
           "limb": "rightArm",
@@ -1752,7 +1752,7 @@
         {
           "index": 1,
           "track": "dd_trail_finisher02_1",
-          "from": 0.74,
+          "from": 0.5416666666666666,
           "to": 0.92,
           "contact": 0.8,
           "limb": "rightLeg",
@@ -1785,7 +1785,7 @@
         {
           "index": 1,
           "track": "dd_trail_finisher03_1",
-          "from": 0.6066666666666667,
+          "from": 0.3416666666666667,
           "to": 0.7866666666666666,
           "contact": 0.6666666666666666,
           "limb": "rightArm",
@@ -1818,7 +1818,7 @@
         {
           "index": 1,
           "track": "dd_trail_finisher04_1",
-          "from": 0.74,
+          "from": 0.575,
           "to": 0.92,
           "contact": 0.8,
           "limb": "rightLeg",
@@ -2366,7 +2366,7 @@
         {
           "index": 1,
           "track": "dd_trail_heavy_1",
-          "from": 0.24,
+          "from": 0.10833333333333334,
           "to": 0.42,
           "contact": 0.3,
           "limb": "rightLeg",
@@ -2817,7 +2817,7 @@
         {
           "index": 1,
           "track": "dd_trail_linkeddoublefinisher01_1",
-          "from": 0.8733333333333333,
+          "from": 0.5933333333333333,
           "to": 1.0533333333333332,
           "contact": 0.9333333333333333,
           "limb": "rightLeg",
@@ -2850,7 +2850,7 @@
         {
           "index": 1,
           "track": "dd_trail_linkeddoublefinisher02_1",
-          "from": 0.74,
+          "from": 0.5166666666666667,
           "to": 0.92,
           "contact": 0.8,
           "limb": "rightLeg",
@@ -2883,7 +2883,7 @@
         {
           "index": 1,
           "track": "dd_trail_linkeddoublefinisher03_1",
-          "from": 0.74,
+          "from": 0.64,
           "to": 0.92,
           "contact": 0.8,
           "limb": "leftLeg",
@@ -2916,7 +2916,7 @@
         {
           "index": 1,
           "track": "dd_trail_linkeddoublefinisher04_1",
-          "from": 0.74,
+          "from": 0.575,
           "to": 0.92,
           "contact": 0.8,
           "limb": "rightLeg",
@@ -3116,7 +3116,7 @@
         {
           "index": 1,
           "track": "dd_trail_reversedoublefinisher01_1",
-          "from": 0.7066666666666668,
+          "from": 0.4266666666666667,
           "to": 0.8866666666666667,
           "contact": 0.7666666666666667,
           "limb": "leftArm",
@@ -3149,7 +3149,7 @@
         {
           "index": 1,
           "track": "dd_trail_reversedoublefinisher02_1",
-          "from": 0.5066666666666666,
+          "from": 0.375,
           "to": 0.6866666666666666,
           "contact": 0.5666666666666667,
           "limb": "leftLeg",
@@ -3182,7 +3182,7 @@
         {
           "index": 1,
           "track": "dd_trail_reversedoublefinisher03_1",
-          "from": 0.54,
+          "from": 0.25999999999999995,
           "to": 0.72,
           "contact": 0.6,
           "limb": "rightLeg",
@@ -3215,7 +3215,7 @@
         {
           "index": 1,
           "track": "dd_trail_reversedoublefinisher04_1",
-          "from": 0.44,
+          "from": 0.15999999999999998,
           "to": 0.62,
           "contact": 0.5,
           "limb": "rightArm",
@@ -3248,7 +3248,7 @@
         {
           "index": 1,
           "track": "dd_trail_reversefinisher01_1",
-          "from": 0.44,
+          "from": 0.15999999999999998,
           "to": 0.62,
           "contact": 0.5,
           "limb": "leftLeg",
@@ -3281,7 +3281,7 @@
         {
           "index": 1,
           "track": "dd_trail_reversefinisher02_1",
-          "from": 0.47333333333333333,
+          "from": 0.20833333333333334,
           "to": 0.6533333333333333,
           "contact": 0.5333333333333333,
           "limb": "rightLeg",
@@ -3314,7 +3314,7 @@
         {
           "index": 1,
           "track": "dd_trail_reversefinisher03_1",
-          "from": 0.30666666666666664,
+          "from": 0.14166666666666666,
           "to": 0.48666666666666664,
           "contact": 0.36666666666666664,
           "limb": "rightLeg",
@@ -3347,7 +3347,7 @@
         {
           "index": 1,
           "track": "dd_trail_reversefinisher04_1",
-          "from": 0.34,
+          "from": 0.14166666666666666,
           "to": 0.52,
           "contact": 0.4,
           "limb": "leftLeg",
