@@ -173,4 +173,18 @@ do
  check(not select(2,J.hit(actor,victim,J.plan(st,st.actions.finisher.variants.default),{},true))and victim.floor,'standing-before proof cannot lift a victim already on the floor')
  victim.floor=false;ZombieIdleState=oldIdle;isClient=savedClient;R.clearAll();A.clear();combo.active=false;combo.finisherMove=nil
 end
+do
+ local savedClient=isClient;isClient=function()return false end
+ local PY=ProjectYakuza;local st=PY.getStyle('akiyama_y5');local owner=player(99,0);owner.localPlayer=true;owner.data.ProjectYakuzaStyle=st.id
+ local victim=zombie(999,.7);victim.health=10;local endReason;PY.on('juggleEnded',function(p,z,a)if z==victim then endReason=a.reason end end)
+ local launcher=st.actions.finisher.variants.default
+ PY.Juggling.hit(owner,victim,PY.Juggling.plan(st,launcher),9900)
+ local move=PY.StyleViews.styles[st.id].views.air.lightAttacks[1]
+ snapshot(owner,{style=st.id,clip=move.animation,move=move.nodeValue,swing=9901})
+ check(PY.Juggling.states[victim].pendingAttack.stamp==9901,'validated MP attack state creates a server-owned aerial miss deadline')
+ clock=clock+math.ceil(move.duration*1000)+151;PY.Juggling.tick();PY.AerialCombat.tick()
+ check(not PY.Juggling.get(victim)and victim.vars.ProjectYakuzaAerialVictim=='land','server starts the original fall when an aerial swing hits nothing')
+ check(endReason=='missed_attack','server fall preserves the ordered missed-attack result')
+ PY.AerialCombat.clear();isClient=savedClient
+end
 return 'PASS '..count..' MP authority checks including optional Akiyama owned aerial contacts'

@@ -1,0 +1,93 @@
+{
+  "version": "1.2.9",
+  "scope": [
+    "Shared-scale Akiyama HUD with original fire and long main Heat block",
+    "Combat playlist rotation and immediate destination-style music switching",
+    "Original jump-in and airborne victim reactions with early input, missed-hit fall and prone recovery",
+    "Akiyama damage and quickstep tuning",
+    "Silent budgeted native audio-cache preparation and save cache retention"
+  ],
+  "offlineOnly": true,
+  "gameLaunched": false,
+  "steamUpload": false,
+  "kahluaChecks": {
+    "akiyamaSP": 283,
+    "akiyamaMP": 2130,
+    "hud": 200410,
+    "combatMusic": 22,
+    "audioWarmup": 67,
+    "soundVariety": 1314,
+    "grabs": 3279,
+    "weapons": 179,
+    "directional": 430,
+    "chargedUI": 203,
+    "heatRush": 1485,
+    "quickstepOwnership": 224,
+    "weaponMP": 76,
+    "locomotion": 33,
+    "styleEntry": 44,
+    "playerRelease": 126
+  },
+  "viewportScaleCases": 35,
+  "nativeAuraTextureDecodes": 128,
+  "unchangedOriginalFlameFrames": 64,
+  "addonLuaFilesCompiled": 9,
+  "coreRuntimeLuaFilesCompiled": 96,
+  "originalSourceBodyChecks": 39312,
+  "originalGroundReactionChecks": 3360,
+  "nativeAnimationImports": 71,
+  "nativeAnimationNodes": 302,
+  "nativeHudTextureDecodes": 9,
+  "sourceComments": 0,
+  "commentScanFiles": 1476,
+  "comparisonDrawCalls": 265,
+  "previousComparisonDrawCalls": 303,
+  "checks": [
+    "Native archive and source sample identity",
+    "Original airborne segments replace standing reactions",
+    "Confirmed launch required for early aerial handoff",
+    "Server-owned missed-attack deadlines and ordered fall results",
+    "Completed and early native-floor landing preserve prone recovery",
+    "Automatic playlist bags include both Akiyama songs",
+    "Style change starts the destination song before stopping the previous handle",
+    "Muted stop-before-tick audio preparation loads at most one native file per tick",
+    "Audio work defers during attacks and pause; large music loads wait for combat lull",
+    "Resolved sound metadata and music selections survive saves",
+    "Player packages retain vanilla bat, katana and knife Heat Actions and exclude custom weapons and development files",
+    "Late ordered attack state cannot rearm a previously confirmed contact as a miss"
+  ],
+  "nativeAudioEvidence": "Original FMODManager bytecode synchronously loads cold files into fileToSoundMap; FMODSoundEmitter stopSoundLocal removes pending toStart channels and releases them before tick. Native cache persists. No offline audio playback or game loop was started.",
+  "publishing": "Private destination required by AGENTS.md; repository privacy must be rechecked by publisher",
+  "limits": [
+    "No live PZ, multiplayer session or GPU appearance check",
+    "Actual frame-time improvements require an in-game check; other native or mod loading stalls remain possible"
+  ],
+  "installation": {
+    "version": "1.2.9",
+    "coreRuntimeFiles": 1208,
+    "addonRuntimeFiles": 420,
+    "written": 87,
+    "changedFilesBackedUp": 84,
+    "installedBytesVerified": true,
+    "targets": [
+      "local core and Akiyama mods",
+      "Workshop staging core and Akiyama mods",
+      "subscribed Steam core"
+    ],
+    "workshopMetadataPreserved": true,
+    "nativeWorkshopContentsValidated": true,
+    "packageSha256": "d1453f78633f7ae7bb29f83610cddd208b3ad00a5f2b9e1b3bc791d0ad89577a",
+    "playerPackagesExcludeDevelopmentFiles": true
+  },
+  "retention": {
+    "versions": [
+      "1.2.9",
+      "1.2.8",
+      "1.2.7",
+      "1.2.6",
+      "1.2.5"
+    ],
+    "retainedZipCount": 10,
+    "hashesVerified": true
+  }
+}

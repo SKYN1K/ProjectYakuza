@@ -7,7 +7,7 @@
   <m_Looped>false</m_Looped>
   <m_SpeedScale>1</m_SpeedScale>
   <m_BlendTime>.08</m_BlendTime>
-  <m_BlendOutTime>.10</m_BlendOutTime>
+  <m_BlendOutTime>.08</m_BlendOutTime>
   <m_EarlyTransitionOut>false</m_EarlyTransitionOut>
   <m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
   <m_SubStateBoneWeights>
@@ -48,12 +48,12 @@
   <m_Events>
     <m_EventName>SetVariable</m_EventName>
     <m_ParameterValue>ProjectYakuzaHitMarker=akiyama_y5_air01</m_ParameterValue>
-    <m_TimePc>0.13333333333333333</m_TimePc>
+    <m_TimePc>0.7777777777777778</m_TimePc>
   </m_Events>
   <m_Events>
     <m_EventName>AttackCollisionCheck</m_EventName>
     <m_ParameterValue>MeleeSwing</m_ParameterValue>
-    <m_TimePc>0.13333333333333333</m_TimePc>
+    <m_TimePc>0.7777777777777778</m_TimePc>
   </m_Events>
   <m_Events>
     <m_EventName>AttackAnim</m_EventName>
@@ -68,11 +68,11 @@
   <m_Events>
     <m_EventName>SetVariable</m_EventName>
     <m_ParameterValue>ProjectYakuzaChainReady=akiyama_y5_air01</m_ParameterValue>
-    <m_TimePc>0.4</m_TimePc>
+    <m_TimePc>0.9444444444444444</m_TimePc>
   </m_Events>
   <m_Events>
     <m_EventName>SetVariable</m_EventName>
     <m_ParameterValue>ProjectYakuzaQuickstepCancelReady=akiyama_y5_air01</m_ParameterValue>
-    <m_TimePc>0.2</m_TimePc>
+    <m_TimePc>0.8888888888888888</m_TimePc>
   </m_Events>
 </animNode>

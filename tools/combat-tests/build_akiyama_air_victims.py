@@ -9,11 +9,13 @@ from locomotion_math import read,locals_at,world,blocks,write
 mod=root/'combat/ProjectYakuzaAkiyama';media=mod/'42/media';out=root/'extracted/akiyama-air-128';out.mkdir(exist_ok=True)
 archive=Path('F:/SteamLibrary/steamapps/common/Yakuza 5/main/data/motion/BattleCommon.par');main=json.loads((mod/'docs/akiyama-y5-assets.json').read_text());rows=[];heightRows=[];details=[]
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
-for label,stem in [('VictimLaunch','C_DWN_UPR_air_F'),('VictimAirHead','C_DAM_UPR_head_lv02_F'),('VictimAirBody','C_DAM_UPR_body_lv02_F'),('VictimLand','C_DWN_air_DNB')]:
+for label,stem in [('VictimLaunch','C_DWN_UPR_air_F'),('VictimAirHead','C_DWN_air_DNB'),('VictimAirBody','C_DWN_air_DNF'),('VictimLand','C_DWN_air_DNB')]:
     data,record=entry(archive,stem+'.gmt');src=out/(stem+'.gmt');src.write_bytes(data);name='ProjectYakuza_Akiyama_'+label;dest=media/'anims_X/Bob'/(name+'.x');context,raw=convert(name,src,dest)
     text,bones,anim,spans=read(dest);sourceCount=context['a'].end_frame+1;indices=list(range(sourceCount));poses=[locals_at(bones,anim,i*160)for i in indices];worlds=[world(bones,p)for p in poses];heights=[p['Bip01_Pelvis'].translation.y for p in worlds]
     if label=='VictimLaunch':
         peak=max(range(len(heights)),key=heights.__getitem__);indices=indices[:peak+1];poses=poses[:peak+1];hang=heights[peak]
+    if label in ['VictimAirHead','VictimAirBody']:
+        indices=indices[:19];poses=poses[:19]
     offsets=[]
     for i,pose in enumerate(poses):
         if label in ['VictimAirHead','VictimAirBody']:height=hang-heights[0]
@@ -72,6 +74,10 @@ lifts=[world(bones,locals_at(bones,anim,i*160))['Bip01'].translation.y-world(raw
 groundingRow=next(r for r in grounding['clips']if r['label']=='Launcher');groundingRow.update(frames=end+1,liftY=lifts,maximumLift=max(lifts),originalRetargetSha256=sha(raw))
 groundingPath.write_text(json.dumps(grounding,indent=2)+'\n',encoding='utf-8')
 (mod/'docs/akiyama-y5-assets.json').write_text(json.dumps(main,indent=2)+'\n',encoding='utf-8')
-(mod/'docs/airborne-root-height.json').write_text(json.dumps({'operation':'User-approved original Y5 common airborne damage and landing motions replace actor recovery clips. Launch retains the original rise up to its highest original pelvis frame, then holds. Original head/body hit reactions receive constant root height to join the original rise; the original down-back landing returns to ground. Limb rotations and original source samples remain unchanged. No floor-Z teleport.','clips':heightRows},indent=2)+'\n',encoding='utf-8')
-(mod/'docs/y5-air-victims.json').write_text(json.dumps({'operation':'Approved replacement with original Y5 common enemy damage motions and a different full original Akiyama heavy-air launch kick. Native bone samples and original frame ranges determine rise/hold/landing; source files and exact frame selection are recorded.','provenance':provenance(),'victims':details,'launcher':row,'landingMs':(rows[-1]['frames']-1)/30*1000},indent=2)+'\n',encoding='utf-8')
+(mod/'docs/airborne-root-height.json').write_text(json.dumps({'operation':'User-approved original Y5 common airborne damage and landing motions replace actor recovery clips. Launch retains the original rise up to its highest original pelvis frame, then holds. Original airborne front/back knockback segments receive constant root height to join the original rise; the original down-back landing returns to ground. Limb rotations and original source samples remain unchanged. No floor-Z teleport.','clips':heightRows},indent=2)+'\n',encoding='utf-8')
+(mod/'docs/y5-air-victims.json').write_text(json.dumps({'operation':'Approved replacement with original Y5 airborne enemy knockback motions and a different full original Akiyama heavy-air launch kick. Native bone samples and original frame ranges determine rise/hold/landing; source files and exact frame selection are recorded.','provenance':provenance(),'victims':details,'launcher':row,'landingMs':(rows[-1]['frames']-1)/30*1000},indent=2)+'\n',encoding='utf-8')
 print('PASS original enemy rise/head/body/landing instead of actor recovery; launch frames',rows[0]['frames'],'hang pelvis',hang,'new actor contact',contact,'/',end)
+
+exec(compile((root/'tools/combat-tests/build_akiyama_aerial_entry.py').read_text(),'build_akiyama_aerial_entry.py','exec'))
+
+exec(compile((root/'tools/combat-tests/build_akiyama_mobility.py').read_text(),'build_akiyama_mobility.py','exec'))

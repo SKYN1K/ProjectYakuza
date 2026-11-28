@@ -435,7 +435,7 @@ function S.actionAllowed(style,kind,move)
     return true
 end
 end
-ProjectYakuza.VERSION = "1.2.8"
+ProjectYakuza.VERSION = "1.2.9"
 ProjectYakuza.API_VERSION = 3
 ProjectYakuza.styles = ProjectYakuza.styles or {}
 ProjectYakuza.styleOrder = ProjectYakuza.styleOrder or {}
@@ -593,7 +593,7 @@ function ProjectYakuza.validateStyle(style)
         if light or value.duration~=nil then
             if not number(value.duration) or value.duration<=0 then problem(path..".duration must be positive seconds") end
         end
-        for _,key in ipairs({"impact","chainAt","quickstepCancelAt"}) do
+        for _,key in ipairs({"impact","chainAt","quickstepCancelAt","aerialChainAt"}) do
             local v=value[key];if v~=nil and (not number(v) or v<0 or v>1) then problem(path.."."..key.." must be 0..1") end
         end
         if value.groundFacing~=nil and value.groundFacing~="up"and value.groundFacing~="down"then problem(path..".groundFacing must be up or down")end

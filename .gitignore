@@ -437,3 +437,13 @@
 !/tools/combat-tests/build_akiyama_air_victims.py
 !/tools/combat-tests/validate_128_motions.py
 !/tools/combat-tests/StanceBaseProbe.java
+
+!/tools/combat-tests/build_combat_music_tests.py
+!/tools/combat-tests/combat-music-test-fixture.lua
+
+!/tools/combat-tests/build_akiyama_aerial_entry.py
+
+!/tools/combat-tests/build_audio_warmup_tests.py
+!/tools/combat-tests/audio-warmup-test-fixture.lua
+
+!/tools/combat-tests/build_akiyama_mobility.py

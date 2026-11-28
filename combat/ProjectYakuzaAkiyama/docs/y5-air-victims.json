@@ -1,5 +1,5 @@
 {
-  "operation": "Approved replacement with original Y5 common enemy damage motions and a different full original Akiyama heavy-air launch kick. Native bone samples and original frame ranges determine rise/hold/landing; source files and exact frame selection are recorded.",
+  "operation": "Approved replacement with original Y5 airborne enemy knockback motions and a different full original Akiyama heavy-air launch kick. Native bone samples and original frame ranges determine rise/hold/landing; source files and exact frame selection are recorded.",
   "provenance": [
     {
       "path": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\combat-tests\\y5_retarget.py",
@@ -51,41 +51,41 @@
       "label": "VictimAirHead",
       "source": {
         "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\motion\\BattleCommon.par",
-        "name": "C_DAM_UPR_head_lv02_F.gmt",
-        "offset": 458752,
-        "size": 5308,
-        "plain": 8192,
+        "name": "C_DWN_air_DNB.gmt",
+        "offset": 655360,
+        "size": 6843,
+        "plain": 10240,
         "flags": 2147483648,
-        "packedSha256": "9f3bd6359ad395deb6def0c8eaf6e10c4f1c49de6245844fc076adc64ea26a39",
-        "sha256": "fcb4421c7cf9e8458b2fed3d670928e12192eda8abaa99b84a77f52cccade4c7"
+        "packedSha256": "8a4be8c6059c32ab913748b67c88585106b0cf00ab23ac4d351a06a117ec8982",
+        "sha256": "84b1162d80848898ccaadd6e8cc51c18a1c32c0d13298c3ba8d3ce841efaf737"
       },
-      "sourceFrames": 37,
-      "usedFrames": 37,
+      "sourceFrames": 47,
+      "usedFrames": 19,
       "sourcePelvisY": [
-        0.3314119875431061,
-        0.4608094096183777
+        0.05760118365287781,
+        0.9767908453941345
       ],
-      "endPelvisY": 0.9178568720817566
+      "endPelvisY": 0.8204298615455627
     },
     {
       "label": "VictimAirBody",
       "source": {
         "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\motion\\BattleCommon.par",
-        "name": "C_DAM_UPR_body_lv02_F.gmt",
-        "offset": 452608,
-        "size": 5532,
-        "plain": 8192,
+        "name": "C_DWN_air_DNF.gmt",
+        "offset": 671744,
+        "size": 6779,
+        "plain": 10240,
         "flags": 2147483648,
-        "packedSha256": "e942db25eddad095b1351b183e5cb4a62161f6275c909b4506e133c7ad957f15",
-        "sha256": "dca97c3a9d7aa985f7fdd9281446ed48a54b020fe44dfc432a64a4861d48028e"
+        "packedSha256": "12d2fdf254e61ec90ad86839c71e8afa0505bff2359344495d5139fc67032d7c",
+        "sha256": "6c46478f66d1e00528fb7755126bc17621916b44da1076e30da921ed03c28d1d"
       },
-      "sourceFrames": 33,
-      "usedFrames": 33,
+      "sourceFrames": 47,
+      "usedFrames": 19,
       "sourcePelvisY": [
-        0.38607969880104065,
-        0.5361341238021851
+        0.04909544065594673,
+        0.9832576513290405
       ],
-      "endPelvisY": 0.9178568720817566
+      "endPelvisY": 0.8229249715805054
     },
     {
       "label": "VictimLand",

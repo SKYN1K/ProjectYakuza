@@ -1,15 +1,15 @@
 {
-  "operation": "Numeric FK sampled from ground-supported original Akiyama clips at 120 Hz; contact-local relative foot movement selects striking leg; existing smoke and spark textures only; launch and aerial kicks use red, launcher keeps an existing spark-texture line for 220 ms, own grab kicks use their original native leg paths",
+  "operation": "Numeric FK sampled from ground-supported original Akiyama clips at 120 Hz; contact-local relative foot movement selects striking leg; existing smoke and spark textures only; original launch/aerial paths use red, launcher line lingers 220 ms and own grab hits use their original striking legs",
   "clips": [
     {
       "animation": "ProjectYakuza_Akiyama_Air01",
-      "sourceSha256": "38f05bb5a37a623b28b9bd968e22e0b90877e2465e370da599d8c23fe800686a",
-      "samples": 61,
-      "contact": 0.0666666666665,
-      "limb": "leftLeg",
+      "sourceSha256": "e293a2c324ea22d670602ae84f4e26ac74b42e050509d0ba35c78b023fb173db",
+      "samples": 73,
+      "contact": 0.4666666666666667,
+      "limb": "rightLeg",
       "scores": [
-        0.3632248930648224,
-        0.12744471686429115
+        0.14610342512655108,
+        0.9967877564486606
       ]
     },
     {
@@ -410,5 +410,5 @@
     }
   ],
   "output": "42/media/lua/client/ProjectYakuza/AkiyamaEffects.lua",
-  "sha256": "0a680c2a6c0bd26c6d38c4df6af3acc9f4a3659731ae57da4ecc24dc99dd52d0"
+  "sha256": "d8eee0364082f6014aca4e8d0710b7be37bdb5e82c5c8d817595a435a7009408"
 }

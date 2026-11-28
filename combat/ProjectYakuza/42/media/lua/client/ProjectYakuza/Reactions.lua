@@ -24,6 +24,7 @@ end
 function R.remote(victim,clip,kind)
     local stagger=kind=="stagger"
     if type(clip)~="string"or clip==""or victim:isDead()or victim:isOnFloor()or victim:isKnockedDown()or R.protected(victim)
+        or PY.Juggling.get(victim)or PY.AerialCombat and PY.AerialCombat.victims[victim]
         or PY.HitResponses.stuns[victim]or not stagger and victim.isStaggerBack and victim:isStaggerBack()then return false end
     local state=R.states[victim]
     if state and getTimestampMs()-state.startedAt<90 then return true end

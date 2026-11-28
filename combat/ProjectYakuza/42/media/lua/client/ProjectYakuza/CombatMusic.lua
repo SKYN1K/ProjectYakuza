@@ -1,7 +1,8 @@
 require "ProjectYakuza/Runtime"
 require "ProjectYakuza/TextureWarmup"
+require "ProjectYakuza/AudioWarmup"
 local ProjectYakuza=ProjectYakuza
-local M={themes={},orders=setmetatable({}, {__mode="k"}),quietMs=22000,fadeIn=0.8,fadeOut=1.25}
+local M={themes={},orders=setmetatable({}, {__mode="k"}),combatOrders=setmetatable({}, {__mode="k"}),quietMs=22000,fadeIn=0.8,fadeOut=1.25}
 ProjectYakuza.CombatMusic=M
 function M.registerStyle(style)
     local playlist=style.music
@@ -38,6 +39,7 @@ function M.stop()
     end
     M.sound=nil;M.owner=nil;M.theme=nil;M.mix=0;M.lastGain=nil;M.lastDuck=nil
     M.originalMusic=nil;M.originalOption=nil;M.manual=false;M.manualPlaylistId=nil;M.elapsedMs=0
+    M.playbackStyle=nil
     if M.ticking then Events.OnTick.Remove(M.tick);if Events.OnTickEvenPaused then Events.OnTickEvenPaused.Remove(M.pauseTick)end;M.ticking=false end
 end
 function M.prepare()
@@ -64,6 +66,7 @@ function M.start(p,theme,t,continuing)
         M.mix=0;M.lastCombat=t
     end
     M.sound=sound;M.owner=p;M.theme=theme;M.lastTick=t;M.elapsedMs=0;M.lastSelection={owner=p,track=theme}
+    local style=ProjectYakuza.getPlayerStyle(p);M.playbackStyle=style and style.id
     M.lastGain=nil;M.lastDuck=nil
     if not M.ticking then Events.OnTick.Add(M.tick);if Events.OnTickEvenPaused then Events.OnTickEvenPaused.Add(M.pauseTick)end;M.ticking=true end
     return true
@@ -71,6 +74,44 @@ end
 function M.contains(playlist,theme)
     for _,entry in ipairs(playlist) do if entry.sound==theme.sound then return true end end
     return false
+end
+function M.combatOrder(p,playlist,styleId)
+    local style=ProjectYakuza.getPlayerStyle(p);local id=styleId or style and style.id
+    if not id then return end
+    local names={};for _,track in ipairs(playlist)do names[#names+1]=track.sound end
+    local signature=table.concat(names,"|")
+    local styles=M.combatOrders[p]
+    if not styles then styles={};M.combatOrders[p]=styles end
+    local order=styles[id]
+    if not order or order.signature~=signature then order={signature=signature,bag={}};styles[id]=order end
+    if #order.bag==0 then for index=1,#playlist do order.bag[index]=index end end
+    return order
+end
+function M.combatCandidate(p,playlist,styleId)
+    local order=M.combatOrder(p,playlist,styleId);if not order then return end
+    if order.prepared then return order.prepared end
+    local choices={}
+    for _,index in ipairs(order.bag)do if playlist[index].sound~=order.last or #playlist==1 then choices[#choices+1]=index end end
+    if #choices==0 then choices=order.bag end
+    if #choices>0 then order.prepared=choices[ZombRand(#choices)+1];return order.prepared end
+end
+function M.prepareCombat(p)
+    if not p or not p:isLocalPlayer()or not ProjectYakuza.AudioWarmup then return end
+    local ids,seen={},{}
+    local function add(id)if id and M.themes[id]and not seen[id]and #ids<2 then ids[#ids+1]=id;seen[id]=true end end
+    local style=ProjectYakuza.getPlayerStyle(p);add(style and style.id)
+    if ProjectYakuza.StyleSlots then for _,side in ipairs({"left","right"})do add(ProjectYakuza.StyleSlots.id(p,side))end end
+    for _,entry in ipairs(M.playlists())do add(entry.id)end
+    for _,id in ipairs(ids)do
+        local playlist=M.themes[id]
+        local index=M.combatCandidate(p,playlist,id)
+        if index then ProjectYakuza.AudioWarmup.queue(playlist[index].sound,true)end
+    end
+end
+function M.rememberCombat(p,playlist,track)
+    local order=M.combatOrder(p,playlist);if not order then return end
+    order.last=track.sound;order.prepared=nil
+    for i=#order.bag,1,-1 do if playlist[order.bag[i]].sound==track.sound then table.remove(order.bag,i)end end
 end
 function M.playlists()
     if M.playlistOptions then return M.playlistOptions end
@@ -196,6 +237,7 @@ local function playSelected(p,index,manual,navigation,playlistId)
     if M.owner and M.owner~=p then return false,"Another local player owns music playback."end
     if not M.start(p,playlist[index],now(),M.sound~=nil)then return false,"Music is muted or could not start."end
     M.manual=manual~=false;M.manualPlaylistId=scope;M.blockedOwner=nil;M.remember(p,playlist,M.manual,playlist[index],navigation)
+    if not M.manual then M.rememberCombat(p,playlist,playlist[index]);M.prepareCombat(p)end
     return true
 end
 function M.play(p,index,manual,playlistId)return playSelected(p,index,manual,nil,playlistId)end
@@ -223,8 +265,8 @@ function M.onHit(p,victim,weapon,damage)
         if not M.contains(theme,M.theme) then M.stop()
         else M.owner=p;M.lastCombat=t;return end
     end
-    local index,navigation=M.candidate(p,1,false,false)
-    if index then playSelected(p,index,false,navigation)end
+    local index=M.combatCandidate(p,theme)
+    if index then playSelected(p,index,false)end
 end
 function M.tick()
     if not M.sound then return end
@@ -253,10 +295,25 @@ function M.pauseTick()
     local t=now();M.lastCombat=M.lastCombat+math.max(0,t-M.lastTick);M.lastTick=t
 end
 ProjectYakuza.on("combatHit",M.onHit)
-ProjectYakuza.on("styleChanged",function(p)if M.owner==p then M.stop()end;if M.blockedOwner==p then M.blockedOwner=nil end;if M.lastSelection and M.lastSelection.owner==p then M.lastSelection=nil end;M.orders[p]=nil end)
-function M.clear()M.stop();M.blockedOwner=nil;M.lastSelection=nil;M.orders=setmetatable({}, {__mode="k"})end
-Events.OnSave.Add(M.clear)
+function M.styleChanged(p,id)
+    if M.owner==p and M.sound and M.playbackStyle==id then return end
+    if M.blockedOwner==p then M.blockedOwner=nil end
+    if M.lastSelection and M.lastSelection.owner==p then M.lastSelection=nil end
+    M.orders[p]=nil
+    if M.owner~=p or not M.sound then return end
+    local playlist=M.themes[id]
+    if not playlist or not p:isLocalPlayer()or p:isDead()or p:getVehicle()then M.stop();return end
+    local index=M.combatCandidate(p,playlist)
+    if not index or not M.start(p,playlist[index],now(),true)then M.stop();return end
+    M.manual=false;M.manualPlaylistId=nil;M.lastCombat=now()
+    M.remember(p,playlist,false,playlist[index]);M.rememberCombat(p,playlist,playlist[index])
+    M.prepareCombat(p)
+    M.emitter:setVolume(M.sound,musicLevel()*M.mix)
+end
+ProjectYakuza.on("styleChanged",M.styleChanged)
+function M.clear()M.stop();M.blockedOwner=nil;M.lastSelection=nil;M.orders=setmetatable({}, {__mode="k"});M.combatOrders=setmetatable({}, {__mode="k"})end
 Events.OnMainMenuEnter.Add(M.clear)
-Events.OnGameStart.Add(M.clear)
+Events.OnGameStart.Add(function()M.clear();local p=getSpecificPlayer(0);if p then M.prepareCombat(p)end end)
+Events.OnCreatePlayer.Add(function(index,p)M.prepareCombat(p)end)
 
 if ProjectYakuza.TextureWarmup and ProjectYakuza.TextureWarmup.add then ProjectYakuza.TextureWarmup.add("music emitter",M.prepare)end

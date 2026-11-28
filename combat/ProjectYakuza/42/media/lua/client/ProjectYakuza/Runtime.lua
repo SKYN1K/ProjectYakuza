@@ -108,6 +108,10 @@ local function pollPress(player, style, s)
     local down = B.down("light")
     if ProjectYakuza.Quicksteps and ProjectYakuza.Quicksteps.isCancelling and ProjectYakuza.Quicksteps.isCancelling(player) then s.lastDown=down;return end
     if ProjectYakuza.activeActions[player] and ProjectYakuza.activeActions[player].kind=="quickstep" then return end
+    local launcher=s.finisherMove
+    if down and not s.lastDown and player:isAiming()and launcher and launcher.aerialChainAt and launcher.juggle and launcher.juggle.kind=="launch"then
+        s.aerialQueued=true;s.queued=1;s.pressSerial=s.pressSerial+1
+    end
     if down and not s.lastDown and player:isAiming() and not s.groundMove and not s.finisherMove and not s.pendingFinisher and not s.queuedFinisher and not s.queuedDouble and not s.queuedWeaponHeavy then Combo.press(s, #style.lightAttacks, style.lightBufferLimit) end
     s.lastDown = down
 end
@@ -151,6 +155,7 @@ local function onSwing(player, weapon)
     player:setVariable("ProjectYakuzaChainReady", "")
     player:setVariable("ProjectYakuzaQuickstepCancelReady", "")
     player:setVariable("ProjectYakuzaDoubleReady", "")
+    player:setVariable("ProjectYakuzaAerialReady", "")
     setReadyVariables(player, style, s)
     trace(player, "swing style=" .. style.id .. " step=" .. s.step .. " move=" .. move.nodeValue .. " queued=" .. s.queued)
     ProjectYakuza.emit("attackCommitted",player,style,move,s.multiHitToken)
@@ -175,6 +180,7 @@ local function onFinished(player, weapon)
     end
     if s.active and s.finisherMove then
         local move, step, followup = s.finisherMove, s.step, s.queuedDouble
+        local aerial=s.aerialQueued and s.queued>0 and ProjectYakuza.AerialCombat and ProjectYakuza.AerialCombat.canFollow(player)
         local sequence,stage
         if ProjectYakuza.FinisherChains then sequence,stage=ProjectYakuza.FinisherChains.stage(ProjectYakuza.getPlayerStyle(player),move)end
         local followupVariant=s.queuedDoubleVariant
@@ -183,6 +189,7 @@ local function onFinished(player, weapon)
         if move.runningAttack and ProjectYakuza.RunningAttacks then ProjectYakuza.RunningAttacks.finish(player) end
         ProjectYakuza.completeAction(player)
         Combo.reset(s)
+        if aerial then s.queued=1;s.finishedAt=now();s.lightMode=ProjectYakuza.getPlayerStyle(player).combatMode end
         setReadyVariables(player,ProjectYakuza.getPlayerStyle(player),s)
         if not move.neutralHeavy and not move.double and not move.quickstepAttack and not move.runningAttack and (not move.chargedHeavy or move.chargedFinisher) then
             s.finisherBranch, s.finisherFinishedAt = step, now()
@@ -225,6 +232,7 @@ function ProjectYakuza.queueFinisher(player)
     local slot = style.actions.finisher
     if not slot or not slot.enabled then return false, "not_implemented" end
     local first = s.finisherMove or s.pendingFinisher
+    if first and first.aerialChainAt and first.juggle and first.juggle.kind=="launch"then s.aerialQueued=true;s.queued=1;s.pressSerial=s.pressSerial+1;return true end
     if s.groundMove or (first and (first.neutralHeavy or first.quickstepAttack or first.runningAttack or (first.chargedHeavy and not first.chargedFinisher))) then return false,"busy" end
     if style.weaponStandaloneHeavy then
         if s.active or s.starting then
@@ -281,11 +289,13 @@ function ProjectYakuza.tryRecoveryCancel(player, style, s)
     if not s.active or s.groundMove or s.recoveryReleased or not player:isAiming() then return false end
     local move = s.groundMove or s.finisherMove or s.activeLightMove or style.lightAttacks[s.step]
     local finisher=s.finisherMove~=nil
+    local aerial=finisher and move.aerialChainAt and s.aerialQueued and ProjectYakuza.AerialCombat and ProjectYakuza.AerialCombat.canFollow(player)
     local chained=ProjectYakuza.FinisherChains and ProjectYakuza.FinisherChains.stage(style,move)
-    local queued = finisher and ((not move.double or chained) and s.queuedDouble) or (not finisher and (s.queued > 0 or s.queuedFinisher ~= nil or s.queuedWeaponHeavy==true))
+    local queued = aerial or finisher and ((not move.double or chained) and s.queuedDouble) or (not finisher and (s.queued > 0 or s.queuedFinisher ~= nil or s.queuedWeaponHeavy==true))
     if not finisher and ProjectYakuza.ChargedHeavy and ProjectYakuza.ChargedHeavy.wantsRecovery and ProjectYakuza.ChargedHeavy.wantsRecovery(player,s,style) then queued=true end
     if not finisher and ProjectYakuza.HeatRush and ProjectYakuza.HeatRush.tickets[player]and ProjectYakuza.HeatRush.tickets[player].pressed then queued=true end
     local marker=finisher and "ProjectYakuzaDoubleReady" or "ProjectYakuzaChainReady"
+    if aerial then marker="ProjectYakuzaAerialReady"end
     if not finisher and style.heatRush and style.heatRush.handoffWaitMs~=nil and ProjectYakuza.HeatRush and ProjectYakuza.HeatRush.tickets[player]then marker="ProjectYakuzaHitMarker"end
     if not queued or variable(player, marker) ~= move.nodeValue
         or variable(player, "ProjectYakuzaHitMarker") ~= move.nodeValue then return false end

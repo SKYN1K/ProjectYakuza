@@ -1,0 +1,46 @@
+{
+  "damageScale": 0.9,
+  "heavyDamageMultiplier": 1.485,
+  "hudScale": 1,
+  "hudBaseGeometryScale": 1.6,
+  "hudHealthLength": 421.875,
+  "quicksteps": [
+    {
+      "direction": "forward",
+      "sourceFrames": 24,
+      "sourceFps": 30,
+      "duration": 0.43456790123456784,
+      "speed": 1.7642045454545459,
+      "distance": 1.2,
+      "clipSha256": "fe73ca8a654bdd1e4dd1fa2ef4febae6e71f0fb5f704899d91f8b84bc317d243"
+    },
+    {
+      "direction": "backward",
+      "sourceFrames": 24,
+      "sourceFps": 30,
+      "duration": 0.43456790123456784,
+      "speed": 1.7642045454545459,
+      "distance": 1.2,
+      "clipSha256": "0ed4df8e226fa5b7f01e7feab0c7238f6d1b0bc402db2f284d789c419e4af1be"
+    },
+    {
+      "direction": "left",
+      "sourceFrames": 24,
+      "sourceFps": 30,
+      "duration": 0.43456790123456784,
+      "speed": 1.7642045454545459,
+      "distance": 1.2,
+      "clipSha256": "78ac49f95542a87db159e6e316b850b8c8b18043f1a9ed9cb380025be5399085"
+    },
+    {
+      "direction": "right",
+      "sourceFrames": 24,
+      "sourceFps": 30,
+      "duration": 0.43456790123456784,
+      "speed": 1.7642045454545459,
+      "distance": 1.2,
+      "clipSha256": "45e96a6db213e31b82eb9b9819e0b3b35cc7bab5604c535b6af693cac926a49e"
+    }
+  ],
+  "operation": "Original quickstep motion bytes retained; native playback and movement duration/distance match actual Dragon configuration. Damage reduced 10 percent without changing contacts or reactions. Shared HUD slider is retained; base geometry matches Dragon gauge length and apparent size."
+}

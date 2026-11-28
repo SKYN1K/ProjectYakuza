@@ -60,6 +60,8 @@ local function zombie()
  function z:setOnFloor(v)self.floor=v end
  function z:setFallOnFront(v)self.front=v end
  function z:setHitForce(v)self.force=v end
+ function z:setReanimateTimer(v)self.reanimate=v end
+ function z:getReanimateTimer()return self.reanimate or 0 end
  function z:setStaggerBack(v)self.stagger=v end
  function z:getX()return self.x end;function z:getY()return self.y end;function z:getZ()return 0 end
  function z:isUseless()return self.useless end;function z:setUseless(v)self.useless=v end
@@ -114,6 +116,7 @@ PY.StyleViews.provider(style.id,function()error('failed selector')end)
 check(PY.getPlayerStyle(p)==style,'failed provider safely returns base style')
 PY.StyleViews.provider(style.id,function()return 'missing' end)
 check(PY.getPlayerStyle(p)==style,'unknown provider view safely returns base style')
+A.register(style.id,{view='air',range=1.5,landingMs=1534,landingKnockdown=true,groundSeconds=2,hitPhases={'1','2','3','4'}})
 do
  local F=PY.FinisherChains
  check(F.valid(style),'framework accepts the supplied three-stage finisher sequence')
@@ -224,7 +227,7 @@ do
 end
 do
  local H=PY.HitResponses;local st=style
- check(st.enemyReactions and st.soundVariety and st.hudScale==.85 and st.bloodEffects=='yakuza6','Akiyama opts into original enemy reactions, matched contact blood, varied sounds and compact HUD')
+ check(st.enemyReactions and st.soundVariety and st.hudScale==1 and st.bloodEffects=='yakuza6','Akiyama opts into original enemy reactions, matched contact blood, varied sounds and compact HUD')
  check(baseline.inertialParticles and baseline.inertialParticles.color[1]==1 and baseline.inertialParticles.color[2]==1 and baseline.inertialParticles.color[3]==1,'Dragon opts into shared white inertial particles')
  for i,move in ipairs(st.lightAttacks)do
   check(move.speed==1 and move.chainAt>move.impact and move.chainAt-move.impact<.08,'rush handoff follows contact by one source frame '..i)
@@ -263,5 +266,41 @@ do
  target.target=nil;check(#R.react(p,style)==1 and target.target==p and target.aggro==3,'production Akiyama taunt attracts eligible nearby zombies')
  target.x=p:getX()+10;check(not R.canTaunt(p,style),'distant zombies cannot authorize Akiyama taunt')
  getCell,instanceof,PY.NetworkProtocol.path=oldCell,oldInstance,oldPath
+end
+do
+ check(style.hudScale==1,'Akiyama uses the same global HUD scale as Dragon')
+ check(math.abs(style.lightAttacks[1].damageMultiplier-.63)<.00001 and style.lightAttacks[1].damageMultiplier<baseline.lightAttacks[1].damageMultiplier,'Akiyama light damage is slightly below Dragon')
+ for direction,move in pairs(style.actions.quickstep.variants)do
+  local reference=baseline.actions.quickstep.variants[direction]
+  check(math.abs(move.duration-reference.duration)<.000001 and move.distance==reference.distance,'Akiyama quickstep matches Dragon movement '..direction)
+ end
+end
+do
+ PY.selectStyle(p,style.id);PY.resetPlayer(p,'aerial_buffer_test');clock=clock+1000
+ check(PY.queueFinisher(p),'launcher starts for early aerial input')
+ local state=PY.stateFor(p);local launcher=state.finisherMove
+ mouse[0]=true;fire('OnPlayerUpdate',p);mouse[0]=false
+ check(state.aerialQueued and state.queued==1,'light input buffers during launcher before its impact')
+ p:setVariable('ProjectYakuzaHitMarker',launcher.nodeValue);p:setVariable('ProjectYakuzaAerialReady',launcher.nodeValue)
+ check(not PY.tryRecoveryCancel(p,PY.getPlayerStyle(p),state),'early handoff requires a confirmed airborne target')
+ local victim=zombie();launch(victim)
+ check(PY.tryRecoveryCancel(p,PY.getPlayerStyle(p),state),'confirmed launch releases recovery at the original post-contact marker')
+ finish();check(state.queued==1 and not state.active,'launcher completion preserves buffered aerial input')
+ state.lastDown=false;local jump=swing()
+ check(jump==PY.getPlayerStyle(p).lightAttacks[1] and jump.duration==.6 and jump.impact> .7,'first aerial followup uses the original jump-in segment')
+ finish();clock=clock+151;J.tick();A.tick()
+ check(not J.get(victim)and victim:GetVariable('ProjectYakuzaAerialVictim')=='land','missed aerial input starts the original fall')
+ clock=clock+1535;A.tick()
+ check(victim.floor and victim.reanimate>=60,'finished fall remains prone for at least two native seconds')
+ PY.resetPlayer(p,'aerial_confirm_test');clock=clock+1000;victim=zombie();launch(victim)
+ state=PY.stateFor(p);state.lastDown=false;local move=swing();local stamp=state.multiHitToken
+ J.hit(p,victim,J.plan(PY.getPlayerStyle(p),move),stamp)
+ J.beginAttack(p,PY.getPlayerStyle(p),move,stamp)
+ check(not J.states[victim].pendingAttack,'late attack snapshot cannot rearm a confirmed aerial hit as a miss')
+ finish();clock=clock+151;J.tick();A.tick()
+ check(J.get(victim)and victim:GetVariable('ProjectYakuzaAerialVictim')~='land','confirmed aerial hit cancels the miss deadline')
+ J.finish(victim,'timeout',false);victim.floor=true;A.tick()
+ check(not A.victims[victim]and victim.reanimate>=60,'native floor detection during landing preserves prone recovery')
+ A.clear();J.clearAll()
 end
 return 'PASS '..checks..' production style registration, native input, grounded/aerial chains, catalogs and interruption checks'

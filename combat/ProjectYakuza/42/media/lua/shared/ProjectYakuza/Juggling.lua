@@ -49,6 +49,23 @@ function J.get(victim)
     return {owner=s.owner,style=s.style,phase=s.phase,hits=s.hits,relaunches=s.relaunches,
         remaining=math.max(0,s.expires-now()),hardRemaining=math.max(0,s.hardEnd-now()),presentation=s.presentation}
 end
+function J.beginAttack(player,style,move,stamp)
+    if isClient and isClient()and not(isServer and isServer())then return end
+    local plan=J.plan(style,move)
+    if not plan or plan.kind~="followup"and plan.kind~="ender"then return end
+    for _,state in pairs(J.states)do
+        if state.owner==player and state.style==style.id and state.attackStamp~=stamp and state.lastStamp~=stamp then
+            state.attackStamp=stamp
+            state.pendingAttack={stamp=stamp,deadline=now()+move.duration*1000+150}
+        end
+    end
+end
+function J.endAttack(player,stamp)
+    if isClient and isClient()and not(isServer and isServer())then return end
+    for victim,state in pairs(J.states)do
+        if state.owner==player and state.pendingAttack and state.pendingAttack.stamp==stamp then state.pendingAttack.deadline=math.min(state.pendingAttack.deadline,now()+150)end
+    end
+end
 function J.canHit(player,victim,styleId,move)
     local cfg=move and move.juggle
     if type(cfg)~="table"or not cfg.requiresWindow then return true end
@@ -93,6 +110,7 @@ function J.hit(p,z,plan,stamp,standingBefore)
         s.relaunches=s.relaunches+1
     elseif plan.kind~="followup" then return J.finish(z,"invalid_move",true),false end
     s.hits=s.hits+1;s.lastStamp=stamp
+    if s.pendingAttack and s.pendingAttack.stamp==stamp then s.pendingAttack=nil end
     if s.hits>=s.maxHits then return J.finish(z,"hit_limit",true),false end
     s.expires=math.min(s.hardEnd,t+plan.windowMs);s.phase="hit";flags(z,s)
     local a=packet(s,"hit");emit(p,z,a);return a,true
@@ -135,13 +153,21 @@ function J.tick()
     for z,s in pairs(J.states) do
         local dt=math.max(0,t-s.lastTick);s.lastTick=t
         if not paused and PY.AerialCombat and PY.AerialCombat.victims[z]and not z:isDead()and not z:isOnFloor()then z:setKnockedDown(false);z:setStaggerBack(false)end
-        if paused then s.expires=s.expires+dt;s.hardEnd=s.hardEnd+dt
+        if paused then s.expires=s.expires+dt;s.hardEnd=s.hardEnd+dt;if s.pendingAttack then s.pendingAttack.deadline=s.pendingAttack.deadline+dt end
         elseif z:isDead() or z:isOnFloor() or z:isKnockedDown() then J.finish(z,"landed",false)
         elseif not s.owner or s.owner:isDead()then J.finish(z,"owner_changed",false)
         elseif not s.remote and(s.owner:getPrimaryHandItem()~=s.weapon or not PY.isEquipped(s.owner)or not PY.getPlayerStyle(s.owner)or PY.getPlayerStyle(s.owner).id~=s.style)then J.finish(z,"owner_changed",false)
+        elseif s.pendingAttack and t>=s.pendingAttack.deadline then J.finish(z,"missed_attack",false)
         elseif t>=s.expires or t>=s.hardEnd then J.finish(z,"timeout",false) end
     end
 end
+PY.on("attackCommitted",function(player,style,move,stamp)J.beginAttack(player,style,move,stamp)end)
+local function finishedAttack(player)
+    local state=PY.stateFor and PY.stateFor(player)
+    if state then J.endAttack(player,state.multiHitToken)end
+end
+PY.on("lightAttackFinished",finishedAttack)
+PY.on("finisherFinished",finishedAttack)
 function J.clearAll()
     for z in pairs(J.states) do J.finish(z,"world_exit",false) end
     J.cooldowns=setmetatable({}, {__mode="k"});J.received=setmetatable({}, {__mode="k"});J.receivedOwners=setmetatable({}, {__mode="k"});PY.VictimSync.clear();unhook()

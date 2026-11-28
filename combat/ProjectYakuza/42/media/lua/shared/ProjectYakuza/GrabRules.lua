@@ -143,10 +143,11 @@ function G.alignment(slot,phase,state,t)
     return state.pairOffset
 end
 
-function G.land(z)
+function G.land(z,groundSeconds)
     if not z or z:isDead()then return end
     z:setHitReaction("");z:setStaggerBack(false);z:setHitForce(0);z:setKnockedDown(true);z:setFallOnFront(false);z:setOnFloor(true)
     if ZombieOnGroundState and z.changeState then z:changeState(ZombieOnGroundState.instance())end
+    if groundSeconds and z.setReanimateTimer then z:setReanimateTimer(math.max(z:getReanimateTimer(),groundSeconds*30))end
 end
 
 function G.crowd(p,thrown,slot,fx,fy)

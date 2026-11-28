@@ -83,7 +83,7 @@ for _,direction in ipairs({'forward','backward','left','right'})do
  check(p.submissions==nativeBefore+1 and swingEvents==before+1 and PY.stateFor(p).multiHitToken==stamp,'duplicate native swing callback cannot restart/classify another strike')
  check(PY.stateFor(p).finisherMove==attack and PY.stateFor(p).queued==0,'rapid taps do not queue a light/double-finisher branch')
  finish()
- check(p.allowed and not PY.activeActions[p] and p:GetVariable('ProjectYakuzaMove')=='dd_light_01','completion restores native input and immediately resets animation selection')
+ check(p.allowed and not PY.activeActions[p] and p:GetVariable('ProjectYakuzaMove')=='','completion restores native input and clears stale attack selection')
  Q.pending[p]=ticket
  local ok,why=PY.requestAction(p,'quickstepAttack',direction,ticket)
  check(not ok and why=='quickstep_required','even retained/reinserted consumed ticket cannot replay')

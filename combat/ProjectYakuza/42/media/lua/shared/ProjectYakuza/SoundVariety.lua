@@ -55,5 +55,5 @@ function V.play(p,style,name,index,gain)
 end
 function V.clear(p)if p then V.states[p]=nil else V.states=setmetatable({}, {__mode="k"});V.clips={}end end
 ProjectYakuza.on("styleChanged",V.clear)
-Events.OnSave.Add(function()V.clear()end)
+Events.OnSave.Add(function()V.states=setmetatable({}, {__mode="k"})end)
 Events.OnMainMenuEnter.Add(function()V.clear()end)

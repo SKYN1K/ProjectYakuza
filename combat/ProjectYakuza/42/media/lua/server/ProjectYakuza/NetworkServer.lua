@@ -134,6 +134,7 @@ function S.snapshot(p,a,s)
     s.seq=a.seq;s.packet=packet;s.seen=now()
     if ProjectYakuza.HeatRushServer then ProjectYakuza.HeatRushServer.input(s,packet,style,move)end
     p:getModData().ProjectYakuzaStyle=a.style;p:getModData().ProjectYakuzaHeat=packet.heat
+    if equipped and move and packet.swing>0 then ProjectYakuza.Juggling.beginAttack(p,style,move,packet.swing)end
     if not equipped then s.finisherProof=nil;S.release(p) end
     S.fanout(p,"state",packet)
     S.tauntUpdate(p,packet,s,style,kind,activation,previous)

@@ -1,0 +1,48 @@
+{
+  "operation": "User-requested original jump into aerial attacks; first 19 original source samples only, with original airborne tail omitted to blend into the next original kick. No invented poses. Launcher can blend after original contact plus two source frames.",
+  "source": {
+    "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\motion\\BattlePlayerAkiyama.par",
+    "name": "P_AKI_CMB_air_00.gmt",
+    "offset": 643072,
+    "size": 5267,
+    "plain": 8192,
+    "flags": 2147483648,
+    "packedSha256": "33827e40cb368b89cca9b410df631f8e80b410f5700043c933a63b27fb5cb560",
+    "sha256": "486a3a491fdbd742fbc12ebee5edee666fb8230ae351f0bffa29695c04f4184f"
+  },
+  "mep": {
+    "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\motion\\BattlePlayerAkiyama.par",
+    "name": "P_AKI_CMB_air_00.mep",
+    "offset": 648339,
+    "size": 265,
+    "plain": 652,
+    "flags": 2147483648,
+    "packedSha256": "885e7651e5aac5fda688bed8952720d0b5ec11bdaf19bff49a8302a6d6b324ed",
+    "sha256": "f08c5f70fafbc9264f99039513e1c9227134f10855939ff7afe8b25c76c531cc"
+  },
+  "sourceIndices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "contactFrame": 14,
+  "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_Air01.x",
+  "sha256": "e293a2c324ea22d670602ae84f4e26ac74b42e050509d0ba35c78b023fb173db",
+  "launcherCancelFrame": 8
+}

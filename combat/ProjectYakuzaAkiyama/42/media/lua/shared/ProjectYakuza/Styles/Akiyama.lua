@@ -5,10 +5,13 @@ require "ProjectYakuza/FinisherChains"
 require "ProjectYakuza/AkiyamaMoves"
 require "ProjectYakuza/SoundVariety"
 local PY=ProjectYakuza
-assert(PY.StyleViews and PY.AkiyamaGrab,"Akiyama requires Project Yakuza 1.2.8 or newer")
+assert(PY.StyleViews and PY.AkiyamaGrab,"Akiyama requires Project Yakuza 1.2.9 or newer")
 local M=PY.AkiyamaMoves
 M.Launcher.heatAuraColor={1,.16,.08}
-PY.AkiyamaVersion="1.2.8"
+M.Launcher.aerialChainAt=8/48
+for _,move in pairs(M)do if move.damageMultiplier then move.damageMultiplier=move.damageMultiplier*.9 end end
+for _,strike in ipairs(PY.AkiyamaGrab.strikes)do strike.damageMultiplier=strike.damageMultiplier*.9 end
+PY.AkiyamaVersion="1.2.9"
 for name,count in pairs({Impact=6,Special=3,Swing=3,Guard=2,Throw=4,Finish=2})do PY.SoundVariety.registerPool("ProjectYakuza_Akiyama_"..name,count)end
 local finishers={default=M.Launcher}
 local lights={}
@@ -24,11 +27,14 @@ finishers.triple_after_4=M.Triple04
 local quicksteps,quickAttacks={},{}
 for i,direction in ipairs({"forward","backward","left","right"})do
     quicksteps[direction]=M[string.format("Quickstep%02d",i)]
+    local reference=PY.getStyle("dragon_of_dojima").actions.quickstep.variants[direction]
+    local step=quicksteps[direction]
+    step.speed=step.duration/reference.duration;step.duration=reference.duration;step.distance=reference.distance
     quickAttacks[direction]=M[string.format("QuickstepAttack%02d",i)]
 end
 local heavy={}
 for key,value in pairs(M.RunKnee)do heavy[key]=value end
-heavy.runningAttack=true;heavy.damageMultiplier=1.65;heavy.hitResponse="runningHeavy";heavy.variant="dropkick";heavy.nodeValue="akiyama_y5_runheavy"
+heavy.runningAttack=true;heavy.damageMultiplier=1.485;heavy.hitResponse="runningHeavy";heavy.variant="dropkick";heavy.nodeValue="akiyama_y5_runheavy"
 for _,key in ipairs({"RunLeft","RunRight","RunKnee"})do M[key].hitResponse="running"end
 for _,key in ipairs({"QuickstepAttack01","QuickstepAttack02","QuickstepAttack03","QuickstepAttack04"})do M[key].hitResponse="running"end
 for i=1,4 do M[string.format("Double%02d",i)].hitResponse="doubleFinisher"end
@@ -41,7 +47,7 @@ local base=PY.registerStyle({
     attackSpeed=1,runningKneeSpeed=1,comboResetMs=500,lightBufferLimit=1,finisherBranches=4,
     directionalFinishers={minimumDegrees=145,prefix="reverse_"},quickstepCancelLights=true,
     finisherChains={fourth={"after_4","double_after_4","triple_after_4"}},
-    heatHud="yakuza5",hudScale=.85,hudHealthLength=260,heatAura="kiryu",heatAuraColor={.38,.74,1},hitEffects="yakuza6",ui={heat="ProjectYakuza.akiyamaY5Heat"},
+    heatHud="yakuza5",hudScale=1,heatAura="kiryu",heatAuraColor={.38,.74,1},hitEffects="yakuza6",ui={heat="ProjectYakuza.akiyamaY5Heat"},
     heat=true,heatConfig={maxStocks=3,secondaryTargetGain=.25},combatVoices=true,quickstepVoices=true,
     exertion={},impactFeedback="unarmed",music={{sound="ProjectYakuza_Akiyama_SpeedStar",title="Speed Star",artist="Hidenori Shoji",album="Yakuza 4 Original Soundtrack Vol.1",duration=165.105442},{sound="ProjectYakuza_Akiyama_AffectedFight",title="Affected Fight",artist="Mitsuharu Fukuyama",album="Ryu ga Gotoku 5 Yume, Kanaeshi Mono Original Soundtrack",duration=170.6439}},sounds={kickImpact="ProjectYakuza_Akiyama_Impact",kickSwing="ProjectYakuza_Akiyama_Swing",punchImpact="ProjectYakuza_Akiyama_Impact",punchSwing="ProjectYakuza_Akiyama_Swing",finisher="ProjectYakuza_Akiyama_Special",doubleFinisher="ProjectYakuza_Akiyama_Special",heavyImpact="ProjectYakuza_Akiyama_Finish",grab="ProjectYakuza_Akiyama_Grab",grabSwing="ProjectYakuza_Akiyama_Swing",throwImpact="ProjectYakuza_Akiyama_Throw",guardHit="ProjectYakuza_Akiyama_Guard",heatGain="ProjectYakuza_Y6_HeatGain",heatFull="ProjectYakuza_Y6_HeatFull"},
     crouchedTaunts={enabled=true,radius=3},tauntReactions={radius=5,maxTargets=8,requireThreat=true},

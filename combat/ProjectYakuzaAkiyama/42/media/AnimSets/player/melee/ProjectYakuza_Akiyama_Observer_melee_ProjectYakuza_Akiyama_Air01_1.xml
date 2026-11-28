@@ -8,7 +8,7 @@
   <m_Looped>false</m_Looped>
   <m_SpeedScale>1</m_SpeedScale>
   <m_BlendTime>.08</m_BlendTime>
-  <m_BlendOutTime>.10</m_BlendOutTime>
+  <m_BlendOutTime>.08</m_BlendOutTime>
   <m_EarlyTransitionOut>false</m_EarlyTransitionOut>
   <m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
   <m_SubStateBoneWeights>

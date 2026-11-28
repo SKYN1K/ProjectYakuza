@@ -65,4 +65,9 @@
     <m_ParameterValue>0</m_ParameterValue>
     <m_Time>End</m_Time>
   </m_Events>
+  <m_Events>
+    <m_EventName>SetVariable</m_EventName>
+    <m_ParameterValue>ProjectYakuzaAerialReady=akiyama_y5_launcher</m_ParameterValue>
+    <m_TimePc>0.16666666666666666</m_TimePc>
+  </m_Events>
 </animNode>
