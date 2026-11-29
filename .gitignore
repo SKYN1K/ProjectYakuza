@@ -452,3 +452,13 @@
 !/tools/combat-tests/StanceTurnProbe.java
 
 !/tools/combat-tests/akiyama-hud-test-fixture.lua
+
+!/tools/combat-tests/build_akiyama_locomotion.py
+
+!/tools/combat-tests/build_running_attack_progress.py
+!/tools/combat-tests/build_hud_inventory_tests.py
+
+!/tools/combat-tests/validate_bat_grip.py
+!/tools/combat-tests/VoiceContextProbe.java
+!/tools/combat-tests/build_akiyama_running_trail_tests.py
+!/tools/combat-tests/AkiyamaGrabReturnProbe.java

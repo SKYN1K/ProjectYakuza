@@ -36,11 +36,11 @@ for name,path in jobs:
     for frame in range(count):values[frame],_=fit_arms(bones,values[frame],context['srcposes'][frame],context['bind'],fingers)
     output=mod/('42/media/anims_X/Bob/'+name+'.x');write(output,text,spans,blocks(bones,values,times,grip),name)
     if name=='ProjectYakuza_DD_BatHeat':
-        current,bones,animation,spans=read(output);offsets,sourceOffsets=prop_offsets(context,bones,animation,count);dynamic=[]
+        current,bones,animation,spans=read(output);offsets,sourceOffsets=prop_offsets(context,bones,animation,count,grip);dynamic=[]
         for frame,offset in enumerate(offsets):
             value=locals_at(bones,animation,times[frame]);pose=world(bones,value);value['Bip01_Prop1']=pose[bones['Bip01_Prop1']['parent']].inverted()@pose['Bip01_R_Hand']@offset;dynamic.append(value)
         write(output,current,{'Bip01_Prop1':spans['Bip01_Prop1']},{'Bip01_Prop1':blocks(bones,dynamic,times,None)['Bip01_Prop1']},name)
-        propRecord={'source':str(path),'sourceSha256':sha(path),'sourceBone':'buki1_r_n','sourceHand':'ude3_r_n','targetProp':'Bip01_Prop1','frames':count,'reference':'Original source weapon coordinate basis; supplied source and native bat meshes both extend along positive Y.','operation':'Original animated buki1_r_n world rotation and hand-relative position reflected into native coordinates through the source-to-native chest/arm adaptation. Both supplied bat meshes extend along positive Y. No independent weapon GMT is supplied by this scene.'}
+        propRecord={'source':str(path),'sourceSha256':sha(path),'sourceBone':'buki1_r_n','sourceHand':'ude3_r_n','targetProp':'Bip01_Prop1','frames':count,'reference':'Original animated weapon orientation calibrated to the native authored grip at the first frame; native model grip point remains pinned to the hand.','operation':'Native model grip-anchor pinning and constant model-basis calibration retain original animated buki1_r_n world rotation and hand-relative position reflected into native coordinates through the source-to-native chest/arm adaptation. Both supplied bat meshes extend along positive Y. No independent weapon GMT is supplied by this scene.'}
     records.append({'animation':name,'source':str(path),'sourceSha256':sha(path),'output':output.relative_to(mod).as_posix(),'sha256':sha(output),'retargetSha256':sha(raw),'frames':count,'fps':30})
     vector=context['a'].bones['vector_c_n'];vectors.append([context['sample'](vector.location,f,Vector((0,0,0)))for f in range(count)])
 anchor=vectors[0][0];factor=float(context['scale'])*1.5

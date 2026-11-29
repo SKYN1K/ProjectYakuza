@@ -1268,7 +1268,8 @@ T["dd_trail_batheat_1"]=(function()return {animation="ProjectYakuza_DD_BatHeat",
     {-0.045877720,0.748863300,0.112963565},
     {-0.045802247,0.748964700,0.112960330},
 }}end)()
-C["ProjectYakuza_DD_BatHeat"]={animation="ProjectYakuza_DD_BatHeat",actionAnimation="ProjectYakuza_DD_BatHeat",track="dd_trail_batheat_1",duration=3.4,from=0.406666666667,to=1.78666666667,windows={{index=1,track="dd_trail_batheat_1",from=0.406666666667,to=0.586666666667,contact=0.466666666667},{index=2,track="dd_trail_batheat_1",from=1.60666666667,to=1.78666666667,contact=1.66666666667}}}
+C["ProjectYakuza_DD_BatHeat"]={animation="ProjectYakuza_DD_BatHeat",actionAnimation="ProjectYakuza_DD_BatHeat",track="dd_trail_batheat_1",duration=3.4,from=0.286666666667,to=1.78666666667,windows={{index=1,track="dd_trail_batheat_1",from=0.286666666667,to=0.586666666667,contact=0.466666666667},{index=2,track="dd_trail_batheat_1",from=1.4866666666700001,to=1.78666666667,contact=1.66666666667}}}
+C["ProjectYakuza_DD_BatHeat"].contactAnchor=true
 T["dd_trail_batheavy_1"]=(function()return {animation="ProjectYakuza_DD_BatHeavy",fps=120,limb="rightArm",duration=1.7666666666666666,frames={
     {-0.060393397,0.628412300,0.154577100,-0.138014610,0.519375100,0.125052230,-0.165458520,0.444946650,0.097116634},
     {-0.060964435,0.627080140,0.155018480,-0.139119770,0.518660800,0.124640650,-0.166827170,0.444552360,0.096121000},

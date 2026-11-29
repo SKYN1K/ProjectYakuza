@@ -1,5 +1,5 @@
 {
-  "operation": "User-approved original Y5 Akiyama lapel strikes 01/02 and throw, with Y5 common grab/hold/walk/release actor and paired victim motions. The third original combo drops the victim and is excluded from the repeatable hold loop. Original frames/speeds/limb poses are retained. Victim scene heading is normalized by 180 degrees because PZ supplies the opposing actor heading. Upward-only native foot support and numeric grip spacing are recorded. Contact timing is estimated from the striking foot height because the actor paired GMTs have no matching MEP in the supplied archives. No invented poses or AI assets. Pair offsets are clamped to collision-safe bounds: strike forward 0.16..1.35 tiles and lateral +/-0.7; throw forward 0.12..1.35. These are bounded placement data, not exact palm-surface pinning. Throw contact uses a late-source marker at 96 percent playback.",
+  "operation": "User-approved original Y5 Akiyama lapel strikes 01/02 and throw, with Y5 common grab/hold/walk/release actor and paired victim motions. The third original combo drops the victim and is excluded from the repeatable hold loop. Original frames/speeds/limb poses are retained. Victim scene heading is normalized by 180 degrees because PZ supplies the opposing actor heading. Upward-only native foot support and numeric grip spacing are recorded. Contact timing is estimated from the striking foot height because the actor paired GMTs have no matching MEP in the supplied archives. No invented poses or AI assets. Pair offsets are clamped to collision-safe bounds: strike forward 0.16..1.35 tiles and lateral +/-0.7; throw forward 0.12..1.35. These are bounded placement data, not exact palm-surface pinning. Throw contact uses a late-source marker at 96 percent playback. Native strike tails fade for 280 ms into a matching 280 ms hold blend; paired offsets use the same recovery duration.",
   "provenance": [
     {
       "path": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\combat-tests\\y5_retarget.py",
@@ -860,5 +860,6 @@
     0.059871710283005086
   ],
   "output": "42/media/lua/shared/ProjectYakuza/AkiyamaGrab.lua",
-  "sha256": "630c820f9be33e66f0a8183c27f2b94d49907844003673eedfbf1b94b2805d20"
+  "sha256": "c2723ce5886cec5895d109ae75181ddfc8436d53e72010ff6adc83da8536d539",
+  "returnBlendMs": 280
 }

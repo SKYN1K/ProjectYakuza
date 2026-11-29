@@ -113,7 +113,7 @@ function R.update(p)
     if length>=0.00001 then
         s.runMs=s.runMs+elapsed;s.dx,s.dy=dx/length,dy/length;s.lastMovedAt=t
     elseif not s.lastMovedAt or t-s.lastMovedAt>80 then s.runMs=0;s.dx=nil;s.dy=nil end
-    if s.runMs<(slot.runupMs or 250)or not s.pending or not s.dx then return end
+    if s.runMs<(slot.runupMs or 650)or not s.pending or not s.dx then return end
     local pending=s.pending;local name=pending.variant or R.variant(pending.heavy);pending.variant=name
     local ticket={variant=name,dx=s.dx,dy=s.dy,expiresAt=t+500}
     R.tickets[p]=ticket

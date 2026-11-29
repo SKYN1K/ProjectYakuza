@@ -1,7 +1,7 @@
-from mathutils import Matrix
+from mathutils import Matrix,Vector
 from locomotion_math import locals_at,world
 
-def prop_offsets(context,bones,animation,count):
+def prop_offsets(context,bones,animation,count,grip=None):
     mirror=Matrix.Diagonal((1,1,-1,1));offsets=[];source=[]
     for frame in range(count):
         pose=context['srcposes'][frame]
@@ -13,4 +13,12 @@ def prop_offsets(context,bones,animation,count):
         result=(hand.to_quaternion().inverted()@adapt@weapon).to_matrix().to_4x4()
         result.translation=hand.to_quaternion().inverted()@(adapt@(mirror@(pose['buki1_r_n'].translation-pose['ude3_r_n'].translation)))*context['scale']
         offsets.append(result);source.append(relative)
+    if grip:
+        native=Matrix(grip['authoredOffsets']['Bip01_Prop1'])
+        correction=offsets[0].to_quaternion().inverted()@native.to_quaternion()
+        anchor=native.inverted()@Vector((0,0,0))
+        for index,value in enumerate(offsets):
+            rotation=value.to_quaternion()@correction
+            result=rotation.to_matrix().to_4x4();result.translation=-(rotation@anchor)
+            offsets[index]=result
     return offsets,source

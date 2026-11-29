@@ -96,8 +96,23 @@ function V.stunned(p)
     end
     return false
 end
+function V.suppressRelief(p)
+    local airborne=ProjectYakuza.AerialCombat
+    if not airborne then return end
+    for victim,entry in pairs(airborne.victims)do
+        if entry.owner==p and not victim:isDead()then
+            local descriptor=p:getDescriptor();local prefix=descriptor and descriptor:getVoicePrefix();local emitter=p:getEmitter()
+            if prefix and emitter and emitter.stopSoundByName then
+                local name=prefix.."SighReliefed"
+                if emitter:isPlaying(name)then emitter:stopSoundByName(name)end
+            end
+            return
+        end
+    end
+end
 function V.update(p)
     if not p or not p:isLocalPlayer() then return end
+    V.suppressRelief(p)
     if not V.ready() then V.states[p]=nil;return end
     local time=getTimestampMs();local s=V.states[p]
     if s and not s.pending and time<(s.nextPoll or 0) then return end

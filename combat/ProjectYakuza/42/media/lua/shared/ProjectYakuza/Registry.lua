@@ -435,7 +435,7 @@ function S.actionAllowed(style,kind,move)
     return true
 end
 end
-ProjectYakuza.VERSION = "1.2.10"
+ProjectYakuza.VERSION = "1.2.11"
 ProjectYakuza.API_VERSION = 3
 ProjectYakuza.styles = ProjectYakuza.styles or {}
 ProjectYakuza.styleOrder = ProjectYakuza.styleOrder or {}
@@ -661,10 +661,12 @@ function ProjectYakuza.validateStyle(style)
         if type(c)~="table"or not number(c.intervalMs)or c.intervalMs<20 or c.intervalMs>200 or not number(c.scale)or c.scale<.08 or c.scale>.5 or type(c.color)~="table"or #c.color~=3 then problem("invalid inertialParticles configuration")
         else for _,v in ipairs(c.color)do if not number(v)or v<0 or v>1 then problem("invalid inertialParticles color")end end end
     end
-    if style.heatAuraColor~=nil then
-        local color=style.heatAuraColor
-        if type(color)~="table"or #color~=3 then problem("heatAuraColor requires three RGB components")
-        else for _,value in ipairs(color)do if not number(value)or value<0 or value>1 then problem("heatAuraColor components must be 0..1")end end end
+    for _,key in ipairs({"heatAuraColor","hitEffectColor"})do
+        if style[key]~=nil then
+            local color=style[key]
+            if type(color)~="table"or #color~=3 then problem(key.." requires three RGB components")
+            else for _,value in ipairs(color)do if not number(value)or value<0 or value>1 then problem(key.." components must be 0..1")end end end
+        end
     end
     if style.reactionPools~=nil then
         if type(style.reactionPools)~="table"then problem("reactionPools must be a table")
@@ -673,7 +675,7 @@ function ProjectYakuza.validateStyle(style)
             else local seen={};for _,clip in ipairs(pool)do if not text(clip)or not clip:match("^[%w_.-]+$")or seen[clip]then problem("reaction pool needs unique animation IDs")else seen[clip]=true end end end
         end end
     end
-    for _,key in ipairs({"heat","combatVoices","quickstepVoices","tigerDrop","enemyReactions","quickstepCancelLights"}) do
+    for _,key in ipairs({"heat","combatVoices","quickstepVoices","tigerDrop","enemyReactions","quickstepCancelLights","locomotion"}) do
         if style[key]~=nil and type(style[key])~="boolean" then problem(key.." must be true or false") end
     end
     if not ProjectYakuza.HeatRules.valid(style.heatConfig)then problem("invalid heatConfig capacity, gain or drain setting")end

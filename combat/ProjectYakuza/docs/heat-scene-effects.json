@@ -1,5 +1,5 @@
 {
-  "operation": "Original CMN blood-emitter starts and bone-local positions transformed through unchanged supplied native victim poses. Existing supplied blood pixels and renderer are reused; no images, motion or audio generated. Engine-specific non-blood particle systems are recorded by the CMN audit rather than invented.",
+  "operation": "Original CMN blood-emitter starts and bone-local positions transformed through unchanged supplied native victim poses. Existing supplied blood pixels and renderer are reused; no images, motion or audio generated. Bat blood emitters follow the nearest original damage contact while retaining their original bone-local points. Engine-specific non-blood particle systems are recorded by the CMN audit rather than invented.",
   "moves": {
     "ProjectYakuza_DD_KnifeHeat": [
       {
@@ -1376,73 +1376,73 @@
     ],
     "ProjectYakuza_DD_BatHeat": [
       {
-        "atMs": 1466.6666666666665,
+        "atMs": 1666.6666666666667,
         "index": 2,
         "bone": "Bip01_Head",
         "point": [
-          -0.1585366576910019,
-          0.18787425756454468,
-          0.186630979180336
+          -0.19167202711105347,
+          0.16764384508132935,
+          0.17968672513961792
         ],
         "bloodOnly": true,
         "feedback": "blunt"
       },
       {
-        "atMs": 1466.6666666666665,
+        "atMs": 1666.6666666666667,
         "index": 2,
         "bone": "Bip01_Head",
         "point": [
-          -0.15467508137226105,
-          0.2616795301437378,
-          0.1843349039554596
+          -0.2176058292388916,
+          0.2359078824520111,
+          0.19129958748817444
         ],
         "bloodOnly": true,
         "feedback": "blunt"
       },
       {
-        "atMs": 1466.6666666666665,
+        "atMs": 1666.6666666666667,
         "index": 2,
         "bone": "Bip01_Head",
         "point": [
-          -0.1525489091873169,
-          0.2882649302482605,
-          0.18581147491931915
+          -0.22709885239601135,
+          0.2600020170211792,
+          0.19784466922283173
         ],
         "bloodOnly": true,
         "feedback": "blunt"
       },
       {
-        "atMs": 1466.6666666666665,
+        "atMs": 1666.6666666666667,
         "index": 2,
         "bone": "Bip01_Head",
         "point": [
-          -0.15467508137226105,
-          0.2616795301437378,
-          0.1843349039554596
+          -0.2176058292388916,
+          0.2359078824520111,
+          0.19129958748817444
         ],
         "bloodOnly": true,
         "feedback": "blunt"
       },
       {
-        "atMs": 1466.6666666666665,
+        "atMs": 1666.6666666666667,
         "index": 2,
         "bone": "Bip01_Head",
         "point": [
-          -0.15467508137226105,
-          0.2616795301437378,
-          0.1843349039554596
+          -0.2176058292388916,
+          0.2359078824520111,
+          0.19129958748817444
         ],
         "bloodOnly": true,
         "feedback": "blunt"
       },
       {
-        "atMs": 1466.6666666666665,
+        "atMs": 1666.6666666666667,
         "index": 2,
         "bone": "Bip01_Head",
         "point": [
-          -0.15467508137226105,
-          0.2616795301437378,
-          0.1843349039554596
+          -0.2176058292388916,
+          0.2359078824520111,
+          0.19129958748817444
         ],
         "bloodOnly": true,
         "feedback": "blunt"
@@ -2994,77 +2994,77 @@
     },
     {
       "animation": "ProjectYakuza_DD_BatHeat",
-      "actorSha256": "e14c393bfe70aa201679d920bf3c08fe02271f1786f338fd91e9291760269751",
+      "actorSha256": "7ffaf0725ad9d4d09f31d166cd56a125a068b4f8834fa33b1b2a1ab028ca6912",
       "victimSha256": "bbcb0e2d701634c29025c2b09db5e60625b55dc98321cb339072e93e80370067",
       "events": [
         {
-          "atMs": 1466.6666666666665,
+          "atMs": 1666.6666666666667,
           "index": 2,
           "bone": "Bip01_Head",
           "point": [
-            -0.1585366576910019,
-            0.18787425756454468,
-            0.186630979180336
+            -0.19167202711105347,
+            0.16764384508132935,
+            0.17968672513961792
           ],
           "bloodOnly": true,
           "feedback": "blunt"
         },
         {
-          "atMs": 1466.6666666666665,
+          "atMs": 1666.6666666666667,
           "index": 2,
           "bone": "Bip01_Head",
           "point": [
-            -0.15467508137226105,
-            0.2616795301437378,
-            0.1843349039554596
+            -0.2176058292388916,
+            0.2359078824520111,
+            0.19129958748817444
           ],
           "bloodOnly": true,
           "feedback": "blunt"
         },
         {
-          "atMs": 1466.6666666666665,
+          "atMs": 1666.6666666666667,
           "index": 2,
           "bone": "Bip01_Head",
           "point": [
-            -0.1525489091873169,
-            0.2882649302482605,
-            0.18581147491931915
+            -0.22709885239601135,
+            0.2600020170211792,
+            0.19784466922283173
           ],
           "bloodOnly": true,
           "feedback": "blunt"
         },
         {
-          "atMs": 1466.6666666666665,
+          "atMs": 1666.6666666666667,
           "index": 2,
           "bone": "Bip01_Head",
           "point": [
-            -0.15467508137226105,
-            0.2616795301437378,
-            0.1843349039554596
+            -0.2176058292388916,
+            0.2359078824520111,
+            0.19129958748817444
           ],
           "bloodOnly": true,
           "feedback": "blunt"
         },
         {
-          "atMs": 1466.6666666666665,
+          "atMs": 1666.6666666666667,
           "index": 2,
           "bone": "Bip01_Head",
           "point": [
-            -0.15467508137226105,
-            0.2616795301437378,
-            0.1843349039554596
+            -0.2176058292388916,
+            0.2359078824520111,
+            0.19129958748817444
           ],
           "bloodOnly": true,
           "feedback": "blunt"
         },
         {
-          "atMs": 1466.6666666666665,
+          "atMs": 1666.6666666666667,
           "index": 2,
           "bone": "Bip01_Head",
           "point": [
-            -0.15467508137226105,
-            0.2616795301437378,
-            0.1843349039554596
+            -0.2176058292388916,
+            0.2359078824520111,
+            0.19129958748817444
           ],
           "bloodOnly": true,
           "feedback": "blunt"

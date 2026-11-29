@@ -279,6 +279,8 @@ for _,name in ipairs({'isAiming','isDead','isOnFloor','isKnockedDown','isClimbin
 runner.isRunning=function()return true end;runner.isSprinting=function()return false end;runner.getVehicle=function()return nil end;runner.getHitReaction=function()return ''end
 runner.getX=function(self)return self.x end;runner.getY=function()return 0 end;runner.getZ=function()return 0 end
 local R=PY.RunningAttacks
+check(style.actions.runningAttack.runupMs==650,'production running attacks require a sustained 650 ms run')
+style.actions.runningAttack.runupMs=160
 local function runup()
  R.players[runner]=nil;requested=nil;R.update(runner)
  for i=1,5 do clock=clock+100;runner.x=runner.x+.1;R.update(runner)end

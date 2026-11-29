@@ -434,7 +434,8 @@ function F.hit(p,victim,strong,charged,anchor)
     if not style or style.hitEffects~="yakuza6" or p:getModData().ProjectYakuzaHitEffectsDisabled or p:isDead()then return end
     if F.bloodOnly(p)then return true end
     local s=F.states[p];local x,y,z;local drop=0
-    if s then
+    if anchor and s and s.config.contactAnchor then x,y,z=anchor.x,anchor.y,anchor.z
+    elseif s then
         local time,weight,location=F.findTrack(p,s.track.animation,s.location)
         time=time or s.time
         local window=time and F.window(s,time)
@@ -457,6 +458,7 @@ function F.hit(p,victim,strong,charged,anchor)
     local seed=(F.serial*7919+math.floor(getTimestampMs())%65521)%2147483647
     local function random()seed=seed*48271%2147483647;return seed/2147483647 end
     local b={owner=p,style=style.id,x=x,y=y,z=z,drop=drop,last=getTimestampMs(),age=0,life=charged and 320 or strong and 290 or 240,color=PY.Heat.isExtreme(p)and F.extreme or F.normal,points={},variant=F.serial%4}
+    if style.hitEffectColor then local c=style.hitEffectColor;b.color=ColorInfo.new(c[1],c[2],c[3],1);b.customColor=b.color end
     local tile=Core.getTileScale();local angle=random()*math.pi*2;local puffStart=math.floor(random()*#F.puffs)
     local bx,by,bz=0,0,0
     if s and s.joints and F.historyPose(s,s.clock-18,s.scratch)then
@@ -464,7 +466,7 @@ function F.hit(p,victim,strong,charged,anchor)
         local length=math.sqrt(bx*bx+by*by+bz*bz)
         if length>.00001 then bx,by,bz=bx/length,by/length,bz/length else bx,by,bz=0,0,0 end
     end
-    b.smokeColor=PY.Heat.isExtreme(p)and F.smokeExtreme or F.smokeNormal
+    b.smokeColor=b.customColor or(PY.Heat.isExtreme(p)and F.smokeExtreme or F.smokeNormal)
     for i=1,16 do
         local puff=i>=13 and i<=15 and F.puffs[(puffStart+i-13)%#F.puffs+1]
         local flash=i==16;local gaiden=i<=12 and i%2==1

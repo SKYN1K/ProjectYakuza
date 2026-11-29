@@ -1,3 +1,15 @@
+# v1.2.11
+
+Akiyama's HUD is another 10 percent smaller, with a longer health strip and one main Heat section plus six smaller slanted sections. Original flames and labels fit their backing. Native emblem sizing and pixel-aligned geometry reduce oversampling; no higher-resolution matching emblem was found in the supplied Y5 archives. Both HUDs avoid visible inventory and loot panels, account for collapsed title bars and split-screen bounds, and hide only when no clear placement fits.
+
+Akiyama uses the original Y5 run and common sprint motions with native PZ movement, fatigue and injury fallbacks. Dragon and Akiyama running attacks require 650 milliseconds of sustained running. Akiyama's source-frame progress markers now drive the existing collision-checked forward step. His right-running kick trail follows the striking left leg. His limb trails and zombie impact effects are blue; the separately configured aerial aura remains red.
+
+Akiyama grab strikes fade their live source tails into the holding pose over 280 milliseconds. Actor, victim and paired spacing share that return duration. Dragon's bat Heat Action now retains the native bat articulation while pinning the model's authored grip point to the right hand. Body samples, paired victim motion and source timing remain unchanged. Bat bursts use the victim's original contact bone at the source damage frames, with a longer trail lead-in and blunt feedback.
+
+Missing launcher voice roles fall back to ordinary attack grunts rather than mixed heavy dialogue. The core suppresses only the selected character's relief cue while that player's living aerial victim remains owned, including landing; other voice roles remain available.
+
+Offline validation covers source hashes and preserved body poses, native animation and selector imports, native bat grip error, grab return blending, SP/MP authority, running input and movement, effect anchors, audio context and HUD geometry at 35 viewport/scale combinations. No game launch, live multiplayer or frame-time measurement was performed. Player packages contain runtime files only.
+
 # v1.2.10
 
 Akiyama's whole HUD is 10 percent smaller at every shared scale and viewport setting. The main dark plate extends below the slanted Heat row, keeping health, Heat, flames and the separate stat strip on their backgrounds. Original textures and stock lengths are unchanged.

@@ -165,8 +165,8 @@
     "sourceHand": "ude3_r_n",
     "targetProp": "Bip01_Prop1",
     "frames": 103,
-    "reference": "Original source weapon coordinate basis; supplied source and native bat meshes both extend along positive Y.",
-    "operation": "Original animated buki1_r_n world rotation and hand-relative position reflected into native coordinates through the source-to-native chest/arm adaptation. Both supplied bat meshes extend along positive Y. No independent weapon GMT is supplied by this scene."
+    "reference": "Original animated weapon orientation calibrated to the native authored grip at the first frame; native model grip point remains pinned to the hand.",
+    "operation": "Native model grip-anchor pinning and constant model-basis calibration retain original animated buki1_r_n world rotation and hand-relative position reflected into native coordinates through the source-to-native chest/arm adaptation. Both supplied bat meshes extend along positive Y. No independent weapon GMT is supplied by this scene."
   },
   "pathScale": 0.664628963721426,
   "paths": [
@@ -1842,7 +1842,7 @@
       "source": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\bat-heat-096\\h23710_buki_d\\000.par\\h23710_000_4.gmt",
       "sourceSha256": "d110f65187872d87cda4b49daf3374138b06397acbb68944064ec3d5d4ea977e",
       "output": "42/media/anims_X/Bob/ProjectYakuza_DD_BatHeat.x",
-      "sha256": "e14c393bfe70aa201679d920bf3c08fe02271f1786f338fd91e9291760269751",
+      "sha256": "7ffaf0725ad9d4d09f31d166cd56a125a068b4f8834fa33b1b2a1ab028ca6912",
       "retargetSha256": "6cc21318efda9bff5330fd29461c82240fad08581f6a68b196422dfcd5e5292b",
       "frames": 103,
       "fps": 30
@@ -1908,7 +1908,7 @@
     },
     {
       "path": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\combat-tests\\bat_prop_motion.py",
-      "sha256": "42cc497bc15ac703992d864bfd7766956ca1aaa762eb5810dc4941c3d2c25419"
+      "sha256": "e4f8568fefacd4abd4517c915bef0b0fa9dc4d0df8bb9580d1063fedbb603766"
     }
   ]
 }

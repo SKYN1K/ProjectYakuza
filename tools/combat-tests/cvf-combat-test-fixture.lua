@@ -182,4 +182,15 @@ do
  p.voiceBusy=true;clock=clock+6000;before=#p.calls;V.play(p,'CombatTripleFinisher')
  check(#p.calls==before,'busy voice provider cannot be bypassed by fallback');p.voiceBusy=false
 end
+do
+ check(ProjectYakuza.CombatVoiceLines.fallbacks.CombatLaunchAttack=='CombatLightAttack','missing launcher recordings use the safe attack-grunt pool')
+ local old=p.getEmitter;local stopped;local dead=false
+ local emitter={isPlaying=function(_,name)return name==p.prefix..'SighReliefed'end,stopSoundByName=function(_,name)stopped=name end}
+ function p:getEmitter()return emitter end
+ local z={isDead=function()return dead end};ProjectYakuza.AerialCombat={victims={[z]={owner=p}}}
+ V.suppressRelief(p);check(stopped==p.prefix..'SighReliefed','living owned aerial victim suppresses premature relief voice')
+ stopped=nil;dead=true;V.suppressRelief(p);check(not stopped,'dead victim does not block an actual fight-end voice')
+ dead=false;ProjectYakuza.AerialCombat.victims[z].owner={};V.suppressRelief(p);check(not stopped,'another player juggle cannot mute this player')
+ ProjectYakuza.AerialCombat=nil;p.getEmitter=old
+end
 return 'PASS '..tests..' checks against actual CVF registry/playback, Heat Action sound resolution and combat adapter'

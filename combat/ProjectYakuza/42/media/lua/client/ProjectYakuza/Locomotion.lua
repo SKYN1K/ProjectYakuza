@@ -5,7 +5,7 @@ PY.Locomotion=L
 function L.update(p)
     if not p or not instanceof(p,"IsoPlayer")then return end
     local style=PY.getPlayerStyle(p);local rested=false
-    if style and style.id=="dragon_of_dojima"and not style.weaponProfile and PY.isEquipped(p)and not p:isDead()then
+    if style and style.locomotion==true and not style.weaponProfile and PY.isEquipped(p)and not p:isDead()then
         if p:isLocalPlayer()then
             local moodles=p:getMoodles()
             rested=moodles:getMoodleLevel(MoodleType.ENDURANCE)==0 and moodles:getMoodleLevel(MoodleType.TIRED)==0

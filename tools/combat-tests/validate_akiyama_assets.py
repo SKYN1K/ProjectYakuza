@@ -3,6 +3,8 @@ import sys,json,hashlib,subprocess,math,xml.etree.ElementTree as E
 root=Path(__file__).resolve().parents[2];work=Path(__file__).parent;mod=root/'combat/ProjectYakuzaAkiyama';media=mod/'42/media'
 report=json.loads((mod/'docs/akiyama-y5-assets.json').read_text())
 reactions=json.loads((mod/'docs/y5-reactions.json').read_text())
+locomotion=json.loads((mod/'docs/y5-locomotion.json').read_text())
+locomotionClips=[dict(c,source=c['extracted'],sourceSha256=c['source']['sha256'])for c in locomotion['clips']]
 airHeight=json.loads((mod/'docs/airborne-root-height.json').read_text())
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 sys.path.insert(0,str(work))
@@ -11,7 +13,9 @@ for r in report['archiveEntries']:
     data,actual=entry(r['archive'],r['name']);assert actual==r
 for r in report['retargetProvenance']:assert sha(r['path'])==r['sha256']
 for r in report['targetProvenance']:assert sha(r['path'])==r['sha256']
-for c in report['clips']:
+for c in locomotion['clips']:
+    _,actual=entry(c['source']['archive'],c['source']['name']);assert actual==c['source']
+for c in report['clips']+locomotionClips:
     assert sha(c['source'])==c['sourceSha256']and sha(c['retarget'])==c['retargetSha256']and sha(mod/c['output'])==c['sha256']
     if 'mep'in c:assert sha(c['mep'])==c['mepSha256']
 for c in reactions['clips']:
@@ -38,14 +42,15 @@ for path in(media/'AnimSets').rglob('*.xml'):
             collisions=[e for e in events if e.findtext('m_EventName')=='AttackCollisionCheck'];assert len(collisions)==1
             c=next(c for c in report['clips']if c['output'].endswith('/'+name+'.x'))
             assert abs(float(collisions[0].findtext('m_TimePc'))-c['contactFrame']/(c['frames']-1))<1e-10
-assert len(report['clips'])==51 and len(reactions['clips'])==6 and len(owners)==59 and len(observers)==186 and len(victims)==57
+assert len(report['clips'])==51 and len(reactions['clips'])==6 and len(owners)==61 and len(observers)==186 and len(victims)==57
 if '--inside-blender'in sys.argv:
     from locomotion_math import read,locals_at,world
     from y5_retarget import read_gmt
     grounding={r['label']:r for r in json.loads((mod/'docs/grounding.json').read_text())['clips']}
+    grounding.update({c['label']:{'liftY':c['liftY']}for c in locomotionClips})
     offsets={r['label']:r['rootHeightY']for r in airHeight['clips']}
     samples=0;airHeights=[]
-    for c in report['clips']:
+    for c in report['clips']+locomotionClips:
         source=read_gmt(c['source']).animation;assert source.end_frame+1==c.get('sourceFrames',c['frames'])and source.frame_rate==c['fps']==30
         _,bones,anim,_=read(mod/c['output']);_,rawBones,raw,_=read(c['retarget'])
         for channels in anim.values():

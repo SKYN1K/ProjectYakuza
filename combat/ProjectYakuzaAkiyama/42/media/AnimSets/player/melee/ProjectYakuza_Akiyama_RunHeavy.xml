@@ -70,4 +70,54 @@
     <m_ParameterValue>ProjectYakuzaRunRecover=akiyama_y5_runheavy</m_ParameterValue>
     <m_TimePc>0.32</m_TimePc>
   </m_Events>
+  <m_Events>
+    <m_EventName>SetVariable</m_EventName>
+    <m_ParameterValue>ProjectYakuzaRunProgress=0.0</m_ParameterValue>
+    <m_TimePc>0.0</m_TimePc>
+  </m_Events>
+  <m_Events>
+    <m_EventName>SetVariable</m_EventName>
+    <m_ParameterValue>ProjectYakuzaRunProgress=0.034293552812071325</m_ParameterValue>
+    <m_TimePc>0.04</m_TimePc>
+  </m_Events>
+  <m_Events>
+    <m_EventName>SetVariable</m_EventName>
+    <m_ParameterValue>ProjectYakuzaRunProgress=0.1262002743484225</m_ParameterValue>
+    <m_TimePc>0.08</m_TimePc>
+  </m_Events>
+  <m_Events>
+    <m_EventName>SetVariable</m_EventName>
+    <m_ParameterValue>ProjectYakuzaRunProgress=0.25925925925925924</m_ParameterValue>
+    <m_TimePc>0.12</m_TimePc>
+  </m_Events>
+  <m_Events>
+    <m_EventName>SetVariable</m_EventName>
+    <m_ParameterValue>ProjectYakuzaRunProgress=0.4170096021947874</m_ParameterValue>
+    <m_TimePc>0.16</m_TimePc>
+  </m_Events>
+  <m_Events>
+    <m_EventName>SetVariable</m_EventName>
+    <m_ParameterValue>ProjectYakuzaRunProgress=0.5829903978052127</m_ParameterValue>
+    <m_TimePc>0.2</m_TimePc>
+  </m_Events>
+  <m_Events>
+    <m_EventName>SetVariable</m_EventName>
+    <m_ParameterValue>ProjectYakuzaRunProgress=0.7407407407407407</m_ParameterValue>
+    <m_TimePc>0.24</m_TimePc>
+  </m_Events>
+  <m_Events>
+    <m_EventName>SetVariable</m_EventName>
+    <m_ParameterValue>ProjectYakuzaRunProgress=0.8737997256515775</m_ParameterValue>
+    <m_TimePc>0.28</m_TimePc>
+  </m_Events>
+  <m_Events>
+    <m_EventName>SetVariable</m_EventName>
+    <m_ParameterValue>ProjectYakuzaRunProgress=0.9657064471879286</m_ParameterValue>
+    <m_TimePc>0.32</m_TimePc>
+  </m_Events>
+  <m_Events>
+    <m_EventName>SetVariable</m_EventName>
+    <m_ParameterValue>ProjectYakuzaRunProgress=1.0</m_ParameterValue>
+    <m_TimePc>0.36</m_TimePc>
+  </m_Events>
 </animNode>

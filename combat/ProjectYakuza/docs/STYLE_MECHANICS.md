@@ -121,3 +121,9 @@ Automatic encounter music uses separate per-style random bags, while manual cont
 Native stagger-back is an upright launchable reaction even when a transient knockdown flag is set. Juggling.stumbling identifies that specific native state while excluding dead or grounded victims. Only a valid launch plan can use the exception; native hit evidence, cooldowns and ownership remain authoritative. Aerial ownership reapplies deferred-movement suppression after changing native states, whose exit functions may reset it.
 
 Unarmed idle selectors can remain active under native turning substates. Their movement, crouching, weapon and action gates still apply; removing turning gates preserves the style base pose without replacing native foot turns. Style-owned victim selectors should stretch their original moving segment over the style juggle window to avoid an early final-pose hold.
+
+Styles may opt into `locomotion=true` to use the core rested-run gate with their original run/sprint selectors. Native fatigue, injury and movement speeds remain authoritative. `hitEffectColor` supplies a validated RGB triple for ordinary impact bursts and fallback hit smoke; `heatAuraColor` remains independent. Attack-effect data can set `contactAnchor=true` to place impact bursts at the supplied contact anchor while leaving the limb coating attached to its track.
+
+Running attack definitions use `runupMs` for sustained movement eligibility. Source-frame `ProjectYakuzaRunProgress` markers feed the shared collision-checked forward step. Grab strike `recoveryMs` also controls paired spacing when returning to hold, so placement and native pose fades can share a duration.
+
+The shared HUD layout avoids visible inventory and loot bounds within each player viewport. Collapsed panels reserve their title bars. If no non-overlapping placement fits, the gauge stays hidden until space is available; closing windows restores its preferred position.

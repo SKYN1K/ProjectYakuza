@@ -3,11 +3,11 @@ require "ProjectYakuza/HeatUI"
 local PY=ProjectYakuza
 local base="media/textures/ProjectYakuza/AkiyamaHUD/"
 local function heatSection(panel,texture,atlas,x,y,w,h,fraction,time,index)
-    local rows=math.max(1,math.ceil(h))
+    local rows=math.max(1,math.floor(h+.5));y=math.floor(y+h)-rows
     for row=0,rows-1 do
-        local top=row*h/rows;local bottom=(row+1)*h/rows
+        local top=row;local bottom=row+1
         local cut=(1-(row+.5)/rows)*h*.7
-        local left=x+cut;local right=left+w*fraction
+        local left=math.floor(x+cut+.5);local right=math.floor(left+w*fraction+.5)
         panel:drawRect(left,y+top,w,bottom-top,.9,.035,.065,.065)
         if right>left then
             local pulse=.88+.12*math.sin(time*3.2+index*1.7+row*.4)
@@ -45,6 +45,7 @@ PY.registerStyleUI("ProjectYakuza.akiyamaY5Heat",{render=function(c,state)
     local panel,p=c.panel,c.player
     if SpriteRenderer and SpriteRenderer.instance then SpriteRenderer.instance:setDoAdditive(false)end
     panel:layout(p)
+    if panel.inventoryHidden then return true end
     if panel.setWidth then panel:setWidth(panel.layoutWidth)end
     local f=panel.factor*1.6
     local hp=math.max(0,math.min(100,p:getBodyDamage():getOverallBodyHealth()))/100
@@ -68,19 +69,23 @@ PY.registerStyleUI("ProjectYakuza.akiyamaY5Heat",{render=function(c,state)
     if hp>0 then panel:drawTextureScaled(gold,start,y+16*f,width*hp,8*f,1,1,1,1)end
     if hp<.25 then panel:drawRect(start,y+16*f,width,8*f,.12+.12*math.sin(c.time*9),1,.12,.04)end
     local hy=y+34*f;local hw=width*.86
-    local stocks=math.max(1,c.maxStocks);local segments=PY.HeatUI.heatSegments(c.heat,stocks)
-    local available=hw-4.9*f-(stocks-1)*4*f;local left=start
+    local stocks=math.max(1,c.maxStocks);local stocksFill=PY.HeatUI.heatSegments(c.heat,stocks)
+    local segments={stocksFill[1]}
+    for stock=2,stocks do
+        for part=1,3 do segments[#segments+1]=math.max(0,math.min(1,stocksFill[stock]*3-part+1))end
+    end
+    local available=hw-4.9*f-(#segments-1)*4*f;local left=start
     for i,fraction in ipairs(segments)do
-        local part=available*(stocks==1 and 1 or i==1 and .62 or .38/(stocks-1))
+        local part=available*(#segments==1 and 1 or i==1 and .62 or .38/(#segments-1))
         heatSection(panel,energy,atlas,left,hy,part,7*f,fraction,c.time,i)
-        for tick=1,2 do
-            local progress=fraction*3-tick
-            if progress>0 then panel:drawRect(left+part*tick/3,hy+6*f,math.min(2*f,part/12),f,.5,.55,1,1)end
-        end
+        if i==1 then for tick=1,2 do
+            if fraction*3>tick then panel:drawRect(left+part*tick/3,hy+6*f,math.min(2*f,part/12),f,.5,.55,1,1)end
+        end end
         heatFire(c,left,hy,part,fraction,f,i)
         left=left+part+4*f
     end
-    panel:drawTextureScaled(emblem,x-5*f,y-5*f,54*f,54*f,1,1,1,1)
+    local iconX=math.floor(x+.5);local iconY=math.floor(y+.5);local iconSize=math.floor(44*f+.5)
+    panel:drawTextureScaled(emblem,iconX,iconY,iconSize,iconSize,1,1,1,1)
     local manager=getTextManager and getTextManager();local font=UIFont.SdfBoldItalic or UIFont.Medium or UIFont.Small
     local labels={{"Str",.98,.84,.27},{"Fcs",.40,.86,.95},{"Spr",.92,.29,.26}}
     local tx=start;local textY=y+42*f;local fontScale=UIFont.SdfBoldItalic and .8 or 1.16;local scale=fontScale*f

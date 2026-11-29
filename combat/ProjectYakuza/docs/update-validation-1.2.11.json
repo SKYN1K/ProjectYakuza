@@ -1,0 +1,95 @@
+{
+  "version": "1.2.11",
+  "offlineOnly": true,
+  "gameLaunched": false,
+  "steamUpload": false,
+  "scope": [
+    "Akiyama HUD size, longer health strip, seven Heat sections, native pixel alignment and inventory avoidance",
+    "Original Y5 run/sprint and source-timed collision-checked running attack step",
+    "650 ms sustained run-up for both styles",
+    "Correct striking-leg trail and blue Akiyama impact effects",
+    "Matched 280 ms grab pose and pair-spacing return",
+    "Native Dragon bat grip and source-contact impact timing",
+    "Launcher voice fallback and owner-scoped aerial relief suppression"
+  ],
+  "checks": {
+    "sourceBodySamples": 40272,
+    "originalGroundReactionSamples": 3360,
+    "nativeAnimationImports": 73,
+    "nativeOwnerVictimObserverNodes": 304,
+    "nativeHudTextureDecodes": 9,
+    "nativeAirborneLandingRates": 24,
+    "nativeGrabReturnPoses": 928,
+    "nativeGrabBaseLeakage": 0,
+    "maximumGrabLimbStepPer10ms": 0.026911795630406174,
+    "runningTrail": 1018,
+    "punchEffects": 49081,
+    "akiyamaSP": 293,
+    "akiyamaMP": 2138,
+    "coreGrab": 3279,
+    "heatPresentation": 7166,
+    "hudLayout": 236166,
+    "viewportScaleCases": 35,
+    "inventoryAvoidance": 19,
+    "cvfAudioContext": 127,
+    "locomotion": 66,
+    "quickstepOwnership": 225,
+    "coreSourceLuaCompile": 103,
+    "coreRuntimeLuaCompile": 96,
+    "addonLuaCompile": 9,
+    "releaseProfile": 126,
+    "sourceCommentFiles": 1488,
+    "sourceComments": 0
+  },
+  "batGrip": {
+    "frames": 103,
+    "sourceSha256": "7ffaf0725ad9d4d09f31d166cd56a125a068b4f8834fa33b1b2a1ab028ca6912",
+    "maximumNonPropMatrixChange": 0,
+    "previousGripError": 0.11612397258783513,
+    "maximumGripError": 1.228781230931777e-07,
+    "leftShaftMeanBefore": 0.24792242571884787,
+    "leftShaftMeanAfter": 0.2283771935474225,
+    "operation": "Canonical native grip point remains at the retargeted right hand throughout the original animated source rotation; only Prop1 samples change."
+  },
+  "guards": [
+    "Native fatigue/injury fallbacks and movement speeds retained",
+    "Running attack travel remains collision checked",
+    "MP damage and ownership guards retained",
+    "Original actor body samples, victim motion and source contact frames retained",
+    "Player packages exclude developer files, instructions, paths and credentials"
+  ],
+  "hudSourceLimit": "Original 44x44 matching Y5 emblem retained; no higher-resolution matching native artwork found. No upscaling or new visual/audio artwork.",
+  "publishing": "Private GitHub destination required; public destination must not receive this release.",
+  "limits": [
+    "No live PZ, network latency, GPU appearance or frame-time check"
+  ],
+  "installation": {
+    "version": "1.2.11",
+    "runtimeFiles": {
+      "ProjectYakuza": 1208,
+      "ProjectYakuzaAkiyama": 424
+    },
+    "written": 116,
+    "changedFilesBackedUp": 108,
+    "installedBytesVerified": true,
+    "nativeWorkshopContentsValidated": true,
+    "workshopMetadataPreserved": true,
+    "packageSha256": "0e1f69527eacb8a53f749d98632eef197151ea0770c1dbd9a5b9e6b2ba5edd5e",
+    "targets": [
+      "local core and Akiyama mods",
+      "Workshop staging core and Akiyama mods",
+      "subscribed Steam core"
+    ]
+  },
+  "retention": {
+    "versions": [
+      "1.2.11",
+      "1.2.10",
+      "1.2.9",
+      "1.2.8",
+      "1.2.7"
+    ],
+    "retainedZipCount": 10,
+    "hashesVerified": true
+  }
+}

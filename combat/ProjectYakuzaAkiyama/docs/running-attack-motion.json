@@ -1,0 +1,29 @@
+{
+  "operation": "Native progress markers drive the existing collision-checked half-tile running attack step. Smooth progress reaches its endpoint six source frames after the original contact; attack poses and speed are unchanged.",
+  "selectors": [
+    {
+      "selector": "42/media/AnimSets/player/melee/ProjectYakuza_Akiyama_RunHeavy.xml",
+      "motionEndFrame": 9,
+      "sourceEndFrame": 25,
+      "distance": 0.5
+    },
+    {
+      "selector": "42/media/AnimSets/player/melee/ProjectYakuza_Akiyama_RunKnee.xml",
+      "motionEndFrame": 9,
+      "sourceEndFrame": 25,
+      "distance": 0.5
+    },
+    {
+      "selector": "42/media/AnimSets/player/melee/ProjectYakuza_Akiyama_RunLeft.xml",
+      "motionEndFrame": 10,
+      "sourceEndFrame": 30,
+      "distance": 0.5
+    },
+    {
+      "selector": "42/media/AnimSets/player/melee/ProjectYakuza_Akiyama_RunRight.xml",
+      "motionEndFrame": 9,
+      "sourceEndFrame": 27,
+      "distance": 0.5
+    }
+  ]
+}

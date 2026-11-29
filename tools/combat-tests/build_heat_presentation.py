@@ -31,6 +31,8 @@ for row in rows:
  for i,c in enumerate(row['contacts']):
   f=round(c['atMs']*.03);entry=tracks.get(row['animation']);limb=entry['windows'][i]['limb']if entry else'rightLeg'if 'GroundHeat'in row['animation']else'rightArm';hand={'leftArm':1,'rightArm':4,'leftLeg':7,'rightLeg':10}[limb];a=actor['frames'][f][hand];af,ar=path(row['motion']['actor'],f);vf,vr=path(row['motion']['victim'],f);offset=row['motion'].get('contactOffset',{});vf+=offset.get('forward',0);vr+=offset.get('right',0)
   targets=range(16,21)
+  if row['animation'].endswith('BatHeat'):
+   source=min(sceneEffects[row['animation']],key=lambda e:abs(e['atMs']-c['atMs']));boneName=source['bone'];point=victim['frames'][f][victim['bones'].index(boneName)];feedback='blunt'
   if row['animation'].endswith('KatanaHeat'):targets=[[18],[16],[20]][i]
   if 'GroundHeat'in row['animation']:targets=[16]
   if 'WallHeat'in row['animation']:targets=[16]if i==0 else[18]
@@ -45,6 +47,8 @@ for row in rows:
   event=(row['baseSounds']if base else row['sounds']).get(cue)or row['sounds'].get('heavyImpact');sounds.add(event)
   feedback='unarmed'if base and cue in ['punchImpact','kickImpact']else'blunt'if cue=='throwImpact'else None
   point=victim['frames'][f][bone];boneName=victim['bones'][bone];extra={}
+  if row['animation'].endswith('BatHeat'):
+   source=min(sceneEffects[row['animation']],key=lambda e:abs(e['atMs']-c['atMs']));boneName=source['bone'];point=victim['frames'][f][victim['bones'].index(boneName)];feedback='blunt'
   if row['animation'].endswith('KatanaHeat'):
    source=katana['effectPoints'][i];point=source['point'];boneName=source['bone'];feedback='unarmed'if i==1 else'blade';extra={'bloodOnly':True}
   contacts.append({'atMs':c['atMs'],'index':c.get('index',i+1),'cue':cue,'base':base,'point':point,'bone':boneName,**extra,'layers':layers,**({'feedback':feedback}if feedback else{})})

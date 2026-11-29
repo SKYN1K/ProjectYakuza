@@ -1,0 +1,10 @@
+{
+  "frames": 103,
+  "sourceSha256": "7ffaf0725ad9d4d09f31d166cd56a125a068b4f8834fa33b1b2a1ab028ca6912",
+  "maximumNonPropMatrixChange": 0,
+  "previousGripError": 0.11612397258783513,
+  "maximumGripError": 1.228781230931777e-07,
+  "leftShaftMeanBefore": 0.24792242571884787,
+  "leftShaftMeanAfter": 0.2283771935474225,
+  "operation": "Canonical native grip point remains at the retargeted right hand throughout the original animated source rotation; only Prop1 samples change."
+}

@@ -1,0 +1,125 @@
+{
+  "operation": "Original Akiyama street run and original Y5 common dash converted from installed Common.par. Original source frames and body rotations are retained. Upward-only foot support and source-foot low points are recorded. Native PZ movement/injury blends and speeds remain; tired movement falls back through shared core gating.",
+  "provenance": [
+    {
+      "path": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\combat-tests\\y5_retarget.py",
+      "sha256": "52f61ccb478a52e5e5f788ac6757f213414cdf25e6c75a5aef83dc6260fd246b"
+    },
+    {
+      "path": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\combat-tests\\retarget_locomotion.py",
+      "sha256": "00f64d571a350f795aa49b81876c4e010313e9f6a44b88b72b163611b3fbab42"
+    },
+    {
+      "path": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\combat-tests\\weapon_hold_geometry.py",
+      "sha256": "e843459e1cd180860610b5d84b2e686f8648854ed8b8cd2ca040d995375821ef"
+    },
+    {
+      "path": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\combat-tests\\locomotion_math.py",
+      "sha256": "27b395c349b1120133b35188e3bd76a505d8e546fc173d8b8bd07b62ae68fa6c"
+    },
+    {
+      "path": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\combat-tests\\animation_support.py",
+      "sha256": "c96ea4d836c20ae4af6bfbccc57c2bd38ffcdc75c6f709ffc77ac1ecf96cfc22"
+    },
+    {
+      "path": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\bicycle-heat-097\\c_cm_bone.gmd",
+      "sha256": "05e66f39357a99c04693840027c24401e0cb0f5cda11196815deb0cf476d785f"
+    }
+  ],
+  "clips": [
+    {
+      "label": "Run",
+      "source": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\motion\\Common.par",
+        "name": "P_AKI_MOV_run.gmt",
+        "offset": 1724416,
+        "size": 4456,
+        "plain": 8192,
+        "flags": 2147483648,
+        "packedSha256": "e3c8c2bc07e27ecfe95180835f44692b3d729de88cb2192eec545a6868a931be",
+        "sha256": "6171f98e8269f12c1e8c4dd0adbbc3cb89a9ebf58e3ecebb2209784916da3cd5"
+      },
+      "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-locomotion-1211\\P_AKI_MOV_run.gmt",
+      "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_Run.x",
+      "retargetSha256": "c8428bfe5d0bf409f4c76da0a10deb86fc9a15e9db8669d3d27d1e84133ee887",
+      "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_Run.x",
+      "sha256": "26349f75fdc9b154f6367e2cf4be7fdbb66f7a5f8dc33b267eacac2e36a322cd",
+      "frames": 21,
+      "fps": 30,
+      "liftY": [
+        0.0011190176010131836,
+        0.0006172060966491699,
+        -5.960464477539063e-08,
+        -5.960464477539063e-08,
+        -5.960464477539063e-08,
+        -5.960464477539063e-08,
+        -5.960464477539063e-08,
+        -5.960464477539063e-08,
+        -5.960464477539063e-08,
+        0.013585060834884644,
+        0.0038594305515289307,
+        0.000629425048828125,
+        -5.960464477539063e-08,
+        -5.960464477539063e-08,
+        -5.960464477539063e-08,
+        -5.960464477539063e-08,
+        -5.960464477539063e-08,
+        -5.960464477539063e-08,
+        -5.960464477539063e-08,
+        0.01366567611694336,
+        0.0038794279098510742
+      ],
+      "footstepFractions": [
+        0.95,
+        0.45
+      ],
+      "selector": "42/media/AnimSets/player/run/ProjectYakuza_Akiyama_LocomotionRun.xml"
+    },
+    {
+      "label": "Sprint",
+      "source": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\motion\\Common.par",
+        "name": "P_MOV_run_dash.gmt",
+        "offset": 1925120,
+        "size": 3892,
+        "plain": 6144,
+        "flags": 2147483648,
+        "packedSha256": "48df934b1d3caaffa2222047f6b9f273b6d9c19cfbaec079430321d91000b7ff",
+        "sha256": "76d79ca815f5109c078463f984fcc6c1e7f74712833457ffa5cfcdf3ce87a330"
+      },
+      "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-locomotion-1211\\P_MOV_run_dash.gmt",
+      "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_Sprint.x",
+      "retargetSha256": "ae767736f16ea9d15ae008218284835373aca140fc017052ba621a33a6f799cd",
+      "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_Sprint.x",
+      "sha256": "b8e34de507e37bc94c0c88686e96f7d186cddd9d225ae700f93331bc9a872b02",
+      "frames": 19,
+      "fps": 30,
+      "liftY": [
+        -5.960464477539063e-08,
+        -5.960464477539063e-08,
+        -5.960464477539063e-08,
+        -5.960464477539063e-08,
+        -5.960464477539063e-08,
+        -5.960464477539063e-08,
+        -5.960464477539063e-08,
+        -5.960464477539063e-08,
+        -5.960464477539063e-08,
+        -5.960464477539063e-08,
+        -5.960464477539063e-08,
+        -5.960464477539063e-08,
+        -5.960464477539063e-08,
+        -5.960464477539063e-08,
+        -5.960464477539063e-08,
+        -5.960464477539063e-08,
+        -5.960464477539063e-08,
+        -5.960464477539063e-08,
+        -5.960464477539063e-08
+      ],
+      "footstepFractions": [
+        0.0,
+        0.5555555555555556
+      ],
+      "selector": "42/media/AnimSets/player/sprint/ProjectYakuza_Akiyama_LocomotionSprint.xml"
+    }
+  ]
+}

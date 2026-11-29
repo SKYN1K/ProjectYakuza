@@ -7,8 +7,9 @@ instanceof=function(p,name)return p.player and name=="IsoPlayer"end
 ProjectYakuza={getPlayerStyle=function(p)return p.style end,isEquipped=function(p)return p.equipped end}
 do local _="ProjectYakuzaFixture:LOCOMOTION" end
 local L=ProjectYakuza.Locomotion
+for _,styleId in ipairs({"dragon_of_dojima","akiyama_y5"})do
 for _,localPlayer in ipairs({true,false})do
- local p={player=true,localPlayer=localPlayer,style={id="dragon_of_dojima"},equipped=true,levels={0,0},writes=0}
+ local p={player=true,localPlayer=localPlayer,style={id=styleId,locomotion=true},equipped=true,levels={0,0},writes=0}
  function p:isDead()return self.dead end
  function p:isLocalPlayer()return self.localPlayer end
  function p:GetVariable()return self.speed end
@@ -20,7 +21,7 @@ for _,localPlayer in ipairs({true,false})do
  else
   p.speed="0.4";L.update(p);check(p.value==false,"slow replicated movement uses the native observer blend")
   p.speed="0.8";L.update(p);check(p.value==true,"replicated recovery restores observer stride")
-  local reads=0;getTimestampMs=function()return 1000 end;isClient=function()return true end
+  L.nextRemote=nil;local reads=0;getTimestampMs=function()return 1000 end;isClient=function()return true end
   getOnlinePlayers=function()reads=reads+1;return {size=function()return 1 end,get=function()return p end}end
   L.tick();L.tick();check(reads==1,"remote players poll at most four times per second")
   isClient=function()return false end
@@ -28,5 +29,6 @@ for _,localPlayer in ipairs({true,false})do
  p.style.weaponProfile="bat";L.update(p);check(p.value==false,"armed movement keeps its existing selectors");p.style.weaponProfile=nil
  p.dead=true;L.update(p);check(p.value==false,"death cannot enable the source run");p.dead=false
  p.equipped=false;L.update(p);check(p.value==false,"unequipped styles retain native movement")
+end
 end
 return "PASS "..checks.." rested/exhausted run gate, recovery, observer and cached write checks"

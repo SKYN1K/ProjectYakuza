@@ -11,7 +11,7 @@ ProjectYakuza.registerStyle({
     id = "dragon_of_dojima",
     name = "Dragon of Dojima",
     description = "Kiryu's four-hit chain with Extreme Heat boost attacks.",
-    heat=true,
+    heat=true,locomotion=true,
     heatConfig={secondaryTargetGain=.25},
     lowHealthFeedback={},
     exertion={},
@@ -153,7 +153,7 @@ ProjectYakuza.registerStyle({
             left={enabled=true,direction="left",animation="ProjectYakuza_DD_QuickstepAttack03",nodeValue="dd_quickattack_03",duration=1.5666666666666667/1.6,speed=1.6,impact=0.23404255319148937,reaction="enemy_03",fullBody=true,quickstepAttack=true},
             right={enabled=true,direction="right",animation="ProjectYakuza_DD_QuickstepAttack04",nodeValue="dd_quickattack_04",duration=1.9/1.6,speed=1.6,impact=0.24561403508771928,reaction="enemy_04",fullBody=true,quickstepAttack=true},
         }},
-        runningAttack = {enabled=true,runupMs=160,inputBufferMs=180,variants={
+        runningAttack = {enabled=true,runupMs=650,inputBufferMs=180,variants={
             left={enabled=true,variant="left",animation="ProjectYakuza_DD_RunningAttack01",nodeValue="dd_run_01",duration=1.8333333333333333/1.6,speed=1.6,impact=0.18181818181818182,distance=0.9,reaction="enemy_01",fullBody=true,runningAttack=true,damageMultiplier=1.25,hitResponse="running"},
             right={enabled=true,variant="right",animation="ProjectYakuza_DD_RunningAttack02",nodeValue="dd_run_02",duration=2.6666666666666665/1.6,speed=1.6,impact=0.225,distance=0.9,reaction="enemy_02",fullBody=true,runningAttack=true,damageMultiplier=1.25,hitResponse="running"},
             knee={enabled=true,variant="knee",animation="ProjectYakuza_DD_RunningAttack03",nodeValue="dd_run_03",duration=1.6666666666666667/1.2,speed=1.2,impact=0.24,distance=1,reaction="enemy_03",fullBody=true,runningAttack=true,damageMultiplier=1.25,hitResponse="running"},

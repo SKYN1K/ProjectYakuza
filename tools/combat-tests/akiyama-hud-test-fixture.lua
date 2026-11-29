@@ -37,8 +37,8 @@ for _,size in ipairs({{320,240},{640,480},{960,540},{1280,720},{1920,1080},{2560
   function panel:drawSubTexture(t,sx,sy,sw,sh,x,y,w,h)
    bounds(x,y,w,h)
    local atlas=t.name:find('OriginalY5Atlas',1,true)
-   assert(sx>=0 and sy>=0 and sx+sw<=(atlas and 128 or 64)and sy+sh<=(atlas and 128 or 16))
-   assert(onPlate(x,y,w,h),'every slanted Heat row fits its background')
+   assert(sx>=0 and sy>=0 and sx+sw<=(atlas and 128 or 64)+.000001 and sy+sh<=(atlas and 128 or 16)+.000001,"source rectangle "..t.name.." "..tostring(sx)..","..tostring(sy)..","..tostring(sw)..","..tostring(sh))
+   if not onPlate(x,y,w,h)then local info='';for _,o in pairs(plates)do info=info..' plate '..o.x..','..o.y..','..o.right..','..o.bottom end;assert(false,'Heat row '..x..','..y..','..w..','..h..info)end
    if not atlas then
     rows[#rows+1]={x=x,y=y,w=w,h=h}
     if sy==0 then blocks[#blocks+1]={x=x,y=y,w=w,h=h}end
@@ -56,13 +56,13 @@ for _,size in ipairs({{320,240},{640,480},{960,540},{1280,720},{1920,1080},{2560
   local c={panel=panel,player=p,heat=100,maxStocks=3,time=0,texture=function(name)return{name=name,isReady=function()return true end}end}
   assert(render(c,{})==true)
   local f=panel.factor
-  local ownScale=styleScale;styleScale=1;panel:layout(p)
+  local ownScale=styleScale;styleScale=.9;panel:layout(p)
   assert(math.abs(f-panel.factor*.9)<.000001,'all HUD geometry uses ten-percent reduction at every resolution and shared scale')
   styleScale=ownScale;panel:layout(p)
-  assert(math.abs(emblem.w-86.4*f)<.001 and math.abs(panel.healthBarWidth-421.875*f)<.001)
-  assert(#blocks==3 and blocks[1].w>blocks[2].w*3 and math.abs(blocks[2].w-blocks[3].w)<.001,'main Heat block is long and extra blocks are equally short')
-  assert(rows[1].x>rows[2].x and rows[1].y<rows[2].y,'heat cuts slope upward to the right')
-  assert(#flames>0 and #flames<=24,'bounded original flame tiles cover filled stocks')
+  assert(emblem.w==math.floor(44*1.6*f+.5) and math.abs(panel.healthBarWidth-527.34375*f)<.001)
+  assert(#blocks==7 and blocks[1].w>blocks[2].w*9 and math.abs(blocks[2].w-blocks[7].w)<.001,'main Heat block is long and extra blocks are equally short')
+  assert(rows[1].x>=rows[2].x and rows[1].y<rows[2].y,'heat cuts slope upward to the right')
+  assert(#flames>0 and #flames<=36,'bounded original flame tiles cover filled stocks')
   local original=flames[1].path;c.time=.1;flames={};render(c,{})
   assert(flames[1].path~=original,'original flame sequence animates on UI clock')
   local frozen=flames[1].path;flames={};render(c,{});assert(flames[1].path==frozen,'unchanged paused clock keeps flame frame stable')
@@ -70,8 +70,8 @@ for _,size in ipairs({{320,240},{640,480},{960,540},{1280,720},{1920,1080},{2560
    c.heat=value;flames={};blocks={};render(c,{})
    if value==0 then assert(#flames==0 and #blocks==0,'empty heat never emits fire')end
    if value==100/3 then assert(#blocks==1,'first stock fills only long main block')end
-   if value==50 then assert(#blocks==2,'second stock fills its shorter extension')end
-   if value==100 then assert(#blocks==3,'all stocks fill their own blocks')end
+   if value==50 then assert(#blocks==3,'partial second stock fills two small sections')end
+   if value==100 then assert(#blocks==7,'all three stocks fill the long section and six small sections')end
   end
   for _,health in ipairs({0,1,24,100})do
    hp=health

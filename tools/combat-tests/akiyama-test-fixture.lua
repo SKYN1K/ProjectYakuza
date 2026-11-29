@@ -216,7 +216,11 @@ do
   PY.resetPlayer(p,'switch_running_test');p.attacking=false;mouse[0]=false;mouse[1]=false;mouse[2]=false
   check(PY.selectStyle(p,id),'running regression changes the equipped style')
   p.running=true;p.runx=0;R.players[p]=nil;R.update(p)
-  for i=1,5 do clock=clock+80;p.runx=p.runx+.1;R.update(p)end
+  for i=1,2 do clock=clock+80;p.runx=p.runx+.1;R.update(p)end
+  mouse[2]=true;clock=clock+20;p.runx=p.runx+.03;R.update(p)
+  check(not PY.stateFor(p).active and not R.active[p],'a brief run cannot trigger a running heavy: '..id)
+  mouse[2]=false
+  for i=1,8 do clock=clock+80;p.runx=p.runx+.1;R.update(p)end
   mouse[2]=true;clock=clock+20;p.runx=p.runx+.03;R.update(p)
   local selected=PY.getStyle(id).actions.runningAttack.variants.dropkick
   check(PY.stateFor(p).finisherMove==selected and PY.stateFor(p).active,'first Heavy after a style switch starts its running heavy instead of M1: '..id..' move='..tostring(p:GetVariable('ProjectYakuzaMove'))..' active='..tostring(PY.stateFor(p).active)..' run='..tostring(R.players[p].runMs)..' pending='..tostring(R.players[p].pending~=nil)..' ticket='..tostring(R.tickets[p]~=nil)..' ready='..tostring(R.ready(p)))
@@ -227,7 +231,7 @@ do
 end
 do
  local H=PY.HitResponses;local st=style
- check(st.enemyReactions and st.soundVariety and st.hudScale==.9 and st.bloodEffects=='yakuza6','Akiyama opts into original enemy reactions, matched contact blood, varied sounds and compact HUD')
+ check(st.enemyReactions and st.soundVariety and st.hudScale==.81 and st.bloodEffects=='yakuza6','Akiyama opts into original enemy reactions, matched contact blood, varied sounds and compact HUD')
  check(baseline.inertialParticles and baseline.inertialParticles.color[1]==1 and baseline.inertialParticles.color[2]==1 and baseline.inertialParticles.color[3]==1,'Dragon opts into shared white inertial particles')
  for i,move in ipairs(st.lightAttacks)do
   check(move.speed==1 and move.chainAt>move.impact and move.chainAt-move.impact<.08,'rush handoff follows contact by one source frame '..i)
@@ -268,7 +272,7 @@ do
  getCell,instanceof,PY.NetworkProtocol.path=oldCell,oldInstance,oldPath
 end
 do
- check(style.hudScale==.9,'Akiyama keeps shared HUD settings with a ten-percent smaller base')
+ check(style.hudScale==.81,'Akiyama keeps shared HUD settings with a ten-percent smaller base')
  check(math.abs(style.lightAttacks[1].damageMultiplier-.63)<.00001 and style.lightAttacks[1].damageMultiplier<baseline.lightAttacks[1].damageMultiplier,'Akiyama light damage is slightly below Dragon')
  for direction,move in pairs(style.actions.quickstep.variants)do
   local reference=baseline.actions.quickstep.variants[direction]
@@ -302,5 +306,31 @@ do
  J.finish(victim,'timeout',false);victim.floor=true;A.tick()
  check(not A.victims[victim]and victim.reanimate>=60,'native floor detection during landing preserves prone recovery')
  A.clear();J.clearAll()
+end
+do
+ check(style.actions.runningAttack.runupMs==650 and baseline.actions.runningAttack.runupMs==650,'both styles require sustained running')
+ check(style.locomotion and baseline.locomotion,'styles opt into shared fatigue-aware locomotion')
+ check(style.hitEffectColor[3]==1 and style.hitEffectColor[1]<style.hitEffectColor[2]and not baseline.hitEffectColor,'Akiyama blue impacts are isolated from Dragon')
+ local R,Q=PY.RunningAttacks,PY.Quicksteps;PY.selectStyle(p,style.id);PY.resetPlayer(p,'forward_step_test')
+ local oldMove,oldCan=p.moveUnmodded,Q.canMove;local moved=0
+ function p:moveUnmodded(dx,dy)moved=moved+math.sqrt(dx*dx+dy*dy)end
+ Q.canMove=function()return true end
+ R.active[p]={move=style.actions.runningAttack.variants.right,moved=0,dx=1,dy=0,oldIgnore=false,oldBlock=false}
+ p:setVariable('ProjectYakuzaRunProgress','1');p:setVariable('ProjectYakuzaRunRecover','')
+ for i=1,12 do R.advance(p)end
+ check(math.abs(moved-.5)<.000001,'running strike advances by its bounded half-tile step')
+ R.finish(p);Q.canMove=function()return false end
+ R.active[p]={move=style.actions.runningAttack.variants.right,moved=0,dx=1,dy=0,oldIgnore=false,oldBlock=false}
+ p:setVariable('ProjectYakuzaRunProgress','1');R.advance(p)
+ check(R.active[p].blocked and math.abs(moved-.5)<.000001,'running step stops at collision without teleporting')
+ R.finish(p);Q.canMove=oldCan;p.moveUnmodded=oldMove
+ local slot=style.actions.grab
+ local pair={pairPhase='strike1',pairMoving=false,pairOffset={forward=1,right=.1},phaseAt=0}
+ local first=PY.GrabRules.alignment(slot,'hold',pair,1000)
+ check(math.abs(first.forward-1)<.000001 and pair.pairBlendMs==280,'grab return begins at the last paired pose and uses its full animation blend')
+ local mid=PY.GrabRules.alignment(slot,'hold',pair,1140)
+ check(mid.forward~=slot.holdOffset.forward,'grab position does not finish before the animation blend')
+ local last=PY.GrabRules.alignment(slot,'hold',pair,1280)
+ check(math.abs(last.forward-slot.holdOffset.forward)<.000001,'grab return reaches the holding offset at the end of the blend')
 end
 return 'PASS '..checks..' production style registration, native input, grounded/aerial chains, catalogs and interruption checks'

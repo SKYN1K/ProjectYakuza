@@ -135,3 +135,6 @@ report['targetProvenance']=[{'path':str(path),'sha256':sha(path)}for path in tar
 print('PASS',len(records),'original Akiyama clips and scoped native owner nodes')
 
 exec(compile((root/'tools/combat-tests/build_akiyama_air_victims.py').read_text(),'build_akiyama_air_victims.py','exec'))
+
+exec(compile((root/'tools/combat-tests/build_akiyama_locomotion.py').read_text(),'build_akiyama_locomotion.py','exec'))
+exec(compile((root/'tools/combat-tests/build_running_attack_progress.py').read_text(),'build_running_attack_progress.py','exec'))

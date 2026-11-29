@@ -126,7 +126,7 @@ function G.alignment(slot,phase,state,t)
         local index=tonumber(string.match(state.pairPhase or "","^strike(%d)$"));local move=index and slot.strikes and slot.strikes[index]
         if phase=="hold"and move and move.returnMotion then state.returnMotion=move.returnMotion;state.returnAt=t;state.returnFrom=state.pairOffset or G.offset(slot,state.pairPhase,false,move.duration)
         elseif phase~="hold"then state.returnMotion=nil end
-        state.pairFrom=state.pairOffset or G.offset(slot,"hold");state.pairAt=t;state.pairPhase=phase;state.pairMoving=moving
+        state.pairFrom=state.pairOffset or G.offset(slot,"hold");state.pairAt=t;state.pairPhase=phase;state.pairMoving=moving;state.pairBlendMs=phase=="hold"and move and(slot.recoveryMs or 160)or 120
     end
     if phase=="hold"and state.returnMotion then
         local motion=state.returnMotion;local duration=(#motion.frames-1)/motion.fps;local age=math.max(0,(t-state.returnAt)/1000)
@@ -137,7 +137,7 @@ function G.alignment(slot,phase,state,t)
     end
     local time=state.strikeTime or state.strike and(t-state.strike.at)/1000 or(t-(state.phaseAt or state.pairAt))/1000
     local target=G.offset(slot,phase,moving,time)
-    local f=math.max(0,math.min(1,(t-state.pairAt)/120));f=f*f*(3-2*f)
+    local f=math.max(0,math.min(1,(t-state.pairAt)/(state.pairBlendMs or 120)));f=f*f*(3-2*f)
     local source=state.pairFrom
     state.pairOffset={forward=source.forward+(target.forward-source.forward)*f,right=source.right+(target.right-source.right)*f}
     return state.pairOffset

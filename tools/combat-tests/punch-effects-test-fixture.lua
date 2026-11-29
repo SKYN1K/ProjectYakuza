@@ -597,4 +597,21 @@ do
  check(sparkDraws[1].x1==initial,'lingering line retains historical foot path after actor moves');p.x=p.x-2
  s.clock=261;sparkDraws={};F.drawHistory(p,s,false);check(#sparkDraws==0,'red line expires within its configured lifetime');ribbonMode=false
 end
+do
+ F.clearAll();p.extreme=false;p.style={id='akiyama_y5',hitEffects='yakuza6',hitEffectColor={.24,.62,1}}
+ F.hit(p,nil,true,false,{x=0,y=0,z=.5});local burst=F.bursts[#F.bursts]
+ check(burst and burst.color.r==.24 and burst.color.g==.62 and burst.color.b==1,'Akiyama impact sparks use the registered blue palette')
+ check(burst.smokeColor==burst.color,'Akiyama impact smoke uses the same blue palette')
+ F.clearAll();p.style=nil;F.hit(p,nil,true,false,{x=0,y=0,z=.5});burst=F.bursts[#F.bursts]
+ check(burst and burst.color==F.normal and not burst.customColor,'Dragon keeps its existing white impact palette')
+ F.clearAll()
+end
+do
+ F.clearAll();p.extreme=false;p.style=nil
+ local bat=catalog.ProjectYakuza_DD_BatHeat;p.clip=bat.animation;p.time=bat.windows[1].contact;p.weight=1
+ F.paired(p,{}, {duration=bat.duration},bat.animation,p.time,1,{true,true});F.render()
+ F.hit(p,nil,true,false,{x=2,y=3,z=.75});local burst=F.bursts[#F.bursts]
+ check(burst and near(burst.x,2)and near(burst.y,3)and near(burst.z,.75),'bat Heat Action burst follows the supplied original victim contact while its coating remains on the weapon arm')
+ F.clearAll()
+end
 return 'PASS '..count..' original-punch tracking, world projection, lifecycle, bounded MP and source-clock audio checks'

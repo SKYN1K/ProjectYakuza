@@ -1,0 +1,26 @@
+{
+  "version": "1.2.11",
+  "sharedScale": true,
+  "baseScale": 0.81,
+  "previousBaseScale": 0.9,
+  "reduction": 0.1,
+  "healthLength": 527.34375,
+  "previousHealthLength": 421.875,
+  "logicalHeatStocks": 3,
+  "visibleHeatSections": 7,
+  "mainHeatWidthFraction": 0.62,
+  "smallSections": 6,
+  "viewportScaleCases": 35,
+  "geometryChecks": 236166,
+  "inventoryAvoidanceChecks": 19,
+  "nativeEmblemPixels": [
+    44,
+    44
+  ],
+  "replacementFound": false,
+  "sourceAudit": "All supplied Y5 2dpar default/language HUD and sprite archives inspected; no larger matching emblem found. Original crop retained without upscaling. Emblem and Heat rows use integer destination bounds.",
+  "newTextures": 0,
+  "limits": [
+    "No live GPU appearance check"
+  ]
+}

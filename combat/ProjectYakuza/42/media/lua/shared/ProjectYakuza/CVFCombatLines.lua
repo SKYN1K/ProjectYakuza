@@ -34,7 +34,7 @@ C.definitions={
 }
 C.fallbacks={
     CombatFinisher="CombatHeavyAttack",CombatDoubleFinisher="CombatFinisher",CombatTripleFinisher="CombatDoubleFinisher",CombatFinisherFollowup="CombatTripleFinisher",
-    CombatLaunchAttack="CombatHeavyAttack",CombatAerialAttack="CombatLightAttack",CombatAerialFinisher="CombatHeavyAttack",CombatStunAttack="CombatHeavyAttack",
+    CombatLaunchAttack="CombatLightAttack",CombatAerialAttack="CombatLightAttack",CombatAerialFinisher="CombatHeavyAttack",CombatStunAttack="CombatHeavyAttack",
     CombatGroundAttack="CombatHeavyAttack",CombatRunningAttack="CombatSpecialMove",CombatQuickstep="CombatSpecialMove",CombatQuickstepAttack="CombatSpecialMove",
     CombatGuardBreak="CombatGettingStunned",CombatGrab="CombatSpecialMove",CombatGrabAttack="CombatLightAttack",CombatThrow="CombatSpecialMove",CombatCounterAttack="CombatSpecialMove",CombatChargedAttack="CombatHeavyAttack",
 }

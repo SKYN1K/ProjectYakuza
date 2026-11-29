@@ -125,7 +125,7 @@ for animation,move in sorted(moves.items()):
    secondary='dd_trail_runningattack04_'+names[other].lower()
    if other in tracks:secondary=tracks[other]
    else:tracks[other]=secondary;emit_track(secondary,animation,other,duration,frames)
-  start=max(0,time-.06);end=min(duration,time+.12)
+  start=max(0,time-(.18 if animation=="ProjectYakuza_DD_BatHeat"else .06));end=min(duration,time+.12)
   if move['kind']=='finisher'and move['profile']=='unarmed':
    begin=max(1,frame-41);speeds=[]
    for sample in range(begin,frame+1):
@@ -139,6 +139,7 @@ for animation,move in sorted(moves.items()):
   windows.append({'index':index,'track':key,'from':start,'to':end,'contact':time,'limb':names[limb],'scores':scores,'selection':selection})
   if secondary:windows[-1].update(secondaryTrack=secondary,secondaryLimb=names[other])
  output.append('C["'+animation+'"]={animation="'+animation+'",actionAnimation="'+move['family']+'",track="'+windows[0]['track']+'",duration='+str(duration)+',from='+str(windows[0]['from'])+',to='+str(windows[-1]['to'])+',windows={'+','.join('{index='+str(r['index'])+',track="'+r['track']+'",from='+str(r['from'])+',to='+str(r['to'])+',contact='+str(r['contact'])+(',secondaryTrack="'+r['secondaryTrack']+'"'if 'secondaryTrack'in r else '')+'}'for r in windows)+'}}')
+ if animation=='ProjectYakuza_DD_BatHeat':output.append('C["'+animation+'"].contactAnchor=true')
  records.append({**move,'clip':f'42/media/anims_X/Bob/{animation}.x','clipSha256':digest(MOD/f'42/media/anims_X/Bob/{animation}.x'),'samples':len(frames),'duration':duration,'windows':windows})
 code=('\n'.join(output)+'\n').encode();target=LUA/'client/ProjectYakuza/AttackTrailCatalog.lua'
 report={'operation':'Native AnimationTrack.get sampled at 120 Hz with world-space forward kinematics, independent of character facing. Ordinary weapon swings use the wielding right arm. Every paired Heat Action has an explicit per-contact source-limb policy: knife stab/right kick, katana right slash/left punch/right thrust, crate right-arm placement/right-left-right-left kicks/right-arm ending, weapon-arm bottle/bat/bicycle contacts and original unarmed punches/kicks. The two-foot running dropkick has independent left-leg and right-leg tracks in the same contact window. Throw release uses the gripping arm. Paced QTE contact times map to actual clip time and original failure contact indices are retained. Repeated same-limb contacts share a track. Code-side numeric FK only from existing supplied PZ clips, including current paired contacts/endings and linked native finisher variants. Contacts use native collision events, authored Heat Action contacts or the documented parry fallback. Clips use contact-local endpoint/relative motion with verified original left-light and right-high-kick pose overrides, independent of charge-up pose. The high kick has right-foot height 0.721 versus planted left foot 0.093 at source frame 24; recovering arms can be faster than the striking leg. Runtime resolves the actual playing clip within the committed move family. No visual/audio/animation/model assets are generated or modified.','catalog':target.relative_to(MOD).as_posix(),'sha256':hashlib.sha256(code).hexdigest(),'clips':records}
