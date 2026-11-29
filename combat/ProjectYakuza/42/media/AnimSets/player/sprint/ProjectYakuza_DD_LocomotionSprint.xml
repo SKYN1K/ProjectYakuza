@@ -2,7 +2,7 @@
 <animNode>
   <m_Name>ProjectYakuza_DD_LocomotionSprint</m_Name>
   <m_AnimName>ProjectYakuza_DD_Sprint</m_AnimName>
-  <m_BlendTime>.08</m_BlendTime>
+  <m_BlendTime>.18</m_BlendTime>
   <m_SpeedScale>0.96</m_SpeedScale>
   <m_Scalar>WalkInjury</m_Scalar>
   <m_Scalar2>WalkSpeed</m_Scalar2>
@@ -173,9 +173,9 @@
     <m_Value>false</m_Value>
   </m_Conditions>
   <m_ConditionPriority>160</m_ConditionPriority>
-  <m_BlendOutTime>0.25</m_BlendOutTime>
+  <m_BlendOutTime>.18</m_BlendOutTime>
   <m_Looped>true</m_Looped>
-  <m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+  <m_SyncTrackingEnabled>true</m_SyncTrackingEnabled>
   <m_Conditions>
     <m_Name>ProjectYakuzaRestedRun</m_Name>
     <m_Type>BOOL</m_Type>

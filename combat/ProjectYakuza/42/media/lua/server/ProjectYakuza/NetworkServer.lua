@@ -99,6 +99,9 @@ function S.snapshot(p,a,s)
     if not ProjectYakuza.HeatSpeed.allowed(style,a.attackHeatSpeed,a.extreme==true)then return end
     local old=s.packet
     if old and old.style==a.style and old.weaponProfile==(profile or"")and old.clip~=""and clip and old.clip==clip.id and old.move==a.move and old.swing==a.swing and old.action==(a.action or 0)and (old.attackHeatSpeed or 1)~=(a.attackHeatSpeed or 1)then return end
+    local moveHeatCost=ProjectYakuza.HeatRules.actionCost(style,move)
+    local newPaidMove=moveHeatCost>0 and(not old or old.style~=a.style or old.move~=a.move or old.swing~=a.swing)
+    if newPaidMove and(not old or not P.integer(a.swing,1,1000000000)or not ProjectYakuza.HeatRules.canAfford(old.heat,moveHeatCost))then return end
     if ProjectYakuza.FinisherChains and not ProjectYakuza.FinisherChains.allowSwing(s,style,move,a.swing,now())then return end
     if clip then kind,activation=P.kind(a.style,clip.id) end
     if kind and kind~="finisher"then s.finisherProof=nil end
@@ -113,7 +116,7 @@ function S.snapshot(p,a,s)
         end
     end
     local packet={player=p:getOnlineID(),session=s.session,seq=a.seq,style=a.style,weaponProfile=profile or "",equipped=equipped,
-        heat=equipped and a.heat or 0,fuel=equipped and a.fuel or 0,extreme=equipped and a.extreme==true and style.heat==true,
+        heat=equipped and(newPaidMove and math.min(a.heat,old.heat-moveHeatCost)or a.heat)or 0,fuel=equipped and a.fuel or 0,extreme=equipped and a.extreme==true and style.heat==true,
         clip=clip and clip.id or "",move=move and a.move or "",
         rightAim=equipped and a.rightAim==true,comboBusy=a.comboBusy~=false,aimX=a.aimX,aimY=a.aimY,
         chargePower=equipped and (a.chargePower or 0) or 0,

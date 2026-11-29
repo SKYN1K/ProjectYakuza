@@ -10,6 +10,6 @@ code+='\nlocal count=0\nlocal t=ProjectYakuza.AttackTracks.akiyama_runright\nass
 for index,pose in enumerate(sample['frames'],1):
     values=[v for bone in [6,7,8]for v in pose[bone]]
     for axis,value in enumerate(values,1):code+='assert(math.abs(t.frames['+str(index)+']['+str(axis)+']-('+str(value)+'))<.000001,"native running-kick FK");count=count+1\n'
-code+='for _,entry in pairs(ProjectYakuza.AttackEffectCatalog.akiyama_y5)do assert(entry.color[3]==1 and entry.color[1]<entry.color[2],"all Akiyama hit trails use blue");count=count+1 end\n'
+code+='for animation,entry in pairs(ProjectYakuza.AttackEffectCatalog.akiyama_y5)do local red=animation:find("Launcher",1,true)or animation:find("_Air",1,true);assert(red and entry.color[1]==1 and entry.color[3]<entry.color[2]or not red and entry.color[3]==1 and entry.color[1]<entry.color[2],"source move palette");assert(entry.inertia.color[1]==entry.color[1],"inertia matches the limb");count=count+1 end\n'
 code+='return "PASS "..count.." source-matched running-right striking-leg anchors and blue trail palettes"\n'
 (Path(__file__).parent/'akiyama-running-trail-tests.lua').write_text(code,encoding='utf-8',newline='\n')

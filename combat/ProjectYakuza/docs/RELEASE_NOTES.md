@@ -1,3 +1,13 @@
+# v1.2.14
+
+Akiyama remains an optional add-on requiring the Project Yakuza core. The install bundle and Workshop package include both selectable mods; enabling only the core retains Dragon (DE).
+
+Akiyama's moving weapon stance now includes the pelvis and full spine chain, keeping the original bat and katana prop grips attached through native walking blends. Run and sprint restore native stride synchronization with 180 ms entry and exit blends in both styles. Native movement speed and fatigue fallbacks remain in use. Dragon's HUD and cooldown rows move upward together by 16 scaled pixels.
+
+The launcher requires and consumes one main Heat bar. Smaller HUD blocks represent accumulated Heat; action costs continue to support fractional main-bar units. Multiplayer checks the available bar and charges once per accepted launcher. Launcher and aerial limb smoke, sparks and drifting particles use red; ordinary Akiyama attacks remain blue. Limb tracking now covers additional native blend layers and waits longer for delayed attack clips to appear.
+
+Offline validation: 365 production Akiyama lifecycle checks, 2,159 multiplayer authority checks, 51,173 source-clock limb-effect checks including all 37 Akiyama attack tracks, 1,018 native running-leg/palette checks, 33 HUD placement checks, 236,166 HUD containment checks, 182 weapon checks, 834 blood/impact checks, 3,279 grab checks, 225 quickstep checks and 66 locomotion gate checks. Native imports verify six locomotion clips and 180 selector cases; 160 masked bat/katana poses keep the grip within 0.003 mm. Project Zomboid was not launched; visual behavior and live multiplayer still require in-game confirmation.
+
 # v1.2.13
 
 The HUD moves 20 logical pixels to the right, scaled with the shared HUD setting and clamped inside each viewport. Its normal height and back-most inventory layering remain.

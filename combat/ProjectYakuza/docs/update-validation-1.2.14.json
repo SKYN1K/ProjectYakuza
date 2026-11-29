@@ -1,0 +1,45 @@
+{
+  "version": "1.2.14",
+  "offlineOnly": true,
+  "gameLaunched": false,
+  "mediaFilesChanged": false,
+  "nativeLayeredGripMaxGapMeters": 2.956755e-06,
+  "results": {
+    "akiyama-tests": "akiyama-tests.lua => [true, PASS 365 production style registration, native input, grounded/aerial chains, catalogs and interruption checks]",
+    "akiyama-mp-tests": "akiyama-mp-tests.lua => [true, PASS 2159 MP authority checks including optional Akiyama owned aerial contacts]",
+    "akiyama-running-trail-tests": "akiyama-running-trail-tests.lua => [true, PASS 1018 source-matched running-right striking-leg anchors and blue trail palettes]",
+    "hud-inventory-tests": "hud-inventory-tests.lua => [true, PASS 33 pinned viewport HUD, native back-most registration and no inventory-driven layout changes]",
+    "akiyama-hud-tests": "akiyama-hud-tests.lua => [true, PASS 236166 ten-percent HUD reduction, Heat/fire/stat background containment, partial stocks and pause across 35 viewport/scale combinations]",
+    "weapon-tests": "weapon-tests.lua => [true, true, PASS 182 real-weapon style, sharp/blunt combo, heavy, reach, damage and isolation checks]",
+    "blood-tests": "blood-tests.lua => [true, true, PASS 834 source-frame blood animation, confirmed hit, world anchor, MP budgets and cleanup checks]",
+    "grab-tests": "grab-tests.lua => [true, PASS 3279 reliable grab lifecycle, four source-timed strikes, following, cleanup, wall geometry, handoff and action protection checks]",
+    "quickstep-once-tests": "quickstep-once-tests.lua => [true, PASS 225 one-strike quickstep ownership, native gate, rapid taps, retries and asynchronous handoff checks]",
+    "locomotion-tests": "locomotion-tests.lua => [true, PASS 66 rested/exhausted run gate, recovery, observer and cached write checks]",
+    "punch-effects-tests": "punch-effects-tests.lua => [true, PASS 51173 source-clock limb effects and all original Akiyama attack lifecycle checks]",
+    "phone-heat-tests": "phone-heat-tests.lua => [true, PASS 1957 phone Heat capacity, fill, fuel and projected containment checks]",
+    "akiyama-grip-after.log": [
+      "CHECKED 160 native masked weapon poses; maximum gap=2.956754290953478E-6"
+    ],
+    "v14-native-locomotion.log": [
+      "PASS 6 native animation imports and 180 native run/sprint corner, speed and isolation selections"
+    ],
+    "v14-assets.log": [
+      "PASS 60428 source-frame/native-body preservation checks; original airborne pelvis track retained",
+      "PASS 1836 native weapon hand/prop matrix checks; maximum error 1.0281801223754883e-05",
+      "PASS 3360 original Y5 reaction body/rotation/frame checks and 120 Hz native support envelope",
+      "PASS 24 slowed native airborne/unchanged landing timing checks",
+      "PASS 104 native animation imports, 415 native isolated owner/victim/observer selectors and 9 native HUD texture decodes",
+      "PASS original archive hashes, MEP collisions, event-free observers and add-on asset closure"
+    ],
+    "v14-travel.log": [
+      "PASS 604 native travel/speed/corner contracts and 6590 unchanged original body matrices; maximum error 4.76837158203125e-07"
+    ],
+    "v14-release.log": [
+      "PASS 96 production Lua files compile",
+      "PASS native inventory loader skips missing item definitions and preserves the following saved record; no save/game launched"
+    ],
+    "v14-cleanup.log": [
+      "PASS cleanup: 253 retired assets absent; 189 referenced clips; 271 textures; 155 audio files; Lua requires, selectors and dynamic sequences verified"
+    ]
+  }
+}

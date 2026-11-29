@@ -1,0 +1,8 @@
+{
+  "version": "1.2.14",
+  "nativeTravelAndSpeedChecks": 604,
+  "unchangedBodyMatrices": 6590,
+  "maximumNativeTravelMatrixError": 4.76837158203125e-07,
+  "visualAudioAssetsGenerated": false,
+  "operation": "Native elapsed-time displacement, exact native selector speeds and preserved pre-update original body poses. Healthy low-speed/corner blends retain custom body clips."
+}

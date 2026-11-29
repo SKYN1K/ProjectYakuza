@@ -14,7 +14,8 @@ local H={healthLength=421.875}
 code+='function H:layout'+source.split('function H:layout',1)[1].split('function H:cooldownText',1)[0]
 code+="local calls={}\n"
 code+='function H.create'+source.split('function H.create',1)[1].split('function H.activate',1)[0]
-code+='''local p={getPlayerNum=function()return 0 end}
+code+='''ProjectYakuza.getPlayerStyle=function()return{hudScale=.81,hudHealthLength=527.34375,hudOffsetY=-16}end
+local p={getPlayerNum=function()return 0 end}
 local panel={layout=H.layout,setX=function(self,x)self.x=x end,setY=function(self,y)self.y=y end}
 getPlayerInventory=function()error('HUD must not query or avoid inventory bounds')end
 getPlayerLoot=function()error('HUD must not query or avoid loot bounds')end
@@ -22,6 +23,7 @@ for _,size in ipairs({{320,240},{640,480},{1280,720},{1920,1080},{3840,2160}})do
  sw,sh=size[1],size[2]
  for _,offset in ipairs({0,sw})do
   left=offset;panel:layout(p)
+  check(math.abs(H.originY-84*panel.factor)<.00001,'Dragon frame and cooldown origin move upward together')
   local shift=math.max(0,math.min(20*panel.factor,sw-24-panel.layoutWidth))
   check(math.abs(panel.x-left-12-shift)<.00001 and panel.y==12,'HUD shifts right with scale and remains pinned behind inventory')
   check(panel.x+panel.layoutWidth<=left+sw-12.0001+.001 and panel.y+panel.layoutHeight<=sh-12+.001,'scaled HUD remains inside its viewport')

@@ -27,8 +27,8 @@ function F.findTrack(p,animation,cached,dominant)
         if weight>=.98 then return time,weight,cached end
     end
     local bestTime,bestWeight,bestLocation
-    for layer=0,3 do
-        for slot=0,7 do
+    for layer=0,7 do
+        for slot=0,15 do
             local name=p:dbgGetAnimTrackName(layer,slot)
             if not name or name=="" then break end
             if name==animation then
@@ -202,7 +202,7 @@ function F.playing(p,s)
     s.nextResolve=now+100
     local catalog=PY.AttackEffectCatalog and PY.AttackEffectCatalog[s.style]
     local bestTime,bestWeight,bestLocation,bestConfig
-    for layer=0,3 do for slot=0,7 do
+    for layer=0,7 do for slot=0,15 do
         local name=p:dbgGetAnimTrackName(layer,slot);if not name or name==""then break end
         local config=name==s.family and s.baseConfig or catalog and catalog[name]
         local track=config and PY.AttackTracks[config.track]
@@ -236,9 +236,9 @@ function F.tick()
             if time and weight>=.05 then
                 if s.seen and time+0.02<(s.time or 0) then F.clearSecondary(s);s.historyCount=0;s.recordedAt=nil;s.lastEmission=nil;s.time=time
                 elseif time>s.config.to+.12 then
-                    if s.seen then F.finish(p)elseif s.clock>350 then F.clear(p) else s.location=nil end
+                    if s.seen then F.finish(p)elseif s.clock>800 then F.clear(p) else s.location=nil end
                 else s.time=time;s.weight=weight;s.seen=true end
-            elseif s.seen then F.finish(p)elseif s.clock>350 then F.clear(p) end
+            elseif s.seen then F.finish(p)elseif s.clock>800 then F.clear(p) end
         end
     end
 end

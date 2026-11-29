@@ -6,7 +6,8 @@ param(
     [string]$PythonPath = 'python',
     [switch]$SkipLocalInstall,
     [string]$ReleaseTag,
-    [switch]$ReplaceExistingRelease
+    [switch]$ReplaceExistingRelease,
+    [switch]$AllowPublicRepository
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
@@ -23,7 +24,8 @@ if ($ReplaceExistingRelease -and -not $ReleaseTag) { throw 'Replacing an existin
 Push-Location $root
 try {
     $private = (& $GhPath api ("repos/" + $Repo) --jq '.private')
-    if ($LASTEXITCODE -ne 0 -or "$private".Trim() -ne 'true') { throw 'Cannot verify the private GitHub destination; no tag, commit or release was published.' }
+    if ($LASTEXITCODE -ne 0 -or "$private".Trim() -notin @('true','false')) { throw 'Cannot verify GitHub destination visibility; no tag, commit or release was published.' }
+    if ("$private".Trim() -eq 'false' -and -not $AllowPublicRepository) { throw 'Public publishing requires an explicit AllowPublicRepository choice; no tag, commit or release was published.' }
     & $GhPath release view $tag --repo $Repo *> $null
     $releaseExists = $LASTEXITCODE -eq 0
     if ($releaseExists -and -not $ReplaceExistingRelease) { throw "Release $tag already exists. Use a new version; published tags are not overwritten." }
@@ -71,7 +73,9 @@ try {
         & $PythonPath (Join-Path $root 'tools/Update-ExistingRelease.py') --gh $GhPath --repo $Repo --tag $tag --commit $revision --expected-release-id $existingReleaseId --expected-tag-sha $existingTagSha --notes $notes --archive $archive --archive (Join-Path $dist ('ProjectYakuza-Workshop-v' + $Version + '.zip'))
         if ($LASTEXITCODE -ne 0) { throw 'Explicit release correction failed; source, backups and ZIPs are preserved.' }
     } else {
-        & $GhPath release create $tag $archive (Join-Path $dist ('ProjectYakuza-Workshop-v' + $Version + '.zip')) --repo $Repo --target $revision --title $tag --notes-file $notes
+        $addonArchive = Join-Path $dist ('ProjectYakuzaAkiyama-B42-v' + $Version + '.zip')
+        if (-not (Test-Path -LiteralPath $addonArchive)) { throw 'The optional Akiyama add-on archive is required.' }
+        & $GhPath release create $tag $archive (Join-Path $dist ('ProjectYakuza-Workshop-v' + $Version + '.zip')) $addonArchive --repo $Repo --target $revision --title $tag --notes-file $notes
         if ($LASTEXITCODE -ne 0) { throw 'GitHub release creation failed; the pushed commit and ZIP are preserved.' }
     }
     & $GhPath release view $tag --repo $Repo --json url,tagName,assets

@@ -2,7 +2,11 @@
 
 A Lua combat framework for **Project Zomboid Build 42**, designed for independent fighting-style add-ons. Styles register their own moves, actions, controls, weapon profiles, effects and multiplayer presentation. Dragon of Dojima is the included reference implementation.
 
-**[Download v1.1.4](https://github.com/SKYN1K/ProjectYakuza/releases/tag/v1.1.4)** · Lua API **3** · Multiplayer protocol **2** · Source version **1.2.13**
+**[Download v1.2.14](https://github.com/SKYN1K/ProjectYakuza/releases/tag/v1.2.14)** · Lua API **3** · Multiplayer protocol **2** · Source version **1.2.14**
+
+## Install the optional Akiyama add-on
+
+The B42 install bundle includes separate `ProjectYakuza` and `ProjectYakuzaAkiyama` mod folders. Enable the core for Dragon (DE); enable Akiyama too for the Yakuza 5 style. The release also provides an Akiyama-only ZIP for existing core installations. Akiyama requires the matching core version on each client and the server. Player packages contain runtime files only.
 
 ## Create a style
 
@@ -69,4 +73,4 @@ Shared style definitions and observer catalogs must agree across peers. Observer
 
 Distribute your add-on with a dependency on ProjectYakuza, rather than bundling another framework copy. Include only runtime code and the assets your add-on needs. Keep source-game archives, authoring tools, templates, test logs and local configuration outside the upload. Asset references and provenance are retained in the source documentation.
 
-GitHub's automatic **Source code** archives are for development. Use the named runtime or Workshop ZIP for installation and uploading. The source version is 1.2.13; Lua API and multiplayer protocol versions are independent compatibility identifiers.
+GitHub's automatic **Source code** archives are for development. Use the named runtime or Workshop ZIP for installation and uploading. The source version is 1.2.14; Lua API and multiplayer protocol versions are independent compatibility identifiers.

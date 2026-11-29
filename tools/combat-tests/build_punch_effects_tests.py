@@ -50,4 +50,34 @@ s=s.replace('"ProjectYakuzaFixture:PROJECTION"','{'+','.join('{'+','.join(str(x)
 s=s.replace('"ProjectYakuzaFixture:MODELPROJECTION"','{'+','.join('{'+','.join(str(v)for v in row)+'}'for row in render['reference'])+'}')
 masked=next(row for row in json.loads((w/'parent-poses-native/masked-reference.json').read_text())if row['animation']=='ProjectYakuza_DD_Light01'and row['base']=='Bob_Idle'and abs(row['time']-.2)<.0001)
 s=s.replace('"ProjectYakuzaFixture:NATIVEMASK"','{base='+json.dumps(masked['base'])+',baseTime='+str(masked['baseTime'])+',time='+str(masked['time'])+',points={'+','.join('{'+','.join(str(v)for v in point)+'}'for point in masked['points'])+'}}')
+addon=root/'combat/ProjectYakuzaAkiyama/42/media/lua/client/ProjectYakuza'
+extra='do\n'+(addon/'AkiyamaEffects.lua').read_text(encoding='utf-8')+'\nend\n'
+extra+='''do
+ F.clearAll();p.extreme=false;p.style={id='akiyama_y5',sounds=style.sounds};local aki=p.style
+ local nativeName=p.dbgGetAnimTrackName
+ function p:dbgGetAnimTrackName(layer,slot)
+  if layer==5 then if slot==11 then return self.clip elseif slot<11 then return 'BlendingPose' end end
+  return ''
+ end
+ ribbonMode=true
+ for animation,entry in pairs(ProjectYakuza.AttackEffectCatalog.akiyama_y5)do
+  F.clearAll();p.clip=animation;p.time=(entry.from+entry.to)/2;p.weight=1
+  local move={animation=animation,duration=entry.duration}
+  emit('attackCommitted',p,aki,move,{})
+  if animation:find('_Run',1,true)then emit('runningAttackStarted',p,aki,move)end
+  F.tick();local live=F.states[p]
+  check(live and live.seen and live.location.layer==5 and live.location.slot==11,'Akiyama attack survives crowded native blend layers: '..animation)
+  local previous=#draws;F.render()
+  check(#draws>previous,'Akiyama attack renders limb effects: '..animation)
+ end
+ F.clearAll();local animation='ProjectYakuza_Akiyama_RunLeft';local entry=ProjectYakuza.AttackEffectCatalog.akiyama_y5[animation]
+ p.empty=true
+ function p:dbgGetAnimTrackName(layer,slot)if self.empty then return ''end;return nativeName(self,layer,slot)end
+ emit('attackCommitted',p,aki,{animation=animation,duration=entry.duration},{})
+ clock=clock+500;F.tick();check(F.states[p]~=nil,'delayed native clip gets time to become visible after a loading stall')
+ p.empty=false;p.clip=animation;p.time=(entry.from+entry.to)/2;F.tick();check(F.states[p]and F.states[p].seen,'delayed running attack recovers its limb effect')
+ F.clearAll();p.dbgGetAnimTrackName=nativeName;p.style=nil;ribbonMode=false
+end
+'''
+s=s.rsplit("return 'PASS '",1)[0]+extra+"return 'PASS '..count..' source-clock limb effects and all original Akiyama attack lifecycle checks'\n"
 (w/'punch-effects-tests.lua').write_text(s,encoding='utf-8')

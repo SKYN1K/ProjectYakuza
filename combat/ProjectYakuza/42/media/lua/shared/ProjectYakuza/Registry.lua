@@ -58,6 +58,7 @@ function C.canAfford(value,cost)
     return type(value)=="number"and value==value and value>=0 and value<math.huge and type(cost)=="number"and cost==cost and cost>=0 and cost<math.huge and value+0.000001>=cost
 end
 function C.stockSize(style)return 100/C.forStyle(style).maxStocks end
+function C.actionCost(style,move)return move and(move.heatStocks and move.heatStocks*C.stockSize(style)or move.heatCost)or 0 end
 function C.invalidate(style)if type(style.heatConfig)=="table"then cache[style.heatConfig]=nil end end
 end
 do
@@ -435,7 +436,7 @@ function S.actionAllowed(style,kind,move)
     return true
 end
 end
-ProjectYakuza.VERSION = "1.2.13"
+ProjectYakuza.VERSION = "1.2.14"
 ProjectYakuza.API_VERSION = 3
 ProjectYakuza.styles = ProjectYakuza.styles or {}
 ProjectYakuza.styleOrder = ProjectYakuza.styleOrder or {}
@@ -655,6 +656,7 @@ function ProjectYakuza.validateStyle(style)
         if style[key]~=nil and (not number(style[key]) or style[key]<=0) then problem(key.." must be positive") end
     end
     if style.hudScale~=nil and(not number(style.hudScale)or style.hudScale<.5 or style.hudScale>2)then problem("hudScale must be 0.5..2")end
+    if style.hudOffsetY~=nil and(not number(style.hudOffsetY)or style.hudOffsetY< -32 or style.hudOffsetY>64)then problem("hudOffsetY must be -32..64")end
     if style.hudHealthLength~=nil and(not number(style.hudHealthLength)or style.hudHealthLength<120 or style.hudHealthLength>800)then problem("hudHealthLength must be 120..800")end
     if style.inertialParticles~=nil then
         local c=style.inertialParticles
@@ -1011,7 +1013,7 @@ function ProjectYakuza.requestAction(player, kind, variant, target)
     if action.requiresTarget and not action.targetAnimation then return false, "missing_target_animation" end
     local handler = ProjectYakuza.getActionHandler(style.id,kind)
     if not handler then return false, "missing_handler" end
-    local cost = action.heatStocks and action.heatStocks*(ProjectYakuza.Heat and ProjectYakuza.Heat.stockSize(player) or ProjectYakuza.HeatRules.stockSize(style)) or action.heatCost or 0
+    local cost = ProjectYakuza.HeatRules.actionCost(style,action)
     local available,fuelPayment=ProjectYakuza.actionHeat(player,action)
     if not ProjectYakuza.HeatRules.canAfford(available,cost) then return false, "insufficient_heat" end
     local combo = ProjectYakuza.stateFor and ProjectYakuza.stateFor(player) or nil

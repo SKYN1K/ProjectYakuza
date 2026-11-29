@@ -2066,5 +2066,11 @@
       },
       "guardAnimation": "ProjectYakuza_Akiyama_BladeGuard"
     }
+  },
+  "layeredGripValidation": {
+    "operation": "Aim-strafe includes the pelvis without descendants and the complete spine with descendants, alongside both props. This retains the native leg layer while keeping original torso and prop transforms in the same pose space.",
+    "nativePoses": 160,
+    "maximumGapMeters": 2.956755e-06,
+    "modelOrMotionChanged": false
   }
 }

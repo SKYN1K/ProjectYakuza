@@ -150,7 +150,7 @@ T["akiyama_air01"]=(function()return {animation="ProjectYakuza_Akiyama_Air01",fp
 {-0.010059996,0.83415765,-0.04232098},
 {-0.0073789954,0.83329815,-0.04382743},
 }}end)()
-C["ProjectYakuza_Akiyama_Air01"]={track="akiyama_air01",duration=0.6,from=0.2866666666666667,to=0.6,color={.24,.62,1},inertia={intervalMs=40,scale=.16,color={.24,.62,1}}}
+C["ProjectYakuza_Akiyama_Air01"]={track="akiyama_air01",duration=0.6,from=0.2866666666666667,to=0.6,color={1,.16,.08},inertia={intervalMs=40,scale=.16,color={1,.16,.08}}}
 T["akiyama_air02"]=(function()return {animation="ProjectYakuza_Akiyama_Air02",fps=120,limb="leftLeg",duration=0.56666666,frames={
 {0.0360404,0.9660666,-0.23800543,0.047061406,1.0319363,-0.43376768,0.024333103,1.0687119,-0.51635236},
 {0.031028908,0.9646931,-0.23904194,0.048551265,1.0093061,-0.44025278,0.028440602,1.0364922,-0.52711886},
@@ -292,7 +292,7 @@ T["akiyama_air02"]=(function()return {animation="ProjectYakuza_Akiyama_Air02",fp
 {-0.05117979,0.5235198,0.03006858},
 {-0.051410347,0.5039767,0.02914818},
 }}end)()
-C["ProjectYakuza_Akiyama_Air02"]={track="akiyama_air02",duration=0.56666666,from=0,to=0.23666666588261964,color={.24,.62,1},inertia={intervalMs=40,scale=.16,color={.24,.62,1}}}
+C["ProjectYakuza_Akiyama_Air02"]={track="akiyama_air02",duration=0.56666666,from=0,to=0.23666666588261964,color={1,.16,.08},inertia={intervalMs=40,scale=.16,color={1,.16,.08}}}
 T["akiyama_air03"]=(function()return {animation="ProjectYakuza_Akiyama_Air03",fps=120,limb="rightLeg",duration=0.6333333,frames={
 {0.21451561,0.8186348,-0.0032394342,0.39453605,0.74002653,-0.06801991,0.47732478,0.6971952,-0.06887842},
 {0.21146676,0.8113302,0.023994502,0.3866402,0.7148386,-0.028795596,0.46554738,0.66545814,-0.023850251},
@@ -450,7 +450,7 @@ T["akiyama_air03"]=(function()return {animation="ProjectYakuza_Akiyama_Air03",fp
 {-0.058380477,0.52030647,0.013375804},
 {-0.058918633,0.49330813,0.014124084},
 }}end)()
-C["ProjectYakuza_Akiyama_Air03"]={track="akiyama_air03",duration=0.6333333,from=0,to=0.2366666631580614,color={.24,.62,1},inertia={intervalMs=40,scale=.16,color={.24,.62,1}}}
+C["ProjectYakuza_Akiyama_Air03"]={track="akiyama_air03",duration=0.6333333,from=0,to=0.2366666631580614,color={1,.16,.08},inertia={intervalMs=40,scale=.16,color={1,.16,.08}}}
 T["akiyama_air04"]=(function()return {animation="ProjectYakuza_Akiyama_Air04",fps=120,limb="leftLeg",duration=0.76666665,frames={
 {0.18752494,0.87899494,-0.11749227,0.38515568,0.8677522,-0.05750196,0.47327903,0.8390592,-0.047491215},
 {0.19636565,0.86530346,-0.10759917,0.38947943,0.8482003,-0.035504274,0.4754526,0.81616825,-0.01901824},
@@ -640,7 +640,7 @@ T["akiyama_air04"]=(function()return {animation="ProjectYakuza_Akiyama_Air04",fp
 {0.056754645,0.55187273,0.0037490837},
 {0.05670807,0.53613436,0.0026596673},
 }}end)()
-C["ProjectYakuza_Akiyama_Air04"]={track="akiyama_air04",duration=0.76666665,from=0.053333328260902924,to=0.40333332826090296,color={.24,.62,1},inertia={intervalMs=40,scale=.16,color={.24,.62,1}}}
+C["ProjectYakuza_Akiyama_Air04"]={track="akiyama_air04",duration=0.76666665,from=0.053333328260902924,to=0.40333332826090296,color={1,.16,.08},inertia={intervalMs=40,scale=.16,color={1,.16,.08}}}
 T["akiyama_airend"]=(function()return {animation="ProjectYakuza_Akiyama_AirEnd",fps=120,limb="rightLeg",duration=0.8,frames={
 {-0.11379281,0.9000313,-0.21631798,-0.21687643,0.81260496,-0.059749916,-0.2801715,0.75072795,-0.03052314},
 {-0.10586984,0.90307045,-0.21812062,-0.2117973,0.8166347,-0.06290662,-0.27581725,0.7551342,-0.034474656},
@@ -838,7 +838,7 @@ T["akiyama_airend"]=(function()return {animation="ProjectYakuza_Akiyama_AirEnd",
 {-0.05733352,0.49160022,0.007840369},
 {-0.0566888,0.4655499,0.0021249503},
 }}end)()
-C["ProjectYakuza_Akiyama_AirEnd"]={track="akiyama_airend",duration=0.8,from=0,to=0.3366666666664,color={.24,.62,1},inertia={intervalMs=40,scale=.16,color={.24,.62,1}}}
+C["ProjectYakuza_Akiyama_AirEnd"]={track="akiyama_airend",duration=0.8,from=0,to=0.3366666666664,color={1,.16,.08},inertia={intervalMs=40,scale=.16,color={1,.16,.08}}}
 T["akiyama_double01"]=(function()return {animation="ProjectYakuza_Akiyama_Double01",fps=120,limb="leftLeg",duration=1.3333334,frames={
 {0.08595237,0.2622239,-0.19489364,0.10978051,0.10151635,-0.06687644,0.10979541,0.036043845,-0.13322842},
 {0.085741445,0.26278758,-0.19573317,0.10954087,0.10204278,-0.06775938,0.10954226,0.036597557,-0.13413695},
@@ -4186,7 +4186,7 @@ T["akiyama_launcher"]=(function()return {animation="ProjectYakuza_Akiyama_Launch
 {-0.030913174,0.48157397,0.056184456},
 {-0.030913174,0.48157397,0.056184456},
 }}end)()
-C["ProjectYakuza_Akiyama_Launcher"]={track="akiyama_launcher",duration=1.6,from=0.020000000000000018,to=0.37,color={.24,.62,1},trailMs=220,ribbon=true,inertia={intervalMs=40,scale=.16,color={.24,.62,1}}}
+C["ProjectYakuza_Akiyama_Launcher"]={track="akiyama_launcher",duration=1.6,from=0.020000000000000018,to=0.37,color={1,.16,.08},trailMs=220,ribbon=true,inertia={intervalMs=40,scale=.16,color={1,.16,.08}}}
 T["akiyama_light01"]=(function()return {animation="ProjectYakuza_Akiyama_Light01",fps=120,limb="leftLeg",duration=0.8666667,frames={
 {0.08854145,0.26837158,-0.11772978,0.16892338,0.07976337,-0.1450941,0.14087741,0.014361255,-0.20530389},
 {0.0892819,0.2699992,-0.11783396,0.17710966,0.082976535,-0.12742233,0.15245718,0.01529251,-0.1865862},

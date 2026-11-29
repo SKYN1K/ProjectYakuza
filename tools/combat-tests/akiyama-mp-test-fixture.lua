@@ -235,4 +235,18 @@ do
   end
  end
 end
+do
+ local PY=ProjectYakuza
+ local owner=player(95,0);owner.data.ProjectYakuzaStyle='akiyama_y5'
+ local style=PY.getStyle('akiyama_y5');local launcher=style.actions.finisher.variants.default;local cost=PY.HeatRules.stockSize(style)
+ snapshot(owner,{style=style.id,clip='',move='',swing=0,heat=cost-.01})
+ local state=server.players[owner.id];local before=state.seq
+ snapshot(owner,{style=style.id,clip=launcher.animation,move=launcher.nodeValue,swing=95001,heat=cost-.01})
+ check(state.seq==before,'server rejects a launcher below one main Heat bar')
+ snapshot(owner,{style=style.id,clip='',move='',swing=0,heat=cost})
+ snapshot(owner,{style=style.id,clip=launcher.animation,move=launcher.nodeValue,swing=95002,heat=cost})
+ check(state.packet.move==launcher.nodeValue and math.abs(state.packet.heat)<.000001,'server charges one main bar when accepting the launch')
+ snapshot(owner,{style=style.id,clip=launcher.animation,move=launcher.nodeValue,swing=95002,heat=0})
+ check(state.packet.move==launcher.nodeValue and state.packet.heat==0,'repeated launch snapshot never charges twice')
+end
 return 'PASS '..count..' MP authority checks including optional Akiyama owned aerial contacts'

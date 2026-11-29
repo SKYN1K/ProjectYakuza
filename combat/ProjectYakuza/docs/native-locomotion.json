@@ -262,25 +262,25 @@
     {
       "mod": "ProjectYakuza",
       "path": "42/media/AnimSets/player/run/ProjectYakuza_DD_LocomotionRun.xml",
-      "sha256": "4f1b0457b52cd8cfc2eb3d8fd7198cea2c1106f72afc9d14b9ecf34dc189fd95",
+      "sha256": "6989cceede9e55cc7d47656ff4fc2a70e2e32a3921ceec594bb66d360a5cfa00",
       "native": "F:\\SteamLibrary\\steamapps\\common\\ProjectZomboid\\media\\AnimSets\\player\\run\\defaultRun.xml"
     },
     {
       "mod": "ProjectYakuza",
       "path": "42/media/AnimSets/player/sprint/ProjectYakuza_DD_LocomotionSprint.xml",
-      "sha256": "a507b8831c2e573dcf3bb1b3d5511e216e8bccbe54ccf9ab101bdd86eccd19f3",
+      "sha256": "5cf2395ce6b326c0ab92749e3580d18aa9dc79551e03adf471d6d90552402b19",
       "native": "F:\\SteamLibrary\\steamapps\\common\\ProjectZomboid\\media\\AnimSets\\player\\sprint\\defaultSprint.xml"
     },
     {
       "mod": "ProjectYakuzaAkiyama",
       "path": "42/media/AnimSets/player/run/ProjectYakuza_Akiyama_LocomotionRun.xml",
-      "sha256": "a9b70858ccf464e57ac8dd00b1e5af201ee9e7afcb41334db05515ac2e4941b9",
+      "sha256": "8ab0d8266b15a738e9711c9ebb1e47093ce00266c66b0bc45a29b84aea8e4d4b",
       "native": "F:\\SteamLibrary\\steamapps\\common\\ProjectZomboid\\media\\AnimSets\\player\\run\\defaultRun.xml"
     },
     {
       "mod": "ProjectYakuzaAkiyama",
       "path": "42/media/AnimSets/player/sprint/ProjectYakuza_Akiyama_LocomotionSprint.xml",
-      "sha256": "5dddc78f0066a254d07011705fef753702fa514a3eeeffd164b130a8701302f4",
+      "sha256": "74623abf8a1c4ac047c0a4c03db3ce941e1e6fa369582b67caac0c9999f2e8cf",
       "native": "F:\\SteamLibrary\\steamapps\\common\\ProjectZomboid\\media\\AnimSets\\player\\sprint\\defaultSprint.xml"
     }
   ],

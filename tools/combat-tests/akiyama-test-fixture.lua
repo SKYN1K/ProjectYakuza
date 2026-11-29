@@ -46,8 +46,13 @@ for i=1,8 do
  check(p:GetVariable('ProjectYakuzaMove')=='','finished kick cannot re-arm a stale attack selector during the native return to stance')
 end
 PY.resetPlayer(p,'test_launcher')
+PY.setHeat(p,PY.Heat.stockSize(p)-.01)
+local started,reason=PY.queueFinisher(p)
+check(not started and reason=='insufficient_heat','launcher rejects less than one main bar')
+PY.setHeat(p,PY.Heat.stockSize(p))
 check(PY.queueFinisher(p),'neutral heavy starts the original launcher')
 check(PY.stateFor(p).finisherMove==style.actions.finisher.variants.default,'launcher reaches the production native controller')
+check(math.abs(PY.getHeat(p))<.000001,'launcher spends exactly one main bar once')
 finish()
 check(p:GetVariable('ProjectYakuzaMove')=='','launcher completion cannot briefly select the first rush attack')
 local function zombie()
@@ -282,6 +287,7 @@ do
 end
 do
  PY.selectStyle(p,style.id);PY.resetPlayer(p,'aerial_buffer_test');clock=clock+1000
+ PY.setHeat(p,PY.Heat.stockSize(p))
  check(PY.queueFinisher(p),'launcher starts for early aerial input')
  local state=PY.stateFor(p);local launcher=state.finisherMove
  mouse[0]=true;fire('OnPlayerUpdate',p);mouse[0]=false

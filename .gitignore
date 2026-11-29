@@ -473,3 +473,5 @@
 !/tools/combat-tests/build_akiyama_weapon_effects.py
 
 !/tools/combat-tests/akiyama-mp-test-fixture.lua
+
+!/tools/combat-tests/AkiyamaWeaponBlendProbe.java

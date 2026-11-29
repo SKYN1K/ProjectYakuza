@@ -35,6 +35,6 @@ for row in report['selectors']:
         checks+=1
     assert not any(c.findtext('m_Name')in ['isTurningAround','isTurning90']for c in node.findall('m_Conditions'))
     checks+=1
-output={'version':'1.2.13','nativeTravelAndSpeedChecks':checks,'unchangedBodyMatrices':body,'maximumNativeTravelMatrixError':travel,'visualAudioAssetsGenerated':False,'operation':'Native elapsed-time displacement, exact native selector speeds and preserved pre-update original body poses. Healthy low-speed/corner blends retain custom body clips.'}
-(root/'combat/ProjectYakuza/docs/native-locomotion-validation-1.2.13.json').write_text(json.dumps(output,indent=2)+'\n')
+output={'version':'1.2.14','nativeTravelAndSpeedChecks':checks,'unchangedBodyMatrices':body,'maximumNativeTravelMatrixError':travel,'visualAudioAssetsGenerated':False,'operation':'Native elapsed-time displacement, exact native selector speeds and preserved pre-update original body poses. Healthy low-speed/corner blends retain custom body clips.'}
+(root/'combat/ProjectYakuza/docs/native-locomotion-validation-1.2.14.json').write_text(json.dumps(output,indent=2)+'\n')
 print('PASS',checks,'native travel/speed/corner contracts and',body,'unchanged original body matrices; maximum error',travel)

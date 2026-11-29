@@ -226,8 +226,8 @@ function duplicate:dbgGetAnimTrackTime(layer,slot)return slot==0 and .8 or .12 e
 local time,weight,where=F.findTrack(duplicate,move.animation)
 check(near(time,.12)and where.slot==1,'incoming native track wins over its fading copy')
 p.reaction='Bite';F.tick();check(not F.states[p]and not F.hooked and allocated==disposed,'hit interruption disposes all instances');p.reaction=''
-p.empty=true;F.start(p,style,1,move);clock=clock+351;F.tick();check(not F.states[p],'missing animation times out cleanly');p.empty=false
-F.start(p,style,1,move);p.time=.8;F.tick();check(F.states[p]and not F.states[p].seen,'stale outgoing clip waits for replacement');clock=clock+351;F.tick();check(not F.states[p],'late incoming clip cannot produce stale burst')
+p.empty=true;F.start(p,style,1,move);clock=clock+801;F.tick();check(not F.states[p],'missing animation times out cleanly');p.empty=false
+F.start(p,style,1,move);p.time=.8;F.tick();check(F.states[p]and not F.states[p].seen,'stale outgoing clip waits for replacement');clock=clock+801;F.tick();check(not F.states[p],'late incoming clip cannot produce stale burst')
 p.time=.2;F.start(p,style,1,move);F.tick();F.render();p.clip='Other';F.tick();check(not F.states[p],'clip change clears coating');p.clip=nil
 F.start(p,style,1,move);F.tick();p.time=.1;F.tick();check(F.states[p]and F.states[p].historyCount==0,'native restart drops previous pose history before following the new cycle')
 p.time=.2;F.start(p,style,1,move);F.tick();F.render();emit('lightAttackFinished',p);check(not F.states[p],'light completion clears coating')
@@ -350,7 +350,7 @@ p.clip=linked;local cfg=catalog[linked];p.time=(cfg.windows[1].from+cfg.windows[
 local linkedMove={animation=base};F.start(p,style,0,linkedMove,901);F.tick();draws={};sparkDraws={};sparkRenders={};F.render()
 check(F.states[p]and F.states[p].track.animation==linked and F.states[p].track.limb=='leftLeg','base double-finisher request follows the actual playing linked kick and its native leg')
 for facing=0,15 do p.angle=facing*math.pi/8;clock=clock+5;draws={};sparkDraws={};sparkRenders={};F.render();local a=F.states[p];local x,y,z=F.armPoint(a.joints,1);check(near(draws[11].x,x)and near(draws[11].y,y)and near(draws[11].z,z),'kicking foot endpoint matches current clip in every facing')end
-F.clearAll();p.clip='ProjectYakuza_DD_Light01';F.start(p,style,0,linkedMove);clock=clock+351;F.tick();check(not F.states[p],'unrelated visible punch cannot substitute for a committed kick')
+F.clearAll();p.clip='ProjectYakuza_DD_Light01';F.start(p,style,0,linkedMove);clock=clock+801;F.tick();check(not F.states[p],'unrelated visible punch cannot substitute for a committed kick')
 check(ProjectYakuza.AttackTracks[catalog.ProjectYakuza_DD_Finisher03.track].limb=='rightArm','normal finisher uses its own striking arm rather than the charge-up arm')
 check(ProjectYakuza.AttackTracks[catalog.ProjectYakuza_DD_Finisher02.track].limb=='rightLeg','high-kick finisher retains the striking leg when recovering arms move faster')
 check(#catalog.ProjectYakuza_DD_HeatRush.windows==13 and ProjectYakuza.AttackTracks[catalog.ProjectYakuza_DD_HeatRush.windows[13].track].limb=='rightLeg','current Rush has twelve original punch contacts followed by its actual kick')
@@ -361,7 +361,7 @@ do
   F.clearAll();p.clip=name;p.time=(window.from+window.to)/2;F.start(p,style,0,{animation=name},1000+i);F.tick();draws={};sparkDraws={};sparkRenders={};F.render()
   check(F.states[p]and F.states[p].track.limb==limbs[i]and #draws>0,'katana tracks its actual striking limb '..i)
  end
- F.clearAll();p.time=97/30;F.start(p,style,0,{animation=name},1004);clock=clock+351;F.tick()
+ F.clearAll();p.time=97/30;F.start(p,style,0,{animation=name},1004);clock=clock+801;F.tick()
  check(not F.states[p],'katana recovery cannot emit the removed fourth hit trail')
 end
 for _,remoteOwner in ipairs({false,true})do

@@ -127,8 +127,14 @@ def main():
         info=(addon/'42/mod.info').read_text();assert 'version='+args.version in info and re.search(r'^require=ProjectYakuza\s*$',info,re.M)
         addons[addon.name]=runtime_files(addon)
     write_bundle_zip(archive,{mod_id:files,**addons})
+    addon_archives={}
+    for identifier,values in addons.items():
+        addon_archive=dist/(identifier+'-B42-v'+args.version+'.zip');write_zip(addon_archive,identifier,values)
+        addon_archives[identifier]={'zip':str(addon_archive),'sha256':hashlib.sha256(addon_archive.read_bytes()).hexdigest()}
+
     report={'project':mod_id,'version':args.version,'files':len(files),'zip':str(archive),'size':archive.stat().st_size,'sha256':hashlib.sha256(archive.read_bytes()).hexdigest(),'runtimeOnly':True,'releaseProfile':'vanilla-weapons','privacyScanPassed':True,'excluded':['development notes','provenance reports','templates','tools','backups','AGENTS.md','local paths','credentials']}
     report['bundledAddons']={identifier:len(values)for identifier,values in addons.items()}
+    report['addonArchives']=addon_archives
     if args.workshop:
         folder,upload=workshop(mod_id,args.version,files,dist,addons);report.update(workshopFolder=str(folder),workshopZip=str(upload),preview='Unchanged supplied PZ template preview',visibility='private')
     (ROOT/'tools'/('package-'+args.project+'-'+args.version+'.json')).write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))

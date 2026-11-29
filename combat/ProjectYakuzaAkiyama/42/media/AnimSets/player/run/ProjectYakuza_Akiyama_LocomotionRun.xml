@@ -2,7 +2,7 @@
 <animNode>
   <m_Name>ProjectYakuza_Akiyama_LocomotionRun</m_Name>
   <m_AnimName>ProjectYakuza_Akiyama_Run</m_AnimName>
-  <m_BlendTime>.08</m_BlendTime>
+  <m_BlendTime>.18</m_BlendTime>
   <m_SpeedScale>1.04</m_SpeedScale>
   <m_Scalar>WalkInjury</m_Scalar>
   <m_Scalar2>WalkSpeed</m_Scalar2>
@@ -200,6 +200,6 @@
   <m_ConditionPriority>180</m_ConditionPriority>
   <m_Priority>5</m_Priority>
   <m_Looped>true</m_Looped>
-  <m_BlendOutTime>.25</m_BlendOutTime>
-  <m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+  <m_BlendOutTime>.18</m_BlendOutTime>
+  <m_SyncTrackingEnabled>true</m_SyncTrackingEnabled>
 </animNode>
