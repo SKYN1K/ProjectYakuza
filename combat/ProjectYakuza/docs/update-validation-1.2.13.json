@@ -1,0 +1,132 @@
+{
+  "version": "1.2.13",
+  "offlineOnly": true,
+  "gameLaunched": false,
+  "steamUpload": false,
+  "scope": [
+    "Scaled rightward HUD shift with viewport clamp and inventory layering retained",
+    "Short independent-clock running/sprinting entry blend",
+    "Victim-anchored ordinary weapon impact and blood",
+    "Duplicate swing replay cannot skip the second bat animation",
+    "Original Y5 bat/knife/blade profiles for Akiyama"
+  ],
+  "authorization": "User explicitly approved original Y5 weapon conversion. No invented visual/audio assets.",
+  "checks": {
+    "weaponCombat": 182,
+    "impactAndBlood": 834,
+    "hudPinnedPlacement": 23,
+    "hudGeometry": 236166,
+    "viewportScaleCases": 35,
+    "akiyamaSP": 363,
+    "akiyamaMP": 2156,
+    "grabRegression": 3279,
+    "quickstepOwnership": 225,
+    "nativeHandPropMatrices": 1836,
+    "maximumHandPropMatrixError": 1.0281801223754883e-05,
+    "maximumHandPropPositionErrorBound": 1e-06,
+    "nativeAkiyamaImports": 104,
+    "nativeAkiyamaSelectors": 415,
+    "originalHudTextureDecodes": 9,
+    "nativeLocomotionImports": 6,
+    "nativeCornerGuardSelections": 180,
+    "nativeSpeedTravelContracts": 604,
+    "sourceCommentFiles": 1607,
+    "sourceComments": 0,
+    "coreRuntimeLuaCompile": 96,
+    "addonLuaCompile": 11,
+    "releaseProfile": 126,
+    "sourceBodyChecks": 60428,
+    "originalReactionChecks": 3360
+  },
+  "weaponAssets": {
+    "originalMotionClips": 30,
+    "weaponProfiles": [
+      "bat",
+      "knife",
+      "blade"
+    ],
+    "lightAttacksPerProfile": 3,
+    "heavyAttacksPerProfile": 1,
+    "guardPhasesPerProfile": 4,
+    "networkOwnerDefinitions": 83,
+    "numericWeaponLimbTracks": 12,
+    "cinematicHeatActionsAdded": false,
+    "modelsAdded": 0,
+    "audioAdded": 0,
+    "texturesAdded": 0
+  },
+  "startupBlendSeconds": 0.08,
+  "hudHorizontalShiftLogicalPixels": 20,
+  "nativeMovementSpeedPreserved": true,
+  "limits": [
+    "Running startup and final appearance not tested in a live PZ session",
+    "No live MP latency or frame-time measurement"
+  ],
+  "publishing": "Private repository required by project instructions; public destination must not receive this release.",
+  "nativeLoopTravel": [
+    {
+      "clip": "ProjectYakuza_DD_Run.x",
+      "minimumStep": 0.04356501251459122,
+      "maximumStep": 0.043565988540649414,
+      "stoppedSamples": 0,
+      "samples": 600
+    },
+    {
+      "clip": "ProjectYakuza_DD_Sprint.x",
+      "minimumStep": 0.05291295051574707,
+      "maximumStep": 0.05291368067264557,
+      "stoppedSamples": 0,
+      "samples": 600
+    },
+    {
+      "clip": "ProjectYakuza_Akiyama_Run.x",
+      "minimumStep": 0.043565019965171814,
+      "maximumStep": 0.04356563091278076,
+      "stoppedSamples": 0,
+      "samples": 600
+    },
+    {
+      "clip": "ProjectYakuza_Akiyama_Sprint.x",
+      "minimumStep": 0.05291295051574707,
+      "maximumStep": 0.052913784980773926,
+      "stoppedSamples": 0,
+      "samples": 600
+    },
+    {
+      "clip": "Bob_Run.x",
+      "minimumStep": 0.043565019965171814,
+      "maximumStep": 0.04356563091278076,
+      "stoppedSamples": 0,
+      "samples": 600
+    }
+  ],
+  "installation": {
+    "version": "1.2.13",
+    "runtimeFiles": {
+      "ProjectYakuza": 1209,
+      "ProjectYakuzaAkiyama": 566
+    },
+    "written": 322,
+    "changedFilesBackedUp": 36,
+    "installedBytesVerified": true,
+    "nativeWorkshopContentsValidated": true,
+    "workshopMetadataPreserved": true,
+    "packageSha256": "39ad2b10e3d88afda009704befbdfa7f315a5a9359c3bb819b4e1bbea8d6430d",
+    "targets": [
+      "local core and Akiyama mods",
+      "Workshop staging core and Akiyama mods",
+      "subscribed Steam core"
+    ]
+  },
+  "retention": {
+    "versions": [
+      "1.2.13",
+      "1.2.12",
+      "1.2.11",
+      "1.2.10",
+      "1.2.9"
+    ],
+    "retainedZipCount": 10,
+    "hashesVerified": true
+  }
+}

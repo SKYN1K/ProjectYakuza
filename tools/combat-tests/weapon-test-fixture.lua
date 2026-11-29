@@ -122,6 +122,8 @@ for i=1,3 do
  local state=PY.stateFor(p)
  check(state.active and state.step==i and p.vars.ProjectYakuzaMove==armed.lightAttacks[i].nodeValue,'native swing routed to weapon combo '..i)
  check(bat.min==.8 and bat.max==1.2,'lights retain native weapon damage')
+ local token=state.multiHitToken;fire('OnWeaponSwing',p,bat)
+ check(state.step==i and state.multiHitToken==token,'duplicate native swing cannot skip a bat combo animation')
  if i==1 then
   PY.setHeat(p,0);local victim={};fire('OnWeaponHitCharacter',p,victim,bat,.4)
   check(math.abs(PY.getHeat(p)-.5)<.00001,'real weapon native hit earns current reduced heat')

@@ -138,3 +138,5 @@ exec(compile((root/'tools/combat-tests/build_akiyama_air_victims.py').read_text(
 
 exec(compile((root/'tools/combat-tests/build_akiyama_locomotion.py').read_text(),'build_akiyama_locomotion.py','exec'))
 exec(compile((root/'tools/combat-tests/build_running_attack_progress.py').read_text(),'build_running_attack_progress.py','exec'))
+
+exec(compile((root/'tools/combat-tests/build_akiyama_weapons.py').read_text(),'build_akiyama_weapons.py','exec'))

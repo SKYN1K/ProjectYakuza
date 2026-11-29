@@ -216,4 +216,23 @@ do
  check(not R.pending[victim],'real falling knockdown remains protected from the stumble exception')
  ZombieIdleState=oldIdle;R.clearAll();J.clearAll();A.clear();isClient=savedClient
 end
+do
+ local PY=ProjectYakuza
+ for i,pair in ipairs({{'bat','Base.BaseballBat'},{'knife','Base.HuntingKnife'},{'blade','Base.Katana'}})do
+  local owner=player(130+i,0);local item={}
+  function item:getID()return 990+i end;function item:getFullType()return pair[2]end
+  function item:getCondition()return 10 end;function item:getMinDamage()return .8 end;function item:getMaxDamage()return 1.2 end
+  function item:getMaxRange()return 1.25 end;function item:isTwoHandWeapon()return pair[1]~='knife'end
+  owner.inventoryItems[#owner.inventoryItems+1]=item;owner:setPrimaryHandItem(item);owner.data.ProjectYakuzaStyle='akiyama_y5'
+  server.command(P.module,'equip',owner,{style='akiyama_y5',weaponProfile=pair[1],item=item:getID(),request=1})
+  local view=PY.Weapons.views.akiyama_y5[pair[1]]
+  for step,move in ipairs(view.lightAttacks)do
+   local serial=90000+i*100+step
+   snapshot(owner,{style='akiyama_y5',weaponProfile=pair[1],clip=move.animation,move=move.nodeValue,swing=serial})
+   local state=server.players[owner.id]
+   check(state.packet.equipped and state.packet.weaponProfile==pair[1]and state.packet.move==move.nodeValue,'server accepts each original Akiyama weapon combo step')
+   check(PY.NetworkProtocol.supports(view,PY.NetworkProtocol.clip('akiyama_y5',move.animation)),'MP playback resolves the weapon-specific original clip')
+  end
+ end
+end
 return 'PASS '..count..' MP authority checks including optional Akiyama owned aerial contacts'

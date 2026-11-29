@@ -127,3 +127,7 @@ Styles may opt into `locomotion=true` to use the core rested-run gate with their
 Running attack definitions use `runupMs` for sustained movement eligibility. Source-frame `ProjectYakuzaRunProgress` markers feed the shared collision-checked forward step. Grab strike `recoveryMs` also controls paired spacing when returning to hold, so placement and native pose fades can share a duration.
 
 The shared HUD remains pinned to its viewport margin. It registers as a native back-most UI element so inventory and loot windows cover it without changing its position or scale.
+
+Weapon profiles explicitly supply `finisherChains`, `directionalFinishers`, `crouchedTaunts` and `tauntReactions` when needed. Those controllers are not inherited from the unarmed style, since their action variants may be absent from a weapon profile. Existing registration validation applies to the resulting view.
+
+Unanchored ordinary weapon hits resolve a victim body contact shared by their burst and blood effects. An explicit authored contact takes priority; limb coating retains its own animation track. Duplicate swing callbacks cannot advance an already active swing before its recovery handoff.

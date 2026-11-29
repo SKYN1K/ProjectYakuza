@@ -22,7 +22,8 @@ for _,size in ipairs({{320,240},{640,480},{1280,720},{1920,1080},{3840,2160}})do
  sw,sh=size[1],size[2]
  for _,offset in ipairs({0,sw})do
   left=offset;panel:layout(p)
-  check(panel.x==left+12 and panel.y==12,'inventory never displaces the viewport-pinned HUD')
+  local shift=math.max(0,math.min(20*panel.factor,sw-24-panel.layoutWidth))
+  check(math.abs(panel.x-left-12-shift)<.00001 and panel.y==12,'HUD shifts right with scale and remains pinned behind inventory')
   check(panel.x+panel.layoutWidth<=left+sw-12.0001+.001 and panel.y+panel.layoutHeight<=sh-12+.001,'scaled HUD remains inside its viewport')
  end
 end

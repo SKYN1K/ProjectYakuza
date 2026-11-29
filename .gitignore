@@ -466,3 +466,10 @@
 !/tools/combat-tests/build_native_locomotion.py
 !/tools/combat-tests/validate_native_locomotion.py
 !/tools/combat-tests/NativeLocomotionProbe.java
+
+!/tools/combat-tests/build_akiyama_weapons.py
+!/tools/combat-tests/RunLoopProbe.java
+
+!/tools/combat-tests/build_akiyama_weapon_effects.py
+
+!/tools/combat-tests/akiyama-mp-test-fixture.lua

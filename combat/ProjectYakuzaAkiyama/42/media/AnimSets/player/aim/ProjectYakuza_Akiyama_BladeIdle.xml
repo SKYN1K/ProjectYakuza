@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<animNode>
+  <m_Name>ProjectYakuza_Akiyama_BladeIdle</m_Name>
+  <m_AnimName>ProjectYakuza_Akiyama_BladeIdle</m_AnimName>
+  <m_Priority>6</m_Priority>
+  <m_ConditionPriority>190</m_ConditionPriority>
+  <m_Looped>true</m_Looped>
+  <m_SpeedScale>1</m_SpeedScale>
+  <m_BlendTime>0.14</m_BlendTime>
+  <m_BlendOutTime>0.14</m_BlendOutTime>
+  <m_EarlyTransitionOut>false</m_EarlyTransitionOut>
+  <m_StopAnimOnExit>true</m_StopAnimOnExit>
+  <m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+  <m_SubStateBoneWeights>
+    <boneName>Bip01</boneName>
+    <includeDescendants>true</includeDescendants>
+    <weight>1</weight>
+  </m_SubStateBoneWeights>
+  <m_Conditions>
+    <m_Name>ProjectYakuzaStyle</m_Name>
+    <m_Type>STRING</m_Type>
+    <m_Value>akiyama_y5</m_Value>
+  </m_Conditions>
+  <m_Conditions>
+    <m_Name>ProjectYakuzaWeaponProfile</m_Name>
+    <m_Type>STRING</m_Type>
+    <m_Value>blade</m_Value>
+  </m_Conditions>
+  <m_Conditions>
+    <m_Name>ProjectYakuzaActive</m_Name>
+    <m_Type>BOOL</m_Type>
+    <m_Value>true</m_Value>
+  </m_Conditions>
+  <m_Conditions>
+    <m_Name>Aim</m_Name>
+    <m_Type>BOOL</m_Type>
+    <m_Value>true</m_Value>
+  </m_Conditions>
+</animNode>

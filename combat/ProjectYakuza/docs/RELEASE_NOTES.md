@@ -1,3 +1,15 @@
+# v1.2.13
+
+The HUD moves 20 logical pixels to the right, scaled with the shared HUD setting and clamped inside each viewport. Its normal height and back-most inventory layering remain.
+
+Running and sprinting enter through an 80 ms blend with independent animation clocks. This targets the brief pause when starting to run; native travel and playback speed values remain unchanged. Native ten-second loop sampling confirms continuous displacement without stopped frames.
+
+Ordinary weapon impacts now provide the zombie's body contact to both the impact and blood renderers instead of using the palm fallback. Explicit Heat Action points retain priority. Duplicate native swing callbacks during an active, uncompleted swing cannot consume another combo step, preserving the second bat swing.
+
+Akiyama adds original Y5 bat, knife and blade weapon profiles: three light attacks, a heavy, aiming/strafe stance, weapon entry and four-phase moving guard for each. Thirty approved original weapon motions retain their source frames/body data, with supplied native finger grips and hand/prop alignment. Source MEP windows determine contacts where available. Blue right-arm smoke uses native 120 Hz tracks; flying sparks remain at victim impacts. Existing vanilla weapon item mappings and the shared core weapon runtime handle equipment, damage and multiplayer. Profiles explicitly supply their finisher/taunt controllers instead of inheriting incompatible unarmed definitions. Cinematic weapon Heat Actions are not added to Akiyama.
+
+Offline validation covers original archives and source poses, native importing and selector isolation, hand/prop matrices, all weapon combo steps, duplicate callbacks, MP weapon snapshots, victim impact placement, scaled HUD position, native run-entry settings and continuous loop travel. Player packages contain runtime files only. PZ is not launched; final appearance and live latency remain unverified.
+
 # v1.2.12
 
 Bat Heat Action impacts now always honor the sampled victim contact point, even when a limb state is stale, replaced or absent. The bat keeps its arm smoke trail but emits no loose arm sparks or drifting limb particles during the backswing. Flying impact particles remain at the actual hit. Other supplied contact anchors have the same precedence; unanchored attacks keep their previous fallback.

@@ -5,6 +5,9 @@ report=json.loads((mod/'docs/akiyama-y5-assets.json').read_text())
 reactions=json.loads((mod/'docs/y5-reactions.json').read_text())
 locomotion=json.loads((mod/'docs/y5-locomotion.json').read_text())
 locomotionClips=[dict(c,source=c['extracted'],sourceSha256=c['source']['sha256'])for c in locomotion['clips']]
+weapons=json.loads((mod/'docs/y5-weapon-assets.json').read_text())
+weaponClips=[dict(c,source=c['extracted'],sourceSha256=c['source']['sha256'])for c in weapons['clips']]
+
 airHeight=json.loads((mod/'docs/airborne-root-height.json').read_text())
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 sys.path.insert(0,str(work))
@@ -13,11 +16,14 @@ for r in report['archiveEntries']:
     data,actual=entry(r['archive'],r['name']);assert actual==r
 for r in report['retargetProvenance']:assert sha(r['path'])==r['sha256']
 for r in report['targetProvenance']:assert sha(r['path'])==r['sha256']
-for c in locomotion['clips']:
+for c in locomotion['clips']+weapons['clips']:
     _,actual=entry(c['source']['archive'],c['source']['name']);assert actual==c['source']
-for c in report['clips']+locomotionClips:
+    if 'mepSource'in c:
+        _,actual=entry(c['mepSource']['archive'],c['mepSource']['name']);assert actual==c['mepSource']
+for c in report['clips']+locomotionClips+weaponClips:
     assert sha(c['source'])==c['sourceSha256']and sha(c['retarget'])==c['retargetSha256']and sha(mod/c['output'])==c['sha256']
     if 'mep'in c:assert sha(c['mep'])==c['mepSha256']
+    if 'fingerSource'in c:assert sha(c['fingerSource'])==c['fingerSha256']
 for c in reactions['clips']:
     _,actual=entry(c['source']['archive'],c['source']['name']);assert actual==c['source']
     assert sha(c['extracted'])==c['source']['sha256']and sha(c['retarget'])==c['retargetSha256']and sha(mod/c['output'])==c['sha256']
@@ -40,17 +46,17 @@ for path in(media/'AnimSets').rglob('*.xml'):
         elif name.startswith('ProjectYakuza_Akiyama_'):assert int(node.findtext('m_Priority'))>4
         if path.parent.name in ['melee','stomp']:
             collisions=[e for e in events if e.findtext('m_EventName')=='AttackCollisionCheck'];assert len(collisions)==1
-            c=next(c for c in report['clips']if c['output'].endswith('/'+name+'.x'))
+            c=next(c for c in report['clips']+weaponClips if c['output'].endswith('/'+name+'.x'))
             assert abs(float(collisions[0].findtext('m_TimePc'))-c['contactFrame']/(c['frames']-1))<1e-10
-assert len(report['clips'])==51 and len(reactions['clips'])==6 and len(owners)==61 and len(observers)==186 and len(victims)==57
+assert len(report['clips'])==51 and len(reactions['clips'])==6 and len(owners)==94 and len(observers)==264 and len(victims)==57
 if '--inside-blender'in sys.argv:
     from locomotion_math import read,locals_at,world
     from y5_retarget import read_gmt
     grounding={r['label']:r for r in json.loads((mod/'docs/grounding.json').read_text())['clips']}
-    grounding.update({c['label']:{'liftY':c['liftY']}for c in locomotionClips})
+    grounding.update({c['label']:{'liftY':c['liftY']}for c in locomotionClips+weaponClips})
     offsets={r['label']:r['rootHeightY']for r in airHeight['clips']}
     samples=0;airHeights=[]
-    for c in report['clips']+locomotionClips:
+    for c in report['clips']+locomotionClips+weaponClips:
         source=read_gmt(c['source']).animation;assert source.end_frame+1==c.get('sourceFrames',c['frames'])and source.frame_rate==c['fps']==30
         _,bones,anim,_=read(mod/c['output']);_,rawBones,raw,_=read(c['retarget'])
         for channels in anim.values():
@@ -71,12 +77,25 @@ if '--inside-blender'in sys.argv:
                 assert min(world(bones,pose)[name].translation.y for name in ['Bip01_L_Foot','Bip01_L_Toe0','Bip01_R_Foot','Bip01_R_Toe0'])>=.00999,(c['label'],frame,'floor')
             for name,matrix in pose.items():
                 if name=='Translation_Data'and 'nativeTravel'in c:continue
+                if 'grip'in c and name in ['Bip01_Prop1','Bip01_Prop2']:continue
                 if any(part in name for part in ['Clavicle','UpperArm','Forearm','Hand','Finger']):continue
                 assert max(abs(matrix[a][b]-original[name][a][b])for a in range(4)for b in range(4))<1e-5,(c['label'],frame,name)
                 samples+=1
             if c['label']=='VictimLaunch':airHeights.append(world(bones,pose)['Bip01_Pelvis'].translation.y)
     assert max(airHeights)-min(airHeights)>.02
     print('PASS',samples,'source-frame/native-body preservation checks; original airborne pelvis track retained')
+    from mathutils import Matrix
+    grips=json.loads((root/'combat/ProjectYakuza/docs/locomotion-assets.json').read_text())['nativeGrips'];gripChecks=0;gripError=0
+    for c in weaponClips:
+        _,bones,animation,_=read(mod/c['output'])
+        for frame in range(c['frames']):
+            pose=world(bones,locals_at(bones,animation,frame*160))
+            for hand,prop in [('Bip01_R_Hand','Bip01_Prop1'),('Bip01_L_Hand','Bip01_Prop2')]:
+                expected=pose[hand]@Matrix(grips[c['grip']]['authoredOffsets'][prop])
+                error=max(abs(expected[i][j]-pose[prop][i][j])for i in range(4)for j in range(4));gripError=max(gripError,error)
+                assert error<.00003 and (expected.translation-pose[prop].translation).length<.000001,(c['label'],frame,prop,error)
+                gripChecks+=1
+    print('PASS',gripChecks,'native weapon hand/prop matrix checks; maximum error',gripError)
     samples=0
     for c in reactions['clips']:
         source=read_gmt(c['extracted']).animation;assert source.end_frame+1==c.get('sourceFrames',c['frames'])and source.frame_rate==c['fps']==30

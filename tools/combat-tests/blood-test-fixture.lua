@@ -233,4 +233,13 @@ end
 p.localPlayer=true;p.extreme=false;F.spawn(p,z,true,false,false,'unarmed',sourceAnchor)
 check(energyHits==1 and #B.bursts==1,'ordinary hits retain their established impact path and blood')
 F.clear();check(allocated==disposed,'blood-only effects retain complete sprite cleanup')
+do
+ local original=PY.getPlayerStyle;local seen
+ PY.getPlayerStyle=function()return {weaponProfile='bat',hitEffects='yakuza6',bloodEffects='yakuza6'}end
+ PY.AttackEffects.hit=function(player,victim,strong,charged,anchor)seen=anchor;return {}end
+ F.spawn(p,z,true,false,false,'blunt')
+ check(seen and seen.x==z:getX()and seen.y==z:getY()and math.abs(seen.z-z:getZ()-(z:isOnFloor()and .1 or .48))<.00001,'ordinary bat impact uses the victim body instead of the palm')
+ check(B.bursts[1].anchor.x==seen.x and B.bursts[1].anchor.z==seen.z,'weapon blood shares the exact victim impact anchor')
+ F.clear();PY.getPlayerStyle=original
+end
 return true,'PASS '..checks..' source-frame blood animation, confirmed hit, world anchor, MP budgets and cleanup checks'

@@ -227,7 +227,7 @@
     },
     {
       "path": "42/media/AnimSets/player/sprint/ProjectYakuza_DD_LocomotionSprint.xml",
-      "sha256": "68660b7d68670bc3190ca98599b56bb03e1abebebb8578b7cb5f04ccb5ba8f55"
+      "sha256": "a507b8831c2e573dcf3bb1b3d5511e216e8bccbe54ccf9ab101bdd86eccd19f3"
     }
   ],
   "runtimeStatus": "Custom weapon poses and ordinary custom walking are disabled by unproduced animation gates as of 0.78.0, at user request. Motion clips are retained as dormant source conversions. See vanilla-pose-fallback.json.",

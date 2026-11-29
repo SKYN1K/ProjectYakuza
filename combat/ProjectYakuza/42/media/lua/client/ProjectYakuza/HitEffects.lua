@@ -93,6 +93,7 @@ function F.spawn(player,victim,strong,charged,guard,feedback,anchor)
         if ProjectYakuza.BloodEffects then ProjectYakuza.BloodEffects.spawn(player,victim,strong,charged,family,anchor)end
         return
     end
+    if not guard and not anchor and victim and style.weaponProfile then anchor={x=victim:getX(),y=victim:getY(),z=victim:getZ()+(victim:isOnFloor()and .10 or .48)}end
     local contact
     if not guard and ProjectYakuza.AttackEffects and ProjectYakuza.AttackEffects.hit then contact=ProjectYakuza.AttackEffects.hit(player,victim,strong,charged,anchor)end
     if not guard and ProjectYakuza.BloodEffects then ProjectYakuza.BloodEffects.spawn(player,victim,strong,charged,family,anchor) end

@@ -30,6 +30,10 @@ for identifier,prefix in [('ProjectYakuza','ProjectYakuza_DD_'),('ProjectYakuzaA
         path=mod/'42/media/AnimSets/player'/group/(prefix+'Locomotion'+label+'.xml');node=E.parse(path).getroot()
         template=E.parse(native/'AnimSets/player'/group/('default'+label+'.xml')).getroot()
         node.find('m_SpeedScale').text=template.findtext('m_SpeedScale')
+        node.find('m_BlendTime').text='.08'
+        sync=node.find('m_SyncTrackingEnabled')
+        if sync is None:sync=E.SubElement(node,'m_SyncTrackingEnabled')
+        sync.text='false'
         for blend,original in zip(node.findall('m_2DBlends'),template.findall('m_2DBlends')):
             blend.find('m_SpeedScale').text=original.findtext('m_SpeedScale')
             if float(original.findtext('m_XPos'))==0:
@@ -41,7 +45,7 @@ for identifier,prefix in [('ProjectYakuza','ProjectYakuza_DD_'),('ProjectYakuzaA
             for key,value in [('m_Name','ProjectYakuzaRestedRun'),('m_Type','BOOL'),('m_Value','true')]:E.SubElement(condition,key).text=value
         E.indent(node,space='  ');E.ElementTree(node).write(path,encoding='utf-8',xml_declaration=True)
         selectors.append({'mod':identifier,'path':path.relative_to(mod).as_posix(),'sha256':sha(path),'native':str(native/'AnimSets/player'/group/('default'+label+'.xml'))})
-report={'operation':'Original custom body poses and timing retained. Only Translation_Data is copied from native Bob_Walk/Run/Sprint at the same elapsed seconds, repeating native displacement without rescaling. Healthy slow-run blends reuse the original custom run body with native walking travel; sprint recovery uses custom running with native running travel. Native node and blend speed values retained. Turn flags do not deselect the style base. Injury, fatigue, trees, burden, aiming and weapon guards remain.','clips':records,'selectors':selectors}
+report={'operation':'Original custom body poses and timing retained. Only Translation_Data is copied from native Bob_Walk/Run/Sprint at the same elapsed seconds, repeating native displacement without rescaling. Healthy slow-run blends reuse the original custom run body with native walking travel; sprint recovery uses custom running with native running travel. Native node and blend speed values retained. Turn flags do not deselect the style base. An 80 ms startup blend and independent clocks avoid inheriting an outgoing idle/walk phase. Injury, fatigue, trees, burden, aiming and weapon guards remain.','clips':records,'selectors':selectors}
 (root/'combat/ProjectYakuza/docs/native-locomotion.json').write_text(json.dumps(report,indent=2)+'\n')
 for identifier,manifest in [('ProjectYakuza','locomotion-assets.json'),('ProjectYakuza','style-travel-assets.json'),('ProjectYakuzaAkiyama','y5-locomotion.json')]:
     mod=root/'combat'/identifier;path=mod/'docs'/manifest;data=json.loads(path.read_text())

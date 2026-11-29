@@ -29,8 +29,8 @@ local network=PY.NetworkCatalog[style.id]
 check(style.actions.grab==PY.AkiyamaGrab and #style.actions.grab.strikes==2,'original Akiyama grab set is registered')
 check(style.tauntReactions.requireThreat and style.tauntReactions.radius==5,'Akiyama uses shared threat-gated attraction')
 check(style.actions.finisher.variants.default.heatAuraColor[1]==1,'launcher switches to red heat')
-check(network and #network==56,'optional style registers its scoped native playback catalog')
-for _,entry in ipairs(network)do check(PY.NetworkProtocol.supports(style,entry),'configured observer clip is authorized: '..entry.id)end
+check(network and #network==83,'optional style registers its scoped native playback catalog')
+for _,entry in ipairs(network)do local view=style;for _,c in ipairs(entry.conditions)do if c.name=='ProjectYakuzaWeaponProfile'and c.value~=''then view=PY.Weapons.views[style.id][c.value]end end;check(PY.NetworkProtocol.supports(view,entry),'configured observer clip is authorized: '..entry.id)end
 local function finish()
  p.attacking=false;fire('OnPlayerAttackFinished',p,p:getPrimaryHandItem())
 end
@@ -333,5 +333,23 @@ do
  check(mid.forward~=slot.holdOffset.forward,'grab position does not finish before the animation blend')
  local last=PY.GrabRules.alignment(slot,'hold',pair,1280)
  check(math.abs(last.forward-slot.holdOffset.forward)<.000001,'grab return reaches the holding offset at the end of the blend')
+end
+do
+ local W=PY.Weapons
+ for _,pair in ipairs({{'bat','Base.BaseballBat'},{'knife','Base.HuntingKnife'},{'blade','Base.Katana'}})do
+  PY.resetPlayer(p,'weapon_profile_test');p.held=weapon(pair[2]);W.sync(p);p.data.ProjectYakuzaStyle=style.id
+  local view=PY.getPlayerStyle(p)
+  check(view.weaponProfile==pair[1]and #view.lightAttacks==3,'Akiyama has the original weapon combo '..pair[1])
+  check(not view.finisherChains and not view.crouchedTaunts and not view.juggling,'weapon profiles cannot inherit incompatible unarmed controllers')
+  for i=1,3 do
+   PY.stateFor(p).lastDown=false;local move=swing();check(move==view.lightAttacks[i],'Akiyama weapon chain preserves each source swing')
+   local token=PY.stateFor(p).multiHitToken;fire('OnWeaponSwing',p,p.held);check(PY.stateFor(p).multiHitToken==token,'replayed swing event cannot skip a weapon animation')
+   check(PY.NetworkProtocol.move(style.id,move.nodeValue)==move,'weapon contact is registered for server authority')
+   finish();clock=clock+20
+  end
+  check(PY.queueFinisher(p),'weapon heavy is available');check(PY.stateFor(p).finisherMove==view.actions.finisher.variants.default,'weapon heavy selects its original source move');finish()
+  check(view.actions.block and view.actions.styleEntry,'weapon guard and entry are provided')
+ end
+ p.held=held;W.sync(p);PY.resetPlayer(p,'weapon_profile_test_end')
 end
 return 'PASS '..checks..' production style registration, native input, grounded/aerial chains, catalogs and interruption checks'

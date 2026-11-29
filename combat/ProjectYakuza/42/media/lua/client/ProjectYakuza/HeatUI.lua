@@ -74,7 +74,7 @@ function H:layout(p)
     self.layoutWidth=desiredWidth*factor;self.layoutHeight=desiredHeight*factor
     local screenX=getPlayerScreenLeft and getPlayerScreenLeft(index)or 0
     local screenY=getPlayerScreenTop and getPlayerScreenTop(index)or 0
-    if self.setX then self:setX(screenX+margin)end
+    if self.setX then self:setX(screenX+margin+math.max(0,math.min(20*factor,width-2*margin-self.layoutWidth)))end
     if self.setY then self:setY(screenY+margin)end
 end
 function H:cooldownText(text,x,y,r,g,b,align)

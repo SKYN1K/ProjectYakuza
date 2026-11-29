@@ -123,6 +123,7 @@ local function onSwing(player, weapon)
     local owned=ProjectYakuza.activeActions[player]
     local firstQuickstepSwing=owned and (owned.kind=="quickstepAttack" or owned.kind=="chargedHeavy") and s.pendingFinisher==owned.action
     if ProjectYakuza.isCustomAction(player) or (ProjectYakuza.blocksNativeAttacks(player) and not firstQuickstepSwing) then return end
+    if s.active and not s.starting and not s.pendingFinisher and not s.recoveryReleased then return end
     s.groundMove=nil
     pollPress(player, style, s)
 

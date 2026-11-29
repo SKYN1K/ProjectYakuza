@@ -5,13 +5,13 @@ require "ProjectYakuza/FinisherChains"
 require "ProjectYakuza/AkiyamaMoves"
 require "ProjectYakuza/SoundVariety"
 local PY=ProjectYakuza
-assert(PY.StyleViews and PY.AkiyamaGrab,"Akiyama requires Project Yakuza 1.2.12 or newer")
+assert(PY.StyleViews and PY.AkiyamaGrab,"Akiyama requires Project Yakuza 1.2.13 or newer")
 local M=PY.AkiyamaMoves
 M.Launcher.heatAuraColor={1,.16,.08}
 M.Launcher.aerialChainAt=8/48
 for _,move in pairs(M)do if move.damageMultiplier then move.damageMultiplier=move.damageMultiplier*.9 end end
 for _,strike in ipairs(PY.AkiyamaGrab.strikes)do strike.damageMultiplier=strike.damageMultiplier*.9 end
-PY.AkiyamaVersion="1.2.12"
+PY.AkiyamaVersion="1.2.13"
 for name,count in pairs({Impact=6,Special=3,Swing=3,Guard=2,Throw=4})do PY.SoundVariety.registerPool("ProjectYakuza_Akiyama_"..name,count)end
 local finishers={default=M.Launcher}
 local lights={}
@@ -72,3 +72,5 @@ local airFinishers={default=M.AirEnd}
 for i=1,4 do airFinishers["after_"..i]=M.AirEnd end
 airActions.finisher={enabled=true,variants=airFinishers}
 PY.StyleViews.register(base.id,"air",{lightAttacks=airLights,actions=airActions,quickstepCancelLights=false,finisherChains=false,heatAuraColor={1,.16,.08}})
+
+require "ProjectYakuza/AkiyamaWeapons"

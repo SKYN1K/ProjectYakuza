@@ -26,6 +26,8 @@ function W.register(styleId,profile)
     view.quickstepCancelLights=profile.quickstepCancelLights==true
     view.tigerDrop=false;view.enemyReactions=profile.enemyReactions==true;view.reactionPools=view.enemyReactions and(profile.reactionPools or base.reactionPools)or nil;view.extremeLightAttacks=nil;view.directionalAttacks=nil;view.directionalFinishers=nil;view.heatRush=nil;view.finisherBranches=nil
     view.hitResponses=profile.hitResponses;view.juggling=profile.juggling
+    view.finisherChains=profile.finisherChains;view.directionalFinishers=profile.directionalFinishers
+    view.crouchedTaunts=profile.crouchedTaunts;view.tauntReactions=profile.tauntReactions
     view.sounds=profile.sounds or false
     if profile.impactFeedback~=nil then view.impactFeedback=profile.impactFeedback end
     if profile.exertion~=nil then view.exertion=profile.exertion end

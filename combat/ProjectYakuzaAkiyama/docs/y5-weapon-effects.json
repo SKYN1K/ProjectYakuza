@@ -1,0 +1,103 @@
+{
+  "operation": "Native 120 Hz FK of approved original weapon clips supplies blue right-arm smoke. Loose sparks emit at victim impact only. No images or audio produced.",
+  "clips": [
+    {
+      "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_BatLight01.x",
+      "sha256": "9ad81e75ae14a3a5aa964383b1a9da021c5a0a4626f23dcd6a708c4fbf854a94",
+      "samples": 161,
+      "fps": 120,
+      "contactFrame": 9,
+      "limb": "rightArm"
+    },
+    {
+      "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_BatLight02.x",
+      "sha256": "56e1487bc72c9845d2c520cb377797cda8b896d43eb142b7d2dc7075eb9f7a69",
+      "samples": 161,
+      "fps": 120,
+      "contactFrame": 14,
+      "limb": "rightArm"
+    },
+    {
+      "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_BatLight03.x",
+      "sha256": "245ff17d9ed8cd9603919efb572db2e11bc6bd1c397d50bc02f0b24cc3f0d339",
+      "samples": 165,
+      "fps": 120,
+      "contactFrame": 14,
+      "limb": "rightArm"
+    },
+    {
+      "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_BatHeavy.x",
+      "sha256": "5492e5fda750454bc5646f935a2d6ec2cd85e414ec69eae3f5d342899822809a",
+      "samples": 193,
+      "fps": 120,
+      "contactFrame": 15,
+      "limb": "rightArm"
+    },
+    {
+      "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_KnifeLight01.x",
+      "sha256": "d59436975152e09b05a4331b6adedd40447456ccdbb2303ce33f38d10111818d",
+      "samples": 97,
+      "fps": 120,
+      "contactFrame": 5,
+      "limb": "rightArm"
+    },
+    {
+      "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_KnifeLight02.x",
+      "sha256": "08414d9ca3047a52f8555701257063a5b90f172c8df370175f127cc7a6796bc0",
+      "samples": 101,
+      "fps": 120,
+      "contactFrame": 7,
+      "limb": "rightArm"
+    },
+    {
+      "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_KnifeLight03.x",
+      "sha256": "1180a565a89f6cbd7a0a3081251f0a49bdd61f0c69966f09c41fa57aadc90bbb",
+      "samples": 113,
+      "fps": 120,
+      "contactFrame": 7,
+      "limb": "rightArm"
+    },
+    {
+      "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_KnifeHeavy.x",
+      "sha256": "ecb936fbda1eb02aff9082388e19b39772ba250e1e4487cf755e81889a3f8fff",
+      "samples": 109,
+      "fps": 120,
+      "contactFrame": 7,
+      "limb": "rightArm"
+    },
+    {
+      "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_BladeLight01.x",
+      "sha256": "6c7defb360b40aabec2fc21fefd9f9e28af396debcc00a5a1580a68f79a625af",
+      "samples": 217,
+      "fps": 120,
+      "contactFrame": 8,
+      "limb": "rightArm"
+    },
+    {
+      "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_BladeLight02.x",
+      "sha256": "383bc627fe7ade4bbd10d0509eecf6d95550a693573be0eab519c2a6be2c074b",
+      "samples": 217,
+      "fps": 120,
+      "contactFrame": 11,
+      "limb": "rightArm"
+    },
+    {
+      "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_BladeLight03.x",
+      "sha256": "99dfab8ad05b2db29c98e42e1891fbabb4da6f5a4cc20b8eefcbf0a20e57367a",
+      "samples": 241,
+      "fps": 120,
+      "contactFrame": 14,
+      "limb": "rightArm"
+    },
+    {
+      "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_BladeHeavy.x",
+      "sha256": "a80f37aead99c083adea6dedcb45085d4d6ba882f89ef92c246dffe6f398fb14",
+      "samples": 173,
+      "fps": 120,
+      "contactFrame": 8,
+      "limb": "rightArm"
+    }
+  ],
+  "output": "42/media/lua/client/ProjectYakuza/AkiyamaWeaponEffects.lua",
+  "sha256": "19916e2fc123562ad344d990e97bb8fa4739caa55a568ff360836d281083a32d"
+}
