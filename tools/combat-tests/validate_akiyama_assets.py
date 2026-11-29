@@ -70,6 +70,7 @@ if '--inside-blender'in sys.argv:
                 original['Bip01'].translation+=correction
                 assert min(world(bones,pose)[name].translation.y for name in ['Bip01_L_Foot','Bip01_L_Toe0','Bip01_R_Foot','Bip01_R_Toe0'])>=.00999,(c['label'],frame,'floor')
             for name,matrix in pose.items():
+                if name=='Translation_Data'and 'nativeTravel'in c:continue
                 if any(part in name for part in ['Clavicle','UpperArm','Forearm','Hand','Finger']):continue
                 assert max(abs(matrix[a][b]-original[name][a][b])for a in range(4)for b in range(4))<1e-5,(c['label'],frame,name)
                 samples+=1

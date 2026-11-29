@@ -16,25 +16,25 @@
     <m_AnimName>ProjectYakuza_DD_Run</m_AnimName>
     <m_XPos>0.00</m_XPos>
     <m_YPos>0.50</m_YPos>
-    <m_SpeedScale>1</m_SpeedScale>
+    <m_SpeedScale>0.80</m_SpeedScale>
   </m_2DBlends>
   <m_2DBlends referenceID="3">
     <m_AnimName>ProjectYakuza_DD_Run</m_AnimName>
     <m_XPos>0.00</m_XPos>
     <m_YPos>0.00</m_YPos>
-    <m_SpeedScale>1</m_SpeedScale>
+    <m_SpeedScale>0.80</m_SpeedScale>
   </m_2DBlends>
   <m_2DBlends referenceID="4">
     <m_AnimName>ProjectYakuza_DD_Run</m_AnimName>
     <m_XPos>-0.50</m_XPos>
     <m_YPos>0.50</m_YPos>
-    <m_SpeedScale>1</m_SpeedScale>
+    <m_SpeedScale>0.80</m_SpeedScale>
   </m_2DBlends>
   <m_2DBlends referenceID="5">
     <m_AnimName>ProjectYakuza_DD_Run</m_AnimName>
     <m_XPos>0.50</m_XPos>
     <m_YPos>0.50</m_YPos>
-    <m_SpeedScale>1</m_SpeedScale>
+    <m_SpeedScale>0.80</m_SpeedScale>
   </m_2DBlends>
   <m_Events x_name="1ca49916-b59e-4514-98cd-bbff7ca246f8">
     <m_EventName>Footstep</m_EventName>
@@ -153,11 +153,6 @@
     <m_Value>false</m_Value>
   </m_Conditions>
   <m_Conditions>
-    <m_Name>isTurningAround</m_Name>
-    <m_Type>BOOL</m_Type>
-    <m_Value>false</m_Value>
-  </m_Conditions>
-  <m_Conditions>
     <m_Name>inTrees</m_Name>
     <m_Type>BOOL</m_Type>
     <m_Value>false</m_Value>
@@ -181,4 +176,9 @@
   <m_BlendOutTime>0.25</m_BlendOutTime>
   <m_Looped>true</m_Looped>
   <m_SyncTrackingEnabled>true</m_SyncTrackingEnabled>
+  <m_Conditions>
+    <m_Name>ProjectYakuzaRestedRun</m_Name>
+    <m_Type>BOOL</m_Type>
+    <m_Value>true</m_Value>
+  </m_Conditions>
 </animNode>

@@ -40,3 +40,5 @@ for label,stem,group in [('Run','P_AKI_MOV_run','run'),('Sprint','P_MOV_run_dash
     records.append({'label':label,'source':source,'extracted':str(path),'retarget':str(raw),'retargetSha256':sha(raw),'output':dest.relative_to(mod).as_posix(),'sha256':sha(dest),'frames':frames,'fps':30,'liftY':lifts,'footstepFractions':contacts,'selector':target.relative_to(mod).as_posix()})
 (mod/'docs/y5-locomotion.json').write_text(json.dumps({'operation':'Original Akiyama street run and original Y5 common dash converted from installed Common.par. Original source frames and body rotations are retained. Upward-only foot support and source-foot low points are recorded. Native PZ movement/injury blends and speeds remain; tired movement falls back through shared core gating.','provenance':provenance(),'clips':records},indent=2)+'\n',encoding='utf-8')
 print('PASS original Y5 Akiyama run and common dash; frames',[r['frames']for r in records])
+
+exec(compile((root/'tools/combat-tests/build_native_locomotion.py').read_text(),'build_native_locomotion.py','exec'))

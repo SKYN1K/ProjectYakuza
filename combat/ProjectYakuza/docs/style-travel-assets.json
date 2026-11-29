@@ -216,7 +216,8 @@
         3000,
         3100,
         3200
-      ]
+      ],
+      "nativeTravel": "native-locomotion.json in core documentation"
     }
   ],
   "selectors": [
@@ -226,8 +227,9 @@
     },
     {
       "path": "42/media/AnimSets/player/sprint/ProjectYakuza_DD_LocomotionSprint.xml",
-      "sha256": "575953a7aeb728d983758ae9cdb87f3ff0127583802fa466001085fe327a289d"
+      "sha256": "68660b7d68670bc3190ca98599b56bb03e1abebebb8578b7cb5f04ccb5ba8f55"
     }
   ],
-  "runtimeStatus": "Custom weapon poses and ordinary custom walking are disabled by unproduced animation gates as of 0.78.0, at user request. Motion clips are retained as dormant source conversions. See vanilla-pose-fallback.json."
+  "runtimeStatus": "Custom weapon poses and ordinary custom walking are disabled by unproduced animation gates as of 0.78.0, at user request. Motion clips are retained as dormant source conversions. See vanilla-pose-fallback.json.",
+  "travelOverride": "Native elapsed-time travel and native selector speeds: core docs/native-locomotion.json."
 }

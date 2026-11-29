@@ -74,30 +74,8 @@ function H:layout(p)
     self.layoutWidth=desiredWidth*factor;self.layoutHeight=desiredHeight*factor
     local screenX=getPlayerScreenLeft and getPlayerScreenLeft(index)or 0
     local screenY=getPlayerScreenTop and getPlayerScreenTop(index)or 0
-    local obstacles={};local xs={margin,width-margin-self.layoutWidth};local ys={margin,height-margin-desiredHeight*factor}
-    for _,getter in ipairs({getPlayerInventory or false,getPlayerLoot or false})do
-        local window=getter and getter(index)
-        if window and window.isVisible and window:isVisible()then
-            local wx=(window.getAbsoluteX and window:getAbsoluteX()or window:getX())-screenX
-            local wy=(window.getAbsoluteY and window:getAbsoluteY()or window:getY())-screenY
-            local ww=window:getWidth();local wh=window.isCollapsed and(window.titleBarHeight and window:titleBarHeight()or 24)or window:getHeight()
-            obstacles[#obstacles+1]={x=wx,y=wy,w=ww,h=wh}
-            xs[#xs+1]=wx-self.layoutWidth-8;xs[#xs+1]=wx+ww+8
-            ys[#ys+1]=wy-desiredHeight*factor-8;ys[#ys+1]=wy+wh+8
-        end
-    end
-    local px,py,score
-    for _,cx in ipairs(xs)do for _,cy in ipairs(ys)do
-        if cx>=margin and cy>=margin and cx+self.layoutWidth<=width-margin and cy+desiredHeight*factor<=height-margin then
-            local clear=true
-            for _,o in ipairs(obstacles)do if cx<o.x+o.w+4 and cx+self.layoutWidth>o.x-4 and cy<o.y+o.h+4 and cy+desiredHeight*factor>o.y-4 then clear=false;break end end
-            local distance=(cx-margin)^2+(cy-margin)^2
-            if clear and(not score or distance<score)then px,py,score=cx,cy,distance end
-        end
-    end end
-    self.inventoryHidden=px==nil
-    if self.setX then self:setX(screenX+(px or margin))end
-    if self.setY then self:setY(screenY+(py or margin))end
+    if self.setX then self:setX(screenX+margin)end
+    if self.setY then self:setY(screenY+margin)end
 end
 function H:cooldownText(text,x,y,r,g,b,align)
     local manager=getTextManager and getTextManager()
@@ -167,7 +145,6 @@ function H:prerender()
 end
 function H:drawGauge(p)
     self:layout(p)
-    if self.inventoryHidden then return end
     local time=getTimestampMs()
     if time>=(self.nextRead or 0) then
         local body=p:getBodyDamage();self.health=math.max(0,math.min(100,body:getOverallBodyHealth()))
@@ -271,6 +248,7 @@ function H.create()
     H.loadAssets()
     local panel=H:new(16,12,348,176)
     ProjectYakuza.StyleUI.renderOnly(panel);panel:initialise();panel:setWantMouseEvents(false);panel:addToUIManager()
+    panel:setAlwaysOnTop(false);panel:backMost()
     H.instance=panel
 end
 function H.activate(player)

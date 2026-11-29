@@ -43,7 +43,7 @@
       "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_Run.x",
       "retargetSha256": "c8428bfe5d0bf409f4c76da0a10deb86fc9a15e9db8669d3d27d1e84133ee887",
       "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_Run.x",
-      "sha256": "26349f75fdc9b154f6367e2cf4be7fdbb66f7a5f8dc33b267eacac2e36a322cd",
+      "sha256": "3f632c7c7e20df044aa52306bd068ab7a21b8bd5700c830c529ed5142bb0cba4",
       "frames": 21,
       "fps": 30,
       "liftY": [
@@ -73,7 +73,8 @@
         0.95,
         0.45
       ],
-      "selector": "42/media/AnimSets/player/run/ProjectYakuza_Akiyama_LocomotionRun.xml"
+      "selector": "42/media/AnimSets/player/run/ProjectYakuza_Akiyama_LocomotionRun.xml",
+      "nativeTravel": "native-locomotion.json in core documentation"
     },
     {
       "label": "Sprint",
@@ -91,7 +92,7 @@
       "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_Sprint.x",
       "retargetSha256": "ae767736f16ea9d15ae008218284835373aca140fc017052ba621a33a6f799cd",
       "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_Sprint.x",
-      "sha256": "b8e34de507e37bc94c0c88686e96f7d186cddd9d225ae700f93331bc9a872b02",
+      "sha256": "b34bdbf668f297c93c514a30230d702f42b8f3f515afb31ee397be72ac8c424a",
       "frames": 19,
       "fps": 30,
       "liftY": [
@@ -119,7 +120,9 @@
         0.0,
         0.5555555555555556
       ],
-      "selector": "42/media/AnimSets/player/sprint/ProjectYakuza_Akiyama_LocomotionSprint.xml"
+      "selector": "42/media/AnimSets/player/sprint/ProjectYakuza_Akiyama_LocomotionSprint.xml",
+      "nativeTravel": "native-locomotion.json in core documentation"
     }
-  ]
+  ],
+  "travelOverride": "Native elapsed-time travel and native selector speeds: core docs/native-locomotion.json."
 }

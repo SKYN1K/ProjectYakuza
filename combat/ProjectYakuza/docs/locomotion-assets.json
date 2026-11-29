@@ -19,9 +19,10 @@
       "native": "F:\\SteamLibrary\\steamapps\\common\\ProjectZomboid\\media\\anims_X\\Bob\\Bob_Run.x",
       "nativeSha256": "d9dd32db99f540cf32152bcbee02ec200c83c34816a98f60f49ccc5799eeba65",
       "nativeDuration": 0.6666666666666666,
-      "sha256": "77bd5950a2bcd6eafdbb05c5ef3af9f02c0840b4c4b2fd5a96ef679bd52fa74d",
-      "nativeTravelScale": 1.28,
-      "runSpeedScale": 1
+      "sha256": "eb85e92fbcd8edb2f44105f304e8dd34ab6dec72477a90b6d1a4c9e738cf7339",
+      "nativeTravelScale": 1,
+      "runSpeedScale": 0.8,
+      "nativeTravel": "native-locomotion.json in core documentation"
     },
     {
       "name": "ProjectYakuza_DD_BatRun",
@@ -801,5 +802,6 @@
     }
   },
   "rig": "E:/Blender/Yakuza Rips/yakuza6/chara.par.unpack/bone/c_man_bone.gmd",
-  "rigSha256": "00638d8baeef2d4d761c3b8d59797ab8d1553bab4410790314aeea2030fc0632"
+  "rigSha256": "00638d8baeef2d4d761c3b8d59797ab8d1553bab4410790314aeea2030fc0632",
+  "travelOverride": "Native elapsed-time travel and native selector speeds: core docs/native-locomotion.json."
 }

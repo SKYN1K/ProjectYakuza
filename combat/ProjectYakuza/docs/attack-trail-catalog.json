@@ -1,7 +1,7 @@
 {
   "operation": "Native AnimationTrack.get sampled at 120 Hz with world-space forward kinematics, independent of character facing. Ordinary weapon swings use the wielding right arm. Every paired Heat Action has an explicit per-contact source-limb policy: knife stab/right kick, katana right slash/left punch/right thrust, crate right-arm placement/right-left-right-left kicks/right-arm ending, weapon-arm bottle/bat/bicycle contacts and original unarmed punches/kicks. The two-foot running dropkick has independent left-leg and right-leg tracks in the same contact window. Throw release uses the gripping arm. Paced QTE contact times map to actual clip time and original failure contact indices are retained. Repeated same-limb contacts share a track. Code-side numeric FK only from existing supplied PZ clips, including current paired contacts/endings and linked native finisher variants. Contacts use native collision events, authored Heat Action contacts or the documented parry fallback. Clips use contact-local endpoint/relative motion with verified original left-light and right-high-kick pose overrides, independent of charge-up pose. The high kick has right-foot height 0.721 versus planted left foot 0.093 at source frame 24; recovering arms can be faster than the striking leg. Runtime resolves the actual playing clip within the committed move family. No visual/audio/animation/model assets are generated or modified.",
   "catalog": "42/media/lua/client/ProjectYakuza/AttackTrailCatalog.lua",
-  "sha256": "9dcc0df643673ae269c6e1cda1589e463cba763a1e33447b6124205c9d935ed7",
+  "sha256": "234af4bc7da4b5d46faca50f0606e9179812a7ae28dd194a83fb9350cc750185",
   "clips": [
     {
       "profile": "bat",

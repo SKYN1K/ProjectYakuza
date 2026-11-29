@@ -12,6 +12,7 @@ function held:setKnockBackOnNoDeath(v)self.knockback=v end
 function held:isAlwaysKnockdown()return self.always==true end
 function held:setAlwaysKnockdown(v)self.always=v end
 check(style and PY.validateStyle(style),'optional style registers with the production schema')
+check(style.sounds.heavyImpact=='ProjectYakuza_Akiyama_Special','launcher impact excludes the long fight-finishing cue')
 local listed=false
 for _,entry in ipairs(PY.listStyles())do if entry.id==style.id then listed=entry.name==style.name end end
 check(listed,'registered Akiyama appears in the shared settings and phone style list')

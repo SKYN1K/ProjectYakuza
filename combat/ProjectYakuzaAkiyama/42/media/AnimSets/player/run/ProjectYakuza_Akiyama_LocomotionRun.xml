@@ -7,7 +7,7 @@
   <m_Scalar>WalkInjury</m_Scalar>
   <m_Scalar2>WalkSpeed</m_Scalar2>
   <m_2DBlends referenceID="1">
-    <m_AnimName>Bob_Walk</m_AnimName>
+    <m_AnimName>ProjectYakuza_Akiyama_RunSlow</m_AnimName>
     <m_XPos>0.00</m_XPos>
     <m_YPos>0.00</m_YPos>
     <m_SpeedScale>0.80</m_SpeedScale>
@@ -179,11 +179,6 @@
   </m_Conditions>
   <m_Conditions>
     <m_Name>sneaking</m_Name>
-    <m_Type>BOOL</m_Type>
-    <m_Value>false</m_Value>
-  </m_Conditions>
-  <m_Conditions>
-    <m_Name>isTurningAround</m_Name>
     <m_Type>BOOL</m_Type>
     <m_Value>false</m_Value>
   </m_Conditions>

@@ -45,7 +45,6 @@ PY.registerStyleUI("ProjectYakuza.akiyamaY5Heat",{render=function(c,state)
     local panel,p=c.panel,c.player
     if SpriteRenderer and SpriteRenderer.instance then SpriteRenderer.instance:setDoAdditive(false)end
     panel:layout(p)
-    if panel.inventoryHidden then return true end
     if panel.setWidth then panel:setWidth(panel.layoutWidth)end
     local f=panel.factor*1.6
     local hp=math.max(0,math.min(100,p:getBodyDamage():getOverallBodyHealth()))/100

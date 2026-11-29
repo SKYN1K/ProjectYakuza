@@ -24,11 +24,11 @@
     "42/media/AnimSets/player/sprint/ProjectYakuza_DD_LocomotionSprint.xml"
   ],
   "blendSeconds": 0.25,
-  "runHealthySpeedScale": 1,
+  "runHealthySpeedScale": 0.8,
   "nativeRunCycleSeconds": 0.6666666666666666,
   "sourceRunCycleSeconds": 1.0666666666666667,
-  "operation": "DoD-only native-legged weapon walk composites, source weapon holds/runs, cadence-matched unarmed source walking and sprinting. See weapon-motion-assets.json and style-travel-assets.json.",
-  "nativeTravelScale": 1.28,
+  "operation": "Native elapsed-time travel and selector speeds; healthy slow/corner blends retain custom body poses. See native-locomotion.json.",
+  "nativeTravelScale": 1,
   "relaxedWeaponHolds": "Source world-arm motion with native walking torso/head/legs for bat, blade, bottle and crate; native knife holds. See weapon-motion-assets.json.",
   "nativeCarryClips": [
     {

@@ -12,27 +12,28 @@ ProjectYakuza={HUDSettings={scale=function()return 1 end},Heat={rules=function()
 local H={healthLength=421.875}
 '''
 code+='function H:layout'+source.split('function H:layout',1)[1].split('function H:cooldownText',1)[0]
-code+='''local inventory,loot
-getPlayerInventory=function()return inventory end;getPlayerLoot=function()return loot end
-local function window(x,y,w,h,collapsed)
- return{isVisible=function()return true end,getAbsoluteX=function()return x end,getAbsoluteY=function()return y end,getWidth=function()return w end,getHeight=function()return h end,isCollapsed=collapsed,titleBarHeight=function()return 24 end}
-end
-local p={getPlayerNum=function()return 0 end}
+code+="local calls={}\n"
+code+='function H.create'+source.split('function H.create',1)[1].split('function H.activate',1)[0]
+code+='''local p={getPlayerNum=function()return 0 end}
 local panel={layout=H.layout,setX=function(self,x)self.x=x end,setY=function(self,y)self.y=y end}
-for _,size in ipairs({{640,480},{1280,720},{1920,1080}})do
- sw,sh=size[1],size[2];left=0;inventory=nil;loot=nil;panel:layout(p)
- check(not panel.inventoryHidden and panel.x==12 and panel.y==12,'empty inventory restores the top-left HUD')
- inventory=window(0,0,sw*.5,180);loot=window(sw*.5,0,sw*.5,180);panel:layout(p)
- check(not panel.inventoryHidden and panel.y>=188,'HUD fits below two open inventory windows')
- check(panel.x+panel.layoutWidth<=sw-12 and panel.y+panel.layoutHeight<=sh-12,'moved HUD remains inside viewport')
- inventory=window(0,0,sw,300,true);loot=nil;panel:layout(p)
- check(not panel.inventoryHidden and panel.y>=32 and panel.y<180,'collapsed inventory reserves only its title bar')
- inventory=window(0,0,sw,sh);panel:layout(p)
- check(panel.inventoryHidden,'a full-screen inventory temporarily hides the obstructed HUD')
- inventory=nil;panel:layout(p);check(not panel.inventoryHidden and panel.x==12 and panel.y==12,'closing inventory restores the HUD')
+getPlayerInventory=function()error('HUD must not query or avoid inventory bounds')end
+getPlayerLoot=function()error('HUD must not query or avoid loot bounds')end
+for _,size in ipairs({{320,240},{640,480},{1280,720},{1920,1080},{3840,2160}})do
+ sw,sh=size[1],size[2]
+ for _,offset in ipairs({0,sw})do
+  left=offset;panel:layout(p)
+  check(panel.x==left+12 and panel.y==12,'inventory never displaces the viewport-pinned HUD')
+  check(panel.x+panel.layoutWidth<=left+sw-12.0001+.001 and panel.y+panel.layoutHeight<=sh-12+.001,'scaled HUD remains inside its viewport')
+ end
 end
-left=1280;sw=1280;sh=720;inventory=window(left,0,640,180);loot=window(left+640,0,640,180);panel:layout(p)
-check(not panel.inventoryHidden and panel.x>=left+12 and panel.x+panel.layoutWidth<=left+sw-12 and panel.y>=188,'split-screen uses absolute inventory bounds within its own viewport')
-return 'PASS '..checks..' production inventory/loot avoidance, collapsed/full-screen windows, restoration and split-screen checks'
+H.loadAssets=function()end
+ProjectYakuza.StyleUI={renderOnly=function()calls[#calls+1]='renderOnly'end}
+function H:new()return self end
+for _,name in ipairs({'initialise','setWantMouseEvents','addToUIManager','setAlwaysOnTop','backMost'})do
+ H[name]=function(self,value)calls[#calls+1]=name;if name=='setAlwaysOnTop'then check(value==false,'HUD is not an always-on-top window')end end
+end
+H.create();check(calls[#calls]=='backMost','HUD moves behind inventory after registration')
+local count=#calls;H.create();check(#calls==count,'HUD registration and layer insertion occur once')
+return 'PASS '..checks..' pinned viewport HUD, native back-most registration and no inventory-driven layout changes'
 '''
 (work/'hud-inventory-tests.lua').write_text(code,encoding='utf-8',newline='\n')

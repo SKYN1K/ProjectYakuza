@@ -169,24 +169,4 @@ module Base
             distanceMax = 18,
         }
     }
-    sound ProjectYakuza_Akiyama_Finish
-    {
-        category = ProjectYakuza_Effects,
-        is3D = true,
-        loop = false,
-        clip
-        {
-            file = media/sound/ProjectYakuzaAkiyama/Finish1.wav,
-            volume = 0.8,
-            distanceMin = 1,
-            distanceMax = 18,
-        }
-        clip
-        {
-            file = media/sound/ProjectYakuzaAkiyama/Finish2.wav,
-            volume = 0.8,
-            distanceMin = 1,
-            distanceMax = 18,
-        }
-    }
 }

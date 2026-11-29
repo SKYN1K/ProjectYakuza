@@ -1,0 +1,73 @@
+{
+  "version": "1.2.12",
+  "offlineOnly": true,
+  "gameLaunched": false,
+  "steamUpload": false,
+  "scope": [
+    "Bat victim-contact precedence independent of limb state; no windup flying sparks or drifting motes",
+    "Native elapsed-time run/sprint travel and exact native selector rates for both styles",
+    "Custom slow-run and sprint-recovery poses retained during corners",
+    "Replace Akiyama heavy finishing SFX with original special-kick impacts",
+    "Pinned HUD registered behind inventory instead of displaced"
+  ],
+  "checks": {
+    "punchEffects": 48947,
+    "heatPresentation": 7166,
+    "akiyamaSP": 294,
+    "akiyamaMP": 2138,
+    "hudLayout": 236166,
+    "hudViewportScaleCases": 35,
+    "pinnedHudLayering": 23,
+    "nativeTravelSpeedContracts": 604,
+    "unchangedBodyMatrices": 6590,
+    "maximumNativeTravelError": 4.76837158203125e-07,
+    "nativeLocomotionImports": 6,
+    "nativeCornerAndGuardSelections": 180,
+    "akiyamaNativeClipImports": 74,
+    "akiyamaNativeSelectorImports": 304,
+    "originalBodySourceChecks": 40232,
+    "originalReactionSourceChecks": 3360,
+    "nativeHudTextureDecodes": 9,
+    "originalPcmWaveforms": 19,
+    "nativePositionalSoundCues": 6,
+    "runtimeLuaCompile": 96,
+    "addonLuaCompile": 9,
+    "releaseProfile": 126,
+    "sourceCommentFiles": 1491,
+    "sourceComments": 0
+  },
+  "sourceMotionAndTextures": "Original body matrices, clip times and texture pixels retained. Translation_Data movement comes directly from supplied native PZ animation at elapsed seconds. Two low-speed variants reuse original custom body poses.",
+  "limits": [
+    "No live PZ, GPU appearance, frame-time or real MP latency check"
+  ],
+  "publishing": "Project instructions require a private repository; public destination must not receive this release.",
+  "installation": {
+    "version": "1.2.12",
+    "runtimeFiles": {
+      "ProjectYakuza": 1209,
+      "ProjectYakuzaAkiyama": 423
+    },
+    "written": 47,
+    "changedOrRemovedFilesBackedUp": 46,
+    "installedBytesVerified": true,
+    "nativeWorkshopContentsValidated": true,
+    "workshopMetadataPreserved": true,
+    "packageSha256": "6e6bd3b95ed0852f2e3d7ae36fef7ae368360ef1f5bc8e938f2b2d00a63923fa",
+    "targets": [
+      "local core and Akiyama mods",
+      "Workshop staging core and Akiyama mods",
+      "subscribed Steam core"
+    ]
+  },
+  "retention": {
+    "versions": [
+      "1.2.12",
+      "1.2.11",
+      "1.2.10",
+      "1.2.9",
+      "1.2.8"
+    ],
+    "retainedZipCount": 10,
+    "hashesVerified": true
+  }
+}

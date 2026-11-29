@@ -434,7 +434,7 @@ function F.hit(p,victim,strong,charged,anchor)
     if not style or style.hitEffects~="yakuza6" or p:getModData().ProjectYakuzaHitEffectsDisabled or p:isDead()then return end
     if F.bloodOnly(p)then return true end
     local s=F.states[p];local x,y,z;local drop=0
-    if anchor and s and s.config.contactAnchor then x,y,z=anchor.x,anchor.y,anchor.z
+    if anchor then x,y,z=anchor.x,anchor.y,anchor.z
     elseif s then
         local time,weight,location=F.findTrack(p,s.track.animation,s.location)
         time=time or s.time
@@ -529,7 +529,7 @@ function F.drawLimb(p,s,time,window,paused,hidden,trackName)
         local color=s.tintColor or(extreme and F.extreme or F.normal)
         local fade=math.max(0,math.min(1,(time-window.from)/.04,(window.to+.03-time)/.04))*s.poseWeight
         s.lastEmission=s.clock;s.lastColor=s.tintColor or(extreme and F.smokeExtreme or F.smokeNormal);s.lastWeight=fade
-        if animate then PY.LimbParticles.emit(p,s,joints[7],joints[8],joints[9],fade)end
+        if animate and not s.config.impactOnlyParticles then PY.LimbParticles.emit(p,s,joints[7],joints[8],joints[9],fade)end
         for i=1,11 do
             local t=(i-1)/10;local x,y,z=F.armPoint(joints,t)
             local ox,oy,oz,pulse=F.swirl(s,i,t,s.clock,.35)
@@ -544,7 +544,7 @@ function F.drawLimb(p,s,time,window,paused,hidden,trackName)
             if animate and point.animated then point.sprite:update(point.instance)end
             drawPoint(p,s,i,x+ox,y+oy,z+oz,fade*.28*pulse,s.tintColor or(extreme and F.midExtreme or F.midNormal))
         end
-        for i=39,48 do
+        for i=39,s.config.impactOnlyParticles and 38 or 48 do
             local x,y,z=F.coatPoint(joints,.40+(i-39)*.065)
             local point=s.points[i]
             if not point.randomSeed then point.randomSeed=s.seed*7919+i*97 end

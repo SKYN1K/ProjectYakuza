@@ -1,3 +1,15 @@
+# v1.2.12
+
+Bat Heat Action impacts now always honor the sampled victim contact point, even when a limb state is stale, replaced or absent. The bat keeps its arm smoke trail but emits no loose arm sparks or drifting limb particles during the backswing. Flying impact particles remain at the actual hit. Other supplied contact anchors have the same precedence; unanchored attacks keep their previous fallback.
+
+Dragon and Akiyama running and sprinting use original PZ Translation_Data movement at the same elapsed seconds and exact native node/blend speed values. Custom body poses and clip timing are unchanged. Native slow-run travel accompanies the custom run pose during cornering, and sprint recovery blends use the custom run. Turn flags no longer deselect the custom base. Native injury, fatigue, trees, burden, aim and weapon guards remain.
+
+Akiyama heavy impacts use his existing original special-kick bank. The previous heavy pool contained a four-second atk_finish cue and a finish_blow cue; both are removed from the player add-on, along with their unused registration. Launcher and other heavy contacts no longer select those finishing sounds. The separate voice pack is unchanged.
+
+The HUD stays pinned to its normal viewport position and is inserted behind inventory windows with PZ's native UI ordering. Inventory size and visibility no longer move or hide it. Shared scaling and viewport fitting remain.
+
+Offline checks cover native elapsed-time travel, exact native selector rates, unchanged body matrices, corner selector continuity, source audio hashes, bat contact precedence, suppressed windup sparks, HUD position/layer registration, SP/MP lifecycle and runtime-only packaging. PZ is not launched; live visuals and latency still need an in-game check.
+
 # v1.2.11
 
 Akiyama's HUD is another 10 percent smaller, with a longer health strip and one main Heat section plus six smaller slanted sections. Original flames and labels fit their backing. Native emblem sizing and pixel-aligned geometry reduce oversampling; no higher-resolution matching emblem was found in the supplied Y5 archives. Both HUDs avoid visible inventory and loot panels, account for collapsed title bars and split-screen bounds, and hide only when no clear placement fits.

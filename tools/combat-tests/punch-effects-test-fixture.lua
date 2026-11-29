@@ -406,11 +406,11 @@ check(F.window(F.states[p],p.time).index==13,'failure ending retains original co
 F.clearAll();p.clip=bottle.animation;p.time=bottle.windows[1].contact;p.extreme=false
 F.paired(p,source,{duration=bottle.duration},bottle.animation,p.time,1,mask);F.render()
 local js=F.states[p].joints;local hx,hy,hz=F.armPoint(js,1)
-F.hit(p,nil,true,false,{x=99,y=99,z=99});local burst=F.bursts[1]
-check(burst and near(burst.x,hx)and near(burst.y,hy)and near(burst.z,hz),'weapon sparks emit at the current swinging hand instead of a fixed victim offset')
+F.hit(p,nil,true,false);local burst=F.bursts[1]
+check(burst and near(burst.x,hx)and near(burst.y,hy)and near(burst.z,hz),'unanchored weapon sparks retain their existing swinging-hand fallback')
 check(burst.color==F.normal and #burst.points==16,'twelve flying sparks, three source puffs and one flash use the exact limb colour')
 local vx,vy=burst.points[1].vx,burst.points[1].vy
-F.hit(p,nil,true,false,{x=99,y=99,z=99});check(F.bursts[2].points[1].vx~=vx or F.bursts[2].points[1].vy~=vy,'successive impacts vary cosmetic flight directions')
+F.hit(p,nil,true,false);check(F.bursts[2].points[1].vx~=vx or F.bursts[2].points[1].vy~=vy,'successive impacts vary cosmetic flight directions')
 check(F.bursts[2].variant~=burst.variant,'adjacent hits change their burst silhouette instead of repeating a radial stamp')
 check(F.puffs[1].additive==true,'opaque-black original spark sheet uses additive drawing instead of a smoke blend')
 for _,b in ipairs(F.bursts)do for _,point in ipairs(b.points)do if point.puff and point.ox==-64 then check(point.additive,'black-backed burst cannot draw an opaque rectangle')end end end
@@ -610,8 +610,14 @@ do
  F.clearAll();p.extreme=false;p.style=nil
  local bat=catalog.ProjectYakuza_DD_BatHeat;p.clip=bat.animation;p.time=bat.windows[1].contact;p.weight=1
  F.paired(p,{}, {duration=bat.duration},bat.animation,p.time,1,{true,true});F.render()
+ check(bat.impactOnlyParticles==true,'bat windup suppresses loose arm sparks and drifting particles')
+ sparkRenders={};F.render();check(#sparkRenders==0,'bat windup cannot throw impact-like sparks behind the actor')
  F.hit(p,nil,true,false,{x=2,y=3,z=.75});local burst=F.bursts[#F.bursts]
  check(burst and near(burst.x,2)and near(burst.y,3)and near(burst.z,.75),'bat Heat Action burst follows the supplied original victim contact while its coating remains on the weapon arm')
+ F.states[p].config={};F.hit(p,nil,true,false,{x=4,y=5,z=.25});burst=F.bursts[#F.bursts]
+ check(near(burst.x,4)and near(burst.y,5)and near(burst.z,.25),'explicit victim contact overrides a stale or replaced limb configuration')
+ F.finish(p);F.hit(p,nil,true,false,{x=6,y=7,z=.4});burst=F.bursts[#F.bursts]
+ check(near(burst.x,6)and near(burst.y,7)and near(burst.z,.4),'explicit victim contact survives an absent limb state')
  F.clearAll()
 end
 return 'PASS '..count..' original-punch tracking, world projection, lifecycle, bounded MP and source-clock audio checks'

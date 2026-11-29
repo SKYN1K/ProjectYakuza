@@ -1,0 +1,55 @@
+{
+  "version": "1.2.12",
+  "cause": "Heavy-impact role selected the common finishing pool, including the four-second atk_finish clip. Launcher is a neutral heavy and uses this role.",
+  "heavyImpactRole": "ProjectYakuza_Akiyama_Special",
+  "replacementCues": [
+    "atk_s_01_akiyama",
+    "atk_s_02_akiyama",
+    "atk_s_03_akiyama"
+  ],
+  "retainedOriginalPcmClips": 19,
+  "excludedOriginalCues": [
+    {
+      "source": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\soundpar\\sound.par",
+        "name": "266c.acb",
+        "offset": 152025088,
+        "size": 672640,
+        "plain": 672640,
+        "flags": 0,
+        "packedSha256": "52a786ac6065fa8722df8f99dee19d000ee6e423dfdf3e7ccc17ac9e2ef6d05b",
+        "sha256": "52a786ac6065fa8722df8f99dee19d000ee6e423dfdf3e7ccc17ac9e2ef6d05b"
+      },
+      "group": "Finish",
+      "streamIndex": 46,
+      "cue": "atk_finish",
+      "samples": 129533,
+      "sampleRate": 32000,
+      "channels": 2,
+      "output": "42/media/sound/ProjectYakuzaAkiyama/Finish1.wav",
+      "sha256": "4c0a29112c99907fba42ec769d8a8c8110048a1742c4489ba37b81ad9fe9b76a"
+    },
+    {
+      "source": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\soundpar\\sound.par",
+        "name": "266c.acb",
+        "offset": 152025088,
+        "size": 672640,
+        "plain": 672640,
+        "flags": 0,
+        "packedSha256": "52a786ac6065fa8722df8f99dee19d000ee6e423dfdf3e7ccc17ac9e2ef6d05b",
+        "sha256": "52a786ac6065fa8722df8f99dee19d000ee6e423dfdf3e7ccc17ac9e2ef6d05b"
+      },
+      "group": "Finish",
+      "streamIndex": 61,
+      "cue": "finish_blow",
+      "samples": 60286,
+      "sampleRate": 42000,
+      "channels": 2,
+      "output": "42/media/sound/ProjectYakuzaAkiyama/Finish2.wav",
+      "sha256": "01701e18da615d55da363ea0c00a741eb03baa73591b0c7c848e63856898837a"
+    }
+  ],
+  "separateVoicePackChanged": false,
+  "newAudioAssets": 0
+}

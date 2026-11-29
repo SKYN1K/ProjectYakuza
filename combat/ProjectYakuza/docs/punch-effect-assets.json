@@ -8,7 +8,7 @@
   },
   "track": {
     "path": "42/media/lua/client/ProjectYakuza/AttackTrailCatalog.lua",
-    "sha256": "9dcc0df643673ae269c6e1cda1589e463cba763a1e33447b6124205c9d935ed7",
+    "sha256": "234af4bc7da4b5d46faca50f0606e9179812a7ae28dd194a83fb9350cc750185",
     "fps": 120,
     "samples": 121,
     "bones": [

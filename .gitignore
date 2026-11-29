@@ -462,3 +462,7 @@
 !/tools/combat-tests/VoiceContextProbe.java
 !/tools/combat-tests/build_akiyama_running_trail_tests.py
 !/tools/combat-tests/AkiyamaGrabReturnProbe.java
+
+!/tools/combat-tests/build_native_locomotion.py
+!/tools/combat-tests/validate_native_locomotion.py
+!/tools/combat-tests/NativeLocomotionProbe.java
