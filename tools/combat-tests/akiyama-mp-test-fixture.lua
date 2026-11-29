@@ -236,13 +236,18 @@ do
  end
 end
 do
- local PY=ProjectYakuza
+ local PY=ProjectYakuza;local J=PY.Juggling
  local owner=player(95,0);owner.data.ProjectYakuzaStyle='akiyama_y5'
  local style=PY.getStyle('akiyama_y5');local launcher=style.actions.finisher.variants.default;local cost=PY.HeatRules.stockSize(style)
  snapshot(owner,{style=style.id,clip='',move='',swing=0,heat=cost-.01})
  local state=server.players[owner.id];local before=state.seq
  snapshot(owner,{style=style.id,clip=launcher.animation,move=launcher.nodeValue,swing=95001,heat=cost-.01})
  check(state.seq==before,'server rejects a launcher below one main Heat bar')
+ local regular=style.actions.finisher.variants.regularHeavy
+ snapshot(owner,{style=style.id,clip='ProjectYakuza_Akiyama_Heavy',move=regular.nodeValue,swing=95003,heat=0})
+ check(state.packet.move==regular.nodeValue and state.packet.heat==0,'server accepts the regular heavy at zero Heat')
+ local clip=PY.NetworkProtocol.clip(style.id,'ProjectYakuza_Akiyama_Heavy');local move=PY.NetworkProtocol.move(style.id,regular.nodeValue)
+ check(clip.animation==regular.animation and move==regular and not J.plan(style,regular),'remote regular heavy remains grounded and resolves independently of the first finisher')
  snapshot(owner,{style=style.id,clip='',move='',swing=0,heat=cost})
  snapshot(owner,{style=style.id,clip=launcher.animation,move=launcher.nodeValue,swing=95002,heat=cost})
  check(state.packet.move==launcher.nodeValue and math.abs(state.packet.heat)<.000001,'server charges one main bar when accepting the launch')

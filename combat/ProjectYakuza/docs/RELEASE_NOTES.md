@@ -1,3 +1,11 @@
+# v1.2.15
+
+Akiyama's neutral Heavy uses an already included grounded finishing kick when fewer than one main Heat bar is available. It does not launch the victim or consume Heat. With one full bar, the same button retains the original launcher and spends one main bar. Combo finishers, aerial enders, running attacks and weapon heavies keep their existing behavior.
+
+Heat-based action fallbacks are supplied as style data through the shared framework. The regular heavy has a distinct gameplay selector and event-free multiplayer observers while reusing the existing motion and blue limb effect. No visual or audio assets are created or altered.
+
+Offline validation: 378 production Akiyama lifecycle checks, 2,161 multiplayer authority checks, 182 weapon checks and 3,279 grab checks. Native validation confirms 104 unchanged animation clips and 420 isolated owner/victim/observer selectors. Checks cover zero and partial Heat, the exact one-bar threshold, free fallback damage, rejected native starts and multiplayer move resolution. Project Zomboid was not launched.
+
 # v1.2.14
 
 Akiyama remains an optional add-on requiring the Project Yakuza core. The install bundle and Workshop package include both selectable mods; enabling only the core retains Dragon (DE).

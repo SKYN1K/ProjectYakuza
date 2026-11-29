@@ -48,7 +48,7 @@ for path in(media/'AnimSets').rglob('*.xml'):
             collisions=[e for e in events if e.findtext('m_EventName')=='AttackCollisionCheck'];assert len(collisions)==1
             c=next(c for c in report['clips']+weaponClips if c['output'].endswith('/'+name+'.x'))
             assert abs(float(collisions[0].findtext('m_TimePc'))-c['contactFrame']/(c['frames']-1))<1e-10
-assert len(report['clips'])==51 and len(reactions['clips'])==6 and len(owners)==94 and len(observers)==264 and len(victims)==57
+assert len(report['clips'])==51 and len(reactions['clips'])==6 and len(owners)==95 and len(observers)==268 and len(victims)==57
 if '--inside-blender'in sys.argv:
     from locomotion_math import read,locals_at,world
     from y5_retarget import read_gmt

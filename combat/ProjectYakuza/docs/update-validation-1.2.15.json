@@ -1,0 +1,20 @@
+{
+  "version": "1.2.15",
+  "offlineOnly": true,
+  "gameLaunched": false,
+  "visualAudioAssetsChanged": false,
+  "results": {
+    "akiyama-tests": "akiyama-tests.lua => [true, PASS 378 production style registration, native input, grounded/aerial chains, catalogs and interruption checks]",
+    "akiyama-mp-tests": "akiyama-mp-tests.lua => [true, PASS 2161 MP authority checks including optional Akiyama owned aerial contacts]",
+    "weapon-tests": "weapon-tests.lua => [true, true, PASS 182 real-weapon style, sharp/blunt combo, heavy, reach, damage and isolation checks]",
+    "grab-tests": "grab-tests.lua => [true, PASS 3279 reliable grab lifecycle, four source-timed strikes, following, cleanup, wall geometry, handoff and action protection checks]",
+    "nativeAssets": [
+      "PASS 60428 source-frame/native-body preservation checks; original airborne pelvis track retained",
+      "PASS 1836 native weapon hand/prop matrix checks; maximum error 1.0281801223754883e-05",
+      "PASS 3360 original Y5 reaction body/rotation/frame checks and 120 Hz native support envelope",
+      "PASS 24 slowed native airborne/unchanged landing timing checks",
+      "PASS 104 native animation imports, 420 native isolated owner/victim/observer selectors and 9 native HUD texture decodes",
+      "PASS original archive hashes, MEP collisions, event-free observers and add-on asset closure"
+    ]
+  }
+}

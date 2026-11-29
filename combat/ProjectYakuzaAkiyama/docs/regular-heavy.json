@@ -1,0 +1,9 @@
+{
+  "operation": "Reuse the existing first grounded finisher clip without changing any animation samples, playback speed or impact timing. A distinct neutral-heavy selector and observers prevent combo-branch or launcher semantics from leaking into the fallback.",
+  "animation": "ProjectYakuza_Akiyama_Finisher01",
+  "sha256": "0206da07909e0b7abb0c2f1261d65549a48e69aed7dddc7b73082a6772fce8a8",
+  "selector": "akiyama_y5_heavy",
+  "heatCost": 0,
+  "launches": false,
+  "originalProvenance": "akiyama-y5-assets.json"
+}

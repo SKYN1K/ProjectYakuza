@@ -436,7 +436,7 @@ function S.actionAllowed(style,kind,move)
     return true
 end
 end
-ProjectYakuza.VERSION = "1.2.14"
+ProjectYakuza.VERSION = "1.2.15"
 ProjectYakuza.API_VERSION = 3
 ProjectYakuza.styles = ProjectYakuza.styles or {}
 ProjectYakuza.styleOrder = ProjectYakuza.styleOrder or {}
@@ -605,6 +605,7 @@ function ProjectYakuza.validateStyle(style)
         for _,key in ipairs({"heatCost","heatStocks","distance","cooldownMs","windowMs","holdMs","minChargeMs","windupMs","maxHoldMs"}) do
             if value[key]~=nil and (not number(value[key]) or value[key]<0) then problem(path.."."..key.." must be nonnegative") end
         end
+        if value.heatFallback~=nil and not text(value.heatFallback)then problem(path..".heatFallback must name an action variant")end
         if value.afterLight~=nil and (not number(value.afterLight) or value.afterLight<1 or value.afterLight~=math.floor(value.afterLight) or (type(style.lightAttacks)=="table" and value.afterLight>#style.lightAttacks)) then problem(path..".afterLight must index lightAttacks") end
         if value.speed~=nil and (not number(value.speed) or value.speed<=0) then problem(path..".speed must be positive") end
     end
@@ -801,7 +802,13 @@ function ProjectYakuza.validateStyle(style)
             end
             if slot.variants~=nil then
                 if type(slot.variants)~="table" then problem("actions."..kind..".variants must be a table")
-                else for id,value in pairs(slot.variants) do if type(value)~="table" or value.enabled~=false then move(value,"actions."..kind..".variants."..tostring(id),false) end end end
+                else for id,value in pairs(slot.variants)do
+                    if type(value)~="table"or value.enabled~=false then move(value,"actions."..kind..".variants."..tostring(id),false)end
+                    if type(value)=="table"and value.heatFallback~=nil then
+                        local fallback=slot.variants[value.heatFallback]
+                        if type(fallback)~="table"or fallback==value or fallback.enabled==false then problem("actions."..kind..".variants."..tostring(id)..".heatFallback must name another enabled variant")end
+                    end
+                end end
             else move(slot,"actions."..kind,false) end
         end
     end end
@@ -1008,14 +1015,22 @@ function ProjectYakuza.requestAction(player, kind, variant, target)
     local action = slot
     if slot.variants then action = slot.variants[variant or "default"] end
     if not action or action.enabled == false then return false, "unknown_variant" end
+    local cost=ProjectYakuza.HeatRules.actionCost(style,action)
+    local available,fuelPayment=ProjectYakuza.actionHeat(player,action)
+    if not ProjectYakuza.HeatRules.canAfford(available,cost)and action.heatFallback then
+        local fallback=slot.variants and slot.variants[action.heatFallback]
+        if fallback and fallback.enabled~=false then
+            variant=action.heatFallback;action=fallback
+            cost=ProjectYakuza.HeatRules.actionCost(style,action)
+            available,fuelPayment=ProjectYakuza.actionHeat(player,action)
+        end
+    end
+    if not ProjectYakuza.HeatRules.canAfford(available,cost)then return false,"insufficient_heat"end
     if type(action.animation) ~= "string" or action.animation == "" then return false, "missing_animation" end
     if action.requiresTarget and not target then return false, "target_required" end
     if action.requiresTarget and not action.targetAnimation then return false, "missing_target_animation" end
     local handler = ProjectYakuza.getActionHandler(style.id,kind)
     if not handler then return false, "missing_handler" end
-    local cost = ProjectYakuza.HeatRules.actionCost(style,action)
-    local available,fuelPayment=ProjectYakuza.actionHeat(player,action)
-    if not ProjectYakuza.HeatRules.canAfford(available,cost) then return false, "insufficient_heat" end
     local combo = ProjectYakuza.stateFor and ProjectYakuza.stateFor(player) or nil
     local comboStep = combo and combo.step or 0
     if action.afterLight and style.finisherBranches and comboStep>style.finisherBranches then comboStep=(comboStep-1)%style.finisherBranches+1 end

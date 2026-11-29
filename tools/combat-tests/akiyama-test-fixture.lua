@@ -29,7 +29,7 @@ local network=PY.NetworkCatalog[style.id]
 check(style.actions.grab==PY.AkiyamaGrab and #style.actions.grab.strikes==2,'original Akiyama grab set is registered')
 check(style.tauntReactions.requireThreat and style.tauntReactions.radius==5,'Akiyama uses shared threat-gated attraction')
 check(style.actions.finisher.variants.default.heatAuraColor[1]==1,'launcher switches to red heat')
-check(network and #network==83,'optional style registers its scoped native playback catalog')
+check(network and #network==84,'optional style registers its scoped native playback catalog')
 for _,entry in ipairs(network)do local view=style;for _,c in ipairs(entry.conditions)do if c.name=='ProjectYakuzaWeaponProfile'and c.value~=''then view=PY.Weapons.views[style.id][c.value]end end;check(PY.NetworkProtocol.supports(view,entry),'configured observer clip is authorized: '..entry.id)end
 local function finish()
  p.attacking=false;fire('OnPlayerAttackFinished',p,p:getPrimaryHandItem())
@@ -46,9 +46,22 @@ for i=1,8 do
  check(p:GetVariable('ProjectYakuzaMove')=='','finished kick cannot re-arm a stale attack selector during the native return to stance')
 end
 PY.resetPlayer(p,'test_launcher')
-PY.setHeat(p,PY.Heat.stockSize(p)-.01)
-local started,reason=PY.queueFinisher(p)
-check(not started and reason=='insufficient_heat','launcher rejects less than one main bar')
+local regular=style.actions.finisher.variants.regularHeavy
+check(regular.neutralHeavy and not regular.afterLight and not regular.juggle and not regular.heatStocks,'regular heavy has no launcher, combo or Heat requirement')
+for _,heat in ipairs({0,1,PY.Heat.stockSize(p)-.01})do
+ PY.setHeat(p,heat)
+ check(PY.queueFinisher(p),'Heavy remains available below the launcher threshold')
+ check(PY.stateFor(p).finisherMove==regular and PY.activeActions[p].variant=='regularHeavy','low Heat selects the regular heavy through the shared action resolver')
+ check(math.abs(PY.getHeat(p)-heat)<.000001,'regular heavy spends no Heat')
+ finish();PY.resetPlayer(p,'test_launcher')
+end
+PY.setHeat(p,PY.Heat.stockSize(p));p.reject=true
+check(not PY.queueFinisher(p)and math.abs(PY.getHeat(p)-PY.Heat.stockSize(p))<.000001,'rejected native launcher spends no Heat')
+p.reject=false
+local savedFallback=style.actions.finisher.variants.default.heatFallback
+style.actions.finisher.variants.default.heatFallback='missing'
+check(not PY.validateStyle(style),'invalid Heat fallback reference is rejected')
+style.actions.finisher.variants.default.heatFallback=savedFallback
 PY.setHeat(p,PY.Heat.stockSize(p))
 check(PY.queueFinisher(p),'neutral heavy starts the original launcher')
 check(PY.stateFor(p).finisherMove==style.actions.finisher.variants.default,'launcher reaches the production native controller')

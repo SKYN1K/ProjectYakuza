@@ -5,16 +5,20 @@ require "ProjectYakuza/FinisherChains"
 require "ProjectYakuza/AkiyamaMoves"
 require "ProjectYakuza/SoundVariety"
 local PY=ProjectYakuza
-assert(PY.StyleViews and PY.AkiyamaGrab,"Akiyama requires Project Yakuza 1.2.14 or newer")
+assert(PY.StyleViews and PY.AkiyamaGrab,"Akiyama requires Project Yakuza 1.2.15 or newer")
 local M=PY.AkiyamaMoves
 M.Launcher.heatAuraColor={1,.16,.08}
 M.Launcher.aerialChainAt=8/48
 M.Launcher.heatStocks=1
+M.Launcher.heatFallback="regularHeavy"
 for _,move in pairs(M)do if move.damageMultiplier then move.damageMultiplier=move.damageMultiplier*.9 end end
 for _,strike in ipairs(PY.AkiyamaGrab.strikes)do strike.damageMultiplier=strike.damageMultiplier*.9 end
-PY.AkiyamaVersion="1.2.14"
+PY.AkiyamaVersion="1.2.15"
 for name,count in pairs({Impact=6,Special=3,Swing=3,Guard=2,Throw=4})do PY.SoundVariety.registerPool("ProjectYakuza_Akiyama_"..name,count)end
-local finishers={default=M.Launcher}
+local regularHeavy={}
+for key,value in pairs(M.Finisher01)do regularHeavy[key]=value end
+regularHeavy.afterLight=nil;regularHeavy.neutralHeavy=true;regularHeavy.nodeValue="akiyama_y5_heavy"
+local finishers={default=M.Launcher,regularHeavy=regularHeavy}
 local lights={}
 for i=1,8 do lights[i]=M[string.format("Light%02d",i)]end
 for i=1,4 do
