@@ -46,12 +46,13 @@ for path in(media/'AnimSets').rglob('*.xml'):
         else:assert conditions['ProjectYakuzaStyle']=='akiyama_y5'
         owners.append(path)
         if name=='ProjectYakuza_Akiyama_Idle':assert int(node.findtext('m_Priority'))==4 and 'ProjectYakuzaMove'not in conditions
+        elif name.endswith(('BatIdle','KnifeIdle','BladeIdle')):assert int(node.findtext('m_Priority'))==4
         elif name.startswith('ProjectYakuza_Akiyama_'):assert int(node.findtext('m_Priority'))>4
         if path.parent.name in ['melee','stomp']:
             collisions=[e for e in events if e.findtext('m_EventName')=='AttackCollisionCheck'];assert len(collisions)==1
             c=next(c for c in report['clips']+weaponClips if c['output'].endswith('/'+name+'.x'))
             assert abs(float(collisions[0].findtext('m_TimePc'))-c['contactFrame']/(c['frames']-1))<1e-10
-assert len(report['clips'])==51 and len(reactions['clips'])==6 and len(owners)==107 and len(observers)==276 and len(victims)==69
+assert len(report['clips'])==51 and len(reactions['clips'])==6 and len(owners)==110 and len(observers)==278 and len(victims)==72
 if '--inside-blender'in sys.argv:
     from locomotion_math import read,locals_at,world
     from y5_retarget import read_gmt
@@ -95,8 +96,12 @@ if '--inside-blender'in sys.argv:
             pose=world(bones,locals_at(bones,animation,frame*160))
             for hand,prop in [('Bip01_R_Hand','Bip01_Prop1'),('Bip01_L_Hand','Bip01_Prop2')]:
                 expected=pose[hand]@Matrix(grips[c['grip']]['authoredOffsets'][prop])
-                error=max(abs(expected[i][j]-pose[prop][i][j])for i in range(4)for j in range(4));gripError=max(gripError,error)
-                assert error<.00003 and (expected.translation-pose[prop].translation).length<.000001,(c['label'],frame,prop,error)
+                if prop=='Bip01_Prop1'and c.get('dynamicGrip'):
+                    from mathutils import Vector
+                    anchor=Matrix(grips[c['grip']]['authoredOffsets'][prop]).inverted()@Vector((0,0,0));error=(pose[prop]@anchor-pose[hand].translation).length;assert error<.00001,(c['label'],frame,error)
+                else:
+                    error=max(abs(expected[i][j]-pose[prop][i][j])for i in range(4)for j in range(4));assert error<.00003 and (expected.translation-pose[prop].translation).length<.000001,(c['label'],frame,prop,error)
+                gripError=max(gripError,error)
                 gripChecks+=1
     print('PASS',gripChecks,'native weapon hand/prop matrix checks; maximum error',gripError)
     samples=0

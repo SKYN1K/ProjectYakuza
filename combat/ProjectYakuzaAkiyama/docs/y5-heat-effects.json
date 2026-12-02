@@ -243,6 +243,222 @@
       ],
       "actorSha256": "a1634a8cfd446c70a09b142bdb170bbca1bffdf12796884bbbf7f0162060bc5b",
       "victimSha256": "7627afb97776a250e7c9b68057de2b72ed17cc491c29e20a20fa091b72ada13e"
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_HeatWall",
+      "contacts": [
+        {
+          "atMs": 1100.0,
+          "index": 1,
+          "point": [
+            0.029629858,
+            0.75160724,
+            -0.022196151
+          ],
+          "bone": "Bip01_Head",
+          "feedback": "unarmed"
+        },
+        {
+          "atMs": 3533.333333333333,
+          "index": 2,
+          "point": [
+            0.057153136,
+            0.66448075,
+            0.021652676
+          ],
+          "bone": "Bip01_Head",
+          "feedback": "unarmed"
+        },
+        {
+          "atMs": 4366.666666666666,
+          "index": 3,
+          "point": [
+            0.053446162,
+            0.67172074,
+            0.018937815
+          ],
+          "bone": "Bip01_Head",
+          "feedback": "unarmed"
+        },
+        {
+          "atMs": 5733.333333333333,
+          "index": 4,
+          "point": [
+            0.057153136,
+            0.66448075,
+            0.021652676
+          ],
+          "bone": "Bip01_Head",
+          "feedback": "unarmed"
+        },
+        {
+          "atMs": 6533.333333333333,
+          "index": 5,
+          "point": [
+            0.04358425,
+            0.6680183,
+            0.03136175
+          ],
+          "bone": "Bip01_Head",
+          "feedback": "unarmed"
+        },
+        {
+          "atMs": 7566.666666666666,
+          "index": 6,
+          "point": [
+            0.05146869,
+            0.6502725,
+            0.031039255
+          ],
+          "bone": "Bip01_Head",
+          "feedback": "unarmed"
+        },
+        {
+          "atMs": 8433.333333333334,
+          "index": 7,
+          "point": [
+            0.053840205,
+            0.66599256,
+            0.04258368
+          ],
+          "bone": "Bip01_Head",
+          "feedback": "unarmed"
+        },
+        {
+          "atMs": 10433.333333333334,
+          "index": 8,
+          "point": [
+            -0.03317785,
+            0.6396365,
+            -0.0717998
+          ],
+          "bone": "Bip01_Head",
+          "feedback": "unarmed"
+        },
+        {
+          "atMs": 12533.333333333334,
+          "index": 9,
+          "point": [
+            0.053409547,
+            0.6824852,
+            0.008641592
+          ],
+          "bone": "Bip01_Head",
+          "feedback": "unarmed"
+        }
+      ],
+      "windows": [
+        {
+          "index": 1,
+          "track": "akiyama_heat_wall_leftLeg",
+          "from": 0.9400000000000001,
+          "to": 1.2200000000000002,
+          "color": [
+            0.24,
+            0.62,
+            1
+          ],
+          "impactOnlyParticles": true
+        },
+        {
+          "index": 2,
+          "track": "akiyama_heat_wall_rightLeg",
+          "from": 3.373333333333333,
+          "to": 3.6533333333333333,
+          "color": [
+            0.24,
+            0.62,
+            1
+          ],
+          "impactOnlyParticles": true
+        },
+        {
+          "index": 3,
+          "track": "akiyama_heat_wall_rightLeg",
+          "from": 4.206666666666666,
+          "to": 4.486666666666666,
+          "color": [
+            0.24,
+            0.62,
+            1
+          ],
+          "impactOnlyParticles": true
+        },
+        {
+          "index": 4,
+          "track": "akiyama_heat_wall_rightLeg",
+          "from": 5.573333333333333,
+          "to": 5.8533333333333335,
+          "color": [
+            0.24,
+            0.62,
+            1
+          ],
+          "impactOnlyParticles": true
+        },
+        {
+          "index": 5,
+          "track": "akiyama_heat_wall_rightLeg",
+          "from": 6.373333333333333,
+          "to": 6.653333333333333,
+          "color": [
+            0.24,
+            0.62,
+            1
+          ],
+          "impactOnlyParticles": true
+        },
+        {
+          "index": 6,
+          "track": "akiyama_heat_wall_rightLeg",
+          "from": 7.406666666666666,
+          "to": 7.6866666666666665,
+          "color": [
+            0.24,
+            0.62,
+            1
+          ],
+          "impactOnlyParticles": true
+        },
+        {
+          "index": 7,
+          "track": "akiyama_heat_wall_rightLeg",
+          "from": 8.273333333333333,
+          "to": 8.553333333333333,
+          "color": [
+            0.24,
+            0.62,
+            1
+          ],
+          "impactOnlyParticles": true
+        },
+        {
+          "index": 8,
+          "track": "akiyama_heat_wall_rightLeg",
+          "from": 10.273333333333333,
+          "to": 10.553333333333333,
+          "color": [
+            0.24,
+            0.62,
+            1
+          ],
+          "impactOnlyParticles": true
+        },
+        {
+          "index": 9,
+          "track": "akiyama_heat_wall_rightLeg",
+          "from": 12.373333333333333,
+          "to": 12.653333333333332,
+          "color": [
+            0.24,
+            0.62,
+            1
+          ],
+          "impactOnlyParticles": true
+        }
+      ],
+      "actorSha256": "c9d78d1043b11b608f9add001fe90884b5fa48581259a2c12607661aa0d4d242",
+      "victimSha256": "3aa2f775079051a2e1b30016a3fdcfe507f675bb5385e9df8f8a79669df3204e"
     }
   ]
 }

@@ -1,5 +1,5 @@
 from pathlib import Path
-import sys,json,hashlib,struct,math,xml.etree.ElementTree as E
+import sys,json,hashlib,struct,math,xml.etree.ElementTree as E,runpy
 
 root=Path(__file__).resolve().parents[2];sys.path.insert(0,str(Path(__file__).parent))
 from y5_source_assets import entry
@@ -62,7 +62,7 @@ for family,sourcePrefix,tag in [('bat','P_WPD','Bat'),('knife','P_WPB','Knife'),
             move={'animation':name,'nodeValue':value,'duration':end/30,'speed':1,'impact':contact/end,'damageMultiplier':1.15 if label=='Heavy'else .9,'hitResponse':False,'fullBody':True}
             if label=='Heavy':move['enabled']=True;heavy=move
             else:move.update(chainAt=chain/end,quickstepCancelAt=min(end-1,contact+1)/end);moves.append(move)
-            n=node(name,name,family);condition(n,'ProjectYakuzaActive',True);condition(n,'ProjectYakuzaMove',value);condition(n,'AimFloorAnim',False)
+            n=node(name,name,family);n.find('m_StopAnimOnExit').text='false';n.find('m_EarlyTransitionOut').text='true';condition(n,'ProjectYakuzaActive',True);condition(n,'ProjectYakuzaMove',value);condition(n,'AimFloorAnim',False)
             for key,parameter,time in [('AttackAnim','TRUE','Start'),('SetVariable','ProjectYakuzaClipStarted='+value,'Start'),('SetVariable','ProjectYakuzaHitMarker='+value,contact/end),('AttackCollisionCheck','MeleeSwing',contact/end),('AttackAnim','FALSE','End'),('SetMeleeDelay','0','End')]:event(n,key,parameter,time)
             if label!='Heavy':event(n,'SetVariable','ProjectYakuzaChainReady='+value,chain/end);event(n,'SetVariable','ProjectYakuzaQuickstepCancelReady='+value,move['quickstepCancelAt'])
             save(n,'melee');row.update(node=value,contactFrame=contact,mepSource=mepOrigin,attackWindows=windows,contactPolicy='Original MEP attack window'if windows else'Original right-hand speed peak in the committed source interval')
@@ -76,7 +76,7 @@ for family,sourcePrefix,tag in [('bat','P_WPD','Bat'),('knife','P_WPB','Knife'),
             entryMove={'enabled':True,'animation':name,'duration':end/30}
         else:
             for group in ['aim','aim-strafe']:
-                n=node(name+('_Strafe'if group=='aim-strafe'else''),name,family,True);condition(n,'ProjectYakuzaActive',True);condition(n,'Aim',True)
+                n=node(name+('_Strafe'if group=='aim-strafe'else''),name,family,True);n.find('m_Priority').text='4';n.find('m_StopAnimOnExit').text='false';condition(n,'ProjectYakuzaActive',True);condition(n,'Aim',True)
                 if group=='aim-strafe':
                     for w in list(n.findall('m_SubStateBoneWeights')):n.remove(w)
                     for bone in ['Bip01_Pelvis','Bip01_Spine','Bip01_Prop1','Bip01_Prop2']:
@@ -85,6 +85,9 @@ for family,sourcePrefix,tag in [('bat','P_WPD','Bat'),('knife','P_WPB','Knife'),
         records.append(row)
     profiles[family]={'lightAttacks':moves,'heavy':heavy,'entry':entryMove,'guardAnimation':prefix+'Guard'}
 code='require "ProjectYakuza/Registry"\nrequire "ProjectYakuza/Weapons"\nrequire "ProjectYakuza/Styles/DragonOfDojima"\nlocal PY=ProjectYakuza\nlocal data='+literal(profiles)+'\nlocal base=PY.getStyle("akiyama_y5")\nfor id,definition in pairs(data)do\n local original=PY.Weapons.profiles.dragon_of_dojima[id];local sounds={};for key,value in pairs(original.sounds)do sounds[key]=value end\n PY.Weapons.register(base.id,{id=id,items=original.items,lightAttacks=definition.lightAttacks,attackSpeed=1,standaloneHeavy=true,quickstepCancelLights=true,enemyReactions=true,impactFeedback=id=="bat"and "blunt"or "blade",sounds=sounds,actions={finisher={enabled=true,variants={default=definition.heavy}},block={enabled=true,animation=definition.guardAnimation,staminaPerHit=.08},quickstep=base.actions.quickstep,styleEntry=definition.entry}})\nend\n'
+code=code.replace('local data=', 'require "ProjectYakuza/AkiyamaHeatActions"\nlocal data=').replace(' PY.Weapons.register(base.id,', ' for key,value in pairs(PY.AkiyamaHeatSounds)do sounds[key]=value end\n local heat=PY.AkiyamaHeatActions[id=="blade"and"katana"or id];heat.weaponItems=original.actions.heatAction.weaponItems\n PY.Weapons.register(base.id,').replace('actions={finisher=', 'actions={heatAction=heat,finisher=')
 (media/'lua/shared/ProjectYakuza/AkiyamaWeapons.lua').write_text(code,encoding='utf-8')
 (mod/'docs/y5-weapon-assets.json').write_text(json.dumps({'operation':'Approved original Y5 weapon attack, stance, entry and guard motions from Akiyama battle archive and original common bat idle. Original source frames/body motion retained, existing native finger and hand-prop grips applied. No new models, artwork or audio. MEP attack windows drive contacts where present.','provenance':provenance(),'clips':records,'profiles':profiles},indent=2)+'\n')
 print('PASS',len(records),'original Y5 weapon clips and three isolated weapon profiles')
+
+runpy.run_path(str(root/'tools/combat-tests/build_akiyama_weapon_grips.py'))

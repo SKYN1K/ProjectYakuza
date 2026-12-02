@@ -66,7 +66,7 @@ public class AkiyamaAssetProbe {
    if((Integer)image.getMethod("getWidth").invoke(pixels)<=0||(Integer)image.getMethod("getHeight").invoke(pixels)<=0||image.getMethod("getData").invoke(pixels)==null)throw new AssertionError("HUD PNG decode: "+path);
    image.getMethod("dispose").invoke(pixels);textures++;
   }}
-  if(clips!=112||nodes!=452||textures!=9)throw new AssertionError("Incomplete add-on");
+  if(clips!=114||nodes!=460||textures!=9)throw new AssertionError("Incomplete add-on");
   System.out.println("PASS "+playbackChecks+" slowed native airborne/unchanged landing timing checks");
   System.out.println("PASS "+clips+" native animation imports, "+nodes+" native isolated owner/victim/observer selectors and "+textures+" native HUD texture decodes");
  }

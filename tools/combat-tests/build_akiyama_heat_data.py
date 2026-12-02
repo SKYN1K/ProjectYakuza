@@ -10,11 +10,16 @@ def extract_bank(game,name):
 namespace['extract_bank']=extract_bank
 load_bank=namespace['load_bank'];literal=namespace['literal'];vgm=namespace['vgm'];sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 report=json.loads((mod/'docs/y5-heat-actions.json').read_text());actions={};sounds={};scripts=[];audioRecords=[]
+wall=mod/'docs/y5-wall-heat-assets.json'
+if wall.exists():report['scenes'].append(json.loads(wall.read_text())['scene'])
+def mapped(row,frame):return next((i+frame-f for i,f in enumerate(row['sourceFrames'])if 0<=frame-f<1),None)
 for row in report['scenes']:
     scene=read_scene(row['scene']);key=row['key'];first=row['sourceFrames'][0];last=row['sourceFrames'][-1];audio=[];voices=[];events=[]
-    total=sum(c['weight']for c in row['contacts']);contacts=[{'atMs':c['atMs'],'damageMultiplier':(4.5 if key=='stomp'else 1.5)*c['weight']/total,'cue':'heavyImpact','strong':i==len(row['contacts'])-1}for i,c in enumerate(row['contacts'])]
+    total=sum(c['weight']for c in row['contacts']);contacts=[{'atMs':c['atMs'],'damageMultiplier':(4.5 if key in ['stomp','wall']else 1.5)*c['weight']/total,'cue':'heavyImpact','strong':i==len(row['contacts'])-1}for i,c in enumerate(row['contacts'])]
     for node in sorted([n for n in scene['nodes']if'sound'in n],key=lambda n:n['element']['start']):
-        sound=node['sound'];frame=node['element']['start'];at=(frame-first)/30*1000
+        sound=node['sound'];frame=node['element']['start'];index=mapped(row,frame)
+        if index is None:continue
+        at=index/30*1000
         if frame>last:continue
         if sound['fighter']:
             if node['role']=='actor'and at>=0:voices.append({'atMs':at,'entry':'CombatHeavyAttack'if'ATTACK_L'in node['name'].upper()else'CombatLightAttack'})
@@ -39,9 +44,11 @@ for row in report['scenes']:
         audio.append({'atMs':at,'cue':cue,'target':'victim'if node['role']=='victim'else'actor'});events.append({'sourceFrame':frame,'atMs':at,'cue':cue})
     action={'enabled':True,'syncPaired':True,'requiresTarget':True,'animation':row['actorAnimation'],'targetAnimation':row['targetAnimation'],'nodeValue':'akiyama_heat_'+key,'motionId':row['motionId'],'duration':row['duration'],'speed':1,'heatStocks':2/3 if key=='stomp'else 4/3,'noCombo':True,'noKnockback':True,'hitResponse':False,'contacts':contacts,'audioEvents':audio,'voiceEvents':voices}
     if key=='stomp':action.update(groundHeat=True,requiresFloor=True,groundFacing='up')
+    elif key=='wall':action.update(grabHeat=True,requiresWall=True,heatStocks=1,entryBlendMs=650,wallMaxShift=2.25)
     else:action['weaponHeat']=True
     actions[key]=action;row['audioMapping']=events
 code='require "ProjectYakuza/AkiyamaHeatPaths"\nProjectYakuza.AkiyamaHeatActions='+literal(actions)+'\nProjectYakuza.AkiyamaHeatSounds='+literal(sounds)+'\n'
+if wall.exists():code='require "ProjectYakuza/AkiyamaWallHeatPaths"\n'+code
 (media/'lua/shared/ProjectYakuza/AkiyamaHeatActions.lua').write_text(code,encoding='utf-8');(media/'scripts/ProjectYakuza_Akiyama_Heat.txt').write_text('module Base\n{\n'+'\n'.join(scripts)+'\n}\n',encoding='utf-8')
 (mod/'docs/y5-heat-sounds.json').write_text(json.dumps({'operation':'Unmodified original PCM decoded from the supplied original Y5 CMN cue sheets; source sample rate, channels and sample count verified. Voice calls route through the existing combat-voice integration; no Kiryu voice is substituted. Cues retain original source starts inside the active scene window.','sounds':audioRecords,'sceneEvents':[{k:r[k]for k in ['key','audioMapping']}for r in report['scenes']]},indent=2)+'\n',encoding='utf-8')
 command=['F:/SteamLibrary/steamapps/common/ProjectZomboid/jre64/bin/java.exe','-Xms16m','-Xmx128m','-XX:+UseSerialGC','-XX:ActiveProcessorCount=2','--enable-native-access=ALL-UNNAMED','-cp','.;F:/SteamLibrary/steamapps/common/ProjectZomboid/*','LimbImpactProbe']
@@ -57,6 +64,11 @@ for row in report['scenes']:
         if key=='stomp':limb='rightLeg';target=16
         elif key=='bat':limb='leftArm';target=16
         elif key=='katana':limb='rightArm';target=18
+        elif key=='wall':
+            target=16;index=round(time*30);af,ar=row['paths'][0][index];vf,vr=row['paths'][1][index];b=victim['frames'][frame][target]
+            def distance(name):
+                a=actor['frames'][frame][limbs[name][1]];return (af-a[2]*1.5-vf+b[2]*1.5)**2+(ar+a[0]*1.5-vr-b[0]*1.5)**2+((a[1]-b[1])*1.5)**2
+            limb=min(['leftLeg','rightLeg'],key=distance)
         elif i==0:limb='rightArm';target=18
         else:
             av=actor['frames'][frame];vv=victim['frames'][frame];index=round(time*30);af,ar=row['paths'][0][index];vf,vr=row['paths'][1][index]
@@ -67,7 +79,7 @@ for row in report['scenes']:
         if not any(w['track']==track for w in windows):
             data={'animation':row['actorAnimation'],'fps':120,'duration':row['duration'],'limb':limb,'frames':[[v for bone in indexes[:3]for v in pose[bone]]for pose in actor['frames']],'upperFrames':[pose[indexes[3]]for pose in actor['frames']]};code.append('T['+literal(track)+']='+literal(data))
         windows.append({'index':i+1,'track':track,'from':max(0,time-.16),'to':min(row['duration'],time+.12),'color':[.24,.62,1],'impactOnlyParticles':True})
-        point=victim['frames'][frame][target];feedback='unarmed'if key=='stomp'else'blunt'if key=='bat'else'blade';meta.append({'atMs':contact['atMs'],'index':i+1,'point':point,'bone':victim['bones'][target],'feedback':feedback})
+        point=victim['frames'][frame][target];feedback='unarmed'if key in ['stomp','wall']else'blunt'if key=='bat'else'blade';meta.append({'atMs':contact['atMs'],'index':i+1,'point':point,'bone':victim['bones'][target],'feedback':feedback})
         effectTime=contact['atMs'];effectPoint=point
         if key=='bat':
             scene=read_scene(row['scene']);starts=[n['element']['start']for n in scene['nodes']if'particle'in n and n['role']=='victim'and n.get('bone')=='face'and n['name'].startswith('YAb')and source<=n['element']['start']<=source+12]

@@ -481,3 +481,9 @@
 !/tools/combat-tests/build_akiyama_heat_tests.py
 !/tools/combat-tests/akiyama-heat-test-fixture.lua
 !/tools/combat-tests/validate_akiyama_heat.py
+
+!/tools/combat-tests/build_akiyama_wall_heat.py
+!/tools/combat-tests/build_akiyama_weapon_grips.py
+!/tools/combat-tests/AkiyamaWeaponPoseProbe.java
+!/tools/combat-tests/akiyama-wall-heat-test-fixture.lua
+!/tools/combat-tests/validate_akiyama_wall_heat.py

@@ -1,5 +1,5 @@
 {
-  "operation": "Approved original Y5 weapon attack, stance, entry and guard motions from Akiyama battle archive and original common bat idle. Original source frames/body motion retained, existing native finger and hand-prop grips applied. No new models, artwork or audio. MEP attack windows drive contacts where present.",
+  "operation": "Approved original Y5 weapon attack, stance, entry and guard motions from Akiyama battle archive and original common bat idle. Original source frames/body motion retained, existing native finger and hand-prop grips applied. No new models, artwork or audio. MEP attack windows drive contacts where present. Original animated right-weapon orientation now drives Prop1, with the supplied native model grip point pinned to the hand. Two-hand source frames align the shaft through the retargeted support hand; source body and leg poses are unchanged.",
   "provenance": [
     {
       "path": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\combat-tests\\y5_retarget.py",
@@ -42,7 +42,7 @@
       },
       "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-weapons\\P_WPD_CMB_01.gmt",
       "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_BatLight01.x",
-      "sha256": "9ad81e75ae14a3a5aa964383b1a9da021c5a0a4626f23dcd6a708c4fbf854a94",
+      "sha256": "ed89f048d14d1d43c61d9576ef4136a76700356423381ef298f934e6d49f9d6f",
       "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_BatLight01.x",
       "retargetSha256": "da3b54c4915b746e4a4726abeba42219677190cf71157648c7b18c1888f6fcf1",
       "frames": 41,
@@ -106,7 +106,14 @@
         "sha256": "5e9a94fc8e2dfb43dc36c5b1dac66eee05464726042ad64728fd9d95618520f1"
       },
       "attackWindows": [],
-      "contactPolicy": "Original right-hand speed peak in the committed source interval"
+      "contactPolicy": "Original right-hand speed peak in the committed source interval",
+      "dynamicGrip": {
+        "sourceWeapon": "buki_r_n",
+        "sourceHand": "ude3_r_n",
+        "nativeHand": "Bip01_R_Hand",
+        "supportedFrames": [],
+        "maxNativeAnchorError": 5.960464477539063e-08
+      }
     },
     {
       "label": "BatLight02",
@@ -123,7 +130,7 @@
       },
       "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-weapons\\P_WPD_CMB_02.gmt",
       "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_BatLight02.x",
-      "sha256": "56e1487bc72c9845d2c520cb377797cda8b896d43eb142b7d2dc7075eb9f7a69",
+      "sha256": "12dd2eb067c12c8f28cc6def9483079e7126afe35c91f9ed05ca0e844f8415f7",
       "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_BatLight02.x",
       "retargetSha256": "b1ad98677fe081a1b62ba34d42aef41c25194bcac7e2e5e76df76c82e24c9122",
       "frames": 41,
@@ -187,7 +194,30 @@
         "sha256": "244eff51ea3bc77907e4003f9c0ca2da8dd9b3e6510e18c462b8f916def68cd9"
       },
       "attackWindows": [],
-      "contactPolicy": "Original right-hand speed peak in the committed source interval"
+      "contactPolicy": "Original right-hand speed peak in the committed source interval",
+      "dynamicGrip": {
+        "sourceWeapon": "buki_r_n",
+        "sourceHand": "ude3_r_n",
+        "nativeHand": "Bip01_R_Hand",
+        "supportedFrames": [
+          10,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26
+        ],
+        "maxNativeAnchorError": 6.108328271434816e-08
+      }
     },
     {
       "label": "BatLight03",
@@ -204,7 +234,7 @@
       },
       "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-weapons\\P_WPD_CMB_03.gmt",
       "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_BatLight03.x",
-      "sha256": "245ff17d9ed8cd9603919efb572db2e11bc6bd1c397d50bc02f0b24cc3f0d339",
+      "sha256": "9edd3ec0dad88e3ec6ce808fd7133a141b45699ccd13a0969bb47e9af6ec3c8e",
       "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_BatLight03.x",
       "retargetSha256": "fc3dae51bba887c924ab51107820aea1ab783b34d92abe724d5fa9d2f2e8604d",
       "frames": 42,
@@ -269,7 +299,22 @@
         "sha256": "d2d5b81aff400c5a018e2b1e85e18678f312cab765b0c858ab13a02373324b7a"
       },
       "attackWindows": [],
-      "contactPolicy": "Original right-hand speed peak in the committed source interval"
+      "contactPolicy": "Original right-hand speed peak in the committed source interval",
+      "dynamicGrip": {
+        "sourceWeapon": "buki_r_n",
+        "sourceHand": "ude3_r_n",
+        "nativeHand": "Bip01_R_Hand",
+        "supportedFrames": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          7
+        ],
+        "maxNativeAnchorError": 8.823513449972131e-08
+      }
     },
     {
       "label": "BatHeavy",
@@ -286,7 +331,7 @@
       },
       "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-weapons\\P_WPD_ATK_heavy.gmt",
       "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_BatHeavy.x",
-      "sha256": "5492e5fda750454bc5646f935a2d6ec2cd85e414ec69eae3f5d342899822809a",
+      "sha256": "c765ae311e2a531988a5a40ffd735d60daa303f7375a420ff3201a4033e6a46a",
       "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_BatHeavy.x",
       "retargetSha256": "2c8d12e6a51f63997efe32d2ca3869706b2524be550e1c23ce27c79a8b1a6dde",
       "frames": 49,
@@ -358,7 +403,14 @@
         "sha256": "f78d6ff042b2b9f688d3d2ade253d9d53e2cd9f23aab49a2829d7f36f7c98bca"
       },
       "attackWindows": [],
-      "contactPolicy": "Original right-hand speed peak in the committed source interval"
+      "contactPolicy": "Original right-hand speed peak in the committed source interval",
+      "dynamicGrip": {
+        "sourceWeapon": "buki_r_n",
+        "sourceHand": "ude3_r_n",
+        "nativeHand": "Bip01_R_Hand",
+        "supportedFrames": [],
+        "maxNativeAnchorError": 6.143906154658885e-08
+      }
     },
     {
       "label": "BatIdle",
@@ -375,7 +427,7 @@
       },
       "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-weapons\\P_WPD_stand_btl_lp.gmt",
       "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_BatIdle.x",
-      "sha256": "9c51e8bbf66f1a6fb0ccdf5e72ed586c6a72877f6cd72c8b71f9cd00ffb6b836",
+      "sha256": "a79f884d94e610eb97e0de163e372ae0dea36b3f4e9b95dc8e44beaa4cb60cdf",
       "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_BatIdle.x",
       "retargetSha256": "e8eb06cfcd1e38d9475e0bd5d6eee707e21f7733eaa8d06bcbe52d32944d0f42",
       "frames": 41,
@@ -425,7 +477,14 @@
         0.0036273300647735596,
         0.003189176321029663,
         0.003247886896133423
-      ]
+      ],
+      "dynamicGrip": {
+        "sourceWeapon": "buki_r_n",
+        "sourceHand": "ude3_r_n",
+        "nativeHand": "Bip01_R_Hand",
+        "supportedFrames": [],
+        "maxNativeAnchorError": 7.028863677424642e-08
+      }
     },
     {
       "label": "BatEntry",
@@ -442,7 +501,7 @@
       },
       "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-weapons\\P_WPD_stand_btl_st.gmt",
       "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_BatEntry.x",
-      "sha256": "2eb87ae5a574f688442b48d4b8d141836f02ed3597d4fb991b06722c8b73f68c",
+      "sha256": "32c59b411375b0fdc5795bdfd6d834ec6a26e897fc7b0d5a8a58ddd9752c242f",
       "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_BatEntry.x",
       "retargetSha256": "0d24be1f3fc5ab09f6c66efee9a9aceb73c13cd3613fffb7d761c6cb2a56ddb2",
       "frames": 13,
@@ -464,7 +523,14 @@
         0.004071980714797974,
         0.003343731164932251,
         0.003259986639022827
-      ]
+      ],
+      "dynamicGrip": {
+        "sourceWeapon": "buki_r_n",
+        "sourceHand": "ude3_r_n",
+        "nativeHand": "Bip01_R_Hand",
+        "supportedFrames": [],
+        "maxNativeAnchorError": 7.028863677424642e-08
+      }
     },
     {
       "label": "BatGuardEnter",
@@ -481,7 +547,7 @@
       },
       "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-weapons\\P_WPD_guard_st.gmt",
       "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_BatGuardEnter.x",
-      "sha256": "8f5e7f04b4519a64e7c2aa54ce7b1f6bea0b374c9f0e0ba432943b73cd87a4b0",
+      "sha256": "47dc532d32582083c1d02453cf1792a3e53216cdc2d7efe9ddac1c88f7825c9f",
       "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_BatGuardEnter.x",
       "retargetSha256": "28c2162cb4425200fcacece6e76cb9a436efec87b710b27205bd536bf8e32dcb",
       "frames": 5,
@@ -495,7 +561,18 @@
         -5.960464477539063e-08,
         -5.960464477539063e-08,
         -5.960464477539063e-08
-      ]
+      ],
+      "dynamicGrip": {
+        "sourceWeapon": "buki_r_n",
+        "sourceHand": "ude3_r_n",
+        "nativeHand": "Bip01_R_Hand",
+        "supportedFrames": [
+          2,
+          3,
+          4
+        ],
+        "maxNativeAnchorError": 3.332000937312528e-08
+      }
     },
     {
       "label": "BatGuardLoop",
@@ -512,7 +589,7 @@
       },
       "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-weapons\\P_WPD_guard_lp.gmt",
       "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_BatGuardLoop.x",
-      "sha256": "92229ee4deb8316f7312f306024e09792aab99816117bf68d879d3579cd37bd2",
+      "sha256": "a53a05ec2057371f19993ba97ec2d9ee83e5045f6b94a6ce4ca32d275b327eb9",
       "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_BatGuardLoop.x",
       "retargetSha256": "db0f8aea0f8b82c2112b4aef9631a6b1519bd125395afaa9c44a4a85779c10cc",
       "frames": 41,
@@ -562,7 +639,56 @@
         -5.960464477539063e-08,
         -5.960464477539063e-08,
         -5.960464477539063e-08
-      ]
+      ],
+      "dynamicGrip": {
+        "sourceWeapon": "buki_r_n",
+        "sourceHand": "ude3_r_n",
+        "nativeHand": "Bip01_R_Hand",
+        "supportedFrames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40
+        ],
+        "maxNativeAnchorError": 6.828569911354542e-08
+      }
     },
     {
       "label": "BatGuardHit",
@@ -579,7 +705,7 @@
       },
       "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-weapons\\P_WPD_guard.gmt",
       "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_BatGuardHit.x",
-      "sha256": "159ef85aed84105eface4f591b308ae5b837f987f5200b262d029e3cf10c829b",
+      "sha256": "f0d2a06a86b24c9b4e0851704c26fb1e9628b7b6a20ee463da643cd44aa4abb1",
       "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_BatGuardHit.x",
       "retargetSha256": "ea8197238a43bbe85a0c7beb3d25f00803d46822aa63af010d82a29029080381",
       "frames": 17,
@@ -605,7 +731,32 @@
         -5.960464477539063e-08,
         -5.960464477539063e-08,
         -5.960464477539063e-08
-      ]
+      ],
+      "dynamicGrip": {
+        "sourceWeapon": "buki_r_n",
+        "sourceHand": "ude3_r_n",
+        "nativeHand": "Bip01_R_Hand",
+        "supportedFrames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "maxNativeAnchorError": 3.0719530773294423e-08
+      }
     },
     {
       "label": "BatGuardExit",
@@ -622,7 +773,7 @@
       },
       "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-weapons\\P_WPD_guard_en.gmt",
       "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_BatGuardExit.x",
-      "sha256": "4b839dbdf285107993536bed92d3f81f4f77c478086ef9985f4e497ec70bc1ed",
+      "sha256": "e5c72e1b37d182191bb48c90190a2395456d07a7982e379d33a4c03906156394",
       "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_BatGuardExit.x",
       "retargetSha256": "d5a16bfab12282b130e89584ab5c3fe3765f8f8fb45ef22f8b2f3517dd8cff76",
       "frames": 11,
@@ -642,7 +793,17 @@
         0.004676401615142822,
         0.003817915916442871,
         0.0032733380794525146
-      ]
+      ],
+      "dynamicGrip": {
+        "sourceWeapon": "buki_r_n",
+        "sourceHand": "ude3_r_n",
+        "nativeHand": "Bip01_R_Hand",
+        "supportedFrames": [
+          0,
+          1
+        ],
+        "maxNativeAnchorError": 2.1073424255447017e-08
+      }
     },
     {
       "label": "KnifeLight01",
@@ -659,7 +820,7 @@
       },
       "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-weapons\\P_WPB_CMB_01.gmt",
       "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_KnifeLight01.x",
-      "sha256": "d59436975152e09b05a4331b6adedd40447456ccdbb2303ce33f38d10111818d",
+      "sha256": "b771b1cbc48fb850cb3d0a4247b1a1d21f3865fb874ba29f1c9f02e93da64c0d",
       "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_KnifeLight01.x",
       "retargetSha256": "82fb05e502a743480aecaa6804608e2c453e6c7dd6960217edc6b685dd15b9a5",
       "frames": 25,
@@ -707,7 +868,14 @@
         "sha256": "2ccf41be6131dd69e1b8cc06c8f00d351588e1fe180ecef94ce33400f97c3f15"
       },
       "attackWindows": [],
-      "contactPolicy": "Original right-hand speed peak in the committed source interval"
+      "contactPolicy": "Original right-hand speed peak in the committed source interval",
+      "dynamicGrip": {
+        "sourceWeapon": "buki_r_n",
+        "sourceHand": "ude3_r_n",
+        "nativeHand": "Bip01_R_Hand",
+        "supportedFrames": [],
+        "maxNativeAnchorError": 6.188917057900187e-08
+      }
     },
     {
       "label": "KnifeLight02",
@@ -724,7 +892,7 @@
       },
       "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-weapons\\P_WPB_CMB_02.gmt",
       "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_KnifeLight02.x",
-      "sha256": "08414d9ca3047a52f8555701257063a5b90f172c8df370175f127cc7a6796bc0",
+      "sha256": "8d94cfffe3d439e2560b8e6118378b90c057770ca208237ca1daeb1190029864",
       "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_KnifeLight02.x",
       "retargetSha256": "871e6aa895d2f2da0ac7bd363c01542adea8f4b522cabdba49c519292c7eb8e9",
       "frames": 26,
@@ -773,7 +941,14 @@
         "sha256": "b4dcda620af10d76e57e70d165dc8edf1cad92bdc3c4f8ec22411ff893a617f6"
       },
       "attackWindows": [],
-      "contactPolicy": "Original right-hand speed peak in the committed source interval"
+      "contactPolicy": "Original right-hand speed peak in the committed source interval",
+      "dynamicGrip": {
+        "sourceWeapon": "buki_r_n",
+        "sourceHand": "ude3_r_n",
+        "nativeHand": "Bip01_R_Hand",
+        "supportedFrames": [],
+        "maxNativeAnchorError": 6.664001874625056e-08
+      }
     },
     {
       "label": "KnifeLight03",
@@ -790,7 +965,7 @@
       },
       "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-weapons\\P_WPB_CMB_03.gmt",
       "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_KnifeLight03.x",
-      "sha256": "1180a565a89f6cbd7a0a3081251f0a49bdd61f0c69966f09c41fa57aadc90bbb",
+      "sha256": "46dff80af1d382993d7ac4daee8c334fd6008ba9770a4d6e3fd14b6a4b824467",
       "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_KnifeLight03.x",
       "retargetSha256": "d39a09a33b58bbcbdef9a52f3174e0d524e731826268d9b9f369cf696d6f2019",
       "frames": 29,
@@ -842,7 +1017,14 @@
         "sha256": "6851a3465343d207c0512974487dc5562feb8d30c52a2b9df8774571d7d486b9"
       },
       "attackWindows": [],
-      "contactPolicy": "Original right-hand speed peak in the committed source interval"
+      "contactPolicy": "Original right-hand speed peak in the committed source interval",
+      "dynamicGrip": {
+        "sourceWeapon": "buki_r_n",
+        "sourceHand": "ude3_r_n",
+        "nativeHand": "Bip01_R_Hand",
+        "supportedFrames": [],
+        "maxNativeAnchorError": 6.143906154658885e-08
+      }
     },
     {
       "label": "KnifeHeavy",
@@ -859,7 +1041,7 @@
       },
       "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-weapons\\P_WPB_ATK_heavy.gmt",
       "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_KnifeHeavy.x",
-      "sha256": "ecb936fbda1eb02aff9082388e19b39772ba250e1e4487cf755e81889a3f8fff",
+      "sha256": "b06bb69455a7ad6ebf58d072ede51435aa09d9b21e6f9fa80c28a6358d6dc6b1",
       "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_KnifeHeavy.x",
       "retargetSha256": "e7537797245cbdc14ff84493125bfa5eb7e3d07ec1abada4800e0ae3af9d822c",
       "frames": 28,
@@ -910,7 +1092,14 @@
         "sha256": "f1497057cba929eafe86603c06e573af73dc5d9a9fca5919d9e4cd63d9a2d3b2"
       },
       "attackWindows": [],
-      "contactPolicy": "Original right-hand speed peak in the committed source interval"
+      "contactPolicy": "Original right-hand speed peak in the committed source interval",
+      "dynamicGrip": {
+        "sourceWeapon": "buki_r_n",
+        "sourceHand": "ude3_r_n",
+        "nativeHand": "Bip01_R_Hand",
+        "supportedFrames": [],
+        "maxNativeAnchorError": 3.332000937312528e-08
+      }
     },
     {
       "label": "KnifeIdle",
@@ -927,7 +1116,7 @@
       },
       "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-weapons\\P_WPB_stand_btl_lp.gmt",
       "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_KnifeIdle.x",
-      "sha256": "92ebd99f6a22393cee03383c463aaaaccffb2313aa02a465b909adfbe27e1248",
+      "sha256": "e88cfda9be351989ca75edec614cb3a51eaed00bcc423db0f19b00f17376e33e",
       "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_KnifeIdle.x",
       "retargetSha256": "c06fef2df1229442ecdca7d11f3da0d62ff29f9dd21fae703e7785259f4ba334",
       "frames": 61,
@@ -997,7 +1186,14 @@
         0.0036559104919433594,
         0.0037493109703063965,
         0.003842562437057495
-      ]
+      ],
+      "dynamicGrip": {
+        "sourceWeapon": "buki_r_n",
+        "sourceHand": "ude3_r_n",
+        "nativeHand": "Bip01_R_Hand",
+        "supportedFrames": [],
+        "maxNativeAnchorError": 6.322027276634104e-08
+      }
     },
     {
       "label": "KnifeEntry",
@@ -1014,7 +1210,7 @@
       },
       "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-weapons\\P_WPB_stand_btl_st.gmt",
       "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_KnifeEntry.x",
-      "sha256": "ea6221b04e2c43eb891b93caab9e2748ef09abcf8142772cb46b1fb0f24b3c1a",
+      "sha256": "f789dade327c7e9f951b7b534d841e84238866a164ed6ea387d49f1c6b09f100",
       "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_KnifeEntry.x",
       "retargetSha256": "29dc60076b87cf6d3f16b294c834a5ec4fc4c161c79a3b13e85daeeec75c6b56",
       "frames": 13,
@@ -1036,7 +1232,14 @@
         0.002674490213394165,
         0.003296762704849243,
         0.003857046365737915
-      ]
+      ],
+      "dynamicGrip": {
+        "sourceWeapon": "buki_r_n",
+        "sourceHand": "ude3_r_n",
+        "nativeHand": "Bip01_R_Hand",
+        "supportedFrames": [],
+        "maxNativeAnchorError": 6.006850114687196e-08
+      }
     },
     {
       "label": "KnifeGuardEnter",
@@ -1053,7 +1256,7 @@
       },
       "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-weapons\\P_WPB_guard_st.gmt",
       "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_KnifeGuardEnter.x",
-      "sha256": "2653c925fb1f21f6515430c8411b9bb59c93e969a1d2ed52f5fda74b980f670a",
+      "sha256": "6f83285ae864e5039064b0938e35fe5a5d9296aaa15fa7ef527315ffbc1654e6",
       "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_KnifeGuardEnter.x",
       "retargetSha256": "8badefd93d7049843f059e5d210cef769c90183e1310a5e5f9980a367f015683",
       "frames": 5,
@@ -1067,7 +1270,14 @@
         0.0042035579681396484,
         0.0038284659385681152,
         0.003653585910797119
-      ]
+      ],
+      "dynamicGrip": {
+        "sourceWeapon": "buki_r_n",
+        "sourceHand": "ude3_r_n",
+        "nativeHand": "Bip01_R_Hand",
+        "supportedFrames": [],
+        "maxNativeAnchorError": 4.012260442327338e-08
+      }
     },
     {
       "label": "KnifeGuardLoop",
@@ -1084,7 +1294,7 @@
       },
       "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-weapons\\P_WPB_guard_lp.gmt",
       "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_KnifeGuardLoop.x",
-      "sha256": "bcb94a26d7da33ce65077cce951494717ccec8ac3554b96426ae195533258bb6",
+      "sha256": "4998bf4e2abf6a5e2b1bd8d941659673c0e3fe355069cb6c60977c64cd9f4485",
       "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_KnifeGuardLoop.x",
       "retargetSha256": "4143dfff1bd1be159af6c9d3c9c20f4610bfa40edf4f45a2436b61d18e543ca4",
       "frames": 37,
@@ -1130,7 +1340,14 @@
         0.003529161214828491,
         0.003485947847366333,
         0.00363999605178833
-      ]
+      ],
+      "dynamicGrip": {
+        "sourceWeapon": "buki_r_n",
+        "sourceHand": "ude3_r_n",
+        "nativeHand": "Bip01_R_Hand",
+        "supportedFrames": [],
+        "maxNativeAnchorError": 6.664001874625056e-08
+      }
     },
     {
       "label": "KnifeGuardHit",
@@ -1147,7 +1364,7 @@
       },
       "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-weapons\\P_WPB_guard.gmt",
       "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_KnifeGuardHit.x",
-      "sha256": "a98afd5563e58e52ad05666a4301edf9d2cec2136578a8636639dfeeda86e28d",
+      "sha256": "82ae1b55a91c314655e623d2170b82af344a5c603713ebf63abac6e91cc3c8c2",
       "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_KnifeGuardHit.x",
       "retargetSha256": "9c4ed77600bdea41c02b18995c3cac42847fb279b7f06b5a50eff0a6a0d27c4e",
       "frames": 19,
@@ -1175,7 +1392,14 @@
         -5.960464477539063e-08,
         0.001826852560043335,
         0.00374409556388855
-      ]
+      ],
+      "dynamicGrip": {
+        "sourceWeapon": "buki_r_n",
+        "sourceHand": "ude3_r_n",
+        "nativeHand": "Bip01_R_Hand",
+        "supportedFrames": [],
+        "maxNativeAnchorError": 3.332000937312528e-08
+      }
     },
     {
       "label": "KnifeGuardExit",
@@ -1192,7 +1416,7 @@
       },
       "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-weapons\\P_WPB_guard_en.gmt",
       "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_KnifeGuardExit.x",
-      "sha256": "5864e1c14267d87a13422c75d54d3d501c079a08e9f7cebdb874cecda2b0c717",
+      "sha256": "5c9aae02db9201073362ae07001214b93b7e3c8a8ad9651b5bf63b64777b5fe0",
       "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_KnifeGuardExit.x",
       "retargetSha256": "1f9563147fb546c24c14912c0de3b758cc41eca88c1bcbd3d7a8b5f291a38e71",
       "frames": 11,
@@ -1212,7 +1436,14 @@
         0.004073888063430786,
         0.0041837990283966064,
         0.0038544535636901855
-      ]
+      ],
+      "dynamicGrip": {
+        "sourceWeapon": "buki_r_n",
+        "sourceHand": "ude3_r_n",
+        "nativeHand": "Bip01_R_Hand",
+        "supportedFrames": [],
+        "maxNativeAnchorError": 5.960464477539063e-08
+      }
     },
     {
       "label": "BladeLight01",
@@ -1229,7 +1460,7 @@
       },
       "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-weapons\\P_WPE_CMB_01.gmt",
       "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_BladeLight01.x",
-      "sha256": "6c7defb360b40aabec2fc21fefd9f9e28af396debcc00a5a1580a68f79a625af",
+      "sha256": "e677597ea885118233d197d28ae3be61bd0229b46ac7dfe7740b42e59ff2cbc9",
       "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_BladeLight01.x",
       "retargetSha256": "1e4c9cac89c85e120c9754d809bb540ce9134e324462d1037a56fd2fbdba426c",
       "frames": 55,
@@ -1307,7 +1538,14 @@
         "sha256": "ae1e9c65b139980a0deb3ad0234f689f14ba74754bc57c324f730c9e4e683fda"
       },
       "attackWindows": [],
-      "contactPolicy": "Original right-hand speed peak in the committed source interval"
+      "contactPolicy": "Original right-hand speed peak in the committed source interval",
+      "dynamicGrip": {
+        "sourceWeapon": "buki_r_n",
+        "sourceHand": "ude3_r_n",
+        "nativeHand": "Bip01_R_Hand",
+        "supportedFrames": [],
+        "maxNativeAnchorError": 1.2990531157078367e-07
+      }
     },
     {
       "label": "BladeLight02",
@@ -1324,7 +1562,7 @@
       },
       "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-weapons\\P_WPE_CMB_02.gmt",
       "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_BladeLight02.x",
-      "sha256": "383bc627fe7ade4bbd10d0509eecf6d95550a693573be0eab519c2a6be2c074b",
+      "sha256": "28052d1d720957748a11aa14260998a07a564f89a7a12fe5f679c3425278184c",
       "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_BladeLight02.x",
       "retargetSha256": "cde64f9d19edf725e38dde59ff956d78f5121da19fc9c8c847bd181f6650e120",
       "frames": 55,
@@ -1402,7 +1640,14 @@
         "sha256": "a24bfa31b58771bc95ba6352ca31fe97669f73840ab155c094ab8e396e0f9635"
       },
       "attackWindows": [],
-      "contactPolicy": "Original right-hand speed peak in the committed source interval"
+      "contactPolicy": "Original right-hand speed peak in the committed source interval",
+      "dynamicGrip": {
+        "sourceWeapon": "buki_r_n",
+        "sourceHand": "ude3_r_n",
+        "nativeHand": "Bip01_R_Hand",
+        "supportedFrames": [],
+        "maxNativeAnchorError": 6.999185021242475e-08
+      }
     },
     {
       "label": "BladeLight03",
@@ -1419,7 +1664,7 @@
       },
       "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-weapons\\P_WPE_CMB_03.gmt",
       "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_BladeLight03.x",
-      "sha256": "99dfab8ad05b2db29c98e42e1891fbabb4da6f5a4cc20b8eefcbf0a20e57367a",
+      "sha256": "0a8f2dfd29a9d2290f787488e7c681f5c7540ba8fa8c37f856a2abd64bf293d8",
       "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_BladeLight03.x",
       "retargetSha256": "cf21c8f0bf80d20b160fb5ef7ca153f1476e919dac20bd4edb155fe512e7ace1",
       "frames": 61,
@@ -1503,7 +1748,14 @@
         "sha256": "8c479391ebfdb3ee0db7a00c266c56a1e48cf578797e92bfed6a79cea3a44a9d"
       },
       "attackWindows": [],
-      "contactPolicy": "Original right-hand speed peak in the committed source interval"
+      "contactPolicy": "Original right-hand speed peak in the committed source interval",
+      "dynamicGrip": {
+        "sourceWeapon": "buki_r_n",
+        "sourceHand": "ude3_r_n",
+        "nativeHand": "Bip01_R_Hand",
+        "supportedFrames": [],
+        "maxNativeAnchorError": 8.196167800088152e-08
+      }
     },
     {
       "label": "BladeHeavy",
@@ -1520,7 +1772,7 @@
       },
       "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-weapons\\P_WPE_ATK_heavy.gmt",
       "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_BladeHeavy.x",
-      "sha256": "a80f37aead99c083adea6dedcb45085d4d6ba882f89ef92c246dffe6f398fb14",
+      "sha256": "8df230368acbad7708324322f0c32dcaf3d1ccfa525ed56e2e148e817ad94125",
       "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_BladeHeavy.x",
       "retargetSha256": "116ca36bd3b0566d5e3152e6860418d084a5947277652a35ded2f84c0ad0c6f9",
       "frames": 44,
@@ -1587,7 +1839,14 @@
         "sha256": "bd5382e20d2f1fe95aace696f4e7e774d6ed66e0d3100cb8587e459faa06c6e9"
       },
       "attackWindows": [],
-      "contactPolicy": "Original right-hand speed peak in the committed source interval"
+      "contactPolicy": "Original right-hand speed peak in the committed source interval",
+      "dynamicGrip": {
+        "sourceWeapon": "buki_r_n",
+        "sourceHand": "ude3_r_n",
+        "nativeHand": "Bip01_R_Hand",
+        "supportedFrames": [],
+        "maxNativeAnchorError": 6.687388968101233e-08
+      }
     },
     {
       "label": "BladeIdle",
@@ -1604,7 +1863,7 @@
       },
       "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-weapons\\P_WPE_stand_btl_lp.gmt",
       "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_BladeIdle.x",
-      "sha256": "10ecad060aedd4450dfa610b3f2ccc9402d5ad6ce2c650c30447225fd376c8a5",
+      "sha256": "1853f54ca15b11a6dc15233bfbd8b58940e529fdd2b389c71f2e5b0108c52e0a",
       "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_BladeIdle.x",
       "retargetSha256": "cda86cb1d00c3b41bc4bb1ea8b58a48963b0858ae01717db380a29ba9212c2cc",
       "frames": 61,
@@ -1674,7 +1933,14 @@
         0.010822385549545288,
         0.010833501815795898,
         0.010844409465789795
-      ]
+      ],
+      "dynamicGrip": {
+        "sourceWeapon": "buki_r_n",
+        "sourceHand": "ude3_r_n",
+        "nativeHand": "Bip01_R_Hand",
+        "supportedFrames": [],
+        "maxNativeAnchorError": 6.322027276634104e-08
+      }
     },
     {
       "label": "BladeEntry",
@@ -1691,7 +1957,7 @@
       },
       "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-weapons\\P_WPE_stand_btl_st.gmt",
       "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_BladeEntry.x",
-      "sha256": "462d541a106ee224750fb5a02a7aac6145016565b8b3693aeafd735cacb2a839",
+      "sha256": "2370d1a90c69b5ff0bdfb066d0b66e29ee563928a5929009426fddc8210ca24a",
       "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_BladeEntry.x",
       "retargetSha256": "929bbdda5429f03b0baea3732b074ba1305d842fe12ac71037b7900165d686f0",
       "frames": 13,
@@ -1713,7 +1979,14 @@
         0.010743379592895508,
         0.010756999254226685,
         0.010863900184631348
-      ]
+      ],
+      "dynamicGrip": {
+        "sourceWeapon": "buki_r_n",
+        "sourceHand": "ude3_r_n",
+        "nativeHand": "Bip01_R_Hand",
+        "supportedFrames": [],
+        "maxNativeAnchorError": 2.9802322387695312e-08
+      }
     },
     {
       "label": "BladeGuardEnter",
@@ -1730,7 +2003,7 @@
       },
       "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-weapons\\P_WPE_guard_st.gmt",
       "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_BladeGuardEnter.x",
-      "sha256": "36186bb114c4b2145c86e44fddd9abdf2dfd819850ca98893b90853b514171a0",
+      "sha256": "25f22dad49788f3c26d8bd20f51e181ff53ede31641d149175688fcdd4d57a8a",
       "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_BladeGuardEnter.x",
       "retargetSha256": "ac253c9ad86bd38f02a35354f43d78235634fa9b430895795d7e97dc6d581441",
       "frames": 7,
@@ -1746,7 +2019,14 @@
         0.0035741329193115234,
         0.002116173505783081,
         0.0016524195671081543
-      ]
+      ],
+      "dynamicGrip": {
+        "sourceWeapon": "buki_r_n",
+        "sourceHand": "ude3_r_n",
+        "nativeHand": "Bip01_R_Hand",
+        "supportedFrames": [],
+        "maxNativeAnchorError": 6.143906154658885e-08
+      }
     },
     {
       "label": "BladeGuardLoop",
@@ -1763,7 +2043,7 @@
       },
       "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-weapons\\P_WPE_guard_lp.gmt",
       "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_BladeGuardLoop.x",
-      "sha256": "4f36201379e47255595c3f423bfe5ac6cb3d05e4cee105185244e4e84d8b0db5",
+      "sha256": "db537b7f95cd952b2531ce14521800e5d0e9ffc1b481e34d7d8c9e3c6cfb55d4",
       "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_BladeGuardLoop.x",
       "retargetSha256": "dabdbda494ef32c519e1386f050b917cfba4c3e84d7065eabde054b6cfefaba1",
       "frames": 37,
@@ -1809,7 +2089,14 @@
         0.0015935301780700684,
         0.001616358757019043,
         0.0016401410102844238
-      ]
+      ],
+      "dynamicGrip": {
+        "sourceWeapon": "buki_r_n",
+        "sourceHand": "ude3_r_n",
+        "nativeHand": "Bip01_R_Hand",
+        "supportedFrames": [],
+        "maxNativeAnchorError": 8.72068100476237e-08
+      }
     },
     {
       "label": "BladeGuardHit",
@@ -1826,7 +2113,7 @@
       },
       "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-weapons\\P_WPE_guard.gmt",
       "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_BladeGuardHit.x",
-      "sha256": "737fd3e43950ec8b6ab5141aea8ff6e1012db2165552409811a610b66e049484",
+      "sha256": "029301ad4f6338ef81830cca131d89360102b70c6704d276f13e26c0cc69c078",
       "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_BladeGuardHit.x",
       "retargetSha256": "9b5d0047e8edb6b7d4c78f037468bfa8e8d22a1f35aa6a729381ff8d19642108",
       "frames": 19,
@@ -1854,7 +2141,14 @@
         0.0018750429153442383,
         0.001736283302307129,
         0.0016496777534484863
-      ]
+      ],
+      "dynamicGrip": {
+        "sourceWeapon": "buki_r_n",
+        "sourceHand": "ude3_r_n",
+        "nativeHand": "Bip01_R_Hand",
+        "supportedFrames": [],
+        "maxNativeAnchorError": 6.409231772305538e-08
+      }
     },
     {
       "label": "BladeGuardExit",
@@ -1871,7 +2165,7 @@
       },
       "extracted": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\extracted\\akiyama-weapons\\P_WPE_guard_en.gmt",
       "output": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_BladeGuardExit.x",
-      "sha256": "177fe028b78064c06b83c4a342283f8fcb9d718dbc97638a0210bdb2d2b748e6",
+      "sha256": "9078f97a52fb1d95cbc34ec27fee60844e0fb24909b9884a83fea808685c2fc1",
       "retarget": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\y5-097-retarget\\ProjectYakuza\\42\\media\\anims_X\\Bob\\ProjectYakuza_Akiyama_BladeGuardExit.x",
       "retargetSha256": "3923e95ac686b16fe60e740daf248ae5cb9c96df7bada04571675b1b2fb0545e",
       "frames": 11,
@@ -1891,7 +2185,14 @@
         0.007555663585662842,
         0.0093747079372406,
         0.011083900928497314
-      ]
+      ],
+      "dynamicGrip": {
+        "sourceWeapon": "buki_r_n",
+        "sourceHand": "ude3_r_n",
+        "nativeHand": "Bip01_R_Hand",
+        "supportedFrames": [],
+        "maxNativeAnchorError": 6.169265196352898e-08
+      }
     }
   ],
   "profiles": {

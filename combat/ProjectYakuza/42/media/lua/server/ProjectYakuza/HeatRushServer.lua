@@ -98,6 +98,7 @@ function H.command(p,command,a,s)
         if not P.path(p,z:getX(),z:getY())or not R.space(p,pose)then H.reply(p,"heatRushDenied",{request=a.request});return end
         if grabHeat then S.release(p,a.request)end
         H.serial=H.serial+1;pose.action=H.serial;pose.p=p;pose.z=z;pose.weapon=p:getPrimaryHandItem();pose.style=style.id;pose.expires=t+7000;pose.presses={};pose.hits={};pose.move=move;pose.definition=R.qte(move);if move.qteStages then pose.hits.qte=pose.presses end;pose.contacts=R.contacts(move);pose.old=R.capture(z)
+        R.captureEntry(pose,p,z,0)
         H.leases[p]=pose;H.held[z]=pose;s.rushCount=0
         H.reply(p,"heatRushGranted",{request=a.request,action=pose.action,zombie=z:getOnlineID(),targetKind=R.targetKind(z),x=pose.x,y=pose.y,fx=pose.fx,fy=pose.fy,grabHeat=grabHeat,grabVariant=grabHeat and(a.grabVariant or "default")or nil});return
     end

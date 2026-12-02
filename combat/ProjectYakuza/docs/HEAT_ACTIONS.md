@@ -47,3 +47,5 @@ protection.finish(player,owner)
 ```
 
 Call `begin` only after playback starts, and `finish` from every completion or interruption path. A stale owner cannot unlock a newer action. The helper supplies protection only; it does not implement targeting, staging, damage, motion or networking.
+
+Paired action definitions can set `entryBlendMs` from 80 to 2000 to ease from live actor/victim positions onto the shared cinematic paths. The original source clock continues throughout the entry. Wall actions may set `wallMaxShift` up to three tiles; its default remains 1.2. Use a collision-checked path, enough wall clearance, and source-matched final `victimFacing` data when changing native floor heading. Akiyama's wall scene supplies its own source motion, replay map, sound timing and native floor reference in the add-on.

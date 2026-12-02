@@ -60,7 +60,8 @@ function G.wall(p,z,move)
         local dx,dy=z:getX()-x,z:getY()-y;local distance=dx*dx+dy*dy;if distance>.85*.85 then return end
         local pose={x=x-nx*depth,y=y-ny*depth,fx=nx,fy=ny,motion=paths,duration=move.duration,wallX=x,wallY=y,wallNX=nx,wallNY=ny}
         local shift=(pose.x-p:getX())^2+(pose.y-p:getY())^2
-        if shift>1.2*1.2 or bestDistance and shift>=bestDistance or not ProjectYakuza.HeatRushRules.space(p,pose)then return end
+        local limit=move.wallMaxShift or 1.2
+        if shift>limit*limit or bestDistance and shift>=bestDistance or not ProjectYakuza.HeatRushRules.space(p,pose)then return end
         best,bestDistance=pose,shift
     end
     local x,y,level=math.floor(z:getX()),math.floor(z:getY()),math.floor(z:getZ())

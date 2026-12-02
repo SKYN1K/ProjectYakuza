@@ -180,6 +180,7 @@ function H.clearPhase(job)
 end
 function H.align(job,time)
     local paths=job.motion or PY.HeatRushPaths;local p,z=job.p,job.z
+    R.captureEntry(job,p,z,time)
     local x,y=R.point(job,paths.actor,time);local zx,zy=R.point(job,paths.victim,time)
     if not PY.NetworkProtocol.path(p,x,y)or not z:isDead()and not PY.NetworkProtocol.path(z,zx,zy)then return false end
     H.syncPhase(job,time)

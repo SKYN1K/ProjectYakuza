@@ -436,7 +436,7 @@ function S.actionAllowed(style,kind,move)
     return true
 end
 end
-ProjectYakuza.VERSION = "1.2.17"
+ProjectYakuza.VERSION = "1.2.18"
 ProjectYakuza.API_VERSION = 3
 ProjectYakuza.styles = ProjectYakuza.styles or {}
 ProjectYakuza.styleOrder = ProjectYakuza.styleOrder or {}
@@ -606,6 +606,8 @@ function ProjectYakuza.validateStyle(style)
             if value[key]~=nil and (not number(value[key]) or value[key]<0) then problem(path.."."..key.." must be nonnegative") end
         end
         if value.heatFallback~=nil and not text(value.heatFallback)then problem(path..".heatFallback must name an action variant")end
+        if value.entryBlendMs~=nil and(not number(value.entryBlendMs)or value.entryBlendMs<80 or value.entryBlendMs>2000)then problem(path..".entryBlendMs must be 80..2000")end
+        if value.wallMaxShift~=nil and(not number(value.wallMaxShift)or value.wallMaxShift<=0 or value.wallMaxShift>3)then problem(path..".wallMaxShift must be positive and no greater than 3")end
         if value.afterLight~=nil and (not number(value.afterLight) or value.afterLight<1 or value.afterLight~=math.floor(value.afterLight) or (type(style.lightAttacks)=="table" and value.afterLight>#style.lightAttacks)) then problem(path..".afterLight must index lightAttacks") end
         if value.speed~=nil and (not number(value.speed) or value.speed<=0) then problem(path..".speed must be positive") end
     end

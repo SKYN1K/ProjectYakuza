@@ -320,4 +320,290 @@ distanceMax = 16,
 volume = 0.65,
 }
 }
+sound ProjectYakuza_Akiyama_HeatWall19
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatWall19_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatWall9
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatWall9_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatWall21
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatWall21_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatWall1
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatWall1_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatWall13
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatWall13_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatWall2
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatWall2_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatWall14
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatWall14_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatWall3
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatWall3_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatWall15
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatWall15_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatWall4
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatWall4_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatWall16
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatWall16_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatWall5
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatWall5_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatWall17
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatWall17_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatWall6
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatWall6_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatWall18
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatWall18_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatWall7
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatWall7_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatWall11
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatWall11_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatWall8
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatWall8_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatWall20
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatWall20_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatWall10
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatWall10_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatWall0
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatWall0_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatWall12
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatWall12_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
 }

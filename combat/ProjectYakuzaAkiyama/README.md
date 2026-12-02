@@ -1,6 +1,6 @@
 # Project Yakuza - Akiyama (Yakuza 5)
 
-Version 1.2.17. Mod ID: ProjectYakuzaAkiyama. Requires ProjectYakuza 1.2.17 or newer. Enable both mods, then hold Z and assign Akiyama through the wheel's bottom settings slot. Multiplayer peers and the server need matching versions of both mods.
+Version 1.2.18. Mod ID: ProjectYakuzaAkiyama. Requires ProjectYakuza 1.2.18 or newer. Enable both mods, then hold Z and assign Akiyama through the wheel's bottom settings slot. Multiplayer peers and the server need matching versions of both mods.
 
 The style includes eight rush kicks, four finisher branches with double and reverse kicks, a third finisher after the fourth branch, a neutral launcher, an original jump-in and three further aerial kicks and an aerial ender, a ground kick, quicksteps and their attacks, three running kicks, a running-heavy knee, guards, stance entry and standing/crouched taunts. Original limb poses and source playback speed remain; post-contact cancel windows and native blends handle chained attacks. Entry runs at 0.7 times source speed. The complete add-on has 104 native clips, including its paired grab and enemy-reaction assets.
 
@@ -20,8 +20,10 @@ Version 1.2.9 also reduces attack/grab damage by 10 percent, matches Dragon quic
 
 Heavy-impact sounds use original Akiyama special-kick cues. The old fight-finishing impact pool is excluded.
 
-Bat, knife and blade profiles use original Y5 weapon motions from Akiyama's battle archive and the original common bat idle. Each has three light swings, a heavy, aiming/strafe stance, entry and four guard phases. Existing vanilla item mappings and native item damage apply. Weapon impacts and blood anchor to the victim, with blue smoke on the wielding arm. The complete network catalog has 88 owner playback definitions.
+Bat, knife and blade profiles use original Y5 weapon motions from Akiyama's battle archive and the original common bat idle. Each has three light swings, a heavy, aiming/strafe stance, entry and four guard phases. Existing vanilla item mappings and native item damage apply. Weapon impacts and blood anchor to the victim, with blue smoke on the wielding arm. The complete network catalog has 89 owner playback definitions.
 
 The HUD has a small scaled rightward offset and remains behind inventory. Run/sprint startup uses an 80 ms independent-clock blend; native travel speed remains.
 
 The neutral heavy launcher requires one full main Heat bar and consumes it once. Below that threshold, Heavy uses the included grounded finishing kick as a regular heavy, without launching or consuming Heat. Each of the six smaller HUD blocks represents one third of a main bar. Existing `heatStocks` action costs accept fractional main-bar units: `2/3` spends two small blocks, and `4/3` spends one main bar plus one small block. The unarmed grounded stomp costs two small blocks. Bat, knife and katana Heat Actions cost four small blocks each, equal to one main bar plus one small block. Aim at an eligible zombie and press the configured Heat Action binding while outside a combo. The stomp needs a face-up downed zombie; weapon actions need the matching held weapon and a standing target. The original Y5 paired motions, source CMN contact clock and matching original sounds are included.
+
+The original H2680 wall-kick Heat Action is available from an owned unarmed grab near a solid wall. It costs one main bar and uses the Heat Action binding while aiming. Both actors share a replay-trimmed source map and a native phase clock. Entry eases over 650 ms from the grabbed positions; the original unique nine hits remain at source speed. Bat, knife and katana aim layers yield to full attack/Heat Action poses. Their original weapon bones drive native hand attachments, with support-hand contact on two-handed source frames.

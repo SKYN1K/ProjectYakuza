@@ -44,12 +44,24 @@ function R.sample(path,time)
     local f=math.max(0,math.min(#path-1,time*30));local i=math.floor(f)+1;local a=path[i];local b=path[math.min(i+1,#path)];local t=f-math.floor(f)
     return a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t
 end
+function R.captureEntry(job,p,z,time)
+    local duration=job.move and job.move.entryBlendMs
+    if job.entry or not duration or duration<=0 or time*1000>=duration then return end
+    local motion=job.motion or R.motion(job.move)
+    local ax,ay=R.point(job,motion.actor,time);local zx,zy=R.point(job,motion.victim,time)
+    job.entry={at=time,duration=duration/1000-time,actor={x=p:getX()-ax,y=p:getY()-ay},victim={x=z:getX()-zx,y=z:getY()-zy}}
+end
 function R.point(job,path,time)
     local forward,right=R.sample(path,time)
     local motion=job.motion or ProjectYakuza.HeatRushPaths;local offset=motion.contactOffset
     if offset and path==motion.victim then forward=forward+offset.forward;right=right+offset.right end
     local x,y=job.x+job.fx*forward+job.fy*right,job.y+job.fy*forward-job.fx*right
     if job.victimCorrection and path==motion.victim then local fade=1-math.min(1,time/.2);fade=fade*fade*(3-2*fade);x=x+job.victimCorrection.x*fade;y=y+job.victimCorrection.y*fade end
+    if job.entry then
+        local t=math.max(0,math.min(1,(time-job.entry.at)/job.entry.duration));local fade=1-t*t*(3-2*t)
+        local offset=path==motion.actor and job.entry.actor or path==motion.victim and job.entry.victim
+        if offset then x=x+offset.x*fade;y=y+offset.y*fade end
+    end
     return x,y
 end
 function R.targetKind(z)
