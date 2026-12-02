@@ -29,7 +29,7 @@ local network=PY.NetworkCatalog[style.id]
 check(style.actions.grab==PY.AkiyamaGrab and #style.actions.grab.strikes==2,'original Akiyama grab set is registered')
 check(style.tauntReactions.requireThreat and style.tauntReactions.radius==5,'Akiyama uses shared threat-gated attraction')
 check(style.actions.finisher.variants.default.heatAuraColor[1]==1,'launcher switches to red heat')
-check(network and #network==84,'optional style registers its scoped native playback catalog')
+check(network and #network==88,'optional style registers its scoped native playback catalog')
 for _,entry in ipairs(network)do local view=style;for _,c in ipairs(entry.conditions)do if c.name=='ProjectYakuzaWeaponProfile'and c.value~=''then view=PY.Weapons.views[style.id][c.value]end end;check(PY.NetworkProtocol.supports(view,entry),'configured observer clip is authorized: '..entry.id)end
 local function finish()
  p.attacking=false;fire('OnPlayerAttackFinished',p,p:getPrimaryHandItem())

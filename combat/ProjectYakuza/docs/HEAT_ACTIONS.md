@@ -2,6 +2,10 @@
 
 The v1 player build includes unarmed ground, wall/open-space grab and Extreme Heat rush scenes, plus the supported vanilla bat, katana and knife scenes. Custom-object Heat Actions in the development source are excluded from player packages.
 
+The optional Akiyama add-on includes original Yakuza 5 grounded stomp, bat, knife and katana scenes. The stomp requires a face-up downed target and costs two small blocks. Each weapon scene costs four small blocks, equivalent to one main bar plus one small block. These actions use the same configured Heat Action input outside an active combo. The launcher remains a separate one-main-bar Heavy action.
+
+The core registers the paired cinematic handler for all styles. Style add-ons provide their own action definitions, paired actor/victim clips, `PairedMotions` paths, source-timed contacts and presentation registrations. `heatStocks` uses main-bar units and supports fractional costs. Weapon actions declare `weaponHeat` and an explicit `weaponItems` list; unarmed ground actions declare `groundHeat`, `requiresFloor` and any required `groundFacing`. The shared handler and server own payment, target leases, collision timing, cleanup and observer playback. Add-ons can override the handler through the existing per-style action API.
+
 ## Reference-style activation
 
 Hold physical RMB and press the configured Heat Action input, default MMB, outside an active combo or follow-up window. A complete Heat stock is enough for the stock-priced scenes. Weapon scenes require their registered equipped item and an eligible standing target. Base.Katana has the katana scene; other blade-profile items do not automatically receive it. Registered bat and knife item lists are documented in [Weapons](WEAPONS.md).

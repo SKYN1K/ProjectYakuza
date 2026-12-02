@@ -37,18 +37,21 @@ for path in(media/'AnimSets').rglob('*.xml'):
         assert not events and not node.findall('m_Transitions')and conditions['ProjectYakuzaRemoteObserver']=='true';observers.append(path)
     elif 'zombie'in path.parts:
         if path.relative_to(mod).as_posix()in reactions['nodes']:assert conditions['ProjectYakuzaEnemyReaction']=='true'and conditions['ProjectYakuzaEnemyHitClip'].startswith('akiyama_y5_reaction_')
+        elif 'VictimHeat'in path.name:assert conditions.get('ProjectYakuzaHeatRushVictim')=='true'and conditions.get('ProjectYakuzaPairedVictimClip')==name
         elif 'VictimGrab'in path.name:assert conditions.get('ProjectYakuzaGrabStyle')=='akiyama_y5' and conditions.get('ProjectYakuzaGrabbed')=='true'
         else:assert 'ProjectYakuzaAerialVictim'in conditions and conditions.get('ProjectYakuzaAerialStyle')=='akiyama_y5'
         assert not any(e.findtext('m_EventName')=='AttackCollisionCheck'for e in events);victims.append(path)
     else:
-        assert conditions['ProjectYakuzaStyle']=='akiyama_y5';owners.append(path)
+        if path.name.startswith('ProjectYakuza_PVP_Akiyama_'):assert conditions.get('ProjectYakuzaHeatRushVictim')=='true'and conditions.get('ProjectYakuzaPairedVictimClip')==name
+        else:assert conditions['ProjectYakuzaStyle']=='akiyama_y5'
+        owners.append(path)
         if name=='ProjectYakuza_Akiyama_Idle':assert int(node.findtext('m_Priority'))==4 and 'ProjectYakuzaMove'not in conditions
         elif name.startswith('ProjectYakuza_Akiyama_'):assert int(node.findtext('m_Priority'))>4
         if path.parent.name in ['melee','stomp']:
             collisions=[e for e in events if e.findtext('m_EventName')=='AttackCollisionCheck'];assert len(collisions)==1
             c=next(c for c in report['clips']+weaponClips if c['output'].endswith('/'+name+'.x'))
             assert abs(float(collisions[0].findtext('m_TimePc'))-c['contactFrame']/(c['frames']-1))<1e-10
-assert len(report['clips'])==51 and len(reactions['clips'])==6 and len(owners)==95 and len(observers)==268 and len(victims)==57
+assert len(report['clips'])==51 and len(reactions['clips'])==6 and len(owners)==107 and len(observers)==276 and len(victims)==69
 if '--inside-blender'in sys.argv:
     from locomotion_math import read,locals_at,world
     from y5_retarget import read_gmt

@@ -1,0 +1,248 @@
+{
+  "operation": "120 Hz native B42 FK supplies per-strike limb tracks and victim-local contact anchors. Original CMN damage times gate the matching existing supplied blue smoke and impact pixels. Source weapons use left arm for bat and right arm for katana; stomp uses right leg. Knife follow-up limbs selected by nearest native victim chest at the original contact.",
+  "scenes": [
+    {
+      "animation": "ProjectYakuza_Akiyama_HeatStomp",
+      "contacts": [
+        {
+          "atMs": 133.33333333333334,
+          "index": 1,
+          "point": [
+            0.29962274,
+            0.095203266,
+            0.09061273
+          ],
+          "bone": "Bip01_Head",
+          "feedback": "unarmed"
+        }
+      ],
+      "windows": [
+        {
+          "index": 1,
+          "track": "akiyama_heat_stomp_rightLeg",
+          "from": 0,
+          "to": 0.2533333333333333,
+          "color": [
+            0.24,
+            0.62,
+            1
+          ],
+          "impactOnlyParticles": true
+        }
+      ],
+      "actorSha256": "eae60aef51c684bdbd6e1d0ad0204b0038f1b9258688ab3f4167f23f93a0ab7f",
+      "victimSha256": "2966543d2914cd540b980093c8ce10e90d53e4e8ad0fd3b606271e2d7f120358"
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_HeatBat",
+      "contacts": [
+        {
+          "atMs": 500.0,
+          "index": 1,
+          "point": [
+            0.0077585247,
+            0.78952783,
+            0.063957155
+          ],
+          "bone": "Bip01_Head",
+          "feedback": "blunt"
+        },
+        {
+          "atMs": 4400.0,
+          "index": 2,
+          "point": [
+            0.013067159,
+            0.5183402,
+            0.24391897
+          ],
+          "bone": "Bip01_Head",
+          "feedback": "blunt"
+        }
+      ],
+      "windows": [
+        {
+          "index": 1,
+          "track": "akiyama_heat_bat_leftArm",
+          "from": 0.33999999999999997,
+          "to": 0.62,
+          "color": [
+            0.24,
+            0.62,
+            1
+          ],
+          "impactOnlyParticles": true
+        },
+        {
+          "index": 2,
+          "track": "akiyama_heat_bat_leftArm",
+          "from": 4.24,
+          "to": 4.5200000000000005,
+          "color": [
+            0.24,
+            0.62,
+            1
+          ],
+          "impactOnlyParticles": true
+        }
+      ],
+      "actorSha256": "660a4630b5f78d08c935f75849913e0a9a0ca4428bd14474f3f5022de5629095",
+      "victimSha256": "77d79bdc346f904e3b8aefa213f967587f959fcb8c726e708a7488c52bca8469"
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_HeatKnife",
+      "contacts": [
+        {
+          "atMs": 566.6666666666666,
+          "index": 1,
+          "point": [
+            -0.024558568,
+            0.63384616,
+            0.021897875
+          ],
+          "bone": "Bip01_Spine1",
+          "feedback": "blade"
+        },
+        {
+          "atMs": 1300.0,
+          "index": 2,
+          "point": [
+            -0.010718903,
+            0.6547493,
+            0.056516152
+          ],
+          "bone": "Bip01_Spine1",
+          "feedback": "blade"
+        },
+        {
+          "atMs": 2000.0,
+          "index": 3,
+          "point": [
+            -0.031429436,
+            0.6786825,
+            0.06349656
+          ],
+          "bone": "Bip01_Spine1",
+          "feedback": "blade"
+        }
+      ],
+      "windows": [
+        {
+          "index": 1,
+          "track": "akiyama_heat_knife_rightArm",
+          "from": 0.4066666666666666,
+          "to": 0.6866666666666666,
+          "color": [
+            0.24,
+            0.62,
+            1
+          ],
+          "impactOnlyParticles": true
+        },
+        {
+          "index": 2,
+          "track": "akiyama_heat_knife_leftArm",
+          "from": 1.1400000000000001,
+          "to": 1.42,
+          "color": [
+            0.24,
+            0.62,
+            1
+          ],
+          "impactOnlyParticles": true
+        },
+        {
+          "index": 3,
+          "track": "akiyama_heat_knife_rightArm",
+          "from": 1.84,
+          "to": 2.12,
+          "color": [
+            0.24,
+            0.62,
+            1
+          ],
+          "impactOnlyParticles": true
+        }
+      ],
+      "actorSha256": "4d391bc69724d4ca22923d951ec48e51affb02a95a936b028242f5aa2758d74e",
+      "victimSha256": "0f7cee507bdd8283538c3550c759a0ce61d5094792990a9726af922c05992a79"
+    },
+    {
+      "animation": "ProjectYakuza_Akiyama_HeatKatana",
+      "contacts": [
+        {
+          "atMs": 733.3333333333333,
+          "index": 1,
+          "point": [
+            -0.0077006714,
+            0.54898846,
+            -0.035103325
+          ],
+          "bone": "Bip01_Spine1",
+          "feedback": "blade"
+        },
+        {
+          "atMs": 1400.0,
+          "index": 2,
+          "point": [
+            0.018566743,
+            0.56415355,
+            -0.0083385855
+          ],
+          "bone": "Bip01_Spine1",
+          "feedback": "blade"
+        },
+        {
+          "atMs": 2433.333333333333,
+          "index": 3,
+          "point": [
+            -0.015409054,
+            0.6119883,
+            -0.007276619
+          ],
+          "bone": "Bip01_Spine1",
+          "feedback": "blade"
+        }
+      ],
+      "windows": [
+        {
+          "index": 1,
+          "track": "akiyama_heat_katana_rightArm",
+          "from": 0.5733333333333333,
+          "to": 0.8533333333333333,
+          "color": [
+            0.24,
+            0.62,
+            1
+          ],
+          "impactOnlyParticles": true
+        },
+        {
+          "index": 2,
+          "track": "akiyama_heat_katana_rightArm",
+          "from": 1.24,
+          "to": 1.52,
+          "color": [
+            0.24,
+            0.62,
+            1
+          ],
+          "impactOnlyParticles": true
+        },
+        {
+          "index": 3,
+          "track": "akiyama_heat_katana_rightArm",
+          "from": 2.273333333333333,
+          "to": 2.5533333333333332,
+          "color": [
+            0.24,
+            0.62,
+            1
+          ],
+          "impactOnlyParticles": true
+        }
+      ],
+      "actorSha256": "a1634a8cfd446c70a09b142bdb170bbca1bffdf12796884bbbf7f0162060bc5b",
+      "victimSha256": "7627afb97776a250e7c9b68057de2b72ed17cc491c29e20a20fa091b72ada13e"
+    }
+  ]
+}

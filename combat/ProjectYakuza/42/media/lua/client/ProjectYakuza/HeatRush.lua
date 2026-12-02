@@ -351,7 +351,7 @@ if gate.addAfter then ISTimedActionQueue.addAfter=function(previous,action,...)
     if protectedAction(action)then return end
     return gate.addAfter(previous,action,...)
 end end
-PY.registerStyleActionHandler("dragon_of_dojima","heatAction",{
+PY.registerActionHandler("heatAction",{
     canStart=function(c)
         local p=c.player;local ticket=c.target;local cfg=c.style.heatRush
         if not p:isAiming()or p:isDead()or p:isOnFloor()or p:isKnockedDown()or p:getVehicle()or p:isClimbing()or (p:getHitReaction()or"")~=""or not ticket or isClient()and not ticket.granted or not R.validFor(p,ticket.z,c.action)then return false,"not_ready"end

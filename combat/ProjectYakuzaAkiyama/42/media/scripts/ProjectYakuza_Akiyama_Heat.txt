@@ -1,0 +1,323 @@
+module Base
+{
+sound ProjectYakuza_Akiyama_HeatStomp2
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatStomp2_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatStomp1
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatStomp1_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatBat0
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatBat0_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatBat1
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatBat1_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatBat2
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatBat2_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatBat3
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatBat3_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatBat4
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatBat4_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatBat5
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatBat5_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatBat6
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatBat6_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatBat7
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatBat7_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatKnife0
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatKnife0_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatKnife1
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatKnife1_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatKnife2
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatKnife2_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatKnife3
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatKnife3_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatKnife4
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatKnife4_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatKatana7
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatKatana7_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatKatana8
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatKatana8_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatKatana1
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatKatana1_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatKatana1_2.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatKatana9
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatKatana9_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatKatana2
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatKatana2_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatKatana2_2.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatKatana10
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatKatana10_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatKatana3
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatKatana3_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatKatana3_2.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+sound ProjectYakuza_Akiyama_HeatKatana0
+{
+category = ProjectYakuza_Effects,
+is3D = true,
+loop = false,
+clip
+{
+file = media/sound/ProjectYakuza/ProjectYakuza_Akiyama_HeatKatana0_1.wav,
+distanceMin = 1,
+distanceMax = 16,
+volume = 0.65,
+}
+}
+}

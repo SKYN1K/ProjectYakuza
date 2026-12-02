@@ -1,3 +1,11 @@
+# v1.2.17
+
+The optional Akiyama add-on gains four generic Heat Actions from the supplied original Yakuza 5 scenes: a face-up grounded stomp, bat strikes, a knife sequence and katana slashes. Hold RMB and press the configured Heat Action binding outside a combo. The stomp spends two small Heat blocks; weapon actions spend four, equal to one main bar plus one small block. Supported vanilla weapon mappings remain explicit. The neutral Heavy launcher still requires one main bar and falls back to a free regular Heavy below that threshold.
+
+The shared framework now exposes its paired cinematic handler to added styles. The add-on supplies eight original actor/victim clips, paired movement paths, original CMN timing and damage weights, 26 unchanged decoded PCM sound variants, blue limb trails and victim-local impact anchors. Bat attachment uses the original left-hand weapon track. The knife follows its original independent prop motion relative to the victim after the stab. All scene animations retain native playback speed. New isolated victim selectors and event-free observers cover multiplayer playback.
+
+Offline validation: 94 focused single-player and 89 focused multiplayer Heat Action checks, 382 Akiyama lifecycle checks, 2,161 multiplayer authority checks, 1,485 shared cinematic checks and 7,166 presentation checks. Native validation covers 112 add-on animation clips and 452 isolated selectors, original motion/CMN/archive provenance, native body floor support, weapon grip anchors and original PCM format/sample counts. Player packages exclude documentation, extraction files, previews, phone development files and framework instructions. Project Zomboid was not launched; live multiplayer and visual appearance still require in-game confirmation.
+
 # v1.2.16
 
 Akiyama's style icon uses the user-supplied square Yakuza 6 portrait, resized to 128 by 128 pixels with its framing retained and image metadata removed. The equipped/inventory style item follows the active style's supplied selector icon, restoring its original Dragon texture when the selected style has no custom icon. Ordinary weapons keep their native icons. Pending textures retain the original item icon until ready; resolved textures and item/style changes are cached.

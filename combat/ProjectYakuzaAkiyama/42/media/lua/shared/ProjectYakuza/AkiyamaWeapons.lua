@@ -6,5 +6,7 @@ local data={["bat"]={["lightAttacks"]={{["animation"]="ProjectYakuza_Akiyama_Bat
 local base=PY.getStyle("akiyama_y5")
 for id,definition in pairs(data)do
  local original=PY.Weapons.profiles.dragon_of_dojima[id];local sounds={};for key,value in pairs(original.sounds)do sounds[key]=value end
- PY.Weapons.register(base.id,{id=id,items=original.items,lightAttacks=definition.lightAttacks,attackSpeed=1,standaloneHeavy=true,quickstepCancelLights=true,enemyReactions=true,impactFeedback=id=="bat"and "blunt"or "blade",sounds=sounds,actions={finisher={enabled=true,variants={default=definition.heavy}},block={enabled=true,animation=definition.guardAnimation,staminaPerHit=.08},quickstep=base.actions.quickstep,styleEntry=definition.entry}})
+ for key,value in pairs(PY.AkiyamaHeatSounds)do sounds[key]=value end
+ local heat=PY.AkiyamaHeatActions[id=="blade"and"katana"or id];heat.weaponItems=original.actions.heatAction.weaponItems
+ PY.Weapons.register(base.id,{id=id,items=original.items,lightAttacks=definition.lightAttacks,attackSpeed=1,standaloneHeavy=true,quickstepCancelLights=true,enemyReactions=true,impactFeedback=id=="bat"and "blunt"or "blade",sounds=sounds,actions={heatAction=heat,finisher={enabled=true,variants={default=definition.heavy}},block={enabled=true,animation=definition.guardAnimation,staminaPerHit=.08},quickstep=base.actions.quickstep,styleEntry=definition.entry}})
 end

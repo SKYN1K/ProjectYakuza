@@ -45,6 +45,12 @@ public class AkiyamaAssetProbe {
    String phase=null;for(int i=0;i<conditions.getLength();i++){Element c=(Element)conditions.item(i);if(c.getElementsByTagName("m_Name").item(0).getTextContent().equals("ProjectYakuzaAerialVictim"))phase=c.getElementsByTagName("m_Value").item(0).getTextContent();}
    if(phase!=null){String animation=doc.getElementsByTagName("m_AnimName").item(0).getTextContent();double speed=Double.parseDouble(doc.getElementsByTagName("m_SpeedScale").item(0).getTextContent()),duration=durations.get(animation);if(phase.equals("land")){if(speed!=1)throw new AssertionError("Landing speed changed");}else if(speed>=1||Math.abs(duration/speed-1.4)>.001||1.3*speed>=duration)throw new AssertionError("Airborne clip holds before window ends "+path);playbackChecks++;}
    boolean observer=path.getFileName().toString().contains("_Observer_");
+   boolean heat=doc.getElementsByTagName("m_Conditions").getLength()>0&&Files.readString(path).contains("ProjectYakuzaPairedVictimClip");
+   if(heat){
+    set.invoke(vars,"ProjectYakuzaPairedVictimClip","tests.other_scene");
+    if(!((List<?>)stateType.getMethod("getAnimNodes",source,List.class).invoke(state,vars,new ArrayList<>())).isEmpty())throw new AssertionError("Heat victim selector leak "+path);
+    nodes++;continue;
+   }
    if(path.toString().contains("zombie")){
     boolean damage=path.getFileName().toString().contains("Reaction");boolean grab=path.getFileName().toString().contains("VictimGrab");String styleVar=damage?"ProjectYakuzaEnemyHitClip":grab?"ProjectYakuzaGrabStyle":"ProjectYakuzaAerialStyle";
     set.invoke(vars,styleVar,"tests.other_style");
@@ -60,7 +66,7 @@ public class AkiyamaAssetProbe {
    if((Integer)image.getMethod("getWidth").invoke(pixels)<=0||(Integer)image.getMethod("getHeight").invoke(pixels)<=0||image.getMethod("getData").invoke(pixels)==null)throw new AssertionError("HUD PNG decode: "+path);
    image.getMethod("dispose").invoke(pixels);textures++;
   }}
-  if(clips!=104||nodes!=420||textures!=9)throw new AssertionError("Incomplete add-on");
+  if(clips!=112||nodes!=452||textures!=9)throw new AssertionError("Incomplete add-on");
   System.out.println("PASS "+playbackChecks+" slowed native airborne/unchanged landing timing checks");
   System.out.println("PASS "+clips+" native animation imports, "+nodes+" native isolated owner/victim/observer selectors and "+textures+" native HUD texture decodes");
  }

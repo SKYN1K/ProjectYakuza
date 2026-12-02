@@ -475,3 +475,9 @@
 !/tools/combat-tests/akiyama-mp-test-fixture.lua
 
 !/tools/combat-tests/AkiyamaWeaponBlendProbe.java
+
+!/tools/combat-tests/build_akiyama_heat_assets.py
+!/tools/combat-tests/build_akiyama_heat_data.py
+!/tools/combat-tests/build_akiyama_heat_tests.py
+!/tools/combat-tests/akiyama-heat-test-fixture.lua
+!/tools/combat-tests/validate_akiyama_heat.py
