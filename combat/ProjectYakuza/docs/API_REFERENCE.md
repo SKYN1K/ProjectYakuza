@@ -281,3 +281,5 @@ FinisherChains supplies configurable sequences of 2..8 native finisher stages. A
 Styles opt into contextual crouched taunts with crouchedTaunts={enabled=true,radius=3} and actions.taunt.variants.default/crouched. The existing taunt action chooses a living grounded nearby zombie with a clear path. tauntStarted receives player and context, including variant and target. Crouched playback uses the independent CombatCrouchedTaunt entry. See the shared mechanics and [combat voice entries](CVF_COMBAT_VOICES.md) for authoring.
 
 An action variant can provide `heatFallback` with the name of another variant in the same action slot. If its Heat cost is unaffordable, the core resolves that fallback once before checking the fallback animation, target and handler requirements. The fallback pays its own cost; a rejected native attack consumes no Heat.
+
+A style's optional `selectorIcon` also supplies its equipped/inventory style-item texture on the local client. The framework caches resolved textures and restores the original item texture for styles without a custom icon. Real weapons keep their own icons.

@@ -1,3 +1,9 @@
+# v1.2.16
+
+Akiyama's style icon uses the user-supplied square Yakuza 6 portrait, resized to 128 by 128 pixels with its framing retained and image metadata removed. The equipped/inventory style item follows the active style's supplied selector icon, restoring its original Dragon texture when the selected style has no custom icon. Ordinary weapons keep their native icons. Pending textures retain the original item icon until ready; resolved textures and item/style changes are cached.
+
+The large style-preview image, animations, combat behavior and audio are unchanged. No artwork is generated. Offline checks cover source-to-output pixels, native PNG decoding and channels, the inventory texture API, style switching/restoration, texture readiness, repeat-update caching and ordinary-item isolation. Project Zomboid is not launched.
+
 # v1.2.15
 
 Akiyama's neutral Heavy uses an already included grounded finishing kick when fewer than one main Heat bar is available. It does not launch the victim or consume Heat. With one full bar, the same button retains the original launcher and spends one main bar. Combo finishers, aerial enders, running attacks and weapon heavies keep their existing behavior.

@@ -5,7 +5,7 @@ require "ProjectYakuza/FinisherChains"
 require "ProjectYakuza/AkiyamaMoves"
 require "ProjectYakuza/SoundVariety"
 local PY=ProjectYakuza
-assert(PY.StyleViews and PY.AkiyamaGrab,"Akiyama requires Project Yakuza 1.2.15 or newer")
+assert(PY.StyleViews and PY.AkiyamaGrab,"Akiyama requires Project Yakuza 1.2.16 or newer")
 local M=PY.AkiyamaMoves
 M.Launcher.heatAuraColor={1,.16,.08}
 M.Launcher.aerialChainAt=8/48
@@ -13,7 +13,7 @@ M.Launcher.heatStocks=1
 M.Launcher.heatFallback="regularHeavy"
 for _,move in pairs(M)do if move.damageMultiplier then move.damageMultiplier=move.damageMultiplier*.9 end end
 for _,strike in ipairs(PY.AkiyamaGrab.strikes)do strike.damageMultiplier=strike.damageMultiplier*.9 end
-PY.AkiyamaVersion="1.2.15"
+PY.AkiyamaVersion="1.2.16"
 for name,count in pairs({Impact=6,Special=3,Swing=3,Guard=2,Throw=4})do PY.SoundVariety.registerPool("ProjectYakuza_Akiyama_"..name,count)end
 local regularHeavy={}
 for key,value in pairs(M.Finisher01)do regularHeavy[key]=value end

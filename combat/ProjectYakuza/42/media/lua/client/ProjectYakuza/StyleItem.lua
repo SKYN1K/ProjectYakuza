@@ -4,6 +4,28 @@ require "TimedActions/ISInventoryTransferAction"
 require "ISUI/ISEquippedItem"
 local PY=ProjectYakuza
 local T=PY.StyleItem
+T.iconStates=setmetatable({}, {__mode="k"})
+T.iconTextures={}
+function T.syncIcon(player)
+    if not player or not player:isLocalPlayer()then return end
+    local item=player:getPrimaryHandItem()
+    if not PY.isStyleToken(item)then return end
+    local style=PY.getPlayerStyle(player);local id=style and style.id;local path=style and style.selectorIcon
+    local state=T.iconStates[item]
+    if not state then state={original=item:getTex()};T.iconStates[item]=state end
+    if state.style==id and state.path==path then return end
+    local texture=state.original
+    if path then
+        texture=T.iconTextures[path]or getTexture(path)
+        if not texture then return end
+        T.iconTextures[path]=texture
+        if texture.isReady and not texture:isReady()then return end
+    end
+    if item:getTex()~=texture then item:setTexture(texture)end
+    state.style=id;state.path=path
+end
+PY.on("styleChanged",T.syncIcon)
+Events.OnPlayerUpdate.Add(T.syncIcon)
 local equippedIcon=ISEquippedItem.drawTextureScaledAspect
 ISEquippedItem.drawTextureScaledAspect=function(self,texture,x,y,width,height,...)
     local p=self.chr

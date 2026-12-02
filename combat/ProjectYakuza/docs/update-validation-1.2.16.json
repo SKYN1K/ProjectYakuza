@@ -1,0 +1,27 @@
+{
+  "version": "1.2.16",
+  "offlineOnly": true,
+  "gameLaunched": false,
+  "styleItemChecks": 43,
+  "nativePixelChecks": 16384,
+  "nativeInventoryTextureAPI": true,
+  "portrait": {
+    "sourceFile": "Y6_-_Character_Profile_-_Shun_Akiyama1.jpg",
+    "sourceSha256": "4cb9bb4aa49a28bdb733fef515bfe82e15837223c097a0c07b951274aa63ccff",
+    "sourceSize": [
+      742,
+      742
+    ],
+    "size": [
+      128,
+      128
+    ],
+    "output": "42/media/textures/ProjectYakuza/AkiyamaIcon.png",
+    "sha256": "ffe312f17862090806702d2cd5ea0da9f17c8cb6db2a334e827dd567ce5c2d8d",
+    "rgbaSha256": "4873f52c0e8a0d7b7950ce2bd0187723bf2f8ee8315923cc3efbf119f9256284",
+    "bytes": 28394,
+    "operation": "Direct user-requested replacement using the supplied square portrait. Lanczos downsample only, original framing retained, metadata removed; no generated artwork."
+  },
+  "previewImageChanged": false,
+  "animationsOrAudioChanged": false
+}
