@@ -186,7 +186,13 @@ end
 function N.requestGrab(p,z)
     if N.leases[p]==z:getOnlineID() then return true end
     local job=N.pending[p]
-    if not job or now()-job.at>1500 then N.pending[p]={z=z,at=now()};N.send(p,"grabRequest",{zombie=z:getOnlineID()}) end
+    if not job or now()-job.at>1500 then
+        N.grabRequestSerial=(N.grabRequestSerial or 0)%1000000000+1
+        job={z=z,at=now(),request=N.grabRequestSerial,unsent=true};N.pending[p]=job
+    end
+    if job.z==z and job.unsent and now()>=(job.nextSend or 0)then
+        job.unsent=not N.send(p,"grabRequest",{zombie=z:getOnlineID(),request=job.request});job.nextSend=now()+50
+    end
     return false
 end
 function N.releaseGrab(p)
@@ -297,7 +303,9 @@ function N.command(module,command,a,deferredAge)
         s.equipReply=a;N.finishEquipment(p,s);return
     end
     if command=="grabDenied" then
-        for p in pairs(N.pending) do N.pending[p]=nil end;return
+        if not P.integer(a.player,0,32767)or not P.integer(a.request,1,1000000000)then return end
+        local player=getPlayerByOnlineID(a.player);local pending=player and N.pending[player]
+        if pending and pending.request==a.request then N.pending[player]=nil end;return
     end
     if not P.integer(a.player,0,32767) then return end
     local p=getPlayerByOnlineID(a.player)

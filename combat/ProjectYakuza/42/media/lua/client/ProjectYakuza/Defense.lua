@@ -193,6 +193,10 @@ function A:advanceReach(time)
     if time>=duration then self.reachEnded=true end
     local phase=math.min(duration,math.max(0,(t-self.reachStartedAt)/1000))
     local desired=distance*phase/duration
+    if not slot.attemptDistance and motion then
+        local index=math.min(#motion.frames,phase*motion.fps+1);local first=math.floor(index);local last=math.min(#motion.frames,first+1)
+        desired=motion.frames[first]+(motion.frames[last]-motion.frames[first])*(index-first)
+    end
     local previous=self.reachDesired or 0;self.reachDesired=math.max(previous,desired)
     if elapsed<0 or elapsed>.15 then return end
     local amount=math.max(0,desired-previous)
@@ -314,14 +318,17 @@ function A:grab(dt)
     if endurance(p)<.05 then self:forceStop();return end
     if self.context.attempt and not self.victimState then
         local slot=self.context.action
-        local time,weight=ProjectYakuza.AttackEffects.findTrack(p,slot.attemptAnimation)
+        local time,weight=ProjectYakuza.AttackEffects.findTrack(p,slot.attemptAnimation,nil,true)
         if time and weight>=.1 then self:advanceReach(time)end
         if time and weight>=.35 then
             self.attemptSeen=true
-            if not self.reachResolved and time*1000>=slot.attemptContactMs then
-                self.reachResolved=true
-                if time*1000<=(slot.attemptContactEndMs or slot.attemptDurationMs)then self.candidate=D.target(p)end
-                ProjectYakuza.emit("grabReach",p,self.candidate)
+            local phase=time*1000;local last=self.contactPhase or 0;self.contactPhase=phase
+            local windowEnd=slot.attemptContactEndMs or slot.attemptDurationMs
+            local crossed=last<slot.attemptContactMs and phase<=windowEnd+80 and now()-self.startedAt<=windowEnd+250
+            if not self.reachResolved and phase>=slot.attemptContactMs then
+                if phase<=windowEnd or crossed then self.candidate=D.target(p)end
+                if not self.reachEmitted then self.reachEmitted=true;ProjectYakuza.emit("grabReach",p,self.candidate)end
+                self.reachResolved=self.candidate~=nil or phase>=windowEnd
                 if self.candidate then
                     local dx,dy=self.candidate:getX()-p:getX(),self.candidate:getY()-p:getY();local length=math.sqrt(dx*dx+dy*dy)
                     if length>=.25 then
@@ -338,6 +345,8 @@ function A:grab(dt)
         if self.victimState then return end
         if self.awaitingGrab then
             local network=ProjectYakuza.Network
+            local pending=network and network.pending and network.pending[p]
+            if pending and pending.unsent then network.requestGrab(p,self.candidate)end
             if now()-self.gripRequestedAt>1500 or not(network and network.pending and network.pending[p])then self.awaitingGrab=false else return end
         end
         if self.reachResolved and not self.awaitingGrab then self:miss(time)end
@@ -468,12 +477,14 @@ function D.update(p)
     if not input then input={};D.input[p]=input end
     local x,g=ProjectYakuza.Bindings.down("block"),ProjectYakuza.Bindings.down("grab")
     local grabPressed=g and not input.g
+    if grabPressed and D.safe(p)and not isGamePaused()then input.grabUntil=now()+180 end
     local light=ProjectYakuza.Bindings.down("light");local lightPressed=light and not input.light
     local heat=ProjectYakuza.Bindings.down("heatAction");local heatPressed=heat and not input.heat
     input.g=g;input.light=light;input.heat=heat
     if not x then input.mustRelease=false end
     local c=ProjectYakuza.activeActions[p]
     if c and (c.kind=="grab" or c.kind=="block") then
+        input.grabUntil=nil
         local a=c.timedAction
         if not D.safe(p,c.kind=="grab"and c.action.releaseOnAimLoss==false) or (not a.started and now()-c.requestedAt>600) then ProjectYakuza.cancelAction(p,"invalid_defense")
         elseif c.kind=="grab" then
@@ -489,12 +500,12 @@ function D.update(p)
     local canBlock=block and block.enabled==true
     local canGrab=grab and grab.enabled==true and ProjectYakuza.Sandbox.enabled("Grabs")
     if (not canBlock and not canGrab) or not D.ready(p) then return false end
-    if canBlock and x and not input.mustRelease and now()>=(input.brokenUntil or 0) then return ProjectYakuza.requestAction(p,"block") end
-    if canGrab and grabPressed then
-        if grab.attemptContactMs then return ProjectYakuza.requestAction(p,"grab")end
+    if canGrab and input.grabUntil and now()<=input.grabUntil then
+        if grab.attemptContactMs then local ok=ProjectYakuza.requestAction(p,"grab");if ok then input.grabUntil=nil end;return ok end
         local z=D.target(p)
-        if z then return ProjectYakuza.requestAction(p,"grab",nil,z) end
+        if z then local ok=ProjectYakuza.requestAction(p,"grab",nil,z);if ok then input.grabUntil=nil end;return ok end
     end
+    if canBlock and x and not input.mustRelease and now()>=(input.brokenUntil or 0) then return ProjectYakuza.requestAction(p,"block") end
     return false
 end
 function D.clear()

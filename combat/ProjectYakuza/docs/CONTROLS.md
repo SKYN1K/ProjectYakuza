@@ -4,7 +4,7 @@ These defaults apply to Dragon of Dojima in v1.0.1. Other styles can register th
 
 ## Settings
 
-**Options > Mods > Project Yakuza options** contains the local mouse/keyboard bindings and separate Music volume, Hit volume and Voice volume sliders. A keyboard code of zero is unbound. Light Attack also controls running strikes and quickstep attacks. Heavy Attack / Finisher also controls the running dropkick. Tiger Drop also uses Heavy Attack / Finisher, taking priority only when its timing and target checks succeed. These contextual attacks have no separate bindings. Each action has a readable keybind type selector and keyboard bind. Heavy attack and finisher use one combined setting; Heat Action remains a separate binding. Native aim, movement, run and sprint keep their PZ bindings.
+**Options > Mods > Project Yakuza options** contains the local mouse/keyboard bindings and separate Music volume, Hit volume, Voice volume and UI sound volume sliders. A keyboard code of zero is unbound. Light Attack also controls running strikes and quickstep attacks. Heavy Attack / Finisher also controls the running dropkick. Tiger Drop also uses Heavy Attack / Finisher, taking priority only when its timing and target checks succeed. These contextual attacks have no separate bindings. Each action has a readable keybind type selector and keyboard bind. Heavy attack and finisher use one combined setting; Heat Action remains a separate binding. Native aim, movement, run and sprint keep their PZ bindings.
 
 **Sandbox Options > Project Yakuza** contains the world/server switches for Heat Actions, grabs and Extreme Heat, plus Dragon Tiger Drop's toggle, timing window and cooldown. Defaults are enabled, 160 ms and 20 seconds respectively. Disabling a feature prevents its requests; it does not remove a style definition.
 
@@ -26,13 +26,13 @@ RMB + G grabs a standing zombie. A fresh G press throws; Light attacks during th
 
 Hold Z and release over an assigned slot to equip it. Top unequips; bottom opens assignments/settings. Assignment alone does not equip the style. Empty slots preserve the current selection. The wheel does not pause the world and targets the first local keyboard/mouse player.
 
-Music, Sounds and Voices each have a 0–200% slider. Music controls the style playlist independently of vanilla Music volume. Sounds controls framework effects and UI sounds; menu playback is local. Voices applies to optional combat voice integration. A missing voice pack remains silent. Add-on bindings appear in the same settings page through `Bindings.register`.
+Music, Hits, Voices and UI sounds each have a 0–200% slider. Music controls the style playlist independently of vanilla Music volume. Hits controls combat effects. UI sounds controls local menu, style-switch and QTE cues; menu playback stays local. Voices applies to optional combat voice integration. A missing voice pack remains silent. Add-on bindings appear in the same settings page through `Bindings.register`.
 
 ## Extreme Heat prompts
 
 The paired rush follows the eighth confirmed unarmed light-chain contact against a surviving eligible target with enough space. Follow Light, Heavy, Grab, Light, Heavy, Grab using the current bindings. Each prompt needs a fresh press; holding a button does not satisfy the next prompt. The six authored nineteen-frame sections retain 633 ms windows at 1x animation speed. Failure enters the original ending kick. Weapon Heat Actions remain available during Extreme Heat when their own requirements are met.
 
-Music volume defaults to 45 percent for new or reset preferences. Existing saved values are preserved. Volume sliders has separate Music volume, Hit volume and Voice volume controls.
+Music volume defaults to 36 percent for new or reset preferences. Existing saved values are preserved. Volume sliders has separate Music volume, Hit volume, Voice volume and UI sound volume controls. UI sound volume defaults to 70 percent.
 
 Vanilla shove/stomp input is disabled while a fighting style is equipped, including after quickstep is rebound. Unequipping restores its prior permission. The custom ground attacks remain part of the fighting style.
 

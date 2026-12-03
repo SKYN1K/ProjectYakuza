@@ -1,5 +1,13 @@
 # Grabs, grab strikes and Heat Actions
 
+## Current reach reliability (1.2.19)
+
+A grab press during the last 180 ms of another action is retained until the grab can start. Contact is checked throughout the authored reach window. If one visible animation sample crosses the complete window, an 80 ms bounded grace permits that contact; recovery cannot acquire new targets. The dominant visible attempt track drives contact and movement.
+
+Akiyama supplies the complete 41-frame Yakuza 5 P_seize_miss motion at 30 FPS. Its original root curve advances about 0.705 tiles through source frame 10, with contacts checked at frames 6–10 and no trailing recovery push. When attemptDistance is omitted, the shared controller samples attemptMotion directly. Explicit attemptDistance retains Dragon’s steady slide and second-foot cutoff. Both paths use the same collision, spacing, interruption, miss and server ownership logic.
+
+Multiplayer grab requests retain the current style snapshot, retry an unfinished equipment handshake and carry a request ID. A denial clears only its matching local request. Wall Heat Action grant bounds follow the selected action’s validated wallMaxShift instead of a fixed smaller allowance.
+
 The movement controller ends travel when the actual animation track reaches the second footstep, so a faster animation clock cannot leave a trailing push.
 
 ## Second-foot stop (1.1.4)

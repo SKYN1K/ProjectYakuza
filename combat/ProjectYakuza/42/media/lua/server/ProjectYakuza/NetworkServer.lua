@@ -293,12 +293,12 @@ function S.command(module,command,p,a)
         S.fanout(p,"sfx",{player=p:getOnlineID(),event=a.event,style=style.id,weaponProfile=profile or"",cue=a.cue,index=a.index,gain=a.gain});return
     end
     if command=="grabRequest" then
-        if ProjectYakuza.FEATURES.grab==false or not ProjectYakuza.Sandbox.enabled("Grabs")then S.release(p);reply(p,"grabDenied",{});return end
+        if ProjectYakuza.FEATURES.grab==false or not ProjectYakuza.Sandbox.enabled("Grabs")then S.release(p);reply(p,"grabDenied",{player=p:getOnlineID(),request=a.request});return end
         local slot=ProjectYakuza.getStyle(s.packet.style).actions.grab
         local z=s.packet.weaponProfile==""and slot and slot.enabled and S.validVictim(p,a.zombie,1.3)
-        if not z or S.grabs[z] or s.grab or ProjectYakuza.HeatRushServer and ProjectYakuza.HeatRushServer.held[z]or z and ProjectYakuza.GrabRules.unavailable(z)or z:isAttacking()or (z:getHitReaction()or "")~="" or z:isOnFloor() or z:isKnockedDown() then reply(p,"grabDenied",{});return end
+        if not z or S.grabs[z] or s.grab or ProjectYakuza.HeatRushServer and ProjectYakuza.HeatRushServer.held[z]or z and ProjectYakuza.GrabRules.unavailable(z)or z:isAttacking()or (z:getHitReaction()or "")~="" or z:isOnFloor() or z:isKnockedDown() then reply(p,"grabDenied",{player=p:getOnlineID(),request=a.request});return end
         local dx,dy=z:getX()-p:getX(),z:getY()-p:getY();local length=math.sqrt(dx*dx+dy*dy)
-        if length<.25 then reply(p,"grabDenied",{});return end
+        if length<.25 then reply(p,"grabDenied",{player=p:getOnlineID(),request=a.request});return end
         local lease=ProjectYakuza.GrabRules.capture(z);lease.entryAt=t;lease.entryX=z:getX();lease.entryY=z:getY();lease.z=z;lease.player=p;lease.expires=t+2500;lease.weapon=p:getPrimaryHandItem();lease.style=s.packet.style;lease.strikeCount=0;lease.slot=slot;lease.spacing=ProjectYakuza.GrabRules.spacing(slot);S.grabSerial=S.grabSerial+1;lease.id=S.grabSerial
         lease.fx,lease.fy=dx/length,dy/length
         S.grabs[z]=lease;s.grab=lease;ProjectYakuza.GrabRules.keep(z)

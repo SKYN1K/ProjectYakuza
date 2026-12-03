@@ -456,7 +456,7 @@ do
  local targets=PY.MultiHit.targets;PY.MultiHit.targets=function()return {}end
  p.blocked=false;p.ignore=false;p.deferred=true;stamina=.9
  check(PY.requestAction(p,'grab'),'miss feedback regression starts')
- local attempt=PY.activeActions[p].timedAction;attempt:start();track=style.actions.grab.attemptContactMs/1000;clock=clock+350;attempt:update();attempt:update()
+ local attempt=PY.activeActions[p].timedAction;attempt:start();track=style.actions.grab.attemptContactEndMs/1000;clock=clock+400;attempt:update();attempt:update()
  check(signals[attempt].missed==1 and not signals[attempt].connected,'a missed source reach reports once without pretending to connect')
  track=1.6;clock=clock+1300;attempt:update();check(signals[attempt].ended==1,'failed recovery ends its own feedback session')
  p.blocked=false;p.ignore=false;p.deferred=true;check(PY.requestAction(p,'grab'),'interrupted reach regression starts');attempt=PY.activeActions[p].timedAction;attempt:start();attempt:cancel()
@@ -659,5 +659,41 @@ do
  local moved=a.reachMoved or 0;check(a.reachEnded and moved>0 and moved<.7,'actual second-foot source phase ends the push even if wall time has not reached its duration')
  clock=clock+100;track=26/30;a:update();check(math.abs((a.reachMoved or 0)-moved)<.000001,'no push is added after the animated second foot has planted')
  a:cancel();PY.MultiHit.targets=targets;track=0
+end
+do local _="ProjectYakuzaFixture:AKI_GRAB" end
+
+do
+ G.clear();local slot=style.actions.grab;style.actions.grab=PY.AkiyamaGrab
+ local targets,bindings=PY.MultiHit.targets,PY.Bindings.down
+ local function attempt()
+  p.blocked=false;p.ignore=false;p.deferred=true;p.attacking=false;stamina=.9;mouse[1]=true
+  z.reaction='';z.useless=false;z.ignore=false;z.locked=false;z.state='idle';z.health=10;z.floor=false;z.knock=false;z.x=p:getX();z.y=p:getY()+.7
+  track=0;check(PY.requestAction(p,'grab'),'Akiyama uses the shared attempt handler');local a=PY.activeActions[p].timedAction;a:start();a:update();return a
+ end
+ PY.MultiHit.targets=function()return {}end
+ local a=attempt();local origin=p:getY();local motion=PY.AkiyamaGrab.attemptMotion
+ for frame=1,40 do
+  track=frame/30;clock=clock+1000/30;a:update()
+  if frame<=10 then check(math.abs((a.reachMoved or 0)-motion.frames[frame+1])<.00001,'Akiyama lunge follows the original Y5 forward curve')
+  else check(math.abs((a.reachMoved or 0)-motion.frames[11])<.00001,'Y5 recovery adds no late forward push')end
+ end
+ check(a.cleaned and not p.blocked and not p.ignore and math.abs(p:getY()-origin-motion.frames[11])<.00001,'the complete Y5 miss restores normal movement')
+ PY.MultiHit.targets=targets
+ a=attempt();track=11/30;clock=clock+367;a:update();check(a.victimState and a.context.target==z,'a frame hitch crossing the Y5 contact interval still catches a reachable target');a:cancel()
+ PY.MultiHit.targets=function()return {}end;a=attempt();track=6/30;clock=clock+200;a:update();check(not a.reachResolved and not a.missEmitted,'a contact interval remains open while the hand is reaching')
+ PY.MultiHit.targets=targets;track=8/30;clock=clock+67;a:update();check(a.victimState and not a.missEmitted,'a target entering during the reach is acquired without a false miss');a:cancel()
+ PY.MultiHit.targets=function()return {}end;a=attempt();track=.65;clock=clock+650;a:update();PY.MultiHit.targets=targets;track=.8;clock=clock+150;a:update();check(not a.victimState and a.missEmitted,'late recovery cannot acquire a target after the bounded contact grace');a:cancel()
+ local ready=D.ready;local available=false;D.ready=function(player)return available and ready(player)end
+ p.blocked=false;p.ignore=false;p.deferred=true;track=0;D.input[p]=nil;PY.Bindings.down=function(id)return id=='grab'end;D.update(p)
+ clock=clock+90;available=true;PY.Bindings.down=function()return false end
+ check(D.update(p)and PY.activeActions[p]and PY.activeActions[p].kind=='grab','a grab press just before recovery ends is buffered rather than lost')
+ PY.cancelAction(p,'test_end');D.ready=ready;PY.Bindings.down=bindings;PY.MultiHit.targets=targets;style.actions.grab=slot;D.input[p]=nil;track=0
+end
+do
+ G.clear();local job={z=z,move={wallMaxShift=2.25},request=8139};G.pending[p]=job
+ local packet={request=8139,grabHeat=true,zombie=z:getOnlineID(),action=123,fx=1,fy=0,x=p:getX()+2.1,y=p:getY()}
+ check(G.receive('heatRushGranted',p,packet)and job.granted==packet,'MP accepts authored Akiyama wall staging beyond the old 1.5-tile limit')
+ G.pending[p]=nil;job={z=z,move={wallMaxShift=2.25},request=8140};G.pending[p]=job;packet.request=8140;packet.x=p:getX()+2.26
+ check(G.receive('heatRushGranted',p,packet)and not G.pending[p]and not job.granted,'MP still rejects grants beyond the authored wall shift bound')
 end
 return 'PASS '..checks..' reliable grab lifecycle, four source-timed strikes, following, cleanup, wall geometry, handoff and action protection checks'

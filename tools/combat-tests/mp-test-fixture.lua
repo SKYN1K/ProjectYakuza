@@ -231,7 +231,13 @@ p.vars.ProjectYakuzaMove='dd_light_01';p.combo.step=1
 do local oldDisplay=ProjectYakuza.Heat.display;local fuelBoundary=100/6+.01;ProjectYakuza.Heat.display=function()return fuelBoundary end;client.capture(p,true);wireCount=#outgoing;fuelBoundary=100/6-.01;client.send(p,'auditProbe',{});check(#outgoing==wireCount+2 and outgoing[#outgoing-1].command=='state','crossing an Extreme fuel stock inside one integer bucket sends current resources before the command');ProjectYakuza.Heat.display=oldDisplay end
 
 local z=zombie(22,1);client.requestGrab(p,z);check(client.pending[p]~=nil,'grab waits asynchronously for server')
-client.command(P.module,'grabDenied',{});check(client.pending[p]==nil,'denied grab releases pending request')
+do local request=client.pending[p].request;client.command(P.module,'grabDenied',{player=p:getOnlineID(),request=request+1});check(client.pending[p]~=nil,'stale grab denial cannot cancel a later request');client.command(P.module,'grabDenied',{player=p:getOnlineID(),request=request});check(client.pending[p]==nil,'matching denied grab releases its pending request')end
+do
+ local send=client.send;local attempts=0;client.send=function()attempts=attempts+1;return attempts>1 end
+ client.requestGrab(p,z);local request=client.pending[p].request;check(client.pending[p].unsent,'an equipment handshake does not discard an unsent grab intent')
+ clock=clock+60;client.requestGrab(p,z);check(not client.pending[p].unsent and client.pending[p].request==request and attempts==2,'the pending grab retries after the handshake without creating another request ID')
+ client.releaseGrab(p);client.send=send
+end
 client.clear();local remaining=0;for _ in pairs(client.remote)do remaining=remaining+1 end;for _ in pairs(client.locals)do remaining=remaining+1 end
 check(remaining==0,'menu cleanup clears peer caches')
 server.players[1]=nil;replies={};outgoing={};z1.health=1;z2.health=1

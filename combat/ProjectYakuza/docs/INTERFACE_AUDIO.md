@@ -1,5 +1,9 @@
 # Mod interface audio
 
+UI sound volume is a separate 0–200 percent client slider, defaulting to 70 percent. It controls menu and style-switch sounds, QTE prompts and registered local UI events. Hit and music sliders stay independent; existing saved music preferences are preserved and new music preferences default to 36 percent.
+
+UIAudio.register(soundName) registers an additional interface event and immediately applies the current UI level. UIAudio.playSound(player, soundName) registers the event when needed and plays it through the native local 2D manager after the same local-player and alive checks. UIAudio.applyVolume() refreshes the group after settings change. Style authors can reuse these helpers for their own interface without world sound packets or a separate volume implementation.
+
 Version 0.99.0 explicitly sets distanceMin=0 and distanceMax=0 for every interface clip, alongside is3D=false. The B42 file-sound allocation path tests distanceMax separately; the previous native default was 10 even though the sound declaration was 2D. At nonzero player coordinates, that left the shared UI emitter's WAV channel positional. A zero maximum distance explicitly chooses FMOD's 2D mode, so moving away does not leave menu audio behind. All original PCM bytes and volumes remain unchanged. InterfaceAudioProbe reproduces the old parsed distance and verifies both current limits are zero.
 
 Version 0.98.0 uses the supplied Kiwami dragon_change waveform when selecting or explicitly reselecting a combat style. Kiwami's dragon_change, sutegoro_change, rush_change and crusher_change cues reference this same original waveform, stream 60 of bank 466d.acb. It is decoded directly without synthesis, trimming, mixing, resampling or upscaling. Source-engine control, pitch and DSP graphs are not recreated.

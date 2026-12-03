@@ -1,3 +1,13 @@
+# v1.2.19
+
+Grab input is buffered for 180 ms when pressed just before another action finishes. Reach contact checks continue through the authored window, with a bounded 80 ms grace for a skipped animation sample. The dominant visible attempt track drives contact. Multiplayer grab requests retry an unfinished equipment handshake, retain the current style snapshot and correlate denials to the requesting player and request ID. Akiyama wall Heat Action grants now accept the staging distance already allowed by their source move, while retaining the authored bound.
+
+Akiyama uses the full original Yakuza 5 P_seize_miss motion from his battle archive: 41 frames at 30 FPS, including its forward reach and complete missed-grab recovery. The shared controller follows its original root curve for approximately 0.705 tiles through frame 10, stops travel during recovery and hands successful reaches into his existing Yakuza 5 holding, strike and throw set. Dragon retains its existing slide timing and animations. No Dragon animation is reused for Akiyama’s attempt.
+
+The default Music volume is 36 percent, a 20 percent reduction from 45. A separate UI sound volume slider defaults to 70 percent and controls local menu, style-switch and QTE cues. UI events registered by add-ons use the same setting. Existing saved slider preferences are retained.
+
+Offline validation: 3,331 shared grab lifecycle checks including original Y5 reach samples, missed recovery, skipped contact frames, input buffering and MP staging bounds; 383 Akiyama lifecycle and 2,164 MP authority checks; 165 native Mods audio setting, persistence and grouping checks. The new motion passes native import at 1.333 seconds, 984 source body-pose samples and a 120 Hz floor envelope. The full add-on passes 115 native clip imports, 460 isolated selectors and nine HUD image decodes. Player packages exclude phone development files, extraction folders, previews and author instructions. PZ was not launched; live multiplayer latency and visuals require in-game confirmation.
+
 # v1.2.18
 
 Akiyama gains his original Yakuza 5 wall-kick Heat Action while holding a zombie near a solid wall. It costs one main Heat bar. Actor and victim retain the same 498-frame source map and original speed, with all nine actual impacts. The source's opening camera relocation is removed from both movement paths, and its two repeated final-kick camera shots are removed from both clips together. A 650 ms shared entry eases from the current grabbed positions into the wall staging. The victim follows the actor's native phase, including pauses and animation-state rebuilds; ending floor direction is matched to the native prone pose.

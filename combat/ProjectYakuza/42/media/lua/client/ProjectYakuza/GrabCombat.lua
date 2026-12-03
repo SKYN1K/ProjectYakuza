@@ -103,7 +103,8 @@ function G.receive(command,p,packet)
         if P.integer(packet.action,1,1000000000)and PY.Network then PY.Network.send(p,"heatRushEnd",{action=packet.action})end
         G.discard(p,job);return true
     end
-    if packet.zombie~=job.z:getOnlineID()or not P.integer(packet.action,1,1000000000)or not P.number(packet.x,p:getX()-1.5,p:getX()+1.5)or not P.number(packet.y,p:getY()-1.5,p:getY()+1.5)or not P.number(packet.fx,-1,1)or not P.number(packet.fy,-1,1)then G.discard(p,job);return true end
+    local shift=math.max(1.5,math.min(3,job.move.wallMaxShift or 1.5))
+    if packet.zombie~=job.z:getOnlineID()or not P.integer(packet.action,1,1000000000)or not P.number(packet.x,p:getX()-shift,p:getX()+shift)or not P.number(packet.y,p:getY()-shift,p:getY()+shift)or not P.number(packet.fx,-1,1)or not P.number(packet.fy,-1,1)then G.discard(p,job);return true end
     job.granted=packet;job.expires=now()+1500;return true
 end
 function G.clear()
