@@ -28,9 +28,10 @@ function N.equip(p,style,playEntry,hadStyle)
     s.equipSource=item
     local profile=ProjectYakuza.Weapons and ProjectYakuza.Weapons.profile(style,item)
     s.equipTarget=profile and item or nil
-    if not profile and (not item or not ProjectYakuza.isStyleToken(item)) then
+    if not profile and not ProjectYakuza.isStyleItemFor(item,style) then
         local items=p:getInventory():getItems()
-        for i=0,items:size()-1 do if ProjectYakuza.isStyleToken(items:get(i)) then item=items:get(i);break end end
+        item=nil
+        for i=0,items:size()-1 do if ProjectYakuza.isStyleItemFor(items:get(i),style) then item=items:get(i);break end end
     end
     sendClientCommand(p,P.module,"equip",{style=style,request=s.equipRequest,
         weaponProfile=profile or "",item=item and (profile or ProjectYakuza.isStyleToken(item)) and item:getID() or -1})
@@ -42,7 +43,7 @@ function N.finishEquipment(p,s)
     if armed and (s.equipTarget~=p:getPrimaryHandItem() or not item or item~=s.equipTarget) then
         s.equipReply=nil;s.equipWanted=nil;s.equipTarget=nil;s.entryWanted=nil;s.entryHadStyle=nil;s.nextEquip=0;return false
     end
-    if a.item~=-1 and (not item or (armed and (not ProjectYakuza.Weapons or ProjectYakuza.Weapons.profile(a.style,item)~=a.weaponProfile)) or (not armed and not ProjectYakuza.isStyleToken(item))) then return false end
+    if a.item~=-1 and (not item or (armed and (not ProjectYakuza.Weapons or ProjectYakuza.Weapons.profile(a.style,item)~=a.weaponProfile)) or (not armed and not ProjectYakuza.isStyleItemFor(item,a.style))) then return false end
     if item then ProjectYakuza.prepareToken(item) end
     local held=p:getPrimaryHandItem()
     if not armed and a.style~="none" and held~=s.equipSource and held~=item then

@@ -156,7 +156,7 @@ pipe.condition=10;p.held=knife;W.sync(p)
 check(not PY.isEquipped(p) and PY.getPlayerStyle(p)==original,'unsupported weapon remains native')
 p.held=nil;W.sync(p);check(PY.getPlayerStyle(p)==original and PY.isEquipped(p),'equipping token restores original unarmed style')
 
-local addon={};for k,v in pairs(original)do addon[k]=v end;addon.id='tests.other';PY.registerStyle(addon)
+local addon={};for k,v in pairs(original)do addon[k]=v end;addon.id='tests.other';addon.itemType=nil;PY.registerStyle(addon)
 p.data.ProjectYakuzaStyle=addon.id;p.held=bat
 check(not PY.isEquipped(p) and PY.getPlayerStyle(p)==addon,'another style never inherits DoD weapon animations')
 local before=W.byItem[original.id]['Tests.UnmappedBlade']

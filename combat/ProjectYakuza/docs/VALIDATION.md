@@ -50,3 +50,11 @@ The [1.0.14 validation report](update-validation-1.0.14.json) covers native palm
 ## v1.2.19 grab and audio update
 
 Offline checks passed: 3,331 shared grab lifecycle checks, 383 Akiyama lifecycle checks, 2,164 MP authority checks and 165 native Mods audio setting, persistence and grouping checks. The new original Y5 missed-grab motion imports at 1.333 seconds, preserves 984 source body-pose samples and passes the 120 Hz floor envelope. The full add-on passes 115 native clip imports, 460 isolated selectors and nine HUD image decodes. Player packages exclude author documentation and development files. No PZ game was launched; live multiplayer latency and visuals require in-game confirmation.
+
+## v1.2.20 CMN, floor support and unique items
+
+Offline checks passed: 505 runtime CMN sound/damage/voice and rotated-placement assertions, including 72 stomp headings; 62 direct source-CMN cue and impact checks; 45,450 original generic Heat Action pose samples and 35,856 original wall-pose samples; 56 archive, clip and PCM provenance checks. All 48 original decoded PCM variants preserve their source sample rates, channels and sample counts. The stomp retains original frames 0–80; all wall contacts and the matching 498-frame source map remain unchanged.
+
+Native B42 import checks cover 115 add-on clips, 460 isolated selectors and nine HUD textures. The new item passes native script-name/ID parsing and 128 by 128 portrait decoding; the icon bytes match the existing supplied portrait exactly. Kahlua checks passed for 48 item lifecycle/identity cases, 383 Akiyama lifecycle cases, 2,168 MP authority assertions including unique-item native replication, 94 owner and 89 server generic Heat Action cases, 752 owner and 755 server wall cases, and 7,169 shared presentation assertions including bone-attached authored SFX.
+
+Visible floor support excludes vertices influenced by unused Dress helper bones. These helpers previously required up to roughly 0.13 model units of false lift in the wall victim’s crouch. Original body rotations, limb poses, source speeds and paired clocks are retained; native support and original source provenance are verified. No PZ game or GPU preview was launched. Live appearance and multiplayer latency remain unverified.

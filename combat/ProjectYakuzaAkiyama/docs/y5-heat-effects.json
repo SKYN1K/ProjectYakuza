@@ -5,7 +5,7 @@
       "animation": "ProjectYakuza_Akiyama_HeatStomp",
       "contacts": [
         {
-          "atMs": 133.33333333333334,
+          "atMs": 333.3333333333333,
           "index": 1,
           "point": [
             0.29962274,
@@ -13,15 +13,29 @@
             0.09061273
           ],
           "bone": "Bip01_Head",
-          "feedback": "unarmed"
+          "feedback": "unarmed",
+          "impact": false
+        }
+      ],
+      "effects": [
+        {
+          "atMs": 333.3333333333333,
+          "index": 1,
+          "point": [
+            0.29962274,
+            0.095203266,
+            0.09061273
+          ],
+          "feedback": "unarmed",
+          "impact": true
         }
       ],
       "windows": [
         {
           "index": 1,
           "track": "akiyama_heat_stomp_rightLeg",
-          "from": 0,
-          "to": 0.2533333333333333,
+          "from": 0.1733333333333333,
+          "to": 0.4533333333333333,
           "color": [
             0.24,
             0.62,
@@ -30,8 +44,8 @@
           "impactOnlyParticles": true
         }
       ],
-      "actorSha256": "eae60aef51c684bdbd6e1d0ad0204b0038f1b9258688ab3f4167f23f93a0ab7f",
-      "victimSha256": "2966543d2914cd540b980093c8ce10e90d53e4e8ad0fd3b606271e2d7f120358"
+      "actorSha256": "d610f5b06200c250f7b639c3bee3ab8f8f9f29d59442c09a6b85dcf9208c37cd",
+      "victimSha256": "c22c5e04561a664f4a39ae32913d52d2dafece68da93367837a2db2c3c1b4585"
     },
     {
       "animation": "ProjectYakuza_Akiyama_HeatBat",
@@ -45,7 +59,8 @@
             0.063957155
           ],
           "bone": "Bip01_Head",
-          "feedback": "blunt"
+          "feedback": "blunt",
+          "impact": false
         },
         {
           "atMs": 4400.0,
@@ -56,7 +71,32 @@
             0.24391897
           ],
           "bone": "Bip01_Head",
-          "feedback": "blunt"
+          "feedback": "blunt",
+          "impact": false
+        }
+      ],
+      "effects": [
+        {
+          "atMs": 666.6666666666666,
+          "index": 1,
+          "point": [
+            0.053135637,
+            0.77336776,
+            0.12514539
+          ],
+          "feedback": "blunt",
+          "impact": true
+        },
+        {
+          "atMs": 4566.666666666666,
+          "index": 2,
+          "point": [
+            0.007622632,
+            0.5588824,
+            0.20727292
+          ],
+          "feedback": "blunt",
+          "impact": true
         }
       ],
       "windows": [
@@ -100,7 +140,8 @@
             0.021897875
           ],
           "bone": "Bip01_Spine1",
-          "feedback": "blade"
+          "feedback": "blade",
+          "impact": false
         },
         {
           "atMs": 1300.0,
@@ -111,7 +152,8 @@
             0.056516152
           ],
           "bone": "Bip01_Spine1",
-          "feedback": "blade"
+          "feedback": "blade",
+          "impact": false
         },
         {
           "atMs": 2000.0,
@@ -122,7 +164,32 @@
             0.06349656
           ],
           "bone": "Bip01_Spine1",
-          "feedback": "blade"
+          "feedback": "blade",
+          "impact": false
+        }
+      ],
+      "effects": [
+        {
+          "atMs": 566.6666666666666,
+          "index": 1,
+          "point": [
+            -0.024558568,
+            0.63384616,
+            0.021897875
+          ],
+          "feedback": "blade",
+          "impact": true
+        },
+        {
+          "atMs": 1466.6666666666665,
+          "index": 2,
+          "point": [
+            -0.024184551,
+            0.63925457,
+            0.03770137
+          ],
+          "feedback": "blade",
+          "impact": true
         }
       ],
       "windows": [
@@ -178,7 +245,8 @@
             -0.035103325
           ],
           "bone": "Bip01_Spine1",
-          "feedback": "blade"
+          "feedback": "blade",
+          "impact": false
         },
         {
           "atMs": 1400.0,
@@ -189,7 +257,8 @@
             -0.0083385855
           ],
           "bone": "Bip01_Spine1",
-          "feedback": "blade"
+          "feedback": "blade",
+          "impact": false
         },
         {
           "atMs": 2433.333333333333,
@@ -200,7 +269,43 @@
             -0.007276619
           ],
           "bone": "Bip01_Spine1",
-          "feedback": "blade"
+          "feedback": "blade",
+          "impact": false
+        }
+      ],
+      "effects": [
+        {
+          "atMs": 733.3333333333333,
+          "index": 1,
+          "point": [
+            -0.0077006714,
+            0.54898846,
+            -0.035103325
+          ],
+          "feedback": "blade",
+          "impact": true
+        },
+        {
+          "atMs": 1400.0,
+          "index": 2,
+          "point": [
+            0.018566743,
+            0.56415355,
+            -0.0083385855
+          ],
+          "feedback": "blade",
+          "impact": true
+        },
+        {
+          "atMs": 2433.333333333333,
+          "index": 3,
+          "point": [
+            -0.015409054,
+            0.6119883,
+            -0.007276619
+          ],
+          "feedback": "blade",
+          "impact": true
         }
       ],
       "windows": [
@@ -256,95 +361,205 @@
             -0.022196151
           ],
           "bone": "Bip01_Head",
-          "feedback": "unarmed"
+          "feedback": "unarmed",
+          "impact": false
         },
         {
           "atMs": 3533.333333333333,
           "index": 2,
           "point": [
             0.057153136,
-            0.66448075,
-            0.021652676
+            0.5377958,
+            0.021652684
           ],
           "bone": "Bip01_Head",
-          "feedback": "unarmed"
+          "feedback": "unarmed",
+          "impact": false
         },
         {
           "atMs": 4366.666666666666,
           "index": 3,
           "point": [
             0.053446162,
-            0.67172074,
-            0.018937815
+            0.552054,
+            0.01893782
           ],
           "bone": "Bip01_Head",
-          "feedback": "unarmed"
+          "feedback": "unarmed",
+          "impact": false
         },
         {
           "atMs": 5733.333333333333,
           "index": 4,
           "point": [
             0.057153136,
-            0.66448075,
-            0.021652676
+            0.5377958,
+            0.021652684
           ],
           "bone": "Bip01_Head",
-          "feedback": "unarmed"
+          "feedback": "unarmed",
+          "impact": false
         },
         {
           "atMs": 6533.333333333333,
           "index": 5,
           "point": [
             0.04358425,
-            0.6680183,
-            0.03136175
+            0.548088,
+            0.03136176
           ],
           "bone": "Bip01_Head",
-          "feedback": "unarmed"
+          "feedback": "unarmed",
+          "impact": false
         },
         {
           "atMs": 7566.666666666666,
           "index": 6,
           "point": [
             0.05146869,
-            0.6502725,
-            0.031039255
+            0.52255213,
+            0.03103926
           ],
           "bone": "Bip01_Head",
-          "feedback": "unarmed"
+          "feedback": "unarmed",
+          "impact": false
         },
         {
           "atMs": 8433.333333333334,
           "index": 7,
           "point": [
             0.053840205,
-            0.66599256,
-            0.04258368
+            0.5385832,
+            0.04258369
           ],
           "bone": "Bip01_Head",
-          "feedback": "unarmed"
+          "feedback": "unarmed",
+          "impact": false
         },
         {
           "atMs": 10433.333333333334,
           "index": 8,
           "point": [
             -0.03317785,
-            0.6396365,
-            -0.0717998
+            0.5258417,
+            -0.07179979
           ],
           "bone": "Bip01_Head",
-          "feedback": "unarmed"
+          "feedback": "unarmed",
+          "impact": false
         },
         {
           "atMs": 12533.333333333334,
           "index": 9,
           "point": [
             0.053409547,
-            0.6824852,
-            0.008641592
+            0.5562396,
+            0.008641601
           ],
           "bone": "Bip01_Head",
-          "feedback": "unarmed"
+          "feedback": "unarmed",
+          "impact": false
+        }
+      ],
+      "effects": [
+        {
+          "atMs": 1100.0,
+          "index": 1,
+          "point": [
+            0.029629858,
+            0.75160724,
+            -0.022196151
+          ],
+          "feedback": "unarmed",
+          "impact": true
+        },
+        {
+          "atMs": 3533.333333333333,
+          "index": 2,
+          "point": [
+            0.057153136,
+            0.5377958,
+            0.021652684
+          ],
+          "feedback": "unarmed",
+          "impact": true
+        },
+        {
+          "atMs": 4400.0,
+          "index": 3,
+          "point": [
+            0.06814461,
+            0.55159545,
+            -0.0007448625
+          ],
+          "feedback": "unarmed",
+          "impact": true
+        },
+        {
+          "atMs": 5733.333333333333,
+          "index": 4,
+          "point": [
+            0.057153136,
+            0.5377958,
+            0.021652684
+          ],
+          "feedback": "unarmed",
+          "impact": true
+        },
+        {
+          "atMs": 6533.333333333333,
+          "index": 5,
+          "point": [
+            0.04358425,
+            0.548088,
+            0.03136176
+          ],
+          "feedback": "unarmed",
+          "impact": true
+        },
+        {
+          "atMs": 7566.666666666666,
+          "index": 6,
+          "point": [
+            0.05146869,
+            0.52255213,
+            0.03103926
+          ],
+          "feedback": "unarmed",
+          "impact": true
+        },
+        {
+          "atMs": 8433.333333333334,
+          "index": 7,
+          "point": [
+            0.053840205,
+            0.5385832,
+            0.04258369
+          ],
+          "feedback": "unarmed",
+          "impact": true
+        },
+        {
+          "atMs": 10433.333333333334,
+          "index": 8,
+          "point": [
+            -0.03317785,
+            0.5258417,
+            -0.07179979
+          ],
+          "feedback": "unarmed",
+          "impact": true
+        },
+        {
+          "atMs": 12533.333333333334,
+          "index": 9,
+          "point": [
+            0.053409547,
+            0.5562396,
+            0.008641601
+          ],
+          "feedback": "unarmed",
+          "impact": true
         }
       ],
       "windows": [
@@ -457,8 +672,8 @@
           "impactOnlyParticles": true
         }
       ],
-      "actorSha256": "c9d78d1043b11b608f9add001fe90884b5fa48581259a2c12607661aa0d4d242",
-      "victimSha256": "3aa2f775079051a2e1b30016a3fdcfe507f675bb5385e9df8f8a79669df3204e"
+      "actorSha256": "cadc1e0b81992947eee5fe8d9b987cfa6fcd6059c184fa960948ce7c5feea85c",
+      "victimSha256": "45761367c47e3f979ffe01feb98b09514a5d1ecba9a88a822aa23d4209b98e2a"
     }
   ]
 }

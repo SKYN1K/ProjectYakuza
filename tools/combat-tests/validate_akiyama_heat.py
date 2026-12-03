@@ -10,7 +10,7 @@ for r in report['provenance']:assert sha(r['path'])==r['sha256']
 for row in report['scenes']:
     folder=Path(row['scene']).parents[1];index=json.loads((folder/'source-index.json').read_text());assert sha(index['archive'])==index['archiveSha256']
     for r in index['entries']:assert sha(folder/r['entry'])==r['sha256']
-    scene=read_scene(row['scene']);assert scene['sha256']==row['sceneSha256'];assert row['sourceFrames']==list(range(int(scene['start']),int(scene['end'])+1))
+    scene=read_scene(row['scene']);assert scene['sha256']==row['sceneSha256'];assert row['sourceFrames']==list(range(0 if row['key']=='stomp'else int(scene['start']),int(scene['end'])+1))
     damage=sorted((n['element']['start'],n['damage']['damage'])for n in scene['nodes']if'damage'in n and n['role']=='victim');assert damage==[(c['sourceFrame'],c['weight'])for c in row['contacts']]
     for c in row['clips']:
         assert sha(c['source'])==c['sourceSha256']and sha(c['retarget'])==c['retargetSha256']and sha(mod/c['output'])==c['sha256'];checks+=1
@@ -24,6 +24,7 @@ if '--inside-blender'in sys.argv:
     from mathutils import Matrix,Vector
     from locomotion_math import read,locals_at,world
     from native_body_geometry import load_body,skin_part
+    from heat_ground_support import support_points
     body=load_body('F:/SteamLibrary/steamapps/common/ProjectZomboid/media/models_X/Skinned/MaleBody.x');samples=0;grips=0
     for row in report['scenes']:
         normal=Matrix.Diagonal((1,1,-1,1))@Matrix.Rotation(-row['headingNormalization'],4,'Y')@Matrix.Diagonal((1,1,-1,1))
@@ -36,7 +37,7 @@ if '--inside-blender'in sys.argv:
                 for name,value in pose.items():
                     if name=='Bip01_Prop1'and not role and row['prop']:continue
                     target=expected if name=='Bip01'else old[name];assert max(abs(value[a][b]-target[a][b])for a in range(4)for b in range(4))<3e-5,(c['animation'],i,name);samples+=1
-                minimum=min(v.y for v in skin_part(body,w,['Bip01']));assert minimum>=.0099,(c['animation'],i,minimum)
+                minimum=min(v.y for v in(support_points(body,w)if row.get('floorSupport')=='visible-body'else skin_part(body,w,['Bip01'])));assert minimum>=.0099,(c['animation'],i,minimum)
                 if role==0 and row['prop']and(row['prop']['releaseFrame']is None or i<=row['prop']['releaseFrame']):
                     grip=Matrix(row['prop']['grip']['authoredOffsets']['Bip01_Prop1']);anchor=grip.inverted()@Vector((0,0,0));error=(w['Bip01_Prop1']@anchor-w[row['prop']['nativeHand']].translation).length;assert error<1e-5,(c['animation'],i,error);grips+=1
     print('PASS',samples,'unaltered native source poses, native body floor support,',grips,'original-hand prop anchors')

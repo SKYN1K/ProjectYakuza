@@ -119,22 +119,23 @@ check(not PY.stateFor(p).firstFinisher and not PY.stateFor(p).finisherMove,'neut
 p.hand=nil;p.secondary=nil;T.owners[p]=nil;p.data.ProjectYakuzaStyle='dragon_of_dojima';clock=clock+1000;T.update(p)
 check(p.hand and p.hand:getFullType()==PY.TOKEN and p.hand.favorite,'loading an equipped style without its former item recreates the newly named item')
 do
- local originalStyle=PY.getPlayerStyle;local selected={id='akiyama_y5',selectorIcon='media/textures/ProjectYakuza/AkiyamaIcon.png'}
- PY.getPlayerStyle=function()return selected end
+ local base=PY.getStyle('dragon_of_dojima');local added={};for k,v in pairs(base)do added[k]=v end
+ added.id='akiyama_y5';added.name='Akiyama (Yakuza 5)';added.itemType='ProjectYakuza.Akiyama_Y5_Style';added.selectorIcon='media/textures/ProjectYakuza/AkiyamaIcon.png';PY.registerStyle(added)
  local portrait={ready=false};function portrait:isReady()return self.ready end
- local loads=0;getTexture=function(path)check(path==selected.selectorIcon,'style item resolves the supplied style icon');loads=loads+1;return portrait end
- local token=item(PY.TOKEN);local original=token:getTex();p.hand=token
+ local loads=0;getTexture=function(path)check(path==added.selectorIcon,'style item resolves its own supplied icon');loads=loads+1;return portrait end
+ local token=item(added.itemType);local original=token:getTex();p.hand=token
+ check(PY.isStyleToken(token)and PY.isStyleItemFor(token,added.id)and not PY.isStyleItemFor(token,base.id),'Akiyama is a recognized distinct style item')
  T.syncIcon(p);check(token:getTex()==original and token.textureWrites==0,'pending portrait keeps the original ready item texture')
- portrait.ready=true;T.syncIcon(p)
- check(token:getTex()==portrait and token.textureWrites==1,'Akiyama equipped and inventory item uses his portrait')
+ portrait.ready=true;T.syncIcon(p);check(token:getTex()==portrait and token.textureWrites==1,'Akiyama item uses his portrait')
  for i=1,60 do T.syncIcon(p)end
- check(loads==1 and token.textureWrites==1,'unchanged style does not reload or rewrite the item icon')
- selected={id='dragon_of_dojima'};T.syncIcon(p)
- check(token:getTex()==original and token.textureWrites==2,'switching to Dragon restores the original item icon')
- selected={id='akiyama_y5',selectorIcon='media/textures/ProjectYakuza/AkiyamaIcon.png'};T.syncIcon(p)
- check(token:getTex()==portrait and loads==1,'switching back reuses the cached portrait')
- local weapon=item('Base.BaseballBat');p.hand=weapon;local before=weapon:getTex();T.syncIcon(p)
- check(weapon:getTex()==before and weapon.textureWrites==0,'ordinary held weapon retains its native icon')
- PY.getPlayerStyle=originalStyle
+ check(loads==1 and token.textureWrites==1,'unchanged item does not reload or rewrite its icon')
+ p.data.ProjectYakuzaStyle=base.id;T.syncIcon(p);check(token:getTex()==portrait,'item identity and icon remain stable while a style switch is pending')
+ local dragon=item(PY.TOKEN);p.hand=dragon;T.syncIcon(p);check(dragon:getTex()~=portrait and dragon:getFullType()~=token:getFullType(),'Dragon keeps its own item and icon')
+ local weapon=item('Base.BaseballBat');p.hand=weapon;local before=weapon:getTex();T.syncIcon(p);check(weapon:getTex()==before and weapon.textureWrites==0,'ordinary held weapon retains its native icon')
+ PY.resetPlayer(p,'unique_items');p.hand=dragon;p.data.ProjectYakuzaStyle=base.id;T.remember(p)
+ PY.equipStyle(p,added.id,false);local actual=p.hand;check(actual and actual:getFullType()==added.itemType and dragon.removed,'switching styles creates the requested unique item and retires the previous token')
+ PY.equipStyle(p,base.id,false);check(p.hand:getFullType()==PY.TOKEN and actual.removed,'switching back restores the exact Dragon item type')
+ local wrong=p.hand;p.data.ProjectYakuzaStyle=added.id;T.owners[p]=nil;T.update(p);check(p.hand:getFullType()==added.itemType and wrong.removed,'an existing Akiyama save using the former shared Dragon token is repaired')
+ local duplicate={};for k,v in pairs(added)do duplicate[k]=v end;duplicate.id='tests.duplicate_item';check(not PY.validateStyle(duplicate),'two styles cannot register the same explicit item identity')
 end
 return true,'PASS '..checks..' actual style-item lifecycle, protection, MP request and neutral-heavy checks'

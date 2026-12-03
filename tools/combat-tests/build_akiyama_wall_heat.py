@@ -5,7 +5,8 @@ from mathutils import Matrix,Vector,Quaternion
 root=Path(__file__).resolve().parents[2];sys.path.insert(0,str(Path(__file__).parent))
 from y5_retarget import convert,provenance
 from locomotion_math import read,locals_at,world,blocks,write
-from native_body_geometry import load_body,skin_part
+from native_body_geometry import load_body
+from heat_ground_support import support_points
 from paired_paths import bridge_scene_cuts
 from read_heat_scene import read_scene
 
@@ -25,7 +26,7 @@ for role in range(2):
             for nameBone in bones:assert(aw[nameBone].translation-bw[nameBone].translation).length<.00003,(role,duplicate+i,nameBone);duplicateChecks+=1
     poses=[];path=[];lifts=[]
     for f in frames:
-        center=ctx['sample'](ctx['a'].bones['center_n'].location,f,Vector((0,0,0)));v=center+ctx['srcposes'][f]['ketu_n'].translation-origin;v.y=0;point=normal@(mirror@v)*ctx['scale'];path.append([-point.z*1.5,point.x*1.5]);pose=locals_at(bones,anim,f*160);w=world(bones,pose);parent=bones['Bip01']['parent'];p=w[parent]if parent else Matrix.Identity(4);pose['Bip01']=p.inverted()@normal@w['Bip01'];w=world(bones,pose);lift=max(0,.01-min(v.y for v in skin_part(body,w,['Bip01'])));lifts.append(lift);pose['Bip01'].translation+=p.inverted().to_3x3()@Vector((0,lift,0));poses.append(pose)
+        center=ctx['sample'](ctx['a'].bones['center_n'].location,f,Vector((0,0,0)));v=center+ctx['srcposes'][f]['ketu_n'].translation-origin;v.y=0;point=normal@(mirror@v)*ctx['scale'];path.append([-point.z*1.5,point.x*1.5]);pose=locals_at(bones,anim,f*160);w=world(bones,pose);parent=bones['Bip01']['parent'];p=w[parent]if parent else Matrix.Identity(4);pose['Bip01']=p.inverted()@normal@w['Bip01'];w=world(bones,pose);lift=max(0,.01-min(v.y for v in support_points(body,w)));lifts.append(lift);pose['Bip01'].translation+=p.inverted().to_3x3()@Vector((0,lift,0));poses.append(pose)
     output=media/'anims_X/Bob'/(name+'.x');write(output,text,spans,blocks(bones,poses,[i*160 for i in range(len(frames))],None),name);rawPaths.append(path);jobs.append({'bones':bones,'poses':poses})
     clips.append({'animation':name,'source':str(source),'sourceSha256':sha(source),'retarget':str(raw),'retargetSha256':sha(raw),'adapted':str(temp),'adaptedSha256':sha(temp),'output':output.relative_to(mod).as_posix(),'sha256':sha(output),'frames':len(frames),'sourceFrames':frames,'fps':30,'groundLiftY':lifts,'verifiedReplayBoneSamples':duplicateChecks})
 paths,cuts=bridge_scene_cuts(rawPaths);contacts=[{'sourceFrame':n['element']['start'],'atMs':frames.index(int(n['element']['start']))/30*1000,'weight':n['damage']['damage']}for n in scene['nodes']if'damage'in n and n['role']=='victim'];contacts.sort(key=lambda c:c['atMs']);wallDepth=max(paths[1][frames.index(int(c['sourceFrame']))][0]-world(jobs[1]['bones'],jobs[1]['poses'][frames.index(int(c['sourceFrame']))])['Bip01_Spine1'].translation.z*1.5 for c in contacts[:7])+.12
@@ -49,7 +50,7 @@ for group in ['player/actions','player/hitreactionpvp','zombie/idle','zombie/hit
             if c.findtext('m_Name')in ['PerformingAction','ProjectYakuzaPairedVictimClip']:c.find('m_Value').text=clips[1 if victim else 0]['animation']
         output=p.with_name(name+'.xml');E.indent(n,space='  ');E.ElementTree(n).write(output,encoding='utf-8',xml_declaration=True);nodes.append(output.relative_to(mod).as_posix())
 row={'key':'wall','scene':str(folder/'cmn.par/cmn.bin'),'sceneSha256':scene['sha256'],'sourceFrames':frames,'duration':motion['duration'],'motionId':'akiyama_wall','actorAnimation':clips[0]['animation'],'targetAnimation':clips[1]['animation'],'contacts':contacts,'clips':clips,'paths':paths,'rawPaths':rawPaths,'sceneCuts':cuts,'headingNormalization':yaw,'prop':None,'nodes':nodes,'wallDepth':wallDepth,'victimFacing':motion['victimFacing']}
-report={'operation':'User-selected original Akiyama H2680 wall kicks. Identical replay frames 382..389 and 390..404 are removed from actor and victim together; the original unique kick and continuous recovery remain at 30 FPS. All nine original damage events remain. Common cinematic world relocation is removed from both paths and their relative residual bridged. Original limb poses are retained with upward-only native body support. Runtime entry uses the actual grabbed positions and eases onto this shared scene path.','scene':row,'removedSourceRanges':[[382,389],[390,404]],'provenance':provenance()}
+report={'floorSupport':'visible-body','supportProvenance':{'path':str(root/'tools/combat-tests/heat_ground_support.py'),'sha256':sha(root/'tools/combat-tests/heat_ground_support.py')},'operation':'User-selected original Akiyama H2680 wall kicks. Identical replay frames 382..389 and 390..404 are removed from actor and victim together; the original unique kick and continuous recovery remain at 30 FPS. All nine original damage events remain. Common cinematic world relocation is removed from both paths and their relative residual bridged. Original limb poses are retained with upward-only native body support. Runtime entry uses the actual grabbed positions and eases onto this shared scene path.','scene':row,'removedSourceRanges':[[382,389],[390,404]],'provenance':provenance()}
 report['endingReference']=endingReference
 (mod/'docs/y5-wall-heat-assets.json').write_text(json.dumps(report,indent=2)+'\n')
 spec=importlib.util.spec_from_file_location('observers',core/'tools/build_style_observers.py');builder=importlib.util.module_from_spec(spec);spec.loader.exec_module(builder);builder.build(mod,'akiyama_y5','ProjectYakuza_Akiyama_')

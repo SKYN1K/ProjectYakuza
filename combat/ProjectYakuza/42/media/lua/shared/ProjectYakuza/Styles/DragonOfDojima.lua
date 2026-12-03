@@ -9,6 +9,7 @@ require "ProjectYakuza/RushMove"
 require "ProjectYakuza/CrateHeatMove"
 ProjectYakuza.registerStyle({
     id = "dragon_of_dojima",
+    itemType="ProjectYakuza.Dragon_DE_Style",
     name = "Dragon of Dojima",
     description = "Kiryu's four-hit chain with Extreme Heat boost attacks.",
     heat=true,locomotion=true,

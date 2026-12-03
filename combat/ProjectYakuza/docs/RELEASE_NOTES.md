@@ -1,3 +1,13 @@
+# v1.2.20
+
+- Fixed Akiyama’s stomp placement: it preserves the downed zombie’s heading and aligns the stomping foot with its head.
+- Restored the stomp’s complete original wind-up so its contact and opening cues keep their original timing.
+- Fixed hidden helper geometry lifting characters above the floor during Akiyama’s wall Heat Action.
+- Audited all five Akiyama Heat Actions against their original **cmn.bin** files. Damage, sound cues, voice callbacks and impact markers follow the retained source frames; sounds use their matching body anchors.
+- Added a unique **Akiyama (Y5) - Project Yakuza** item, separate from **Dragon (DE) - Project Yakuza**, with its own item ID and portrait. Existing Akiyama saves using the shared Dragon item are repaired automatically.
+
+Validated offline. Live visuals and multiplayer latency still need in-game confirmation. Server and clients need matching mod versions.
+
 # v1.2.19
 
 - Fixed grab presses being lost near the end of another action.

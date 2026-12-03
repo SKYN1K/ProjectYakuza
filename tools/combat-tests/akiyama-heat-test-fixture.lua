@@ -20,6 +20,7 @@ do
   for index,key in ipairs({'stomp','bat','knife','katana'})do
    local owner=player(180+index,0);owner.data.ProjectYakuzaStyle=base.id
    local target=zombie(18000+index,.8);target.y=0;target.health=10;target.floor=key=='stomp';target.knock=key=='stomp';target.nativeFloor=key=='stomp';target.front=false
+   function target:getForwardDirection()return {getX=function()return 1 end,getY=function()return 0 end}end
    function target:isOnFloor()return self.nativeFloor==true end
    function target:isKnockedDown()return self.knock==true end
    local profile=key=='stomp'and''or key=='katana'and'blade'or key
@@ -52,6 +53,7 @@ do
   for _,key in ipairs({'stomp','bat','knife','katana'})do
    PY.cancelAction(p,'test');H.clear(p);PY.HeatActions.clear();PY.resetPlayer(p,'akiyama_heat');clock=clock+2000;p.data.ProjectYakuzaStyle=base.id;p.isLocalPlayer=function()return true end;p.x=0;p.y=0;p.attacking=false;mouse[1]=true;phase=nil
    p.held=key=='stomp'and token or weapon(key=='bat'and'Base.BaseballBat'or key=='knife'and'Base.HuntingKnife'or'Base.Katana')
+   function z:getForwardDirection()return {getX=function()return 1 end,getY=function()return 0 end}end
    z.x=.8;z.y=0;z.health=10;z.useless=false;z.ignore=false;z.knock=false;z.front=false;z.nativeFloor=key=='stomp';z.isOnFloor=function(self)return self.nativeFloor==true end
    PY.Weapons.sync(p);local view=PY.getPlayerStyle(p);local kind=key=='stomp'and'groundHeat'or'heatAction';local move=view.actions[kind];local cost=move.heatStocks*PY.Heat.stockSize(p)
    PY.setHeat(p,cost-.01);verify(not PY.requestAction(p,kind,nil,{z=z}),'insufficient Heat cannot start or consume action')

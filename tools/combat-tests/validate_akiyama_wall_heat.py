@@ -6,6 +6,7 @@ assert row['sourceFrames']==list(range(382))+list(range(405,521))and len(row['co
 assert row['wallDepth']>=max(p[0]for path in row['paths']for p in path)+.17999
 ending=report['endingReference'];assert sha(ending['path'])==ending['sha256'];facing=row['victimFacing'];angle=math.atan2(-facing['right'],facing['forward']);source=ending['sourceHeadPelvis'];native=ending['nativeHeadPelvis'];assert abs(math.sin(math.atan2(source[0],source[2])-math.atan2(native[0],native[2])-angle))<1e-8
 for r in report['provenance']:assert sha(r['path'])==r['sha256']
+assert report['floorSupport']=='visible-body'and sha(report['supportProvenance']['path'])==report['supportProvenance']['sha256']
 index=json.loads((Path(row['scene']).parents[1]/'source-index.json').read_text());assert sha(index['archive'])==index['archiveSha256']
 for c in row['clips']:
     assert sha(c['source'])==c['sourceSha256']and sha(c['retarget'])==c['retargetSha256']and sha(c['adapted'])==c['adaptedSha256']and sha(mod/c['output'])==c['sha256']
@@ -15,7 +16,8 @@ for path,raw in zip(row['paths'],row['rawPaths']):assert math.dist(path[30],path
 if '--inside-blender'in sys.argv:
     from mathutils import Matrix,Vector
     from locomotion_math import read,locals_at,world
-    from native_body_geometry import load_body,skin_part
+    from native_body_geometry import load_body
+    from heat_ground_support import support_points
     body=load_body('F:/SteamLibrary/steamapps/common/ProjectZomboid/media/models_X/Skinned/MaleBody.x');checks=0
     for c in row['clips']:
         _,bones,anim,_=read(mod/c['output']);_,oldBones,original,_=read(c['adapted']);normal=Matrix.Diagonal((1,1,-1,1))@Matrix.Rotation(-row['headingNormalization'],4,'Y')@Matrix.Diagonal((1,1,-1,1))
@@ -24,7 +26,7 @@ if '--inside-blender'in sys.argv:
         for i,f in enumerate(row['sourceFrames']):
             pose=locals_at(bones,anim,i*160);old=locals_at(oldBones,original,f*160);ow=world(oldBones,old);parent=bones['Bip01']['parent'];p=ow[parent]if parent else Matrix.Identity(4);expected=p.inverted()@normal@ow['Bip01'];expected.translation+=p.inverted().to_3x3()@Vector((0,c['groundLiftY'][i],0))
             for name,value in pose.items():assert max(abs(value[a][b]-(expected if name=='Bip01'else old[name])[a][b])for a in range(4)for b in range(4))<3e-5,(c['animation'],i,name);checks+=1
-            native=world(bones,pose);assert min(v.y for v in skin_part(body,native,['Bip01']))>=.0099
+            native=world(bones,pose);assert min(v.y for v in support_points(body,native))>=.0099
         def distance(i,j):
             a=world(bones,locals_at(bones,anim,i*160));b=world(bones,locals_at(bones,anim,j*160));return math.sqrt(sum((a[n].translation-b[n].translation).length_squared for n in bones)/len(bones))
         assert distance(381,382)<.05,(c['animation'],'continuous unique kick to recovery')

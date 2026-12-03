@@ -109,7 +109,7 @@ function H.command(p,command,a,s)
         if job.move.groundFacing=="up"and job.z:isFallOnFront()then H.finish(p,false);return end
         if job.move.grabHeat and job.move.requiresWall~=false and not PY.GrabRules.wallPresent(p,job)or (not job.move.grabHeat or job.move.requiresWall==false)and not R.clearance(p,job)or not R.space(p,job)then H.finish(p,false);return end
         job.started=t;job.expires=t+R.wallDuration(job.move)*1000+1000
-        job.old=R.lock(job.z,job.move.targetAnimation);PY.HeatActions.begin(p,job,R.protection(job.move))
+        job.old=R.lock(job.z,job.move.targetAnimation,job.move);PY.HeatActions.begin(p,job,R.protection(job.move))
         S.fanout(p,"heatRushPose",{player=p:getOnlineID(),action=job.action,zombie=job.z:getOnlineID(),targetKind=R.targetKind(job.z),x=job.x,y=job.y,fx=job.fx,fy=job.fy,motionId=job.move.motionId,node=job.move.nodeValue,age=0});return
     end
     if command=="heatRushEnd"then

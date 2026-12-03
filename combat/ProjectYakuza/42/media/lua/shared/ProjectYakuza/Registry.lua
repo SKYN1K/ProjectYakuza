@@ -436,7 +436,7 @@ function S.actionAllowed(style,kind,move)
     return true
 end
 end
-ProjectYakuza.VERSION = "1.2.19"
+ProjectYakuza.VERSION = "1.2.20"
 ProjectYakuza.API_VERSION = 3
 ProjectYakuza.styles = ProjectYakuza.styles or {}
 ProjectYakuza.styleOrder = ProjectYakuza.styleOrder or {}
@@ -449,6 +449,7 @@ ProjectYakuza.actionDefinitions = ProjectYakuza.actionDefinitions or {}
 ProjectYakuza.activeActions = ProjectYakuza.activeActions or setmetatable({}, {__mode="k"})
 ProjectYakuza.MAX_HIT_COUNT = 3
 ProjectYakuza.TOKEN = "ProjectYakuza.Dragon_DE_Style"
+ProjectYakuza.styleItemTypes=ProjectYakuza.styleItemTypes or {[ProjectYakuza.TOKEN]="dragon_of_dojima"}
 function ProjectYakuza.on(event, fn)
     assert(type(fn) == "function", "listener must be a function")
     ProjectYakuza.listeners[event] = ProjectYakuza.listeners[event] or {}
@@ -519,6 +520,10 @@ function ProjectYakuza.validateStyle(style)
                         if field=="audioEvents"then
                             if not text(event.cue)or #event.cue>120 then problem(path..".audioEvents requires a sound cue")end
                             if event.target~=nil and event.target~="actor"and event.target~="victim"then problem(path..".audioEvents target must be actor or victim")end
+                            if event.point~=nil then
+                                if type(event.point)~="table"or #event.point~=3 then problem(path..".audioEvents point must have three coordinates")
+                                else for _,coordinate in ipairs(event.point)do if not number(coordinate)or math.abs(coordinate)>8 then problem(path..".audioEvents point must use finite model coordinates")end end end
+                            end
                             if event.gain~=nil and(not number(event.gain)or event.gain<0 or event.gain>1)then problem(path..".audioEvents gain must be 0..1")end
                         elseif not text(event.entry)or not event.entry:match("^Combat[%w_]+$")then problem(path..".voiceEvents requires a combat voice entry")end
                     end
@@ -622,6 +627,10 @@ function ProjectYakuza.validateStyle(style)
         end end
     end
     if style.selectorIcon~=nil and not text(style.selectorIcon) then problem("selectorIcon must name a supplied texture") end
+    if style.itemType~=nil then
+        if not text(style.itemType)or not string.match(style.itemType,"^[%w_]+%.[%w_]+$")then problem("itemType must name a supplied module.item")
+        elseif ProjectYakuza.styleItemTypes[style.itemType]and ProjectYakuza.styleItemTypes[style.itemType]~=style.id then problem("itemType must be unique to the style")end
+    end
     if style.encounterIntro~=nil and style.encounterIntro~=false then
         local intro=style.encounterIntro
         if type(intro)~="table" then problem("encounterIntro must be false or a configuration table")
@@ -846,6 +855,7 @@ function ProjectYakuza.registerStyle(style)
     ProjectYakuza.HeatRules.invalidate(style)
     ProjectYakuza.LowHealthRules.invalidate(style)
     ProjectYakuza.styles[style.id] = style
+    if style.itemType then ProjectYakuza.styleItemTypes[style.itemType]=style.id end
     ProjectYakuza.emit("styleRegistered", style)
     return style
 end
@@ -855,8 +865,17 @@ function ProjectYakuza.listStyles()
     return result
 end
 function ProjectYakuza.getStyle(id) return ProjectYakuza.styles[id] end
+function ProjectYakuza.styleItemType(id)
+    local style=ProjectYakuza.styles[id];return style and(style.itemType or ProjectYakuza.TOKEN)
+end
+function ProjectYakuza.styleItemDefinition(item)
+    return item and ProjectYakuza.styles[ProjectYakuza.styleItemTypes[item:getFullType()]]
+end
+function ProjectYakuza.isStyleItemFor(item,id)
+    return item~=nil and item:getFullType()==ProjectYakuza.styleItemType(id)
+end
 function ProjectYakuza.isStyleToken(item)
-    return item~=nil and item:getFullType()==ProjectYakuza.TOKEN
+    return item~=nil and ProjectYakuza.styleItemTypes[item:getFullType()]~=nil
 end
 function ProjectYakuza.getPlayerStyle(player)
     local data = player:getModData()

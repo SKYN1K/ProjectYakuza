@@ -10,7 +10,7 @@ function T.syncIcon(player)
     if not player or not player:isLocalPlayer()then return end
     local item=player:getPrimaryHandItem()
     if not PY.isStyleToken(item)then return end
-    local style=PY.getPlayerStyle(player);local id=style and style.id;local path=style and style.selectorIcon
+    local style=PY.styleItemDefinition(item);local id=style and style.id;local path=style and style.selectorIcon
     local state=T.iconStates[item]
     if not state then state={original=item:getTex()};T.iconStates[item]=state end
     if state.style==id and state.path==path then return end

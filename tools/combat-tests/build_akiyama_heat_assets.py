@@ -6,6 +6,7 @@ root=Path(__file__).resolve().parents[2];sys.path.insert(0,str(Path(__file__).pa
 from y5_retarget import convert,read_gmt,provenance
 from locomotion_math import read,locals_at,world,blocks,write
 from native_body_geometry import load_body,skin_part
+from heat_ground_support import support_points
 from bat_prop_motion import prop_offsets
 from paired_paths import bridge_scene_cuts
 from read_heat_scene import read_scene
@@ -24,7 +25,7 @@ def literal(v):
     return '{'+','.join('['+literal(k)+']='+literal(x)for k,x in v.items())+'}'
 
 for key,sceneName in [('stomp','H1500_oi_trample_ao'),('bat','H3220_bat'),('knife','H3120_stick_knife_body'),('katana','h3105_1katana_slash')]:
-    folder=root/'extracted/akiyama-generic-heat-candidates'/sceneName;scene=read_scene(folder/'cmn.par/cmn.bin');first,last=int(scene['start']),int(scene['end']);frames=list(range(first,last+1));count=len(frames)
+    folder=root/'extracted/akiyama-generic-heat-candidates'/sceneName;scene=read_scene(folder/'cmn.par/cmn.bin');first,last=0 if key=='stomp'else int(scene['start']),int(scene['end']);frames=list(range(first,last+1));count=len(frames)
     prefix='ProjectYakuza_Akiyama_';actor=prefix+'Heat'+key.title();victim=prefix+'VictimHeat'+key.title();jobs=[]
     for role,char in enumerate(n for n in scene['nodes']if n['category']==5):
         motion=next(n for n in scene['nodes']if n['category']==6 and n['parent']==char['offset']);stem=resource(folder/'000.par/res.bin',uuid.UUID(motion['guid']).bytes_le.hex());source=folder/'000.par'/(stem+'.gmt');name=victim if role else actor
@@ -38,7 +39,7 @@ for key,sceneName in [('stomp','H1500_oi_trample_ao'),('bat','H3220_bat'),('knif
         for i,f in enumerate(frames):
             center=c['sample'](c['a'].bones['center_n'].location,f,Vector((0,0,0)));relative=center+c['srcposes'][f]['ketu_n'].translation-origin;relative.y=0;point=normal@(mirror@relative)*c['scale'];path.append([-point.z*1.5,point.x*1.5])
             pose=job['poses'][i];parent=job['bones']['Bip01']['parent'];w=world(job['bones'],pose);p=w[parent]if parent else Matrix.Identity(4);pose['Bip01']=p.inverted()@normal@w['Bip01']
-            w=world(job['bones'],pose);minimum=min(v.y for v in skin_part(body,w,['Bip01']));lift=max(0,.01-minimum);lifts.append(lift);delta=Vector((0,lift,0));pose['Bip01'].translation+=p.inverted().to_3x3()@delta
+            w=world(job['bones'],pose);minimum=min(v.y for v in(support_points(body,w)if key=='stomp'else skin_part(body,w,['Bip01'])));lift=max(0,.01-minimum);lifts.append(lift);delta=Vector((0,lift,0));pose['Bip01'].translation+=p.inverted().to_3x3()@delta
         job['lifts']=lifts;rawPaths.append(path)
     paths,cuts=bridge_scene_cuts(rawPaths)
     prop=None
@@ -82,11 +83,11 @@ for key,sceneName in [('stomp','H1500_oi_trample_ao'),('bat','H3220_bat'),('knif
             elif label=='ProjectYakuzaPairedVictimClip':value.text=victim
         path=media/'AnimSets'/group/(name+'.xml');path.parent.mkdir(parents=True,exist_ok=True);E.indent(n,space='  ');E.ElementTree(n).write(path,encoding='utf-8',xml_declaration=True);nodes.append(path.relative_to(mod).as_posix())
     damage=sorted([n for n in scene['nodes']if'damage'in n and n['role']=='victim'],key=lambda n:n['element']['start'])
-    row={'key':key,'scene':str(folder/'cmn.par/cmn.bin'),'sceneSha256':scene['sha256'],'sourceFrames':frames,'duration':duration,'motionId':motionId,'actorAnimation':actor,'targetAnimation':victim,'contacts':[{'sourceFrame':n['element']['start'],'atMs':(n['element']['start']-first)/30*1000,'weight':n['damage']['damage']}for n in damage],'clips':clips,'paths':paths,'rawPaths':rawPaths,'sceneCuts':cuts,'headingNormalization':yaw,'prop':prop,'nodes':nodes}
+    row={'key':key,'scene':str(folder/'cmn.par/cmn.bin'),'sceneSha256':scene['sha256'],'sourceFrames':frames,'duration':duration,'motionId':motionId,'actorAnimation':actor,'targetAnimation':victim,'contacts':[{'sourceFrame':n['element']['start'],'atMs':(n['element']['start']-first)/30*1000,'weight':n['damage']['damage']}for n in damage],'clips':clips,'paths':paths,'rawPaths':rawPaths,'sceneCuts':cuts,'floorSupport':'visible-body'if key=='stomp'else'full-mesh','headingNormalization':yaw,'prop':prop,'nodes':nodes}
     records.append(row);print('PASS ORIGINAL HEAT',key,count,'frames',len(damage),'contacts',len(cuts),'scene cuts',flush=True)
 code='require "ProjectYakuza/Registry"\nProjectYakuza.PairedMotions=ProjectYakuza.PairedMotions or {}\n'
 for key,value in paired.items():code+='ProjectYakuza.PairedMotions['+literal(key)+']='+literal(value)+'\n'
 (media/'lua/shared/ProjectYakuza/AkiyamaHeatPaths.lua').write_text(code,encoding='utf-8')
-report={'operation':'User-selected original generic Yakuza 5 Heat Actions. Native 30 FPS limb poses and CMN active scene windows retained, shared initial heading normalized to runtime facing, original paired root travel retained with cinematic shared cuts bridged. Upward-only native body surface support prevents floor penetration. No new artwork or synthesized audio.','provenance':provenance()+[{'path':str(p),'sha256':sha(p)}for p in [root/'tools/combat-tests/bat_prop_motion.py',root/'tools/combat-tests/native_body_geometry.py']],'scenes':records}
+report={'operation':'User-selected original generic Yakuza 5 Heat Actions. Native 30 FPS limb poses and CMN active scene windows retained, shared initial heading normalized to runtime facing, original paired root travel retained with cinematic shared cuts bridged. Upward-only native body surface support prevents floor penetration. No new artwork or synthesized audio.','provenance':provenance()+[{'path':str(p),'sha256':sha(p)}for p in [root/'tools/combat-tests/bat_prop_motion.py',root/'tools/combat-tests/native_body_geometry.py',root/'tools/combat-tests/heat_ground_support.py']],'scenes':records}
 (mod/'docs/y5-heat-actions.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
 spec=importlib.util.spec_from_file_location('observers',core/'tools/build_style_observers.py');builder=importlib.util.module_from_spec(spec);spec.loader.exec_module(builder);builder.build(mod,'akiyama_y5','ProjectYakuza_Akiyama_')

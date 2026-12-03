@@ -200,7 +200,7 @@ function A:start()
     local origin=granted or self.context.target.pose or {x=p:getX(),y=p:getY(),fx=f:getX(),fy=f:getY()}
     self.pose={p=p,z=z,x=origin.x,y=origin.y,fx=origin.fx,fy=origin.fy}
     self.pose.move=self.context.action;self.pose.motion=R.motion(self.context.action);self.pose.duration=R.durationFor(self.context.action)
-    self.victim=R.lock(z,self.context.action.targetAnimation)
+    self.victim=R.lock(z,self.context.action.targetAnimation,self.context.action)
     PY.setVisual(p,true,self.context.action.nodeValue);p:setVariable("ProjectYakuzaStyle",self.context.style.id);p:setVariable("ProjectYakuzaWeaponProfile",self.context.style.weaponProfile or "");p:setVariable("ProjectYakuzaHeatRush","")
     self:setActionAnim(self.context.action.animation)
     H.active[p]=self;PY.HeatActions.begin(p,self,R.protection(self.context.action))
@@ -520,7 +520,7 @@ function H.receive(module,command,a)
     if contacts and contacts.action==a.action then job.confirmedContacts=contacts.seen end
     job.motion=motion;job.duration=motion and motion.duration or R.duration
     job.x,job.y,job.fx,job.fy,job.age,job.at=a.x,a.y,a.fx,a.fy,a.age,now();H.remote[a.player]=job
-    if not old then job.old=R.lock(z,motion and motion.targetAnimation);PY.HeatActions.begin(p,job,{duration=move and R.wallDuration(move)or job.duration})end
+    if not old then job.old=R.lock(z,motion and motion.targetAnimation,move);PY.HeatActions.begin(p,job,{duration=move and R.wallDuration(move)or job.duration})end
     H.applyBreak(p,a,true)
     if move and PY.HeatActionPresentation then PY.HeatActionPresentation.start(p,z,move,job)end
     if not H.remoteHook then Events.OnTick.Add(H.updateRemote);H.remoteHook=true end

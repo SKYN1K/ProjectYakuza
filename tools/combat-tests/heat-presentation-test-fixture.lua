@@ -188,4 +188,11 @@ do
  C.stop(p,source);check(cancelled==1,'ending a presentation cancels its own unfinished anticipation');PY.HeatScreenEffects=nil
 end
 check(limbDriven>100 and limbStopped>10,'all paired scene lifecycle paths drive and stop limbs')
+do
+ local action={animation='tests_bone_audio',duration=1,contacts={},audioEvents={{atMs=100,cue='heavyImpact',target='victim',point={.2,.3,.4}}}}
+ C.clearAll();plays={};source={};phase=0;C.start(p,z,action,source);step(100)
+ local expected=C.anchor(p,z,action.audioEvents[1].point);local emittedPoint=plays[1]and plays[1].emitter
+ check(emittedPoint and math.abs(emittedPoint.x-expected.x)<.00001 and math.abs(emittedPoint.y-expected.y)<.00001 and math.abs(emittedPoint.z-expected.z)<.00001,'authored SFX follows its native source bone instead of the actor root')
+ C.clearAll()
+end
 return true,'PASS '..checks..' paired Heat Action timing, 38 native contacts, 129 source blood emitters and one stomp contact effect, independent cues and voices, replay suppression and lifecycle checks'

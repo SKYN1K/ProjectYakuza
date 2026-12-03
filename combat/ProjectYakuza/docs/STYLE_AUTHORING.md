@@ -12,6 +12,8 @@ The starter has a damaging light using an existing PZ punch and a separate **non
 
 Shared registration is `ExampleStyle_Style.lua`; the client explicitly requires it. Shared definitions also load on the server. Native timed actions/UI belong under client/.
 
+For a distinct inventory item, supply a native item script and set the style’s itemType to its exact module.item identifier. Explicit item types must be unique. The framework provisions the same type on client and server, and keeps its display name and icon tied to that item. See [Style items](STYLE_ITEM_AND_HEAVY.md). When copying a style definition, replace its explicit itemType with the new style’s own item identifier.
+
 ## 2. Register a style
 
 ```lua

@@ -1,0 +1,8 @@
+{
+  "itemType": "ProjectYakuza.Akiyama_Y5_Style",
+  "displayName": "Akiyama (Y5) - Project Yakuza",
+  "source": "42/media/textures/ProjectYakuza/AkiyamaIcon.png",
+  "output": "42/media/textures/Item_ProjectYakuza_Akiyama_Style.png",
+  "sha256": "ffe312f17862090806702d2cd5ea0da9f17c8cb6db2a334e827dd567ce5c2d8d",
+  "operation": "Existing user-supplied optimized portrait bytes reused unchanged for the unique native item icon. No new image, cropping, resampling or metadata is generated."
+}

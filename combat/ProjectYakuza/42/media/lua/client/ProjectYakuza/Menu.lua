@@ -32,9 +32,9 @@ function ProjectYakuza.equipStyle(player, styleId,playEntry)
     local items, token = player:getInventory():getItems(), nil
     for i = 0, items:size() - 1 do
         local item = items:get(i)
-        if ProjectYakuza.isStyleToken(item) then token = item; break end
+        if ProjectYakuza.isStyleItemFor(item,styleId) then token = item; break end
     end
-    if not token then token = player:getInventory():AddItem(ProjectYakuza.TOKEN) end
+    if not token then token = player:getInventory():AddItem(ProjectYakuza.styleItemType(styleId)) end
     if not token then print("[ProjectYakuza] ERROR: style item could not be created"); return end
     ProjectYakuza.prepareToken(token)
     player:setPrimaryHandItem(token)

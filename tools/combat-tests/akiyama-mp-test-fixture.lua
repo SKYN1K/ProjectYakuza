@@ -254,4 +254,16 @@ do
  snapshot(owner,{style=style.id,clip=launcher.animation,move=launcher.nodeValue,swing=95002,heat=0})
  check(state.packet.move==launcher.nodeValue and state.packet.heat==0,'repeated launch snapshot never charges twice')
 end
+do
+ clock=clock+1500;local serverActor=player(299,0);local owner=player(299,0);owner.localPlayer=true;owner.data.ProjectYakuzaStyle='akiyama_y5'
+ client.equip(owner,'akiyama_y5',false,false);local request=outgoing[#outgoing].args
+ check(request.item==-1,'Akiyama does not reuse the previous Dragon item in an MP equipment request')
+ server.command(P.module,'equip',serverActor,request);local issued=serverActor:getPrimaryHandItem()
+ check(issued and issued:getFullType()=='ProjectYakuza.Akiyama_Y5_Style','server provisions the unique supplied Akiyama item type')
+ local ack=replies[#replies].args;client.command(P.module,'equipReady',ack)
+ check(owner:getPrimaryHandItem()~=issued,'new style item waits for native inventory replication')
+ owner.inventoryItems[#owner.inventoryItems+1]=issued
+ check(ProjectYakuza.isEquipped(owner)and owner:getPrimaryHandItem()==issued,'client resolves and equips the exact acknowledged Akiyama item')
+ actors[299]=nil;server.players[299]=nil
+end
 return 'PASS '..count..' MP authority checks including optional Akiyama owned aerial contacts'

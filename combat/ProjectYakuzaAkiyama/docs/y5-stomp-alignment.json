@@ -1,0 +1,36 @@
+{
+  "operation": "Original CMN source frame 10 drives native right-foot sole-centre/head planar alignment. Constant victim placement correction preserves both original limb motions. Initial prone heading is matched to the native face-up idle; entry anchors the current zombie root and blends only residual actor travel before contact. Ending heading uses the same native reference.",
+  "sourceSceneSha256": "5aa73b6f3ef4b83f74057de9b1909d58151c868efe86229576f959158186cb13",
+  "contact": {
+    "sourceFrame": 10.0,
+    "atMs": 333.3333333333333,
+    "weight": 200,
+    "node": 5372
+  },
+  "footPoint": [
+    0.054311646,
+    0.122990685,
+    -0.22472925
+  ],
+  "headPoint": [
+    0.29962274,
+    0.095203266,
+    0.09061273
+  ],
+  "contactOffset": {
+    "forward": 0.06345306447097782,
+    "right": -0.10646874669798945
+  },
+  "entryFacing": {
+    "forward": 0.03341839317941455,
+    "right": -0.9994414495093277
+  },
+  "victimFacing": {
+    "forward": -0.04942294671788649,
+    "right": -0.9987779394528701
+  },
+  "floorReference": "F:\\SteamLibrary\\steamapps\\common\\ProjectZomboid\\media\\anims_X\\Zombie\\Zombie_Idle_FloorOnBack.x",
+  "floorSha256": "dd6dd31537c50075edf666d5619d11ba367792816b3dc94e4d69c19dd4b8badd",
+  "actorSha256": "d610f5b06200c250f7b639c3bee3ab8f8f9f29d59442c09a6b85dcf9208c37cd",
+  "victimSha256": "c22c5e04561a664f4a39ae32913d52d2dafece68da93367837a2db2c3c1b4585"
+}

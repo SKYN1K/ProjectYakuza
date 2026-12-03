@@ -13,7 +13,7 @@ function W.register(styleId,profile)
     assert(type(profile.items)=="table" and #profile.items>0,"explicit weapon item IDs required")
     local lookup=W.byItem[styleId] or {};local seen={}
     for _,id in ipairs(profile.items) do
-        assert(type(id)=="string" and id:match("^[%w_]+%.[%w_]+$") and id~=PY.TOKEN,"full weapon item ID required")
+        assert(type(id)=="string" and id:match("^[%w_]+%.[%w_]+$") and not PY.styleItemTypes[id],"full weapon item ID required")
         assert(not seen[id] and not lookup[id],"weapon already mapped in this style: "..id);seen[id]=true
     end
     local view={};for key,value in pairs(base) do view[key]=value end

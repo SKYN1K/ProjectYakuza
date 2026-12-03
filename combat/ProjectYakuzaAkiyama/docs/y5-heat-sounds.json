@@ -919,14 +919,32 @@
       "key": "stomp",
       "audioMapping": [
         {
+          "node": 5560,
           "sourceFrame": 8.0,
-          "atMs": 66.66666666666667,
-          "cue": "akiyamaHeatStomp2"
+          "atMs": 266.6666666666667,
+          "cue": "akiyamaHeatStomp2",
+          "cueSheet": 10100,
+          "cueId": 2,
+          "bone": "face",
+          "point": [
+            0.2967005,
+            0.09126812,
+            0.08903381
+          ]
         },
         {
+          "node": 5944,
           "sourceFrame": 15.0,
-          "atMs": 300.0,
-          "cue": "akiyamaHeatStomp1"
+          "atMs": 500.0,
+          "cue": "akiyamaHeatStomp1",
+          "cueSheet": 10100,
+          "cueId": 1,
+          "bone": "kosi_n",
+          "point": [
+            -0.007816785,
+            0.32813764,
+            0.007541831
+          ]
         }
       ]
     },
@@ -934,44 +952,116 @@
       "key": "bat",
       "audioMapping": [
         {
+          "node": 4672,
           "sourceFrame": 48.0,
           "atMs": 233.33333333333334,
-          "cue": "akiyamaHeatBat0"
+          "cue": "akiyamaHeatBat0",
+          "cueSheet": 10469,
+          "cueId": 0,
+          "bone": "ude3_r_n",
+          "point": [
+            0.34880102,
+            0.60123783,
+            0.33795792
+          ]
         },
         {
+          "node": 13128,
           "sourceFrame": 57.0,
           "atMs": 533.3333333333334,
-          "cue": "akiyamaHeatBat1"
+          "cue": "akiyamaHeatBat1",
+          "cueSheet": 10469,
+          "cueId": 1,
+          "bone": "face",
+          "point": [
+            0.012117894,
+            0.79370964,
+            0.06481206
+          ]
         },
         {
+          "node": 13432,
           "sourceFrame": 66.0,
           "atMs": 833.3333333333334,
-          "cue": "akiyamaHeatBat2"
+          "cue": "akiyamaHeatBat2",
+          "cueSheet": 10469,
+          "cueId": 2,
+          "bone": "kosi_n",
+          "point": [
+            4.4760188e-07,
+            0.43643337,
+            0.010861854
+          ]
         },
         {
+          "node": 4256,
           "sourceFrame": 114.0,
           "atMs": 2433.333333333333,
-          "cue": "akiyamaHeatBat3"
+          "cue": "akiyamaHeatBat3",
+          "cueSheet": 10469,
+          "cueId": 3,
+          "bone": "mune_n",
+          "point": [
+            0.02626913,
+            0.65700996,
+            0.027450398
+          ]
         },
         {
+          "node": 4368,
           "sourceFrame": 123.0,
           "atMs": 2733.3333333333335,
-          "cue": "akiyamaHeatBat4"
+          "cue": "akiyamaHeatBat4",
+          "cueSheet": 10469,
+          "cueId": 4,
+          "bone": "mune_n",
+          "point": [
+            0.051392674,
+            0.63641244,
+            0.024774726
+          ]
         },
         {
+          "node": 4480,
           "sourceFrame": 166.0,
           "atMs": 4166.666666666667,
-          "cue": "akiyamaHeatBat5"
+          "cue": "akiyamaHeatBat5",
+          "cueSheet": 10469,
+          "cueId": 5,
+          "bone": "mune_n",
+          "point": [
+            -0.022381257,
+            0.60022473,
+            0.061303303
+          ]
         },
         {
+          "node": 13240,
           "sourceFrame": 174.0,
           "atMs": 4433.333333333334,
-          "cue": "akiyamaHeatBat6"
+          "cue": "akiyamaHeatBat6",
+          "cueSheet": 10469,
+          "cueId": 6,
+          "bone": "face",
+          "point": [
+            0.010581188,
+            0.52107847,
+            0.24204469
+          ]
         },
         {
+          "node": 13544,
           "sourceFrame": 183.0,
           "atMs": 4733.333333333333,
-          "cue": "akiyamaHeatBat7"
+          "cue": "akiyamaHeatBat7",
+          "cueSheet": 10469,
+          "cueId": 7,
+          "bone": "kosi_n",
+          "point": [
+            4.622383e-07,
+            0.26776156,
+            0.010861911
+          ]
         }
       ]
     },
@@ -979,29 +1069,74 @@
       "key": "knife",
       "audioMapping": [
         {
+          "node": 2180,
           "sourceFrame": 12.0,
           "atMs": 400.0,
-          "cue": "akiyamaHeatKnife0"
+          "cue": "akiyamaHeatKnife0",
+          "cueSheet": 10466,
+          "cueId": 0,
+          "bone": "ude3_r_n",
+          "point": [
+            -0.12783481,
+            0.52463245,
+            -0.0304441
+          ]
         },
         {
+          "node": 8016,
           "sourceFrame": 15.0,
           "atMs": 500.0,
-          "cue": "akiyamaHeatKnife1"
+          "cue": "akiyamaHeatKnife1",
+          "cueSheet": 10466,
+          "cueId": 1,
+          "bone": "mune_n",
+          "point": [
+            -0.019831691,
+            0.6381342,
+            0.024712088
+          ]
         },
         {
+          "node": 8128,
           "sourceFrame": 33.0,
           "atMs": 1100.0,
-          "cue": "akiyamaHeatKnife2"
+          "cue": "akiyamaHeatKnife2",
+          "cueSheet": 10466,
+          "cueId": 2,
+          "bone": "mune_n",
+          "point": [
+            -0.030611347,
+            0.6249916,
+            0.013610477
+          ]
         },
         {
+          "node": 2292,
           "sourceFrame": 84.0,
           "atMs": 2800.0,
-          "cue": "akiyamaHeatKnife3"
+          "cue": "akiyamaHeatKnife3",
+          "cueSheet": 10466,
+          "cueId": 3,
+          "bone": "ude3_r_n",
+          "point": [
+            -0.21565884,
+            0.5046254,
+            -0.17164059
+          ]
         },
         {
+          "node": 7824,
           "sourceFrame": 99.0,
           "atMs": 3300.0,
-          "cue": "akiyamaHeatKnife4"
+          "cue": "akiyamaHeatKnife4",
+          "cueSheet": 10466,
+          "cueId": 4,
+          "bone": "kosi_n",
+          "point": [
+            -4.6001568e-07,
+            0.20086153,
+            -0.010861969
+          ]
         }
       ]
     },
@@ -1009,44 +1144,116 @@
       "key": "katana",
       "audioMapping": [
         {
+          "node": 4256,
           "sourceFrame": 5.0,
           "atMs": 166.66666666666666,
-          "cue": "akiyamaHeatKatana7"
+          "cue": "akiyamaHeatKatana7",
+          "cueSheet": 10178,
+          "cueId": 7,
+          "bone": "kou_r",
+          "point": [
+            -0.18117121,
+            0.47575045,
+            0.1155701
+          ]
         },
         {
+          "node": 4560,
           "sourceFrame": 19.0,
           "atMs": 633.3333333333333,
-          "cue": "akiyamaHeatKatana8"
+          "cue": "akiyamaHeatKatana8",
+          "cueSheet": 10178,
+          "cueId": 8,
+          "bone": "kou_l",
+          "point": [
+            0.18939152,
+            0.5741987,
+            0.14371273
+          ]
         },
         {
+          "node": 12720,
           "sourceFrame": 21.0,
           "atMs": 700.0,
-          "cue": "akiyamaHeatKatana1"
+          "cue": "akiyamaHeatKatana1",
+          "cueSheet": 10178,
+          "cueId": 1,
+          "bone": "mune_n",
+          "point": [
+            -0.007994216,
+            0.5448902,
+            -0.047450203
+          ]
         },
         {
+          "node": 4368,
           "sourceFrame": 39.0,
           "atMs": 1300.0,
-          "cue": "akiyamaHeatKatana9"
+          "cue": "akiyamaHeatKatana9",
+          "cueSheet": 10178,
+          "cueId": 9,
+          "bone": "kou_r",
+          "point": [
+            0.039962795,
+            0.92681944,
+            0.08971242
+          ]
         },
         {
+          "node": 13216,
           "sourceFrame": 41.0,
           "atMs": 1366.6666666666667,
-          "cue": "akiyamaHeatKatana2"
+          "cue": "akiyamaHeatKatana2",
+          "cueSheet": 10178,
+          "cueId": 2,
+          "bone": "face",
+          "point": [
+            0.020860719,
+            0.7247771,
+            -0.028793687
+          ]
         },
         {
+          "node": 4672,
           "sourceFrame": 70.0,
           "atMs": 2333.3333333333335,
-          "cue": "akiyamaHeatKatana10"
+          "cue": "akiyamaHeatKatana10",
+          "cueSheet": 10178,
+          "cueId": 10,
+          "bone": "kou_l",
+          "point": [
+            -0.17141016,
+            0.50240815,
+            -0.11802243
+          ]
         },
         {
+          "node": 12832,
           "sourceFrame": 73.0,
           "atMs": 2433.333333333333,
-          "cue": "akiyamaHeatKatana3"
+          "cue": "akiyamaHeatKatana3",
+          "cueSheet": 10178,
+          "cueId": 3,
+          "bone": "mune_n",
+          "point": [
+            -0.015409054,
+            0.6119883,
+            -0.007276619
+          ]
         },
         {
+          "node": 13024,
           "sourceFrame": 97.0,
           "atMs": 3233.3333333333335,
-          "cue": "akiyamaHeatKatana0"
+          "cue": "akiyamaHeatKatana0",
+          "cueSheet": 10178,
+          "cueId": 0,
+          "bone": "kosi_n",
+          "point": [
+            4.614309e-07,
+            0.11472724,
+            0.010861957
+          ]
         }
       ]
     },
@@ -1054,114 +1261,308 @@
       "key": "wall",
       "audioMapping": [
         {
+          "node": 6876,
           "sourceFrame": 30.0,
           "atMs": 1000.0,
-          "cue": "akiyamaHeatWall19"
+          "cue": "akiyamaHeatWall19",
+          "cueSheet": 10462,
+          "cueId": 19,
+          "bone": "asi3_r_n",
+          "point": [
+            -0.12754014,
+            0.11834501,
+            0.0004337076
+          ]
         },
         {
+          "node": 34540,
           "sourceFrame": 33.0,
           "atMs": 1100.0,
-          "cue": "akiyamaHeatWall9"
+          "cue": "akiyamaHeatWall9",
+          "cueSheet": 10462,
+          "cueId": 9,
+          "bone": "face",
+          "point": [
+            0.029629858,
+            0.75160724,
+            -0.022196151
+          ]
         },
         {
+          "node": 36716,
           "sourceFrame": 52.97999954223633,
           "atMs": 1765.999984741211,
-          "cue": "akiyamaHeatWall21"
+          "cue": "akiyamaHeatWall21",
+          "cueSheet": 10462,
+          "cueId": 21,
+          "bone": "mune_n",
+          "point": [
+            -0.017747905,
+            0.5280904,
+            -0.059036374
+          ]
         },
         {
+          "node": 36412,
           "sourceFrame": 73.9800033569336,
           "atMs": 2466.000111897786,
-          "cue": "akiyamaHeatWall1"
+          "cue": "akiyamaHeatWall1",
+          "cueSheet": 10462,
+          "cueId": 1,
+          "bone": "kosi_n",
+          "point": [
+            4.703926e-07,
+            0.22987765,
+            0.010861928
+          ]
         },
         {
+          "node": 6124,
           "sourceFrame": 102.9800033569336,
           "atMs": 3432.666778564453,
-          "cue": "akiyamaHeatWall13"
+          "cue": "akiyamaHeatWall13",
+          "cueSheet": 10462,
+          "cueId": 13,
+          "bone": "asi2_r_n",
+          "point": [
+            -0.10626367,
+            0.22977325,
+            0.16232833
+          ]
         },
         {
+          "node": 34652,
           "sourceFrame": 105.9800033569336,
           "atMs": 3532.666778564453,
-          "cue": "akiyamaHeatWall2"
+          "cue": "akiyamaHeatWall2",
+          "cueSheet": 10462,
+          "cueId": 2,
+          "bone": "face",
+          "point": [
+            0.057153136,
+            0.5377958,
+            0.021652684
+          ]
         },
         {
+          "node": 6236,
           "sourceFrame": 126.98999786376953,
           "atMs": 4232.999928792318,
-          "cue": "akiyamaHeatWall14"
+          "cue": "akiyamaHeatWall14",
+          "cueSheet": 10462,
+          "cueId": 14,
+          "bone": "asi2_r_n",
+          "point": [
+            -0.10033031,
+            0.29331335,
+            0.1496708
+          ]
         },
         {
+          "node": 34764,
           "sourceFrame": 129.99000549316406,
           "atMs": 4333.000183105469,
-          "cue": "akiyamaHeatWall3"
+          "cue": "akiyamaHeatWall3",
+          "cueSheet": 10462,
+          "cueId": 3,
+          "bone": "face",
+          "point": [
+            0.04358425,
+            0.548088,
+            0.03136176
+          ]
         },
         {
+          "node": 6348,
           "sourceFrame": 169.97000122070312,
           "atMs": 5665.666707356771,
-          "cue": "akiyamaHeatWall15"
+          "cue": "akiyamaHeatWall15",
+          "cueSheet": 10462,
+          "cueId": 15,
+          "bone": "asi2_r_n",
+          "point": [
+            -0.11671649,
+            0.23757766,
+            0.1160482
+          ]
         },
         {
+          "node": 34876,
           "sourceFrame": 172.97000122070312,
           "atMs": 5765.6667073567705,
-          "cue": "akiyamaHeatWall4"
+          "cue": "akiyamaHeatWall4",
+          "cueSheet": 10462,
+          "cueId": 4,
+          "bone": "face",
+          "point": [
+            0.059317052,
+            0.54058224,
+            0.014273044
+          ]
         },
         {
+          "node": 6460,
           "sourceFrame": 192.99000549316406,
           "atMs": 6433.000183105469,
-          "cue": "akiyamaHeatWall16"
+          "cue": "akiyamaHeatWall16",
+          "cueSheet": 10462,
+          "cueId": 16,
+          "bone": "asi2_r_n",
+          "point": [
+            -0.10033031,
+            0.29331335,
+            0.1496708
+          ]
         },
         {
+          "node": 34988,
           "sourceFrame": 195.99000549316406,
           "atMs": 6533.000183105469,
-          "cue": "akiyamaHeatWall5"
+          "cue": "akiyamaHeatWall5",
+          "cueSheet": 10462,
+          "cueId": 5,
+          "bone": "face",
+          "point": [
+            0.04358425,
+            0.548088,
+            0.03136176
+          ]
         },
         {
+          "node": 6572,
           "sourceFrame": 223.97000122070312,
           "atMs": 7465.666707356771,
-          "cue": "akiyamaHeatWall17"
+          "cue": "akiyamaHeatWall17",
+          "cueSheet": 10462,
+          "cueId": 17,
+          "bone": "asi2_r_n",
+          "point": [
+            -0.15730387,
+            0.24458347,
+            0.07483542
+          ]
         },
         {
+          "node": 35100,
           "sourceFrame": 226.97000122070312,
           "atMs": 7565.6667073567705,
-          "cue": "akiyamaHeatWall6"
+          "cue": "akiyamaHeatWall6",
+          "cueSheet": 10462,
+          "cueId": 6,
+          "bone": "face",
+          "point": [
+            0.05146869,
+            0.52255213,
+            0.03103926
+          ]
         },
         {
+          "node": 6684,
           "sourceFrame": 249.99000549316406,
           "atMs": 8333.000183105469,
-          "cue": "akiyamaHeatWall18"
+          "cue": "akiyamaHeatWall18",
+          "cueSheet": 10462,
+          "cueId": 18,
+          "bone": "asi2_r_n",
+          "point": [
+            -0.19894752,
+            0.3502918,
+            0.062126346
+          ]
         },
         {
+          "node": 35212,
           "sourceFrame": 252.99000549316406,
           "atMs": 8433.000183105469,
-          "cue": "akiyamaHeatWall7"
+          "cue": "akiyamaHeatWall7",
+          "cueSheet": 10462,
+          "cueId": 7,
+          "bone": "face",
+          "point": [
+            0.053840205,
+            0.5385832,
+            0.04258369
+          ]
         },
         {
+          "node": 6988,
           "sourceFrame": 303.989990234375,
           "atMs": 10132.999674479168,
-          "cue": "akiyamaHeatWall11"
+          "cue": "akiyamaHeatWall11",
+          "cueSheet": 10462,
+          "cueId": 11,
+          "bone": "asi3_r_n",
+          "point": [
+            0.02590561,
+            0.11425046,
+            0.31477067
+          ]
         },
         {
+          "node": 35324,
           "sourceFrame": 312.989990234375,
           "atMs": 10432.999674479166,
-          "cue": "akiyamaHeatWall8"
+          "cue": "akiyamaHeatWall8",
+          "cueSheet": 10462,
+          "cueId": 8,
+          "bone": "face",
+          "point": [
+            -0.03317785,
+            0.5258417,
+            -0.07179979
+          ]
         },
         {
+          "node": 64780,
           "sourceFrame": 366.0,
           "atMs": 12200.0,
-          "cue": "akiyamaHeatWall20"
+          "cue": "akiyamaHeatWall20",
+          "cueSheet": 10462,
+          "cueId": 20,
+          "bone": null,
+          "point": null
         },
         {
+          "node": 35436,
           "sourceFrame": 375.9800109863281,
           "atMs": 12532.667032877605,
-          "cue": "akiyamaHeatWall10"
+          "cue": "akiyamaHeatWall10",
+          "cueSheet": 10462,
+          "cueId": 10,
+          "bone": "face",
+          "point": [
+            0.053409547,
+            0.5562396,
+            0.008641601
+          ]
         },
         {
+          "node": 36524,
           "sourceFrame": 422.989990234375,
           "atMs": 13332.999674479166,
-          "cue": "akiyamaHeatWall0"
+          "cue": "akiyamaHeatWall0",
+          "cueSheet": 10462,
+          "cueId": 0,
+          "bone": "kosi_n",
+          "point": [
+            4.6091964e-07,
+            0.09949885,
+            0.010861971
+          ]
         },
         {
+          "node": 7820,
           "sourceFrame": 449.0,
           "atMs": 14200.0,
-          "cue": "akiyamaHeatWall12"
+          "cue": "akiyamaHeatWall12",
+          "cueSheet": 10462,
+          "cueId": 12,
+          "bone": "kosi_n",
+          "point": [
+            4.6201828e-07,
+            0.48023143,
+            0.01086183
+          ]
         }
       ]
     }

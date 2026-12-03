@@ -28,9 +28,8 @@ end
 function T.removeUnused(player,keep)
     if isClient and isClient() then return 0 end
     local inventory=player:getInventory()
-    local items=inventory.getAllTypeRecurse and inventory:getAllTypeRecurse(PY.TOKEN) or inventory:getItems()
     local removed=0
-    for i=items:size()-1,0,-1 do
+    local function remove(items)for i=items:size()-1,0,-1 do
         local item=items:get(i)
         if item~=keep and PY.isStyleToken(item) then
             local container=item.getContainer and item:getContainer() or inventory
@@ -39,7 +38,9 @@ function T.removeUnused(player,keep)
                 container:Remove(item);removed=removed+1
             end
         end
-    end
+    end end
+    if inventory.getAllTypeRecurse then for itemType in pairs(PY.styleItemTypes)do remove(inventory:getAllTypeRecurse(itemType))end
+    else remove(inventory:getItems())end
     return removed
 end
 function T.update(player)
@@ -51,7 +52,9 @@ function T.update(player)
     if not old or old.item~=item or old.style~=id then
         T.remember(player)
         if not PY.getStyle(id) then T.removeUnused(player,nil)
-        elseif PY.isStyleToken(item) then T.clean(item);T.removeUnused(player,item)
+        elseif PY.isStyleToken(item) then
+            if not PY.isStyleItemFor(item,id)and PY.equipStyle then PY.equipStyle(player,id,false)
+            else T.clean(item);T.removeUnused(player,item)end
         elseif item and PY.Weapons and PY.Weapons.profile(id,item) then
             if isClient and isClient() and PY.Network then PY.Network.equip(player,id,false) else T.removeUnused(player,nil) end
         elseif old and PY.isStyleToken(old.item) then

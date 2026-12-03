@@ -82,7 +82,7 @@ function C.authoredEvents(p,s,time,definition)
             audio.done=true
             if time-event.atMs<=C.late(s) then
                 local target=event.target=="victim"and s.victim or p
-                C.play(p,s,audio,{x=target:getX(),y=target:getY(),z=target:getZ()})
+                C.play(p,s,audio,C.anchor(p,target,event.point)or {x=target:getX(),y=target:getY(),z=target:getZ()})
             end
         end
     end
@@ -134,7 +134,7 @@ function C.tick()
                                 if time-meta.atMs<=C.late(s) then
                                     if effects~=nil then
                                         local impact=false;for _,event in ipairs(effects)do if event.index==index and event.impact then impact=true;break end end
-                                        if not impact and PY.AttackEffects.hit then PY.AttackEffects.hit(p,s.victim,contact.strong~=false,contact.charged==true,C.anchor(p,s.victim,meta.point))end
+                                        if not impact and meta.impact~=false and PY.AttackEffects.hit then PY.AttackEffects.hit(p,s.victim,contact.strong~=false,contact.charged==true,C.anchor(p,s.victim,meta.point))end
                                         PY.emit("heatRushHit",p,s.victim,index,contact,C.anchor(p,s.victim,meta.point))
                                     else PY.HeatRush.present(p,s.victim,s.move,index,true,true,C.anchor(p,s.victim,meta.point),meta.feedback,meta.bloodOnly)end
                                 end

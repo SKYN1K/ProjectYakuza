@@ -13,8 +13,8 @@ Events={OnSave=event(),OnTick=event(),OnClientCommand=event(),OnServerCommand=ev
 local actors={}
 local function list(t)return {size=function()return #t end,get=function(_,i)return t[i+1]end}end
 local nextItem=1000
-local function tokenItem(id)
- return {getID=function()return id end,getFullType=function()return 'ProjectYakuza.Dragon_DE_Style' end,
+local function tokenItem(id,fullType)
+ return {getID=function()return id end,getFullType=function()return fullType or 'ProjectYakuza.Dragon_DE_Style' end,
  getMinDamage=function()return .3 end,getMaxDamage=function()return .5 end,
  setMaxHitCount=function(self,v)self.maxHit=v end,setWeaponSprite=function(self,v)self.sprite=v end,
  setOriginalWeaponSprite=function(self,v)self.originalSprite=v end}
@@ -24,7 +24,7 @@ local function player(id,x)
  p.hand=p.token;p.inventoryItems={p.token}
  p.inventory={getItems=function()return list(p.inventoryItems)end,getItemWithID=function(_,id)
   for _,item in ipairs(p.inventoryItems)do if item:getID()==id then return item end end
- end,AddItem=function()nextItem=nextItem+1;local item=tokenItem(nextItem);p.inventoryItems[#p.inventoryItems+1]=item;return item end}
+ end,AddItem=function(_,fullType)nextItem=nextItem+1;local item=tokenItem(nextItem,fullType);p.inventoryItems[#p.inventoryItems+1]=item;return item end}
  function p:getInventory()return self.inventory end
  function p:setPrimaryHandItem(item)self.hand=item;self.equipped=item~=nil end
  function p:setSecondaryHandItem(item)self.secondary=item end
@@ -501,6 +501,7 @@ local future=copy(style);future.id='test.juggler';future.name='Test Juggler';fut
 future.juggling={windowMs=500,maxDurationMs=1200,maxHits=3,maxRelaunches=1,landingCooldownMs=300,presentation='test.airborne'}
 for i,move in ipairs(style.lightAttacks)do future.lightAttacks[i]=copy(move)end
 future.lightAttacks[1].juggle={kind='launch'};future.lightAttacks[2].juggle={kind='followup'};future.lightAttacks[3].juggle={kind='ender'}
+future.itemType=nil
 check(ProjectYakuza.validateStyle(future),'a future style can declare launcher/followup/ender moves')
 future.juggling.enabled=false;check(ProjectYakuza.validateStyle(future) and not J.plan(future,future.lightAttacks[1]),'developers can disable a style juggle config without deleting its move declarations');future.juggling.enabled=true
 ProjectYakuza.registerStyle(future);ProjectYakuza.NetworkCatalog[future.id]=ProjectYakuza.NetworkCatalog.dragon_of_dojima

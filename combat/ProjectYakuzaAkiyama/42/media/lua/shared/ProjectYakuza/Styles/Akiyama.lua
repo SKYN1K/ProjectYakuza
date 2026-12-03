@@ -6,7 +6,7 @@ require "ProjectYakuza/AkiyamaMoves"
 require "ProjectYakuza/SoundVariety"
 require "ProjectYakuza/AkiyamaHeatActions"
 local PY=ProjectYakuza
-assert(PY.StyleViews and PY.AkiyamaGrab,"Akiyama requires Project Yakuza 1.2.19 or newer")
+assert(PY.StyleViews and PY.AkiyamaGrab,"Akiyama requires Project Yakuza 1.2.20 or newer")
 local M=PY.AkiyamaMoves
 M.Launcher.heatAuraColor={1,.16,.08}
 M.Launcher.aerialChainAt=8/48
@@ -14,7 +14,7 @@ M.Launcher.heatStocks=1
 M.Launcher.heatFallback="regularHeavy"
 for _,move in pairs(M)do if move.damageMultiplier then move.damageMultiplier=move.damageMultiplier*.9 end end
 for _,strike in ipairs(PY.AkiyamaGrab.strikes)do strike.damageMultiplier=strike.damageMultiplier*.9 end
-PY.AkiyamaVersion="1.2.19"
+PY.AkiyamaVersion="1.2.20"
 for name,count in pairs({Impact=6,Special=3,Swing=3,Guard=2,Throw=4})do PY.SoundVariety.registerPool("ProjectYakuza_Akiyama_"..name,count)end
 local regularHeavy={}
 for key,value in pairs(M.Finisher01)do regularHeavy[key]=value end
@@ -47,6 +47,7 @@ for i=1,4 do M[string.format("Double%02d",i)].hitResponse="doubleFinisher"end
 M.Triple04.hitResponse="doubleFinisher"
 local base=PY.registerStyle({
     id="akiyama_y5",name="Akiyama (Yakuza 5)",
+    itemType="ProjectYakuza.Akiyama_Y5_Style",
     selectorIcon="media/textures/ProjectYakuza/AkiyamaIcon.png",
     previewImage="media/textures/ProjectYakuza/AkiyamaPreview.png",
     description="Akiyama's kick chains, finishing kicks and Air Strike animation adaptation.",

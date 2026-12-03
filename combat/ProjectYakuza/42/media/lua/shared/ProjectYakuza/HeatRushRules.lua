@@ -135,11 +135,11 @@ function R.hold(z)
         ProjectYakuza.GrabRules.latch(z,z:GetVariable("ProjectYakuzaHeatRushVictim")=="true")
     else z:setBlockMovement(true);z:setAuthorizeMeleeAction(false)end
 end
-function R.lock(z,clip)
+function R.lock(z,clip,move)
     if ProjectYakuza.Reactions then ProjectYakuza.Reactions.clear(z)end
     ProjectYakuza.HitResponses.releaseStun(z)
     local old=R.capture(z)
-    if clip=="ProjectYakuza_DD_GroundHeatVictim"then old.groundAction=true;old.floor=z:isOnFloor();old.knocked=z:isKnockedDown();z:setOnFloor(false);z:setKnockedDown(false)end
+    if move and move.groundHeat or clip=="ProjectYakuza_DD_GroundHeatVictim"then old.groundAction=true;old.floor=z:isOnFloor();old.knocked=z:isKnockedDown();z:setOnFloor(false);z:setKnockedDown(false)end
     if R.targetKind(z)=="zombie"then
         z:setKnockedDown(false);z:setOnFloor(false)
         if z.setStaggerBack then z:setStaggerBack(false)end
@@ -224,6 +224,16 @@ function R.placement(p,z,action)
     if length<.001 then return end;fx,fy=fx/length,fy/length
     local motion=R.motion(action);local duration=R.durationFor(action)
     local originX,originY=p:getX(),p:getY()
+    local anchored=action and action.groundHeat and motion.entryFacing
+    if anchored then
+        local direction=z:getForwardDirection();local f,r=anchored.forward,anchored.right
+        fx,fy=direction:getX()*f-direction:getY()*r,direction:getY()*f+direction:getX()*r
+        local vf,vr=R.sample(motion.victim,0);local offset=motion.contactOffset
+        if offset then vf,vr=vf+offset.forward,vr+offset.right end
+        originX,originY=z:getX()-fx*vf-fy*vr,z:getY()-fy*vf+fx*vr
+        local af,ar=R.sample(motion.actor,0);local x,y=originX+fx*af+fy*ar,originY+fy*af-fx*ar
+        if (x-p:getX())^2+(y-p:getY())^2>2.25 then return end
+    end
     if action and action.grabHeat and action.requiresWall==false then
         local af,ar=R.sample(motion.actor,0);local vf,vr=R.sample(motion.victim,0)
         local gapF,gapR=vf-af,vr-ar;local dx,dy=z:getX()-originX,z:getY()-originY
@@ -232,6 +242,7 @@ function R.placement(p,z,action)
         originX,originY=originX-fx*af-fy*ar,originY-fy*af+fx*ar
     end
     for _,offset in ipairs({{0,0},{-.7,0},{0,.7},{0,-.7},{.7,0},{-.7,.7},{-.7,-.7},{.7,.7},{.7,-.7}})do
+        if anchored and(offset[1]~=0 or offset[2]~=0)then return end
         local job={x=originX+fx*offset[1]+fy*offset[2],y=originY+fy*offset[1]-fx*offset[2],fx=fx,fy=fy,motion=motion,duration=duration}
         local x,y=R.point(job,motion.victim,0)
         if (x-z:getX())^2+(y-z:getY())^2<=2.25 and R.clearance(p,job)and R.space(p,job)and ProjectYakuza.NetworkProtocol.path(z,x,y)then return job end

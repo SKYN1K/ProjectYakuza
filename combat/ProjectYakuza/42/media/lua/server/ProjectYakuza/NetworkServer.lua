@@ -179,10 +179,10 @@ function S.equip(p,a,s)
         local inventory=p:getInventory();local items=inventory:getItems()
         for i=0,items:size()-1 do
             local candidate=items:get(i)
-            if ProjectYakuza.isStyleToken(candidate) then item=candidate;break end
+            if ProjectYakuza.isStyleItemFor(candidate,a.style) then item=candidate;break end
         end
         local created=not item
-        if not item then item=inventory:AddItem(ProjectYakuza.TOKEN) end
+        if not item then item=inventory:AddItem(ProjectYakuza.styleItemType(a.style)) end
         if not item then return end
         if ProjectYakuza.StyleItem then ProjectYakuza.StyleItem.clean(item) end
         item:setMaxHitCount(ProjectYakuza.MAX_HIT_COUNT)
