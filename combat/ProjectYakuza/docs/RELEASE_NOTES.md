@@ -1,12 +1,13 @@
 # v1.2.19
 
-Grab input is buffered for 180 ms when pressed just before another action finishes. Reach contact checks continue through the authored window, with a bounded 80 ms grace for a skipped animation sample. The dominant visible attempt track drives contact. Multiplayer grab requests retry an unfinished equipment handshake, retain the current style snapshot and correlate denials to the requesting player and request ID. Akiyama wall Heat Action grants now accept the staging distance already allowed by their source move, while retaining the authored bound.
+- Fixed grab presses being lost near the end of another action.
+- Fixed multiplayer grab requests failing while style equipment was still syncing, and stale denials cancelling newer requests.
+- Akiyama now uses an original Yakuza 5 forward-lunge and missed-grab recovery through the shared grab logic, with his own holding, hit and throw animations.
+- Fixed skipped grab contact frames and Akiyama’s wall Heat Action being rejected in multiplayer at valid staging distances.
+- Lowered the default Music volume to **36%**.
+- Added a separate **UI sound volume** slider, defaulting to **70%**, for menus, style switching and QTE prompts. Existing saved volume preferences are preserved.
 
-Akiyama uses the full original Yakuza 5 P_seize_miss motion from his battle archive: 41 frames at 30 FPS, including its forward reach and complete missed-grab recovery. The shared controller follows its original root curve for approximately 0.705 tiles through frame 10, stops travel during recovery and hands successful reaches into his existing Yakuza 5 holding, strike and throw set. Dragon retains its existing slide timing and animations. No Dragon animation is reused for Akiyama’s attempt.
-
-The default Music volume is 36 percent, a 20 percent reduction from 45. A separate UI sound volume slider defaults to 70 percent and controls local menu, style-switch and QTE cues. UI events registered by add-ons use the same setting. Existing saved slider preferences are retained.
-
-Offline validation: 3,331 shared grab lifecycle checks including original Y5 reach samples, missed recovery, skipped contact frames, input buffering and MP staging bounds; 383 Akiyama lifecycle and 2,164 MP authority checks; 165 native Mods audio setting, persistence and grouping checks. The new motion passes native import at 1.333 seconds, 984 source body-pose samples and a 120 Hz floor envelope. The full add-on passes 115 native clip imports, 460 isolated selectors and nine HUD image decodes. Player packages exclude phone development files, extraction folders, previews and author instructions. PZ was not launched; live multiplayer latency and visuals require in-game confirmation.
+Validated offline. Live multiplayer still needs confirmation. Server and clients need matching mod versions.
 
 # v1.2.18
 

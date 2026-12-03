@@ -46,3 +46,7 @@ The [1.0.12 validation report](update-validation-1.0.12.json) covers restored fu
 The [1.0.13 validation report](update-validation-1.0.13.json) adds simulated end-of-track restart, fading previous-strike markers, single-contact completion and normal-aim versus rotated-animation-facing cases. Native selector validation checks unique strike end markers, disabled paired torso twisting and matching owner/observer settings. No source media or animation speed changed. Offline checks do not prove live cursor alignment or eliminate all visible latency.
 
 The [1.0.14 validation report](update-validation-1.0.14.json) covers native palm/collar placement, original-frame grip retargeting, native return-blend references, movement locks and queued recovery input. The approved offline preview uses supplied male/female bodies. Visual clothing contact remains subject to live verification.
+
+## v1.2.19 grab and audio update
+
+Offline checks passed: 3,331 shared grab lifecycle checks, 383 Akiyama lifecycle checks, 2,164 MP authority checks and 165 native Mods audio setting, persistence and grouping checks. The new original Y5 missed-grab motion imports at 1.333 seconds, preserves 984 source body-pose samples and passes the 120 Hz floor envelope. The full add-on passes 115 native clip imports, 460 isolated selectors and nine HUD image decodes. Player packages exclude author documentation and development files. No PZ game was launched; live multiplayer latency and visuals require in-game confirmation.
