@@ -1,3 +1,11 @@
+# v1.2.21
+
+- Added a separate **Running heavy attack** combat-voice category (`CombatRunningHeavyAttack`) for Dragon’s dropkick and Akiyama’s running heavy.
+- Running light attacks keep their existing category. Voice packs without the new recording fall back to their running-attack lines, then special-move lines.
+- Updated the voice-author manifest and documentation. No voice recordings or separate voice packs were changed.
+
+Validated offline against the actual CVF registry and playback code.
+
 # v1.2.20
 
 - Fixed Akiyama’s stomp placement: it preserves the downed zombie’s heading and aligns the stomping foot with its head.

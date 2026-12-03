@@ -22,6 +22,7 @@ C.definitions={
     {id="CombatStunAttack",label="Combat - Stun attack",cooldown=.5},
     {id="CombatGroundAttack",label="Combat - Ground attack",cooldown=.5},
     {id="CombatRunningAttack",label="Combat - Running attack",cooldown=.6},
+    {id="CombatRunningHeavyAttack",label="Combat - Running heavy attack",cooldown=.6},
     {id="CombatQuickstep",label="Combat - Quickstep",cooldown=.4},
     {id="CombatQuickstepAttack",label="Combat - Quickstep attack",cooldown=.5},
     {id="CombatGuardHit",label="Combat - Guard impact",cooldown=.6},
@@ -35,7 +36,7 @@ C.definitions={
 C.fallbacks={
     CombatFinisher="CombatHeavyAttack",CombatDoubleFinisher="CombatFinisher",CombatTripleFinisher="CombatDoubleFinisher",CombatFinisherFollowup="CombatTripleFinisher",
     CombatLaunchAttack="CombatLightAttack",CombatAerialAttack="CombatLightAttack",CombatAerialFinisher="CombatHeavyAttack",CombatStunAttack="CombatHeavyAttack",
-    CombatGroundAttack="CombatHeavyAttack",CombatRunningAttack="CombatSpecialMove",CombatQuickstep="CombatSpecialMove",CombatQuickstepAttack="CombatSpecialMove",
+    CombatGroundAttack="CombatHeavyAttack",CombatRunningAttack="CombatSpecialMove",CombatRunningHeavyAttack="CombatRunningAttack",CombatQuickstep="CombatSpecialMove",CombatQuickstepAttack="CombatSpecialMove",
     CombatGuardBreak="CombatGettingStunned",CombatGrab="CombatSpecialMove",CombatGrabAttack="CombatLightAttack",CombatThrow="CombatSpecialMove",CombatCounterAttack="CombatSpecialMove",CombatChargedAttack="CombatHeavyAttack",
 }
 C.byId={}

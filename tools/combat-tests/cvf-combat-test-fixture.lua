@@ -48,8 +48,8 @@ check(V.hasRecording(p,'CombatTaunt'),'taunt available only for current prefix r
 local function suffix(id)return CustomVoice.getLineSuffix(C.modId,id)end
 local function last(id)return p.calls[#p.calls] and p.calls[#p.calls].suffix==suffix(id)end
 local serial=0
-local function attack(event)
- clock=clock+6000;serial=serial+1;p.combo={active=true,step=1,multiHitToken=serial};ProjectYakuza.emit(event,p)
+local function attack(event,move)
+ clock=clock+6000;serial=serial+1;p.combo={active=true,step=1,multiHitToken=serial};ProjectYakuza.emit(event,p,ProjectYakuza.getPlayerStyle(p),move)
  clock=clock+25;V.update(p)
 end
 attack('lightAttackStarted');check(last('CombatLightAttack'),'actual light swing uses light entry');check(p.voiceMix==nil or p.voiceMix==1,'Dragon voice has no style loudness override')
@@ -58,6 +58,19 @@ clock=clock+6000;serial=serial+1;p.combo={active=true,step=1,multiHitToken=seria
 ProjectYakuza.emit('lightAttackStarted',p);p.combo.groundMove={groundAttack=true};ProjectYakuza.emit('groundAttackStarted',p);clock=clock+25;V.update(p)
 check(#p.calls==before+1 and last('CombatGroundAttack'),'ground correction chooses its own entry exactly once')
 attack('runningAttackStarted');check(last('CombatRunningAttack'),'running attacks use their own entry')
+local runningMoves=ProjectYakuza.getPlayerStyle(p).actions.runningAttack.variants
+for _,variant in ipairs({'left','right','knee','dropkick'})do
+ attack('runningAttackStarted',runningMoves[variant])
+ check(last(variant=='dropkick'and 'CombatRunningHeavyAttack'or 'CombatRunningAttack'),'actual running variant selects independent voice '..variant)
+end
+sounds[p.prefix..suffix('CombatRunningHeavyAttack')]=nil
+attack('runningAttackStarted',runningMoves.dropkick);check(last('CombatRunningAttack'),'missing running-heavy recording falls back to running pool')
+sounds[p.prefix..suffix('CombatRunningAttack')]=nil
+attack('runningAttackStarted',runningMoves.dropkick);check(last('CombatSpecialMove'),'older voice packs retain special-move fallback')
+supply(p.prefix)
+attack('runningAttackStarted',{runningAttack=true,variant='dropkick',combatVoiceLine='CombatHeavyAttack'});check(last('CombatHeavyAttack'),'explicit move override remains authoritative for running heavy')
+clock=clock+6000;p.voiceBusy=true;before=#p.calls
+attack('runningAttackStarted',runningMoves.dropkick);check(#p.calls==before,'busy provider cannot bypass running-heavy cooldown with fallback');p.voiceBusy=false
 attack('quickstepAttackStarted');check(last('CombatQuickstepAttack'),'quickstep attacks use their own entry')
 clock=clock+6000;local rushBefore=#p.calls
 ProjectYakuza.emit('actionStarted',{kind='heatAction',player=p,action={heatRush=true}})

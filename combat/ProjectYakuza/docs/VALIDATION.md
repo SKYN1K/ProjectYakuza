@@ -1,5 +1,7 @@
 # Validation coverage
 
+Version 1.2.21 passes 136 Kahlua checks against the actual upstream CVF registry/playback and current combat adapter, including distinct running-light versus dropkick routing, missing-running-heavy and older-pack fallbacks, explicit move overrides, and busy-provider suppression. All 29 voice-author manifest entries match runtime registration. No audio assets or voice packs were changed; PZ was not launched.
+
 The [1.2.2 report](update-validation-1.2.2.json) covers original-speed post-contact recovery handoffs, complete unchained clips, stationary stance, shared grabs and running heavy, the supplied Y5 gauge pixels and bounded inertial limb particles. Tests exercise queued versus unqueued recovery, missing contact markers, source-clock effects, world anchors, lifetime/caps, pause and resolution changes. Native imports and all 40,320 original frame/body checks pass. Final GPU output, live blending and real host/client timing remain untested.
 
 The [1.2.1 report](update-validation-1.2.1.json) covers original Speed Star audio equality, native local sound definitions, per-style music library playback and navigation, 81,898 phone interface assertions, 245 stationary native attack pose samples, idle/attack selector isolation and approved original portrait icon pixels. Original animation bytes and contact timing are preserved. Native imports and source-frame checks pass. Live appearance remains untested.

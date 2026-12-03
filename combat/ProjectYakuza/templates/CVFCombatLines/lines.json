@@ -135,6 +135,13 @@
     },
     {
       "modId": "ProjectYakuza",
+      "id": "CombatRunningHeavyAttack",
+      "label": "Combat - Running heavy attack",
+      "wheel": false,
+      "cooldown": 0.6
+    },
+    {
+      "modId": "ProjectYakuza",
       "id": "CombatQuickstep",
       "label": "Combat - Quickstep",
       "wheel": false,

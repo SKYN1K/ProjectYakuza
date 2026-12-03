@@ -1,6 +1,6 @@
 # Project Yakuza - Akiyama (Yakuza 5)
 
-Version 1.2.20. Mod ID: ProjectYakuzaAkiyama. Requires ProjectYakuza 1.2.20 or newer. Enable both mods, then hold Z and assign Akiyama through the wheel's bottom settings slot. Multiplayer peers and the server need matching versions of both mods.
+Version 1.2.21. Mod ID: ProjectYakuzaAkiyama. Requires ProjectYakuza 1.2.21 or newer. Enable both mods, then hold Z and assign Akiyama through the wheel's bottom settings slot. Multiplayer peers and the server need matching versions of both mods.
 
 The style includes eight rush kicks, four finisher branches with double and reverse kicks, a third finisher after the fourth branch, a neutral launcher, an original jump-in and three further aerial kicks and an aerial ender, a ground kick, quicksteps and their attacks, three running kicks, a running-heavy knee, guards, stance entry and standing/crouched taunts. Original limb poses and source playback speed remain; post-contact cancel windows and native blends handle chained attacks. Entry runs at 0.7 times source speed. The complete add-on has 104 native clips, including its paired grab and enemy-reaction assets.
 

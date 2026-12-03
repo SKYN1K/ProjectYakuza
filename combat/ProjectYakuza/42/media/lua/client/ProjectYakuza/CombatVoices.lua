@@ -61,7 +61,7 @@ function V.forMove(style,move,kind)
     if move and move.double or stage==2 then return "CombatDoubleFinisher"end
     if kind=="charged"or move and move.chargedHeavy then return "CombatChargedAttack"end
     if kind=="ground"or move and move.groundAttack then return "CombatGroundAttack"end
-    if kind=="running"or move and move.runningAttack then return "CombatRunningAttack"end
+    if kind=="running"or move and move.runningAttack then return move and move.variant=="dropkick"and "CombatRunningHeavyAttack"or "CombatRunningAttack"end
     if kind=="quickstepAttack"or move and move.quickstepAttack then return "CombatQuickstepAttack"end
     local response=style and move and ProjectYakuza.HitResponses.resolve(style,move)
     if response and response.kind=="stun"then return "CombatStunAttack"end

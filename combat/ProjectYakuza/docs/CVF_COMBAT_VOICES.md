@@ -4,7 +4,7 @@ Compatible API: Custom Voice Framework 1.1+ from https://github.com/DmitryFisk/c
 
 ## Reserved entries
 
-Namespace/modId: `ProjectYakuza`. All 28 definitions are wheel=false. Crouched taunts and guard impacts stay silent without their own recordings. Other new move roles can use an older compatible combat recording from the same selected voice pack when the specialized entry is absent; no character prefix is substituted. Exact metadata for voice authors is in [the manifest fragment](../templates/CVFCombatLines/lines.json).
+Namespace/modId: `ProjectYakuza`. All 29 definitions are wheel=false. Crouched taunts and guard impacts stay silent without their own recordings. Other new move roles can use an older compatible combat recording from the same selected voice pack when the specialized entry is absent; no character prefix is substituted. Exact metadata for voice authors is in [the manifest fragment](../templates/CVFCombatLines/lines.json).
 | Entry | Trigger |
 |---|---|
 | CombatLightAttack | Actual light swing, after native floor targeting is classified |
@@ -25,7 +25,8 @@ Namespace/modId: `ProjectYakuza`. All 28 definitions are wheel=false. Crouched t
 | CombatAerialFinisher | Aerial ending attack |
 | CombatStunAttack | Move selecting a stun response |
 | CombatGroundAttack | Grounded-target attack |
-| CombatRunningAttack | Running attack |
+| CombatRunningAttack | Running light attack |
+| CombatRunningHeavyAttack | Running heavy attack, including dropkicks |
 | CombatQuickstep | Enabled movement quickstep cue |
 | CombatQuickstepAttack | Quickstep counterattack |
 | CombatGuardHit | Successful guard impact; independent recording |
@@ -53,3 +54,5 @@ Validation uses the exact upstream Core/Lines/Playback code plus the shipped suf
 Per-style `combatVoiceGains` optionally maps reserved line IDs to nonnegative volume multipliers. Missing IDs use 1, and 0 mutes that cue. The multiplier composes with `combatVoiceVolume` and the mod's Voices slider. DoD no longer authors a loudness multiplier or per-line gain override. Its combat voices follow the combat Voices slider and the supplied pack baseline. The separate CVF voice pack is not modified.
 
 New role fallbacks follow CombatFinisherFollowup to CombatTripleFinisher to CombatDoubleFinisher to CombatFinisher to CombatHeavyAttack. Launch, aerial ender, stun, ground and charged attacks fall back to CombatHeavyAttack; aerial followups and grab strikes to CombatLightAttack; running, quickstep, quickstep attack, grab, throw and counter cues to CombatSpecialMove; guard break to CombatGettingStunned. This only chooses a recording before playback. A busy/cooldown response never causes another attempt with a different entry. Crouched taunts have no fallback to standing taunts. A move can set combatVoiceLine to a registered Combat entry or false to suppress its attack cue.
+
+Running-heavy moves use the `dropkick` variant of `actions.runningAttack.variants`, which is the shared running-heavy slot for both Dragon and Akiyama. They select `CombatRunningHeavyAttack`; other running variants keep `CombatRunningAttack`. Missing running-heavy recordings fall back to `CombatRunningAttack`, then `CombatSpecialMove`, using only the selected voice prefix. An explicit `combatVoiceLine` override still takes priority.
