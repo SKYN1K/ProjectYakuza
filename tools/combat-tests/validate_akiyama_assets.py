@@ -98,7 +98,8 @@ if '--inside-blender'in sys.argv:
                 expected=pose[hand]@Matrix(grips[c['grip']]['authoredOffsets'][prop])
                 if prop=='Bip01_Prop1'and c.get('dynamicGrip'):
                     from mathutils import Vector
-                    anchor=Matrix(grips[c['grip']]['authoredOffsets'][prop]).inverted()@Vector((0,0,0));error=(pose[prop]@anchor-pose[hand].translation).length;assert error<.00001,(c['label'],frame,error)
+                    geometry=c['dynamicGrip'];hilt=Vector(geometry['hilt']);palm=Vector(geometry['palm']);error=(pose[prop]@hilt-pose[hand]@palm).length;assert error<.00001,(c['label'],frame,error)
+                    shaft=Matrix(grips[c['grip']]['authoredOffsets'][prop]).to_quaternion()@Vector((0,1,0));assert(pose[prop].to_quaternion()@Vector((0,1,0))).dot(pose[hand].to_quaternion()@shaft)>.99999
                 else:
                     error=max(abs(expected[i][j]-pose[prop][i][j])for i in range(4)for j in range(4));assert error<.00003 and (expected.translation-pose[prop].translation).length<.000001,(c['label'],frame,prop,error)
                 gripError=max(gripError,error)

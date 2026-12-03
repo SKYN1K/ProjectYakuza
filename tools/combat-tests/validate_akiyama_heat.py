@@ -35,11 +35,17 @@ if '--inside-blender'in sys.argv:
             for i,f in enumerate(row['sourceFrames']):
                 pose=locals_at(bones,anim,i*160);old=locals_at(oldBones,original,f*160);w=world(bones,pose);previous=world(oldBones,old);parent=bones['Bip01']['parent'];p=previous[parent]if parent else Matrix.Identity(4);expected=p.inverted()@normal@previous['Bip01'];expected.translation+=p.inverted().to_3x3()@Vector((0,c['groundLiftY'][i],0))
                 for name,value in pose.items():
-                    if name=='Bip01_Prop1'and not role and row['prop']:continue
+                    if not role and row['prop']and name in ['Bip01_Prop1',row['prop']['nativeHand']]:continue
+                    if not role and row.get('soleFit')and name in row['soleFit']['channels']:
+                        assert (value.translation-old[name].translation).length<1e-6
+                        continue
                     target=expected if name=='Bip01'else old[name];assert max(abs(value[a][b]-target[a][b])for a in range(4)for b in range(4))<3e-5,(c['animation'],i,name);samples+=1
                 minimum=min(v.y for v in(support_points(body,w)if row.get('floorSupport')=='visible-body'else skin_part(body,w,['Bip01'])));assert minimum>=.0099,(c['animation'],i,minimum)
                 if role==0 and row['prop']and(row['prop']['releaseFrame']is None or i<=row['prop']['releaseFrame']):
-                    grip=Matrix(row['prop']['grip']['authoredOffsets']['Bip01_Prop1']);anchor=grip.inverted()@Vector((0,0,0));error=(w['Bip01_Prop1']@anchor-w[row['prop']['nativeHand']].translation).length;assert error<1e-5,(c['animation'],i,error);grips+=1
+                    grip=Matrix(row['prop']['grip']['authoredOffsets']['Bip01_Prop1']);anchor=grip.inverted()@Vector((0,0,0));hilt=Vector((0,anchor.y,0));palm=grip@hilt;g=row['prop']['geometry'][i];departure=Vector(g['departure']);error=(w['Bip01_Prop1']@hilt-w[row['prop']['nativeHand']]@palm).length
+                    if departure.length<1e-7:assert error<1e-5,(c['animation'],i,error)
+                    assert (w['Bip01_Prop1'].to_quaternion()@Vector((0,1,0))).dot(w[row['prop']['nativeHand']].to_quaternion()@grip.to_quaternion()@Vector((0,1,0)))>.99999
+                    grips+=1
     print('PASS',samples,'unaltered native source poses, native body floor support,',grips,'original-hand prop anchors')
 else:
     result=subprocess.run(['F:/SteamLibrary/steamapps/common/Blender/blender.exe','-b','--factory-startup','-t','2','--python-exit-code','1','--python',str(Path(__file__).resolve()),'--','--inside-blender'],cwd=root,capture_output=True,text=True,errors='replace');assert result.returncode==0,result.stdout[-2500:]+result.stderr[-1500:];print('\n'.join(x for x in result.stdout.splitlines()if'PASS'in x))

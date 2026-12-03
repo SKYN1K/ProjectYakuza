@@ -8,8 +8,8 @@
   <m_SpeedScale>1</m_SpeedScale>
   <m_BlendTime>0.14</m_BlendTime>
   <m_BlendOutTime>0.14</m_BlendOutTime>
-  <m_EarlyTransitionOut>false</m_EarlyTransitionOut>
-  <m_StopAnimOnExit>true</m_StopAnimOnExit>
+  <m_EarlyTransitionOut>true</m_EarlyTransitionOut>
+  <m_StopAnimOnExit>false</m_StopAnimOnExit>
   <m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
   <m_SubStateBoneWeights>
     <boneName>Bip01</boneName>

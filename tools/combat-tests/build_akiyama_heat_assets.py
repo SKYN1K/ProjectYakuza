@@ -8,6 +8,9 @@ from locomotion_math import read,locals_at,world,blocks,write
 from native_body_geometry import load_body,skin_part
 from heat_ground_support import support_points
 from bat_prop_motion import prop_offsets
+from source_weapon_grip import grip_pose
+from paired_sole_fit import fit_sole
+from prop_surface_fit import fit_blade,model_tip
 from paired_paths import bridge_scene_cuts
 from read_heat_scene import read_scene
 from scene_resource import resource
@@ -42,28 +45,26 @@ for key,sceneName in [('stomp','H1500_oi_trample_ao'),('bat','H3220_bat'),('knif
             w=world(job['bones'],pose);minimum=min(v.y for v in(support_points(body,w)if key=='stomp'else skin_part(body,w,['Bip01'])));lift=max(0,.01-minimum);lifts.append(lift);delta=Vector((0,lift,0));pose['Bip01'].translation+=p.inverted().to_3x3()@delta
         job['lifts']=lifts;rawPaths.append(path)
     paths,cuts=bridge_scene_cuts(rawPaths)
+    soleFit=fit_sole(body,jobs[0],jobs[1],paths,10-first)if key=='stomp'else None
     prop=None
     if key!='stomp':
         job=jobs[0];c=job['ctx'];side='l'if key=='bat'else'r';hand='Bip01_'+side.upper()+'_Hand';sourceHand='ude3_'+side+'_n';weapon='buki_'+side+'_n'
         grip=json.loads((core/'docs'/({'bat':'bat','knife':'knife','katana':'katana'}[key]+'-heat-assets.json')).read_text())['nativeGrip'];native=Matrix(grip['authoredOffsets']['Bip01_Prop1'])
         for pose in c['srcposes']:pose['mune_c_n']=pose['mune_n']
-        offsets,_=prop_offsets(c,job['bones'],job['anim'],c['a'].end_frame+1,None,sourceHand,weapon,hand);correction=Quaternion((1,0,0,0));anchor=native.inverted()@Vector((0,0,0));held=[]
-        for i,f in enumerate(frames):
-            w=world(job['bones'],job['poses'][i]);rotation=offsets[f].to_quaternion()@correction;offset=rotation.to_matrix().to_4x4();offset.translation=-(rotation@anchor);held.append(w[hand]@offset)
-        release=None
+        held=[];geometry=[];independent=None;sourceTransforms=[];sourceRotations=[];surfaceFit=None
         if key=='knife':
-            independent=folder/'000.par/h3120_000_7.gmt';a=read_gmt(str(independent)).animation;bone=a.bones['anim_dosu'];release=17-first;vctx=jobs[1]['ctx'];relative=[]
-            for f in frames:
-                location=c['sample'](bone.location,f,Vector((0,0,0)));rotation=c['sample'](bone.rotation,f,Quaternion((1,0,0,0)),True);knife=Matrix.Translation(location)@rotation.to_matrix().to_4x4();center=vctx['sample'](vctx['a'].bones['center_n'].location,f,Vector((0,0,0)));chest=vctx['srcposes'][f]['mune_n'].copy();chest.translation+=Vector((center.x,0,center.z));value=mirror@(chest.inverted()@knife)@mirror;value.translation*=c['scale'];relative.append(value)
-            actorPoint=lambda i:Vector((paths[0][i][1]/1.5,0,-paths[0][i][0]/1.5))
-            victimPoint=lambda i:Vector((paths[1][i][1]/1.5,0,-paths[1][i][0]/1.5))
-            def projected(i):
-                value=world(jobs[1]['bones'],jobs[1]['poses'][i])['Bip01_Spine1']@relative[i];value.translation+=victimPoint(i)-actorPoint(i);return value
-            calibration=projected(release).inverted()@held[release]
-            for i in range(release,count):held[i]=projected(i)@calibration
-        for i,transform in enumerate(held):
-            pose=job['poses'][i];w=world(job['bones'],pose);pose['Bip01_Prop1']=w[job['bones']['Bip01_Prop1']['parent']].inverted()@transform
-        prop={'sourceHand':sourceHand,'sourceWeapon':weapon,'nativeHand':hand,'grip':grip,'releaseFrame':None if release is None else release,'independentSource':str(independent)if release is not None else None,'independentSha256':sha(independent)if release is not None else None,'operation':'Source weapon orientation with native model grip pinned to the original holding hand. Knife switches continuously at the first stab to the original anim_dosu motion relative to the retargeted victim chest.'}
+            independent=folder/'000.par/h3120_000_7.gmt';a=read_gmt(str(independent)).animation;bone=a.bones['anim_dosu']
+        for i,f in enumerate(frames):
+            sourceTransform=None
+            if independent is not None:
+                location=c['sample'](bone.location,f,Vector((0,0,0)));rotation=c['sample'](bone.rotation,f,Quaternion((1,0,0,0)),True);center=c['sample'](c['a'].bones['center_n'].location,f,Vector((0,0,0)))
+                sourceTransform=Matrix.Translation(location-Vector((center.x,0,center.z)))@rotation.to_matrix().to_4x4()
+            sourceTransforms.append(sourceTransform)
+            if independent is not None:sourceRotations.append(rotation)
+            job['poses'][i],g=grip_pose(job['bones'],job['poses'][i],c['srcposes'][f],c['bind'],c['scale'],grip,hand,weapon,sourceHand,sourceTransform);geometry.append(g)
+        if key=='knife':
+            tip=model_tip('F:/SteamLibrary/steamapps/common/ProjectZomboid/media/models_X/weapons/1handed/HuntingKnife.x');job['gripGeometry']=geometry;job['sourceFrames']=frames;reference=c['sample'](bone.rotation,17,Quaternion((1,0,0,0)),True);surfaceFit=fit_blade(body,job,jobs[1],paths,grip,sourceTransforms,sourceRotations,reference,tip,min(n['element']['start']for n in scene['nodes']if 'damage'in n and n['role']=='victim'),max(n['element']['start']for n in scene['nodes']if 'damage'in n and n['role']=='victim'));geometry=job['gripGeometry']
+        prop={'surfaceFit':surfaceFit,'sourceHand':sourceHand,'sourceWeapon':weapon,'nativeHand':hand,'grip':grip,'releaseFrame':None,'independentSource':str(independent)if independent else None,'independentSha256':sha(independent)if independent else None,'geometry':geometry,'operation':'Source weapon rotation mapped through the retargeted chest bind basis, native shaft hilt held inside the fitted palm and source wrist aligned with the shaft. CMN bat attachment uses original buki_l_n. Knife follows every independent anim_dosu sample relative to the original actor hand; no permanent victim attachment or release calibration is invented.'}
     clips=[]
     for job in jobs:
         output=media/'anims_X/Bob'/(job['name']+'.x');write(output,job['text'],job['spans'],blocks(job['bones'],job['poses'],[i*160 for i in range(count)],None),job['name'])
@@ -83,11 +84,11 @@ for key,sceneName in [('stomp','H1500_oi_trample_ao'),('bat','H3220_bat'),('knif
             elif label=='ProjectYakuzaPairedVictimClip':value.text=victim
         path=media/'AnimSets'/group/(name+'.xml');path.parent.mkdir(parents=True,exist_ok=True);E.indent(n,space='  ');E.ElementTree(n).write(path,encoding='utf-8',xml_declaration=True);nodes.append(path.relative_to(mod).as_posix())
     damage=sorted([n for n in scene['nodes']if'damage'in n and n['role']=='victim'],key=lambda n:n['element']['start'])
-    row={'key':key,'scene':str(folder/'cmn.par/cmn.bin'),'sceneSha256':scene['sha256'],'sourceFrames':frames,'duration':duration,'motionId':motionId,'actorAnimation':actor,'targetAnimation':victim,'contacts':[{'sourceFrame':n['element']['start'],'atMs':(n['element']['start']-first)/30*1000,'weight':n['damage']['damage']}for n in damage],'clips':clips,'paths':paths,'rawPaths':rawPaths,'sceneCuts':cuts,'floorSupport':'visible-body'if key=='stomp'else'full-mesh','headingNormalization':yaw,'prop':prop,'nodes':nodes}
+    row={'key':key,'scene':str(folder/'cmn.par/cmn.bin'),'sceneSha256':scene['sha256'],'sourceFrames':frames,'duration':duration,'motionId':motionId,'actorAnimation':actor,'targetAnimation':victim,'contacts':[{'sourceFrame':n['element']['start'],'atMs':(n['element']['start']-first)/30*1000,'weight':n['damage']['damage']}for n in damage],'clips':clips,'paths':paths,'rawPaths':rawPaths,'sceneCuts':cuts,'soleFit':soleFit,'floorSupport':'visible-body'if key=='stomp'else'full-mesh','headingNormalization':yaw,'prop':prop,'nodes':nodes}
     records.append(row);print('PASS ORIGINAL HEAT',key,count,'frames',len(damage),'contacts',len(cuts),'scene cuts',flush=True)
 code='require "ProjectYakuza/Registry"\nProjectYakuza.PairedMotions=ProjectYakuza.PairedMotions or {}\n'
 for key,value in paired.items():code+='ProjectYakuza.PairedMotions['+literal(key)+']='+literal(value)+'\n'
 (media/'lua/shared/ProjectYakuza/AkiyamaHeatPaths.lua').write_text(code,encoding='utf-8')
-report={'operation':'User-selected original generic Yakuza 5 Heat Actions. Native 30 FPS limb poses and CMN active scene windows retained, shared initial heading normalized to runtime facing, original paired root travel retained with cinematic shared cuts bridged. Upward-only native body surface support prevents floor penetration. No new artwork or synthesized audio.','provenance':provenance()+[{'path':str(p),'sha256':sha(p)}for p in [root/'tools/combat-tests/bat_prop_motion.py',root/'tools/combat-tests/native_body_geometry.py',root/'tools/combat-tests/heat_ground_support.py']],'scenes':records}
+report={'operation':'User-selected original generic Yakuza 5 Heat Actions. Original 30 FPS source timing and CMN active scene windows retained. Native palm/wrist, embedded-blade torso and sole/scalp retarget fits are recorded per scene; other limb poses remain unchanged. Shared initial heading is normalized to runtime facing and original paired root travel retained with cinematic shared cuts bridged. Upward-only native body surface support prevents floor penetration. No new artwork or synthesized audio.','provenance':provenance()+[{'path':str(p),'sha256':sha(p)}for p in [root/'tools/combat-tests/bat_prop_motion.py',root/'tools/combat-tests/native_body_geometry.py',root/'tools/combat-tests/heat_ground_support.py',root/'tools/combat-tests/paired_sole_fit.py',root/'tools/combat-tests/source_weapon_grip.py',root/'tools/combat-tests/prop_surface_fit.py']],'scenes':records}
 (mod/'docs/y5-heat-actions.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
 spec=importlib.util.spec_from_file_location('observers',core/'tools/build_style_observers.py');builder=importlib.util.module_from_spec(spec);spec.loader.exec_module(builder);builder.build(mod,'akiyama_y5','ProjectYakuza_Akiyama_')

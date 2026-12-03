@@ -3,7 +3,7 @@
   "clips": [
     {
       "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_BatLight01.x",
-      "sha256": "ed89f048d14d1d43c61d9576ef4136a76700356423381ef298f934e6d49f9d6f",
+      "sha256": "d7509316cca449d4e08db7b6833138319464bfc1ec3e5752fe9c5dffd7bacf38",
       "samples": 161,
       "fps": 120,
       "contactFrame": 9,
@@ -11,7 +11,7 @@
     },
     {
       "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_BatLight02.x",
-      "sha256": "12dd2eb067c12c8f28cc6def9483079e7126afe35c91f9ed05ca0e844f8415f7",
+      "sha256": "13bdee932f73aa10bb381651f86643f8a09b2eef977ff42c0f92c5607bb27435",
       "samples": 161,
       "fps": 120,
       "contactFrame": 14,
@@ -19,7 +19,7 @@
     },
     {
       "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_BatLight03.x",
-      "sha256": "9edd3ec0dad88e3ec6ce808fd7133a141b45699ccd13a0969bb47e9af6ec3c8e",
+      "sha256": "cf9f37615cddee7ff8c5c7b913c313f8542454a28ca41131015d4b78f0068bc3",
       "samples": 165,
       "fps": 120,
       "contactFrame": 14,
@@ -27,7 +27,7 @@
     },
     {
       "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_BatHeavy.x",
-      "sha256": "c765ae311e2a531988a5a40ffd735d60daa303f7375a420ff3201a4033e6a46a",
+      "sha256": "4f2d2397f2ae5b6f327806f58c30a07441cfd8cec316f4e1e38b1077c9794a94",
       "samples": 193,
       "fps": 120,
       "contactFrame": 15,
@@ -35,7 +35,7 @@
     },
     {
       "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_KnifeLight01.x",
-      "sha256": "b771b1cbc48fb850cb3d0a4247b1a1d21f3865fb874ba29f1c9f02e93da64c0d",
+      "sha256": "9a87caeb7e460c19ae57c5e6d6af97beb9784c50ee5f0200210d967dc19512e8",
       "samples": 97,
       "fps": 120,
       "contactFrame": 5,
@@ -43,7 +43,7 @@
     },
     {
       "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_KnifeLight02.x",
-      "sha256": "8d94cfffe3d439e2560b8e6118378b90c057770ca208237ca1daeb1190029864",
+      "sha256": "471f8b15219fe6e240bd237dd335b09dc26e82643107fb9fe1b1d55e0dc7ffa7",
       "samples": 101,
       "fps": 120,
       "contactFrame": 7,
@@ -51,7 +51,7 @@
     },
     {
       "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_KnifeLight03.x",
-      "sha256": "46dff80af1d382993d7ac4daee8c334fd6008ba9770a4d6e3fd14b6a4b824467",
+      "sha256": "ce79ec0f7ad80ddefb20f070d49e6586a4b18eba63eb92c0e86ed40dce1167e0",
       "samples": 113,
       "fps": 120,
       "contactFrame": 7,
@@ -59,7 +59,7 @@
     },
     {
       "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_KnifeHeavy.x",
-      "sha256": "b06bb69455a7ad6ebf58d072ede51435aa09d9b21e6f9fa80c28a6358d6dc6b1",
+      "sha256": "7889a8a476577c6336d899a28d3979e1ceb7a41285a3624c2836f2ef1e1e3d8d",
       "samples": 109,
       "fps": 120,
       "contactFrame": 7,
@@ -67,7 +67,7 @@
     },
     {
       "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_BladeLight01.x",
-      "sha256": "e677597ea885118233d197d28ae3be61bd0229b46ac7dfe7740b42e59ff2cbc9",
+      "sha256": "6e0ea0f223b4d61e2f7b43be79d8ab712f90e0939f1257b8b3da8a56c8314fc9",
       "samples": 217,
       "fps": 120,
       "contactFrame": 8,
@@ -75,7 +75,7 @@
     },
     {
       "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_BladeLight02.x",
-      "sha256": "28052d1d720957748a11aa14260998a07a564f89a7a12fe5f679c3425278184c",
+      "sha256": "e8d531c8099eaf6ea8bcea21ba1c692339e7d7b6e1d9f3b6560034965a8b0679",
       "samples": 217,
       "fps": 120,
       "contactFrame": 11,
@@ -83,7 +83,7 @@
     },
     {
       "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_BladeLight03.x",
-      "sha256": "0a8f2dfd29a9d2290f787488e7c681f5c7540ba8fa8c37f856a2abd64bf293d8",
+      "sha256": "104fe50080e59b37d8d0bd1b6c472b9894530635eb9103b8cabbac8c7915db02",
       "samples": 241,
       "fps": 120,
       "contactFrame": 14,
@@ -91,7 +91,7 @@
     },
     {
       "clip": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_BladeHeavy.x",
-      "sha256": "8df230368acbad7708324322f0c32dcaf3d1ccfa525ed56e2e148e817ad94125",
+      "sha256": "e57757f010ca4e7d08bd8f6f085e3f55d2814c7d4969db945ea0bbfe2af85b85",
       "samples": 173,
       "fps": 120,
       "contactFrame": 8,
@@ -99,5 +99,5 @@
     }
   ],
   "output": "42/media/lua/client/ProjectYakuza/AkiyamaWeaponEffects.lua",
-  "sha256": "19916e2fc123562ad344d990e97bb8fa4739caa55a568ff360836d281083a32d"
+  "sha256": "4dbb73b3a4192a8e42b0a9aa18196bf8df299e514a3618f4ccfd5b1ed6c0a197"
 }

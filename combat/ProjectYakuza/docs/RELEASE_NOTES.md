@@ -1,3 +1,12 @@
+# v1.2.22
+
+- Fixed Akiyama’s weapon stance masking the walking legs. Stationary and moving poses now use separate conditions and the moving upper-body mask leaves the legs free.
+- Corrected bat, knife and katana grips using the supplied native weapon geometry and original Yakuza 5 weapon motions.
+- Corrected weapon attachments in Akiyama’s Heat Actions. The knife follows its original independent stab-and-withdrawal motion instead of staying bound to the falling victim; the bat uses its original scene hand. The embedded knife phase is fitted smoothly to PZ’s body proportions.
+- Refined Akiyama’s stomp contact against the native victim’s visible head surface while preserving the original CMN timing.
+
+Validated offline with native animation/import checks and rendered grip/contact sequences. PZ was not launched.
+
 # v1.2.21
 
 - Added a separate **Running heavy attack** combat-voice category (`CombatRunningHeavyAttack`) for Dragon’s dropkick and Akiyama’s running heavy.

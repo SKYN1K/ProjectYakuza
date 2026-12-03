@@ -77,10 +77,11 @@ for family,sourcePrefix,tag in [('bat','P_WPD','Bat'),('knife','P_WPB','Knife'),
         else:
             for group in ['aim','aim-strafe']:
                 n=node(name+('_Strafe'if group=='aim-strafe'else''),name,family,True);n.find('m_Priority').text='4';n.find('m_StopAnimOnExit').text='false';condition(n,'ProjectYakuzaActive',True);condition(n,'Aim',True)
+                if group=='aim':condition(n,'isMoving',False)
                 if group=='aim-strafe':
                     for w in list(n.findall('m_SubStateBoneWeights')):n.remove(w)
-                    for bone in ['Bip01_Pelvis','Bip01_Spine','Bip01_Prop1','Bip01_Prop2']:
-                        w=E.SubElement(n,'m_SubStateBoneWeights');put(w,'boneName',bone);put(w,'includeDescendants',bone!='Bip01_Pelvis');put(w,'weight',1)
+                    for bone in ['Bip01_Pelvis','Bip01_Spine','Bip01_Spine1','Bip01_Prop1','Bip01_Prop2']:
+                        w=E.SubElement(n,'m_SubStateBoneWeights');put(w,'boneName',bone);put(w,'includeDescendants',bone not in ['Bip01_Pelvis','Bip01_Spine']);put(w,'weight',1)
                 save(n,group)
         records.append(row)
     profiles[family]={'lightAttacks':moves,'heavy':heavy,'entry':entryMove,'guardAnimation':prefix+'Guard'}

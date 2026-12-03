@@ -38,6 +38,11 @@
   </m_SubStateBoneWeights>
   <m_SubStateBoneWeights>
     <boneName>Bip01_Spine</boneName>
+    <includeDescendants>false</includeDescendants>
+    <weight>1</weight>
+  </m_SubStateBoneWeights>
+  <m_SubStateBoneWeights>
+    <boneName>Bip01_Spine1</boneName>
     <includeDescendants>true</includeDescendants>
     <weight>1</weight>
   </m_SubStateBoneWeights>

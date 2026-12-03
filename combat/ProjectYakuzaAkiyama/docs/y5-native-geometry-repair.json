@@ -1,0 +1,2117 @@
+{
+  "operation": "Offline native B42 AnimationPlayer matrix export and original Jassimp weapon mesh geometry. Knife hilt-to-actual-tip segment is tested against every posed native victim body triangle at the unchanged CMN contact frames; negative outward-normal dot product proves entry. Withdrawal frames must have no intersection. The original independent knife axis is checked at every original sample, with explicitly recorded native torso surface-fit frames checked against their derived rotations. Every original CMN first-to-last-damage embedded frame must enter the native torso, with original withdrawal frames excluded from fitting. Stomp sole/scalp clearance, native leg segment lengths and original ankle orientation are checked independently of the IK solver.",
+  "sources": [
+    {
+      "path": "F:\\SteamLibrary\\steamapps\\common\\ProjectZomboid\\media\\models_X\\Skinned\\MaleBody.x",
+      "sha256": "a0a7cbb3f8fb55827f4039edd04f9af28299d76ae9160484069084faca2aff01"
+    },
+    {
+      "path": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\combat-tests\\AkiyamaNativeRenderProbe.java",
+      "sha256": "13e6cda59fe2f069d7f4e2b523d581f6fda3a64bae0911fec061e880c704fe7f"
+    },
+    {
+      "path": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\combat-tests\\validate_akiyama_geometry.py",
+      "sha256": "79b8b2cc5f0ba635477d2bb9e5f6e97c1d15814b868a4eed640bdca64d3ccf1c"
+    },
+    {
+      "path": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\combat-tests\\source_weapon_grip.py",
+      "sha256": "cf5e87704843fab0697a4b5100b46fc02f3e7f9d0c0a16c7961eed1b44d497cd"
+    },
+    {
+      "path": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\combat-tests\\paired_sole_fit.py",
+      "sha256": "3c09e0e326e47570343b90c871b02367cbd50c06d1eedaee51fac212c656d51a"
+    },
+    {
+      "path": "C:\\Users\\Nik\\Documents\\ChatGPT\\Zomboid Yakuza Combat\\tools\\combat-tests\\prop_surface_fit.py",
+      "sha256": "78e7b6f57e5e8a7b77e9fbaadc5a6eec903455546dd971bdbb6277f1c91062c5"
+    }
+  ],
+  "clips": [
+    {
+      "path": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_HeatStomp.x",
+      "sha256": "308725cb227c26e86ccb0976da9dd226f3330f2786f0be811b9fb9e9938f4acd"
+    },
+    {
+      "path": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_VictimHeatStomp.x",
+      "sha256": "c22c5e04561a664f4a39ae32913d52d2dafece68da93367837a2db2c3c1b4585"
+    },
+    {
+      "path": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_HeatKnife.x",
+      "sha256": "46d48b2eb666d6f29226e6212e515c6bb2f33c3b93cbfc50d7146a5643c76e11"
+    },
+    {
+      "path": "42/media/anims_X/Bob/ProjectYakuza_Akiyama_VictimHeatKnife.x",
+      "sha256": "0f7cee507bdd8283538c3550c759a0ce61d5094792990a9726af922c05992a79"
+    }
+  ],
+  "nativeMatrixChecks": 19788,
+  "maxNativeMatrixError": 8.761882781982422e-06,
+  "knife": {
+    "nativeModel": "F:/SteamLibrary/steamapps/common/ProjectZomboid/media/models_X/weapons/1handed/HuntingKnife.x",
+    "nativeModelSha256": "685c89c664a879bff9e44a930d60c4e49145aa9a13cbb211e893a635a52f6e0a",
+    "actualNativeTipVertex": [
+      -0.0,
+      0.24811099469661713,
+      0.008317999541759491
+    ],
+    "nativeHiltPoint": [
+      0.0,
+      0.023362206295132637,
+      0.0
+    ],
+    "minimumSourceAxisAgreement": 0.9139677435159683,
+    "surfaceFit": {
+      "operation": "Between the original first and last CMN damage events, within the independently measured constant-rotation source interval, a missed native torso intersection is repaired by a nearest-surface shaft rotation with a conservative smooth angular envelope into the posed pelvis/spine mesh, with the original hilt seated in the same palm and the wrist fitted consistently. Original source transforms, root paths, body/arm segment poses, CMN timing and withdrawal are retained. No permanent victim attachment is added.",
+      "nativeInsertionFrames": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "sourceConstantRotationFrames": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80
+      ],
+      "nativeTipVertex": [
+        -0.0,
+        0.24811099469661713,
+        0.008317999541759491
+      ],
+      "rawAdjustedFrames": [
+        {
+          "frame": 31,
+          "worldRotation": [
+            0.862655520439148,
+            -0.4606080949306488,
+            0.1926535665988922,
+            0.0809343084692955
+          ],
+          "sourceAngleDegrees": 8.369111898513017,
+          "torsoEntryPoint": [
+            -0.05302923917770386,
+            0.571735680103302,
+            -0.11453144997358322
+          ],
+          "torsoEntryDistance": 0.1029394119977951
+        },
+        {
+          "frame": 32,
+          "worldRotation": [
+            0.8594149351119995,
+            -0.4585776925086975,
+            0.2025577872991562,
+            0.10041315853595734
+          ],
+          "sourceAngleDegrees": 10.91099241134265,
+          "torsoEntryPoint": [
+            -0.04624897241592407,
+            0.5656156539916992,
+            -0.10827310383319855
+          ],
+          "torsoEntryDistance": 0.10638663917779922
+        },
+        {
+          "frame": 33,
+          "worldRotation": [
+            0.8299508094787598,
+            -0.492283433675766,
+            0.2196492850780487,
+            0.143501877784729
+          ],
+          "sourceAngleDegrees": 16.99236318321116,
+          "torsoEntryPoint": [
+            -0.048440057784318924,
+            0.5472534894943237,
+            -0.101247638463974
+          ],
+          "torsoEntryDistance": 0.09192237257957458
+        },
+        {
+          "frame": 34,
+          "worldRotation": [
+            0.8188888430595398,
+            -0.4911024868488312,
+            0.2368536740541458,
+            0.17927569150924683
+          ],
+          "sourceAngleDegrees": 21.658803065677233,
+          "torsoEntryPoint": [
+            -0.0564042367041111,
+            0.5490574240684509,
+            -0.10978296399116516
+          ],
+          "torsoEntryDistance": 0.09139575064182281
+        },
+        {
+          "frame": 35,
+          "worldRotation": [
+            0.8244946599006653,
+            -0.46733003854751587,
+            0.24912449717521667,
+            0.19936949014663696
+          ],
+          "sourceAngleDegrees": 23.940419220183532,
+          "torsoEntryPoint": [
+            -0.06890105456113815,
+            0.5614737868309021,
+            -0.11775515228509903
+          ],
+          "torsoEntryDistance": 0.10165364295244217
+        },
+        {
+          "frame": 36,
+          "worldRotation": [
+            0.8335610032081604,
+            -0.4661562144756317,
+            0.23837566375732422,
+            0.176214337348938
+          ],
+          "sourceAngleDegrees": 20.849167809389556,
+          "torsoEntryPoint": [
+            -0.0743117555975914,
+            0.5668850541114807,
+            -0.131154865026474
+          ],
+          "torsoEntryDistance": 0.12089795619249344
+        },
+        {
+          "frame": 37,
+          "worldRotation": [
+            0.8500993251800537,
+            -0.45736217498779297,
+            0.2213078737258911,
+            0.13846969604492188
+          ],
+          "sourceAngleDegrees": 15.872399989531246,
+          "torsoEntryPoint": [
+            -0.071954645216465,
+            0.5706576108932495,
+            -0.14259982109069824
+          ],
+          "torsoEntryDistance": 0.13294345140457153
+        },
+        {
+          "frame": 38,
+          "worldRotation": [
+            0.8400864601135254,
+            -0.4887470304965973,
+            0.20580419898033142,
+            0.1141306534409523
+          ],
+          "sourceAngleDegrees": 13.078659666151978,
+          "torsoEntryPoint": [
+            -0.06714241206645966,
+            0.5600764751434326,
+            -0.15629489719867706
+          ],
+          "torsoEntryDistance": 0.1360146552324295
+        },
+        {
+          "frame": 39,
+          "worldRotation": [
+            0.8464005589485168,
+            -0.4797442853450775,
+            0.20413263142108917,
+            0.1085420772433281
+          ],
+          "sourceAngleDegrees": 12.109128827620655,
+          "torsoEntryPoint": [
+            -0.06820278614759445,
+            0.5658258199691772,
+            -0.16883477568626404
+          ],
+          "torsoEntryDistance": 0.13412761688232422
+        },
+        {
+          "frame": 40,
+          "worldRotation": [
+            0.8445505499839783,
+            -0.4844437837600708,
+            0.2021782249212265,
+            0.10570009052753448
+          ],
+          "sourceAngleDegrees": 11.860115498407623,
+          "torsoEntryPoint": [
+            -0.06916259974241257,
+            0.5630968809127808,
+            -0.18455392122268677
+          ],
+          "torsoEntryDistance": 0.1195766031742096
+        },
+        {
+          "frame": 41,
+          "worldRotation": [
+            0.8457018136978149,
+            -0.48904579877853394,
+            0.19378317892551422,
+            0.08983688056468964
+          ],
+          "sourceAngleDegrees": 9.996835623959912,
+          "torsoEntryPoint": [
+            -0.06683395057916641,
+            0.556458055973053,
+            -0.19773972034454346
+          ],
+          "torsoEntryDistance": 0.09433180838823318
+        },
+        {
+          "frame": 42,
+          "worldRotation": [
+            0.8516511917114258,
+            -0.4780823588371277,
+            0.19508248567581177,
+            0.08983565866947174
+          ],
+          "sourceAngleDegrees": 9.646734641257046,
+          "torsoEntryPoint": [
+            -0.06433456391096115,
+            0.5636672973632812,
+            -0.20374062657356262
+          ],
+          "torsoEntryDistance": 0.07392803579568863
+        },
+        {
+          "frame": 43,
+          "worldRotation": [
+            0.8520617485046387,
+            -0.46560293436050415,
+            0.2093055695295334,
+            0.1157408356666565
+          ],
+          "sourceAngleDegrees": 12.88373631252357,
+          "torsoEntryPoint": [
+            -0.06554520130157471,
+            0.5760541558265686,
+            -0.20664845407009125
+          ],
+          "torsoEntryDistance": 0.06037268042564392
+        },
+        {
+          "frame": 44,
+          "worldRotation": [
+            0.8405620455741882,
+            -0.4693092107772827,
+            0.2253679484128952,
+            0.14971205592155457
+          ],
+          "sourceAngleDegrees": 17.364401879754464,
+          "torsoEntryPoint": [
+            -0.06589657813310623,
+            0.5758474469184875,
+            -0.2184847593307495
+          ],
+          "torsoEntryDistance": 0.051451824605464935
+        }
+      ],
+      "maximumAdjacentCorrectionDegrees": 4.3715806159966215,
+      "maximumAdjacentWristDegrees": 22.233536163577128,
+      "adjustedFrames": [
+        {
+          "frame": 29,
+          "worldRotation": [
+            0.8695647716522217,
+            -0.4668312668800354,
+            0.16000613570213318,
+            0.017992950975894928
+          ],
+          "sourceAngleDegrees": 0.17245846124184028,
+          "torsoEntryPoint": [
+            -0.0626031830906868,
+            0.5710340738296509,
+            -0.12160060554742813
+          ],
+          "torsoEntryDistance": 0.1021755263209343
+        },
+        {
+          "frame": 30,
+          "worldRotation": [
+            0.8664628267288208,
+            -0.46392622590065,
+            0.17723077535629272,
+            0.05102822929620743
+          ],
+          "sourceAngleDegrees": 4.469866611266282,
+          "torsoEntryPoint": [
+            -0.061814360320568085,
+            0.5701282024383545,
+            -0.11824207007884979
+          ],
+          "torsoEntryDistance": 0.09584327787160873
+        },
+        {
+          "frame": 31,
+          "worldRotation": [
+            0.859234631061554,
+            -0.4659596383571625,
+            0.19367320835590363,
+            0.08419153094291687
+          ],
+          "sourceAngleDegrees": 8.767211181834503,
+          "torsoEntryPoint": [
+            -0.05343209207057953,
+            0.5696921944618225,
+            -0.11388984322547913
+          ],
+          "torsoEntryDistance": 0.10168249905109406
+        },
+        {
+          "frame": 32,
+          "worldRotation": [
+            0.8484180569648743,
+            -0.47204431891441345,
+            0.20908689498901367,
+            0.11680591106414795
+          ],
+          "sourceAngleDegrees": 13.064438358526365,
+          "torsoEntryPoint": [
+            -0.04809800535440445,
+            0.5587301850318909,
+            -0.10443491488695145
+          ],
+          "torsoEntryDistance": 0.10044379532337189
+        },
+        {
+          "frame": 33,
+          "worldRotation": [
+            0.8355666399002075,
+            -0.4792093336582184,
+            0.22374416887760162,
+            0.14874595403671265
+          ],
+          "sourceAngleDegrees": 17.361642483329778,
+          "torsoEntryPoint": [
+            -0.049293722957372665,
+            0.5497854948043823,
+            -0.09996319562196732
+          ],
+          "torsoEntryDistance": 0.09043600410223007
+        },
+        {
+          "frame": 34,
+          "worldRotation": [
+            0.8241344094276428,
+            -0.4805523455142975,
+            0.2389577180147171,
+            0.18102824687957764
+          ],
+          "sourceAngleDegrees": 21.6587654996368,
+          "torsoEntryPoint": [
+            -0.05685090273618698,
+            0.5514688491821289,
+            -0.10924715548753738
+          ],
+          "torsoEntryDistance": 0.09085769951343536
+        },
+        {
+          "frame": 35,
+          "worldRotation": [
+            0.8211312294006348,
+            -0.47395792603492737,
+            0.24811159074306488,
+            0.1988670527935028
+          ],
+          "sourceAngleDegrees": 23.94045166358209,
+          "torsoEntryPoint": [
+            -0.06866960227489471,
+            0.5597494840621948,
+            -0.11810050159692764
+          ],
+          "torsoEntryDistance": 0.10181847214698792
+        },
+        {
+          "frame": 36,
+          "worldRotation": [
+            0.8317270874977112,
+            -0.4697529971599579,
+            0.2378653585910797,
+            0.1760178506374359
+          ],
+          "sourceAngleDegrees": 20.849167809389556,
+          "torsoEntryPoint": [
+            -0.07417376339435577,
+            0.5657785534858704,
+            -0.1313667595386505
+          ],
+          "torsoEntryDistance": 0.12089517712593079
+        },
+        {
+          "frame": 37,
+          "worldRotation": [
+            0.8419620394706726,
+            -0.4702202081680298,
+            0.22226755321025848,
+            0.1434922218322754
+          ],
+          "sourceAngleDegrees": 16.551901359109966,
+          "torsoEntryPoint": [
+            -0.07210462540388107,
+            0.5647417306900024,
+            -0.14127960801124573
+          ],
+          "torsoEntryDistance": 0.1301441192626953
+        },
+        {
+          "frame": 38,
+          "worldRotation": [
+            0.8461579084396362,
+            -0.47647011280059814,
+            0.2084006369113922,
+            0.11645695567131042
+          ],
+          "sourceAngleDegrees": 13.078720284080863,
+          "torsoEntryPoint": [
+            -0.06804010272026062,
+            0.564195990562439,
+            -0.15543285012245178
+          ],
+          "torsoEntryDistance": 0.13599815964698792
+        },
+        {
+          "frame": 39,
+          "worldRotation": [
+            0.8457112312316895,
+            -0.4811335802078247,
+            0.2038489282131195,
+            0.10829843580722809
+          ],
+          "sourceAngleDegrees": 12.109063940823539,
+          "torsoEntryPoint": [
+            -0.06812341511249542,
+            0.5653846859931946,
+            -0.16895757615566254
+          ],
+          "torsoEntryDistance": 0.1341647356748581
+        },
+        {
+          "frame": 40,
+          "worldRotation": [
+            0.8443490862846375,
+            -0.4848547875881195,
+            0.20208337903022766,
+            0.10560683161020279
+          ],
+          "sourceAngleDegrees": 11.860115498407623,
+          "torsoEntryPoint": [
+            -0.06913891434669495,
+            0.5629838705062866,
+            -0.1845916509628296
+          ],
+          "torsoEntryDistance": 0.11960059404373169
+        },
+        {
+          "frame": 41,
+          "worldRotation": [
+            0.8496227860450745,
+            -0.4809732735157013,
+            0.19581377506256104,
+            0.09199297428131104
+          ],
+          "sourceAngleDegrees": 9.996757076784457,
+          "torsoEntryPoint": [
+            -0.06726323813199997,
+            0.5582326054573059,
+            -0.1972055733203888
+          ],
+          "torsoEntryDistance": 0.09370489418506622
+        },
+        {
+          "frame": 42,
+          "worldRotation": [
+            0.8525763750076294,
+            -0.47622328996658325,
+            0.19544903934001923,
+            0.09013634920120239
+          ],
+          "sourceAngleDegrees": 9.646653532760652,
+          "torsoEntryPoint": [
+            -0.06440141797065735,
+            0.5640343427658081,
+            -0.20370790362358093
+          ],
+          "torsoEntryDistance": 0.07384107261896133
+        },
+        {
+          "frame": 43,
+          "worldRotation": [
+            0.8480197787284851,
+            -0.4728199541568756,
+            0.20897486805915833,
+            0.1167614758014679
+          ],
+          "sourceAngleDegrees": 13.06720031627199,
+          "torsoEntryPoint": [
+            -0.06560462713241577,
+            0.5747882127761841,
+            -0.20662982761859894
+          ],
+          "torsoEntryDistance": 0.060657814145088196
+        },
+        {
+          "frame": 44,
+          "worldRotation": [
+            0.8405341506004333,
+            -0.46936386823654175,
+            0.22536009550094604,
+            0.14970886707305908
+          ],
+          "sourceAngleDegrees": 17.36435748352486,
+          "torsoEntryPoint": [
+            -0.06589636206626892,
+            0.5758399367332458,
+            -0.2184857875108719
+          ],
+          "torsoEntryDistance": 0.05145665630698204
+        },
+        {
+          "frame": 45,
+          "worldRotation": [
+            0.8501681685447693,
+            -0.46859413385391235,
+            0.20960313081741333,
+            0.11704772710800171
+          ],
+          "sourceAngleDegrees": 13.06720031627199,
+          "torsoEntryPoint": [
+            -0.06953826546669006,
+            0.5558012127876282,
+            -0.21994072198867798
+          ],
+          "torsoEntryDistance": 0.03772149980068207
+        },
+        {
+          "frame": 46,
+          "worldRotation": [
+            0.8574250936508179,
+            -0.4694819152355194,
+            0.19322560727596283,
+            0.08410058915615082
+          ],
+          "sourceAngleDegrees": 8.769980823542944,
+          "torsoEntryPoint": [
+            -0.08031496405601501,
+            0.5251561999320984,
+            -0.21101242303848267
+          ],
+          "torsoEntryDistance": 0.02362925373017788
+        },
+        {
+          "frame": 47,
+          "worldRotation": [
+            0.8640537858009338,
+            -0.46857765316963196,
+            0.17673571407794952,
+            0.051094576716423035
+          ],
+          "sourceAngleDegrees": 4.472668269486456,
+          "torsoEntryPoint": [
+            -0.08541043102741241,
+            0.5015650391578674,
+            -0.20804356038570404
+          ],
+          "torsoEntryDistance": 0.01854478009045124
+        },
+        {
+          "frame": 48,
+          "worldRotation": [
+            0.8694674372673035,
+            -0.4670146703720093,
+            0.15999731421470642,
+            0.01801641844213009
+          ],
+          "sourceAngleDegrees": 0.17245846124184028,
+          "torsoEntryPoint": [
+            -0.08450623601675034,
+            0.49244821071624756,
+            -0.2088894248008728
+          ],
+          "torsoEntryDistance": 0.011369183659553528
+        }
+      ]
+    },
+    "assertedEmbeddedFrames": [
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60
+    ],
+    "CMNContactEntries": [
+      {
+        "frame": 17,
+        "distance": 0.11644132435321808,
+        "point": [
+          -0.02447696030139923,
+          0.5635237693786621,
+          -0.13720035552978516
+        ],
+        "normalDotBlade": -0.20910260826349258,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 39,
+        "distance": 0.1341646909713745,
+        "point": [
+          -0.06812344491481781,
+          0.565384566783905,
+          -0.16895756125450134
+        ],
+        "normalDotBlade": -0.6554581020027399,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine"
+        ]
+      },
+      {
+        "frame": 60,
+        "distance": 0.08323550224304199,
+        "point": [
+          -0.06910578906536102,
+          0.5852140784263611,
+          -0.1306588053703308
+        ],
+        "normalDotBlade": -0.9522256478667259,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine"
+        ]
+      }
+    ],
+    "withdrawalFramesWithoutIntersection": [
+      90,
+      120,
+      170,
+      209
+    ],
+    "intersectionFrames": [
+      {
+        "frame": 11,
+        "distance": 0.17010575532913208,
+        "point": [
+          -0.13952745497226715,
+          0.5274879932403564,
+          -0.22864551842212677
+        ],
+        "normalDotBlade": -0.7647057548165321,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 12,
+        "distance": 0.11081311106681824,
+        "point": [
+          -0.09023235738277435,
+          0.552764892578125,
+          -0.17853659391403198
+        ],
+        "normalDotBlade": -0.7052777986973524,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 13,
+        "distance": 0.08734708279371262,
+        "point": [
+          -0.0732341855764389,
+          0.5420814752578735,
+          -0.14606145024299622
+        ],
+        "normalDotBlade": -0.8458329066634178,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine"
+        ]
+      },
+      {
+        "frame": 14,
+        "distance": 0.08176200091838837,
+        "point": [
+          -0.053283870220184326,
+          0.542287290096283,
+          -0.1365284025669098
+        ],
+        "normalDotBlade": -0.5970253199338913,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine"
+        ]
+      },
+      {
+        "frame": 15,
+        "distance": 0.09412803500890732,
+        "point": [
+          -0.03278052806854248,
+          0.5570999979972839,
+          -0.13595500588417053
+        ],
+        "normalDotBlade": -0.7238809764385223,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 16,
+        "distance": 0.1044405996799469,
+        "point": [
+          -0.024194471538066864,
+          0.561438262462616,
+          -0.13304546475410461
+        ],
+        "normalDotBlade": -0.22261546552181244,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 17,
+        "distance": 0.11644132435321808,
+        "point": [
+          -0.02447696030139923,
+          0.5635237693786621,
+          -0.13720035552978516
+        ],
+        "normalDotBlade": -0.20910260826349258,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 18,
+        "distance": 0.11275194585323334,
+        "point": [
+          -0.026775911450386047,
+          0.5574544072151184,
+          -0.1324128955602646
+        ],
+        "normalDotBlade": -0.20138651132583618,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 19,
+        "distance": 0.1291877180337906,
+        "point": [
+          -0.032908469438552856,
+          0.5657274127006531,
+          -0.14214372634887695
+        ],
+        "normalDotBlade": -0.19115526229143143,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 20,
+        "distance": 0.14742709696292877,
+        "point": [
+          -0.03882994502782822,
+          0.5767970681190491,
+          -0.15106096863746643
+        ],
+        "normalDotBlade": -0.3897587899118662,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 21,
+        "distance": 0.1550721824169159,
+        "point": [
+          -0.0461304634809494,
+          0.58039790391922,
+          -0.15164732933044434
+        ],
+        "normalDotBlade": -0.3714984841644764,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 22,
+        "distance": 0.16366994380950928,
+        "point": [
+          -0.05342920124530792,
+          0.5855106711387634,
+          -0.15301255881786346
+        ],
+        "normalDotBlade": -0.34603800252079964,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 23,
+        "distance": 0.1715967208147049,
+        "point": [
+          -0.06031402200460434,
+          0.5924911499023438,
+          -0.15556341409683228
+        ],
+        "normalDotBlade": -0.31051701307296753,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 24,
+        "distance": 0.173386350274086,
+        "point": [
+          -0.06347356736660004,
+          0.5968788266181946,
+          -0.15346357226371765
+        ],
+        "normalDotBlade": -0.28626566752791405,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 25,
+        "distance": 0.16861185431480408,
+        "point": [
+          -0.06382597982883453,
+          0.5983953475952148,
+          -0.14784234762191772
+        ],
+        "normalDotBlade": -0.27641152031719685,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 26,
+        "distance": 0.16226822137832642,
+        "point": [
+          -0.06338527798652649,
+          0.6002587676048279,
+          -0.14505138993263245
+        ],
+        "normalDotBlade": -0.26753661315888166,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 27,
+        "distance": 0.15148669481277466,
+        "point": [
+          -0.06391941010951996,
+          0.598619282245636,
+          -0.143400639295578
+        ],
+        "normalDotBlade": -0.2598397135734558,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 28,
+        "distance": 0.10864105820655823,
+        "point": [
+          -0.06251949071884155,
+          0.5743069648742676,
+          -0.11915180087089539
+        ],
+        "normalDotBlade": -0.6413224171847105,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 29,
+        "distance": 0.10217549651861191,
+        "point": [
+          -0.0626031830906868,
+          0.5710340738296509,
+          -0.12160062044858932
+        ],
+        "normalDotBlade": -0.6274922415614128,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 30,
+        "distance": 0.09584329277276993,
+        "point": [
+          -0.06181434541940689,
+          0.5701281428337097,
+          -0.11824211478233337
+        ],
+        "normalDotBlade": -0.6524190206546336,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 31,
+        "distance": 0.10168246924877167,
+        "point": [
+          -0.05343210697174072,
+          0.569692075252533,
+          -0.11388986557722092
+        ],
+        "normalDotBlade": -0.6763553824275732,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 32,
+        "distance": 0.1004437506198883,
+        "point": [
+          -0.04809803143143654,
+          0.5587301254272461,
+          -0.10443490743637085
+        ],
+        "normalDotBlade": -0.646549865603447,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 33,
+        "distance": 0.09043601155281067,
+        "point": [
+          -0.04929376021027565,
+          0.5497854351997375,
+          -0.0999632328748703
+        ],
+        "normalDotBlade": -0.64439382776618,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 34,
+        "distance": 0.09085766971111298,
+        "point": [
+          -0.056850872933864594,
+          0.5514687895774841,
+          -0.10924714803695679
+        ],
+        "normalDotBlade": -0.6752468720078468,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 35,
+        "distance": 0.10181846469640732,
+        "point": [
+          -0.06866960227489471,
+          0.5597493648529053,
+          -0.11810051649808884
+        ],
+        "normalDotBlade": -0.6522463485598564,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 36,
+        "distance": 0.12089519947767258,
+        "point": [
+          -0.07417378574609756,
+          0.5657784938812256,
+          -0.1313667893409729
+        ],
+        "normalDotBlade": -0.588146161288023,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 37,
+        "distance": 0.1301441192626953,
+        "point": [
+          -0.07210463285446167,
+          0.5647417306900024,
+          -0.1412796527147293
+        ],
+        "normalDotBlade": -0.5886317063122988,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 38,
+        "distance": 0.13599802553653717,
+        "point": [
+          -0.06804008781909943,
+          0.5641958117485046,
+          -0.155432790517807
+        ],
+        "normalDotBlade": -0.5879605412483215,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine"
+        ]
+      },
+      {
+        "frame": 39,
+        "distance": 0.1341646909713745,
+        "point": [
+          -0.06812344491481781,
+          0.565384566783905,
+          -0.16895756125450134
+        ],
+        "normalDotBlade": -0.6554581020027399,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine"
+        ]
+      },
+      {
+        "frame": 40,
+        "distance": 0.11960060894489288,
+        "point": [
+          -0.06913892924785614,
+          0.5629838705062866,
+          -0.18459166586399078
+        ],
+        "normalDotBlade": -0.66971948556602,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine"
+        ]
+      },
+      {
+        "frame": 41,
+        "distance": 0.09370488673448563,
+        "point": [
+          -0.06726326048374176,
+          0.5582325458526611,
+          -0.19720560312271118
+        ],
+        "normalDotBlade": -0.6342621557414532,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine"
+        ]
+      },
+      {
+        "frame": 42,
+        "distance": 0.07384109497070312,
+        "point": [
+          -0.06440143287181854,
+          0.5640343427658081,
+          -0.20370794832706451
+        ],
+        "normalDotBlade": -0.5987346917390823,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine"
+        ]
+      },
+      {
+        "frame": 43,
+        "distance": 0.060657814145088196,
+        "point": [
+          -0.06560464948415756,
+          0.5747881531715393,
+          -0.20662984251976013
+        ],
+        "normalDotBlade": -0.6878719124943018,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 44,
+        "distance": 0.051456648856401443,
+        "point": [
+          -0.06589638441801071,
+          0.5758399367332458,
+          -0.21848580241203308
+        ],
+        "normalDotBlade": -0.7287086602300406,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 45,
+        "distance": 0.037721481174230576,
+        "point": [
+          -0.06953828036785126,
+          0.5558011531829834,
+          -0.21994070708751678
+        ],
+        "normalDotBlade": -0.6551687457831576,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 46,
+        "distance": 0.023629235103726387,
+        "point": [
+          -0.08031496405601501,
+          0.5251561403274536,
+          -0.21101245284080505
+        ],
+        "normalDotBlade": -0.9409205615520477,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine"
+        ]
+      },
+      {
+        "frame": 47,
+        "distance": 0.018544791266322136,
+        "point": [
+          -0.0854104682803154,
+          0.5015649795532227,
+          -0.20804359018802643
+        ],
+        "normalDotBlade": -0.9316506534814835,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine"
+        ]
+      },
+      {
+        "frame": 48,
+        "distance": 0.011369215324521065,
+        "point": [
+          -0.08450622856616974,
+          0.49244821071624756,
+          -0.2088894546031952
+        ],
+        "normalDotBlade": -0.9075451418757439,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine"
+        ]
+      },
+      {
+        "frame": 49,
+        "distance": 0.0076895467936992645,
+        "point": [
+          -0.09035322070121765,
+          0.4874236285686493,
+          -0.21248766779899597
+        ],
+        "normalDotBlade": -0.8850114941596985,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine"
+        ]
+      },
+      {
+        "frame": 50,
+        "distance": 0.0026856481563299894,
+        "point": [
+          -0.09531741589307785,
+          0.4823530912399292,
+          -0.21664950251579285
+        ],
+        "normalDotBlade": -0.8630991131067276,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine"
+        ]
+      },
+      {
+        "frame": 51,
+        "distance": 0.0038448579143732786,
+        "point": [
+          -0.10480119287967682,
+          0.47698551416397095,
+          -0.21625164151191711
+        ],
+        "normalDotBlade": -0.8403111323714256,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine"
+        ]
+      },
+      {
+        "frame": 52,
+        "distance": 0.009940572082996368,
+        "point": [
+          -0.11270978301763535,
+          0.4764831066131592,
+          -0.2138642966747284
+        ],
+        "normalDotBlade": -0.8184368312358856,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine"
+        ]
+      },
+      {
+        "frame": 53,
+        "distance": 0.01555654127150774,
+        "point": [
+          -0.11723113805055618,
+          0.4783114194869995,
+          -0.20749947428703308
+        ],
+        "normalDotBlade": -0.8124309480190277,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine"
+        ]
+      },
+      {
+        "frame": 54,
+        "distance": 0.031321872025728226,
+        "point": [
+          -0.11737474054098129,
+          0.48980918526649475,
+          -0.19304518401622772
+        ],
+        "normalDotBlade": -0.8303946182131767,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine"
+        ]
+      },
+      {
+        "frame": 55,
+        "distance": 0.0517851784825325,
+        "point": [
+          -0.1163673847913742,
+          0.5107393264770508,
+          -0.16760066151618958
+        ],
+        "normalDotBlade": -0.787698439322412,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 56,
+        "distance": 0.07745528966188431,
+        "point": [
+          -0.10140287131071091,
+          0.5385891795158386,
+          -0.14668792486190796
+        ],
+        "normalDotBlade": -0.858285665512085,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 57,
+        "distance": 0.0898563414812088,
+        "point": [
+          -0.08234281092882156,
+          0.5534992218017578,
+          -0.13366010785102844
+        ],
+        "normalDotBlade": -0.9059916846454144,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 58,
+        "distance": 0.08754201978445053,
+        "point": [
+          -0.06972955912351608,
+          0.5711284875869751,
+          -0.12647664546966553
+        ],
+        "normalDotBlade": -0.9182740077376366,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 59,
+        "distance": 0.08669086545705795,
+        "point": [
+          -0.06622226536273956,
+          0.5822665691375732,
+          -0.12668916583061218
+        ],
+        "normalDotBlade": -0.9079541340470314,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 60,
+        "distance": 0.08323550224304199,
+        "point": [
+          -0.06910578906536102,
+          0.5852140784263611,
+          -0.1306588053703308
+        ],
+        "normalDotBlade": -0.9522256478667259,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine"
+        ]
+      },
+      {
+        "frame": 61,
+        "distance": 0.0775267481803894,
+        "point": [
+          -0.07138323783874512,
+          0.5838331580162048,
+          -0.13899864256381989
+        ],
+        "normalDotBlade": -0.9468231424689293,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine"
+        ]
+      },
+      {
+        "frame": 62,
+        "distance": 0.07401107251644135,
+        "point": [
+          -0.06955480575561523,
+          0.5878506898880005,
+          -0.1466229259967804
+        ],
+        "normalDotBlade": -0.9425257816910744,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine"
+        ]
+      },
+      {
+        "frame": 63,
+        "distance": 0.07191576063632965,
+        "point": [
+          -0.0694427490234375,
+          0.595826268196106,
+          -0.15559983253479004
+        ],
+        "normalDotBlade": -0.8742335736751556,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 64,
+        "distance": 0.07060132175683975,
+        "point": [
+          -0.07080459594726562,
+          0.5991397500038147,
+          -0.16837552189826965
+        ],
+        "normalDotBlade": -0.8546555712819099,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 65,
+        "distance": 0.06722817569971085,
+        "point": [
+          -0.07225318998098373,
+          0.5992316603660583,
+          -0.18201744556427002
+        ],
+        "normalDotBlade": -0.8370418697595596,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 66,
+        "distance": 0.06261628866195679,
+        "point": [
+          -0.07524403184652328,
+          0.5921393036842346,
+          -0.19455699622631073
+        ],
+        "normalDotBlade": -0.8243652768433094,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 67,
+        "distance": 0.05890977755188942,
+        "point": [
+          -0.07861757278442383,
+          0.5849243998527527,
+          -0.20666642487049103
+        ],
+        "normalDotBlade": -0.811459131538868,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 68,
+        "distance": 0.052366096526384354,
+        "point": [
+          -0.08112804591655731,
+          0.5760341286659241,
+          -0.21756115555763245
+        ],
+        "normalDotBlade": -0.9355342797935009,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 69,
+        "distance": 0.04128323495388031,
+        "point": [
+          -0.08192449808120728,
+          0.5648741722106934,
+          -0.22801266610622406
+        ],
+        "normalDotBlade": -0.9378473721444607,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 70,
+        "distance": 0.030635299161076546,
+        "point": [
+          -0.08499906957149506,
+          0.5567851066589355,
+          -0.23871780931949615
+        ],
+        "normalDotBlade": -0.9395083636045456,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 71,
+        "distance": 0.024125078693032265,
+        "point": [
+          -0.09500568360090256,
+          0.5503894686698914,
+          -0.2523260712623596
+        ],
+        "normalDotBlade": -0.9364431127905846,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 72,
+        "distance": 0.012930572964251041,
+        "point": [
+          -0.10674526542425156,
+          0.5394449830055237,
+          -0.2651190459728241
+        ],
+        "normalDotBlade": -0.8601034209132195,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 73,
+        "distance": 0.11410611867904663,
+        "point": [
+          -0.12832361459732056,
+          0.597263514995575,
+          -0.37320733070373535
+        ],
+        "normalDotBlade": 0.9594951421022415,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 74,
+        "distance": 0.10290481895208359,
+        "point": [
+          -0.1243399977684021,
+          0.5904057025909424,
+          -0.3926200866699219
+        ],
+        "normalDotBlade": 0.9497481919825077,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 75,
+        "distance": 0.09369391202926636,
+        "point": [
+          -0.12098893523216248,
+          0.5880033373832703,
+          -0.41027772426605225
+        ],
+        "normalDotBlade": 0.9248576732352376,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 76,
+        "distance": 0.08351146429777145,
+        "point": [
+          -0.12176956981420517,
+          0.5864719748497009,
+          -0.42614927887916565
+        ],
+        "normalDotBlade": 0.896383635699749,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 77,
+        "distance": 0.07057210803031921,
+        "point": [
+          -0.12119810283184052,
+          0.582259476184845,
+          -0.44189685583114624
+        ],
+        "normalDotBlade": 0.8984507992863655,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 78,
+        "distance": 0.06467249244451523,
+        "point": [
+          -0.12931157648563385,
+          0.5807498693466187,
+          -0.45899486541748047
+        ],
+        "normalDotBlade": 0.9028453715145588,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 79,
+        "distance": 0.06675577908754349,
+        "point": [
+          -0.1432322859764099,
+          0.5904439687728882,
+          -0.472531259059906
+        ],
+        "normalDotBlade": 0.9130379632115364,
+        "bones": [
+          "Bip01_Pelvis",
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 80,
+        "distance": 0.08451374620199203,
+        "point": [
+          -0.1618461310863495,
+          0.609950065612793,
+          -0.4825758934020996
+        ],
+        "normalDotBlade": 0.8852644190192223,
+        "bones": [
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 81,
+        "distance": 0.005811708047986031,
+        "point": [
+          -0.17103172838687897,
+          0.5456804633140564,
+          -0.3995843231678009
+        ],
+        "normalDotBlade": -0.9719952046871185,
+        "bones": [
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 82,
+        "distance": 0.06648228317499161,
+        "point": [
+          -0.1872342973947525,
+          0.5329309105873108,
+          -0.414280503988266
+        ],
+        "normalDotBlade": -0.9404275678098202,
+        "bones": [
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      },
+      {
+        "frame": 83,
+        "distance": 0.14615000784397125,
+        "point": [
+          -0.20774111151695251,
+          0.5214456915855408,
+          -0.42887407541275024
+        ],
+        "normalDotBlade": -0.9536639600992203,
+        "bones": [
+          "Bip01_Spine",
+          "Bip01_Spine1"
+        ]
+      }
+    ]
+  },
+  "stomp": {
+    "surfaceClearances": [
+      {
+        "frame": 10,
+        "soleScalpVerticalGap": 0.0020001977682113647
+      },
+      {
+        "frame": 11,
+        "soleScalpVerticalGap": 0.0020002424716949463
+      },
+      {
+        "frame": 12,
+        "soleScalpVerticalGap": 0.0020000338554382324
+      },
+      {
+        "frame": 13,
+        "soleScalpVerticalGap": 0.002000361680984497
+      },
+      {
+        "frame": 14,
+        "soleScalpVerticalGap": 0.0020000338554382324
+      },
+      {
+        "frame": 15,
+        "soleScalpVerticalGap": 0.001999974250793457
+      },
+      {
+        "frame": 16,
+        "soleScalpVerticalGap": 0.0019999146461486816
+      },
+      {
+        "frame": 17,
+        "soleScalpVerticalGap": 0.0020001083612442017
+      },
+      {
+        "frame": 18,
+        "soleScalpVerticalGap": 0.0020000189542770386
+      },
+      {
+        "frame": 19,
+        "soleScalpVerticalGap": 0.001999989151954651
+      },
+      {
+        "frame": 20,
+        "soleScalpVerticalGap": 0.0019998699426651
+      },
+      {
+        "frame": 21,
+        "soleScalpVerticalGap": 0.002000093460083008
+      },
+      {
+        "frame": 22,
+        "soleScalpVerticalGap": 0.002000182867050171
+      },
+      {
+        "frame": 23,
+        "soleScalpVerticalGap": 0.0020003169775009155
+      },
+      {
+        "frame": 24,
+        "soleScalpVerticalGap": 0.0020002275705337524
+      },
+      {
+        "frame": 25,
+        "soleScalpVerticalGap": 0.001999989151954651
+      },
+      {
+        "frame": 26,
+        "soleScalpVerticalGap": 0.001999884843826294
+      },
+      {
+        "frame": 27,
+        "soleScalpVerticalGap": 0.0020000189542770386
+      },
+      {
+        "frame": 28,
+        "soleScalpVerticalGap": 0.0020003169775009155
+      },
+      {
+        "frame": 29,
+        "soleScalpVerticalGap": 0.002000182867050171
+      },
+      {
+        "frame": 30,
+        "soleScalpVerticalGap": 0.0020004212856292725
+      },
+      {
+        "frame": 31,
+        "soleScalpVerticalGap": 0.002000153064727783
+      },
+      {
+        "frame": 32,
+        "soleScalpVerticalGap": 0.0020000487565994263
+      },
+      {
+        "frame": 33,
+        "soleScalpVerticalGap": 0.0020000040531158447
+      },
+      {
+        "frame": 34,
+        "soleScalpVerticalGap": 0.001999974250793457
+      },
+      {
+        "frame": 35,
+        "soleScalpVerticalGap": 0.001999795436859131
+      },
+      {
+        "frame": 36,
+        "soleScalpVerticalGap": 0.002000287175178528
+      },
+      {
+        "frame": 37,
+        "soleScalpVerticalGap": 0.001999989151954651
+      },
+      {
+        "frame": 38,
+        "soleScalpVerticalGap": 0.002000167965888977
+      },
+      {
+        "frame": 39,
+        "soleScalpVerticalGap": 0.0019997209310531616
+      },
+      {
+        "frame": 40,
+        "soleScalpVerticalGap": 0.0020000487565994263
+      },
+      {
+        "frame": 41,
+        "soleScalpVerticalGap": 0.001999959349632263
+      },
+      {
+        "frame": 42,
+        "soleScalpVerticalGap": 0.002000093460083008
+      },
+      {
+        "frame": 43,
+        "soleScalpVerticalGap": 0.00200006365776062
+      }
+    ],
+    "maximumSegmentLengthError": 2.5204881939910884e-07,
+    "maximumOriginalAnkleOrientationError": 1.6279518604278564e-06,
+    "maximumRetargetLift": 0.08985194903612137,
+    "maximumLiftChangePerFrame": 0.035
+  },
+  "sourceWeaponModels": [
+    {
+      "source": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\reactorpar\\reactor.par",
+        "name": "o_ay_dosu.gmd",
+        "offset": 23865344,
+        "size": 6256,
+        "plain": 16384,
+        "flags": 2147483648,
+        "packedSha256": "7d50f093be3958b9fea0216a138d4812f22c9a1212e810c9395827747654d08d",
+        "sha256": "3f190eb3ab875a98ba4cdbed271b35534637e972bdcd9ae3f13e1f0b2fdfcd19"
+      },
+      "bounds": [
+        [
+          -0.011323242448270321,
+          0.011323218233883381
+        ],
+        [
+          -0.08017566055059433,
+          0.4053095877170563
+        ],
+        [
+          -0.0199241042137146,
+          0.019891874864697456
+        ]
+      ],
+      "longAxis": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "source": {
+        "archive": "F:\\SteamLibrary\\steamapps\\common\\Yakuza 5\\main\\data\\reactorpar\\reactor.par",
+        "name": "o_ay_bat.gmd",
+        "offset": 22845440,
+        "size": 11439,
+        "plain": 20480,
+        "flags": 2147483648,
+        "packedSha256": "bae1dd769610f7794ba912e6347f28718d66570442fdc347611e9206da5cb56a",
+        "sha256": "8678e0463dc8114e12c48f4c921ba619c2b3756c3232e300a30c78a3eb0a756f"
+      },
+      "bounds": [
+        [
+          -0.035034239292144775,
+          0.03550088778138161
+        ],
+        [
+          -0.07130058854818344,
+          0.8694971203804016
+        ],
+        [
+          -0.03503407537937164,
+          0.03496576473116875
+        ]
+      ],
+      "longAxis": [
+        0,
+        1,
+        0
+      ]
+    }
+  ]
+}
