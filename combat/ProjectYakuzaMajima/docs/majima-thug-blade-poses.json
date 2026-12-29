@@ -1,0 +1,448 @@
+{
+  "woundTriangle": [
+    327,
+    375,
+    376
+  ],
+  "rawBladeGap": 0.005547626409679651,
+  "groundingInputs": {
+    "MajimaThug_BladeSteal": "c136ad44733c05e73c8c1cf1f6bd798c8706fa08886f3e454ae294a7f62c0db1",
+    "MajimaThug_BladeStealVictim": "926cb70d5a87a7388ef5f06b109e31677edd08d13eeddd28c4d4bb40768670e6"
+  },
+  "scene": "h23160_bukinusumi_dosu",
+  "cmnSha256": "34e9413ba116f059ebc141fc4a611e5310fd3ef765647c14a46c64cbd5287aba",
+  "bodySha256": "a0a7cbb3f8fb55827f4039edd04f9af28299d76ae9160484069084faca2aff01",
+  "bladeSha256": "bc03199b1ccc624270c27520630d126f6c61ac6bf30dc5c39c3c47d07599f19c",
+  "bladeScale": 0.4430859758,
+  "contacts": [
+    {
+      "frame": 197,
+      "damage": 590,
+      "cue": "heavyImpact",
+      "point": [
+        0.030945,
+        0.46217,
+        -0.059807
+      ]
+    },
+    {
+      "frame": 256,
+      "damage": 10,
+      "cue": "groundImpact",
+      "point": [
+        0.042592,
+        0.180403,
+        0.016732
+      ]
+    }
+  ],
+  "victimFacing": {
+    "forward": -0.9929236646260369,
+    "right": -0.11875435244908435
+  },
+  "woundRegion": "Pelvis",
+  "clips": [
+    {
+      "name": "MajimaThug_BladeSteal",
+      "frames": 325,
+      "fps": 30,
+      "seconds": 10.8,
+      "sha256": "f8b8f22a5190b6a374cbac091b64e8721bb6773d3675f5fcc7fe567934add56c",
+      "peakPathStepTiles": 0.048132008724196026,
+      "peakRawStepTiles": 0.048132008724196026,
+      "floorSamples": 649,
+      "minFloorY": 0.002695011207833886,
+      "minFloorBeforeExit": 0.002695011207833886,
+      "maxPreExitLimbLengthError": 3.65659886588654e-05,
+      "maxLimbVariationIncludingNativeExit": 3.65659886588654e-05,
+      "maxExitDifference": 9.5367431640625e-07,
+      "exit": {
+        "file": "MajimaThug_Idle.x",
+        "sha256": "08d0282f95b3cf3efb56e5bc2ef7ec0638d013ee6d5308e0e351f1ba74db1189",
+        "yaw": 0,
+        "firstFrame": 290,
+        "peakFloorCorrection": 0.019057653894436512,
+        "nativeFloor": 0.010000091977417469,
+        "peakWristSupport": 0
+      }
+    },
+    {
+      "name": "MajimaThug_BladeStealVictim",
+      "frames": 325,
+      "fps": 30,
+      "seconds": 10.8,
+      "sha256": "b114278a172f0ee39a7dc5b9db12941d02027fb4ea4edeba9e8ea75c168ef81f",
+      "peakPathStepTiles": 0.05977127426417341,
+      "peakRawStepTiles": 0.15539824921174974,
+      "floorSamples": 649,
+      "minFloorY": -0.025499463081359863,
+      "minFloorBeforeExit": 0.006709377747029066,
+      "maxPreExitLimbLengthError": 2.377838623199291e-05,
+      "maxLimbVariationIncludingNativeExit": 0.004006518634612544,
+      "maxExitDifference": 1.430511474609375e-06,
+      "exit": {
+        "file": "Zombie_Idle_FloorOnFront.x",
+        "sha256": "489742214a52f97993058aec347db192a6ed501c8b67c53fb2d6bd81a6c03a25",
+        "yaw": 3.0225573906445438,
+        "firstFrame": 278,
+        "peakFloorCorrection": 1.9478305254248818e-06,
+        "nativeFloor": -0.025499505922198296,
+        "peakWristSupport": 0.0765543789249396
+      }
+    }
+  ],
+  "grip": {
+    "showBladeFrame": 80,
+    "visibleSamples120Hz": 977,
+    "maxPalmHiltError": 1.0485021300749168e-06,
+    "handleHandIntersectionFrames": 245,
+    "minKnifeY": 0.21620938181877136
+  },
+  "draw": [
+    {
+      "frame": 78.0,
+      "gap": 0.0,
+      "overlap": 26,
+      "point": [
+        0.03816,
+        0.723172,
+        -0.012154
+      ]
+    },
+    {
+      "frame": 78.25,
+      "gap": 0.0,
+      "overlap": 28,
+      "point": [
+        0.059937,
+        0.725713,
+        0.001743
+      ]
+    },
+    {
+      "frame": 78.5,
+      "gap": 0.0,
+      "overlap": 26,
+      "point": [
+        0.057351,
+        0.724989,
+        -0.000193
+      ]
+    },
+    {
+      "frame": 78.75,
+      "gap": 0.0,
+      "overlap": 26,
+      "point": [
+        0.050741,
+        0.723091,
+        -0.005157
+      ]
+    },
+    {
+      "frame": 79.0,
+      "gap": 0.0,
+      "overlap": 26,
+      "point": [
+        0.062543,
+        0.724679,
+        0.002562
+      ]
+    },
+    {
+      "frame": 79.25,
+      "gap": 0.0,
+      "overlap": 26,
+      "point": [
+        0.062395,
+        0.724801,
+        0.002498
+      ]
+    },
+    {
+      "frame": 79.5,
+      "gap": 0.0,
+      "overlap": 26,
+      "point": [
+        0.062204,
+        0.724913,
+        0.002405
+      ]
+    },
+    {
+      "frame": 79.75,
+      "gap": 0.0,
+      "overlap": 26,
+      "point": [
+        0.06197,
+        0.725015,
+        0.00228
+      ]
+    },
+    {
+      "frame": 80.0,
+      "gap": 0.0,
+      "overlap": 26,
+      "point": [
+        0.061691,
+        0.725109,
+        0.002123
+      ]
+    },
+    {
+      "frame": 80.25,
+      "gap": 0.0,
+      "overlap": 26,
+      "point": [
+        0.060562,
+        0.725906,
+        0.001833
+      ]
+    },
+    {
+      "frame": 80.5,
+      "gap": 0.0,
+      "overlap": 24,
+      "point": [
+        0.05896,
+        0.728189,
+        0.002258
+      ]
+    },
+    {
+      "frame": 80.75,
+      "gap": 0.0,
+      "overlap": 24,
+      "point": [
+        0.057579,
+        0.729785,
+        0.002356
+      ]
+    },
+    {
+      "frame": 81.0,
+      "gap": 0.0,
+      "overlap": 24,
+      "point": [
+        0.056193,
+        0.731425,
+        0.002472
+      ]
+    },
+    {
+      "frame": 81.25,
+      "gap": 0.0,
+      "overlap": 26,
+      "point": [
+        0.052122,
+        0.73342,
+        0.001217
+      ]
+    },
+    {
+      "frame": 81.5,
+      "gap": 0.0,
+      "overlap": 28,
+      "point": [
+        0.048014,
+        0.735536,
+        -1.8e-05
+      ]
+    },
+    {
+      "frame": 81.75,
+      "gap": 0.0,
+      "overlap": 27,
+      "point": [
+        0.043866,
+        0.737773,
+        -0.001222
+      ]
+    },
+    {
+      "frame": 82.0,
+      "gap": 0.0,
+      "overlap": 27,
+      "point": [
+        0.039179,
+        0.739491,
+        -0.002091
+      ]
+    }
+  ],
+  "stab": [
+    {
+      "frame": 195.0,
+      "gap": 0.006247508339583874,
+      "overlap": 0,
+      "point": [
+        0.021229,
+        0.476254,
+        -0.07474
+      ]
+    },
+    {
+      "frame": 195.25,
+      "gap": 0.002719223964959383,
+      "overlap": 0,
+      "point": [
+        0.020535,
+        0.472806,
+        -0.074957
+      ]
+    },
+    {
+      "frame": 195.5,
+      "gap": 0.0,
+      "overlap": 18,
+      "point": [
+        0.018429,
+        0.46477,
+        -0.075977
+      ]
+    },
+    {
+      "frame": 195.75,
+      "gap": 0.0,
+      "overlap": 20,
+      "point": [
+        0.020087,
+        0.460057,
+        -0.076125
+      ]
+    },
+    {
+      "frame": 196.0,
+      "gap": 0.0,
+      "overlap": 19,
+      "point": [
+        0.024226,
+        0.461621,
+        -0.071925
+      ]
+    },
+    {
+      "frame": 196.25,
+      "gap": 0.0,
+      "overlap": 13,
+      "point": [
+        0.025359,
+        0.463456,
+        -0.067599
+      ]
+    },
+    {
+      "frame": 196.5,
+      "gap": 0.0,
+      "overlap": 15,
+      "point": [
+        0.027309,
+        0.465273,
+        -0.063282
+      ]
+    },
+    {
+      "frame": 196.75,
+      "gap": 0.0,
+      "overlap": 18,
+      "point": [
+        0.029267,
+        0.460761,
+        -0.063651
+      ]
+    },
+    {
+      "frame": 197.0,
+      "gap": 0.0,
+      "overlap": 18,
+      "point": [
+        0.030945,
+        0.46217,
+        -0.059807
+      ]
+    },
+    {
+      "frame": 197.25,
+      "gap": 0.0,
+      "overlap": 18,
+      "point": [
+        0.032382,
+        0.461597,
+        -0.058555
+      ]
+    },
+    {
+      "frame": 197.5,
+      "gap": 0.0,
+      "overlap": 18,
+      "point": [
+        0.033974,
+        0.460968,
+        -0.057277
+      ]
+    },
+    {
+      "frame": 197.75,
+      "gap": 0.0,
+      "overlap": 18,
+      "point": [
+        0.035678,
+        0.460277,
+        -0.055985
+      ]
+    },
+    {
+      "frame": 198.0,
+      "gap": 0.0,
+      "overlap": 20,
+      "point": [
+        0.039021,
+        0.461882,
+        -0.052544
+      ]
+    },
+    {
+      "frame": 198.25,
+      "gap": 0.0,
+      "overlap": 20,
+      "point": [
+        0.04263,
+        0.461555,
+        -0.053118
+      ]
+    },
+    {
+      "frame": 198.5,
+      "gap": 0.0,
+      "overlap": 22,
+      "point": [
+        0.046613,
+        0.461338,
+        -0.053492
+      ]
+    },
+    {
+      "frame": 198.75,
+      "gap": 0.0,
+      "overlap": 20,
+      "point": [
+        0.050663,
+        0.459886,
+        -0.054734
+      ]
+    },
+    {
+      "frame": 199.0,
+      "gap": 0.0,
+      "overlap": 20,
+      "point": [
+        0.054999,
+        0.458341,
+        -0.055959
+      ]
+    }
+  ],
+  "separatedBladeAtBleed": 0.6237602233886719,
+  "luaSha256": "b4b039783a6c5c356605a9533c4f981a7283b5bb9668ef4d19b16c299e548aa8",
+  "passed": true
+}

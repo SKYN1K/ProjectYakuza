@@ -1,0 +1,21 @@
+module Base
+{
+    model Majima_Demonfire
+    {
+        mesh = Static/Majima_Demonfire,
+        texture = Majima_Demonfire,
+        shader = basicEffect,
+        static = true,
+        scale = 0.4430859758,
+        attachment Bip01_Prop1
+        {
+            offset = 0.0 0.0 0.0,
+            rotate = 0.0 0.0 0.0,
+        }
+        attachment world
+        {
+            offset = 0.0 0.162566959858 0.0,
+            rotate = 180.0 0.0 180.0,
+        }
+    }
+}

@@ -1,0 +1,3614 @@
+{
+  "method": "B42 MaleBody skinned with each animation at its actual AttackCollisionCheck. Test only the indicated hand through elbow or foot through shin, including fingers. Exact triangle intersections in both edge directions and closest vertex/face and segment-pair distances. Distances are tile lengths, 1.5 per model unit. Actor and target origins are relative at impact, independent of prior movement. Facing and away use Zombie_Idle frame 0 at 0.84, walk uses Zombie_Walk at 25%, lunge uses Zombie_Idle_Lunge at 50%, close and far use 0.67 and 0.87, lateral tests offset 0.08 both ways at 0.84. Ground tests use prone back/front at 0.70, with both facings, 0.60 and 0.80 and the same lateral offsets. Two additional tests use 0.77 in both directions. Zero is a triangle intersection, not a penetration-depth estimate. This offline test does not assert live-world hits.",
+  "before": {
+    "uniqueClips": 42,
+    "ownerTickets": 44,
+    "primaryIntersections": 37,
+    "primarySamples": 84,
+    "worstPrimary": 0.346236,
+    "meanPrimary": 0.06547441666666666,
+    "allIntersections": 212,
+    "allWithin2cm": 238,
+    "allSamples": 420,
+    "allWorst": 0.375811,
+    "allMean": 0.05497936904761905
+  },
+  "after": {
+    "uniqueClips": 42,
+    "ownerTickets": 44,
+    "primaryIntersections": 84,
+    "primarySamples": 84,
+    "worstPrimary": 0.0,
+    "meanPrimary": 0.0,
+    "allIntersections": 420,
+    "allWithin2cm": 420,
+    "allSamples": 420,
+    "allWorst": 0.0,
+    "allMean": 0.0
+  },
+  "clips": {
+    "Light01": {
+      "activeFrame": 11,
+      "link": 15,
+      "part": "L_Hand",
+      "nativeFrames": 38,
+      "parameters": [
+        1,
+        11,
+        null,
+        8
+      ],
+      "weightShift": 0.024,
+      "adjustedJointsDegrees": {
+        "Bip01_Spine": 8.0,
+        "Bip01_L_UpperArm": 11.045
+      },
+      "easedSamples": {
+        "10": 10.23571,
+        "12": 11.83668,
+        "13": 12.74601
+      },
+      "quarterFloorBefore": -0.0025639621730465245,
+      "maxLift": 0.005563962173046525,
+      "checkedNodes": {
+        "MajimaBreaker_Light01": 11
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.002999991097486776,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.168833,
+          "away": 0.196238
+        },
+        "-0.5": {
+          "facing": 0.107418,
+          "away": 0.106339
+        },
+        "-0.25": {
+          "facing": 0.025327,
+          "away": 0.0
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.5": {
+          "facing": 0.104083,
+          "away": 0.054754
+        },
+        "1": {
+          "facing": 0.344591,
+          "away": 0.377784
+        }
+      },
+      "before": {
+        "facing": 0.022299,
+        "away": 0.0,
+        "walk": 0.008225,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.048288,
+        "left": 0.001897,
+        "right": 0.027796,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "8ed33d7444e80a75d4e147c67390da240916c803040c90995923a27f8c0c40d1"
+    },
+    "Fast01": {
+      "activeFrame": 16,
+      "link": 20,
+      "part": "L_Hand",
+      "nativeFrames": 46,
+      "parameters": [
+        -19,
+        16,
+        null,
+        9
+      ],
+      "weightShift": 0,
+      "adjustedJointsDegrees": {
+        "Bip01_Spine": 9.0,
+        "Bip01_L_UpperArm": 24.792
+      },
+      "easedSamples": {
+        "7": 7.21036,
+        "8": 7.78964,
+        "10": 10.05632,
+        "11": 10.94368,
+        "15": 15.2,
+        "17": 16.82079,
+        "18": 17.80965,
+        "19": 18.97418
+      },
+      "quarterFloorBefore": -0.012564955820215884,
+      "maxLift": 0.015564955820215883,
+      "checkedNodes": {
+        "MajimaBreaker_Fast01": 16
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.0029999406409586538,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.154552,
+          "away": 0.173936
+        },
+        "-0.5": {
+          "facing": 0.097179,
+          "away": 0.09069
+        },
+        "-0.25": {
+          "facing": 0.0172,
+          "away": 0.0
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "1": {
+          "facing": 0.183672,
+          "away": 0.159122
+        }
+      },
+      "before": {
+        "facing": 0.088047,
+        "away": 0.049036,
+        "walk": 0.055229,
+        "lunge": 0.051191,
+        "close": 0.0,
+        "far": 0.107986,
+        "left": 0.063717,
+        "right": 0.107295,
+        "nearAway": 0.011058,
+        "nearFacing": 0.033317
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "f338d58fd13e5a9ec20d882ed9fd30c71a7915a16ba10cb97c486aee47c5fb4c"
+    },
+    "Light02": {
+      "activeFrame": 16,
+      "link": 22,
+      "part": "R_Foot",
+      "nativeFrames": 35,
+      "parameters": [
+        -21,
+        -4
+      ],
+      "weightShift": 0,
+      "adjustedJointsDegrees": {
+        "Bip01_R_Thigh": 21.373
+      },
+      "easedSamples": {
+        "15": 15.45205,
+        "17": 16.72721
+      },
+      "quarterFloorBefore": 0.0025535038699576462,
+      "maxLift": 0.00044649613004235384,
+      "checkedNodes": {
+        "MajimaBreaker_Light02": 16
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.0029999798905135516,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.17564,
+          "away": 0.367434
+        },
+        "-0.5": {
+          "facing": 0.088421,
+          "away": 0.169169
+        },
+        "-0.25": {
+          "facing": 0.007171,
+          "away": 0.033722
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.5": {
+          "facing": 0.047166,
+          "away": 0.042254
+        },
+        "1": {
+          "facing": 0.251672,
+          "away": 0.262469
+        }
+      },
+      "before": {
+        "facing": 0.04138,
+        "away": 0.147756,
+        "walk": 0.042871,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.052027,
+        "left": 0.0,
+        "right": 0.113988,
+        "nearAway": 0.103498,
+        "nearFacing": 0.017471
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "424d89659c48670b8543a69d33188f8b3a426ea27c5d33f557e05e496d7f0e0e"
+    },
+    "Fast02": {
+      "activeFrame": 22,
+      "link": 29,
+      "part": "R_Foot",
+      "nativeFrames": 45,
+      "parameters": [
+        -23,
+        -4
+      ],
+      "weightShift": 0,
+      "adjustedJointsDegrees": {
+        "Bip01_R_Thigh": 23.341
+      },
+      "easedSamples": {
+        "12": 12.13212,
+        "13": 12.86788,
+        "19": 19.02811,
+        "20": 20.10789,
+        "21": 21.14288,
+        "23": 22.66987
+      },
+      "quarterFloorBefore": -0.0022728141683955316,
+      "maxLift": 0.005272814168395532,
+      "checkedNodes": {
+        "MajimaBreaker_Fast02": 22
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.0029998843086516055,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.148871,
+          "away": 0.321191
+        },
+        "-0.5": {
+          "facing": 0.023373,
+          "away": 0.100888
+        },
+        "-0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.5": {
+          "facing": 0.045655,
+          "away": 0.040707
+        },
+        "1": {
+          "facing": 0.243173,
+          "away": 0.243312
+        }
+      },
+      "before": {
+        "facing": 0.061706,
+        "away": 0.165001,
+        "walk": 0.064595,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.072699,
+        "left": 0.0,
+        "right": 0.134863,
+        "nearAway": 0.12144,
+        "nearFacing": 0.036085
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "dd85405073ee8c09575beb2b485a890d4da55e2b4fb92231881bc253336024f5"
+    },
+    "Light03": {
+      "activeFrame": 11,
+      "link": 16,
+      "part": "R_Foot",
+      "nativeFrames": 36,
+      "parameters": [
+        -10,
+        0
+      ],
+      "weightShift": 0,
+      "adjustedJointsDegrees": {
+        "Bip01_R_Thigh": 10.0
+      },
+      "easedSamples": {
+        "8": 8.16677,
+        "9": 8.95163,
+        "10": 10.15027,
+        "12": 11.73
+      },
+      "quarterFloorBefore": -0.000823664037736687,
+      "maxLift": 0.003823664037736687,
+      "checkedNodes": {
+        "MajimaBreaker_Light03": 11
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.0029999957983083414,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.375781,
+          "away": 0.339708
+        },
+        "-0.5": {
+          "facing": 0.118835,
+          "away": 0.113084
+        },
+        "-0.25": {
+          "facing": 0.003454,
+          "away": 0.0
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "1": {
+          "facing": 0.13858,
+          "away": 0.005624
+        }
+      },
+      "before": {
+        "facing": 0.010102,
+        "away": 0.0,
+        "walk": 0.070191,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.031953,
+        "left": 0.0,
+        "right": 0.065637,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "96cd736fcf1175f7565efce5be1d06fc9d08e8eec76a0bebe653091dfb5adcf3"
+    },
+    "Fast03": {
+      "activeFrame": 28,
+      "link": 32,
+      "part": "R_Foot",
+      "nativeFrames": 49,
+      "parameters": [
+        14,
+        0
+      ],
+      "weightShift": 0,
+      "adjustedJointsDegrees": {
+        "Bip01_R_Thigh": 14.0
+      },
+      "easedSamples": {
+        "4": 4.03789,
+        "5": 4.96211,
+        "7": 7.03816,
+        "8": 8.02832,
+        "9": 8.93352,
+        "12": 12.06994,
+        "13": 13.03157,
+        "15": 15.02512,
+        "16": 15.88542,
+        "25": 25.09885,
+        "26": 26.03834,
+        "27": 27.14238,
+        "29": 28.73
+      },
+      "quarterFloorBefore": -0.0019441827174034136,
+      "maxLift": 0.004944182717403414,
+      "checkedNodes": {
+        "MajimaBreaker_Fast03": 28
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.002999968580434855,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.331678,
+          "away": 0.328873
+        },
+        "-0.5": {
+          "facing": 0.098309,
+          "away": 0.08539
+        },
+        "-0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.5": {
+          "facing": 0.082854,
+          "away": 0.0
+        },
+        "1": {
+          "facing": 0.268372,
+          "away": 0.153259
+        }
+      },
+      "before": {
+        "facing": 0.032091,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.02483,
+        "close": 0.0,
+        "far": 0.051109,
+        "left": 0.093892,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "f9f389b942574b6692a148130152fee2ab64b2e301f3d9f76524191a120004a1"
+    },
+    "Light04": {
+      "activeFrame": 14,
+      "link": 23,
+      "part": "R_Foot",
+      "nativeFrames": 47,
+      "parameters": null,
+      "weightShift": 0,
+      "easedSamples": {
+        "3": 3.0209,
+        "4": 3.9791,
+        "8": 8.27728,
+        "9": 8.87172,
+        "10": 10.07817,
+        "11": 10.85118,
+        "12": 11.92166,
+        "13": 13.43009,
+        "15": 14.73
+      },
+      "quarterFloorBefore": -0.01237395366035958,
+      "maxLift": 0.015373953660359579,
+      "checkedNodes": {
+        "MajimaBreaker_Light04": 14
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.002999999389822084,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.11571,
+          "away": 0.338314
+        },
+        "-0.5": {
+          "facing": 0.0,
+          "away": 0.049136
+        },
+        "-0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "1": {
+          "facing": 0.012388,
+          "away": 0.0
+        }
+      },
+      "before": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "ad76fd99f0bf58f5b10a5e979590798ee55614dd8722f326be0dd01f21b8bb47"
+    },
+    "Fast04": {
+      "activeFrame": 18,
+      "link": 31,
+      "part": "R_Foot",
+      "nativeFrames": 45,
+      "parameters": null,
+      "weightShift": 0,
+      "easedSamples": {
+        "7": 7.04684,
+        "8": 8.11254,
+        "9": 9.13115,
+        "10": 9.80895,
+        "11": 10.90051,
+        "15": 15.07289,
+        "16": 16.04796,
+        "17": 17.40561,
+        "19": 18.73,
+        "21": 21.29479,
+        "22": 21.83833,
+        "23": 22.86689
+      },
+      "quarterFloorBefore": -0.02921261109053301,
+      "maxLift": 0.032212611090533014,
+      "checkedNodes": {
+        "MajimaBreaker_Fast04": 18
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.0029997981810268026,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.140991,
+          "away": 0.33183
+        },
+        "-0.5": {
+          "facing": 0.014579,
+          "away": 0.008726
+        },
+        "-0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "1": {
+          "facing": 0.100058,
+          "away": 0.001346
+        }
+      },
+      "before": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "b6c67e67fd275ff5f6f6633f4a0e0e184212ef01b6b7481ada4d33ae85b840ba"
+    },
+    "Finisher01": {
+      "activeFrame": 14,
+      "link": 44,
+      "part": "R_Hand",
+      "nativeFrames": 70,
+      "parameters": [
+        0,
+        0,
+        [
+          0.06,
+          0.81,
+          0.76
+        ],
+        8,
+        0,
+        0,
+        24
+      ],
+      "weightShift": 0.012,
+      "adjustedJointsDegrees": {
+        "Bip01_Spine": 8.0,
+        "Bip01_Spine1": 24.0,
+        "Bip01_R_UpperArm": 32.493,
+        "Bip01_R_Forearm": 15.371
+      },
+      "easedSamples": {
+        "7": 7.17906,
+        "8": 7.82094,
+        "12": 12.20293,
+        "13": 13.41477,
+        "15": 14.5467,
+        "21": 21.0232,
+        "22": 22.10663,
+        "23": 22.87017
+      },
+      "quarterFloorBefore": 0.0034448993047179535,
+      "maxLift": 0.0,
+      "checkedNodes": {
+        "MajimaBreaker_Finisher01": 9
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.0034447915116215047,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.0,
+          "away": 0.258944
+        },
+        "-0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "-0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.030634,
+          "away": 0.001665
+        },
+        "0.5": {
+          "facing": 0.152922,
+          "away": 0.116846
+        },
+        "1": {
+          "facing": 0.392114,
+          "away": 0.295572
+        }
+      },
+      "before": {
+        "facing": 0.134584,
+        "away": 0.090651,
+        "walk": 0.18367,
+        "lunge": 0.18831,
+        "close": 0.046474,
+        "far": 0.155055,
+        "left": 0.196267,
+        "right": 0.077254,
+        "nearAway": 0.042604,
+        "nearFacing": 0.092187
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "217ae03c51f2e980c427bdc5339637cb16fab6b64f1f8330ff4ae375e82a2700"
+    },
+    "Follow01": {
+      "activeFrame": 5,
+      "link": 15,
+      "part": "R_Hand",
+      "nativeFrames": 20,
+      "parameters": [
+        0,
+        0,
+        [
+          0.085,
+          0.67,
+          0.74
+        ],
+        17,
+        0,
+        0,
+        14
+      ],
+      "weightShift": 0,
+      "adjustedJointsDegrees": {
+        "Bip01_Spine": 17.0,
+        "Bip01_Spine1": 14.0,
+        "Bip01_R_UpperArm": 79.174,
+        "Bip01_R_Forearm": 67.056
+      },
+      "easedSamples": {
+        "4": 4.2,
+        "6": 5.52292,
+        "11": 11.07972,
+        "12": 12.03121,
+        "13": 12.88907
+      },
+      "quarterFloorBefore": -0.017737012220267856,
+      "maxLift": 0.020737012220267855,
+      "overlapWith": "Follow01_2",
+      "checkedNodes": {
+        "MajimaBreaker_Follow01": 5
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.002999963803794553,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.19216,
+          "away": 0.142518
+        },
+        "-0.5": {
+          "facing": 0.033577,
+          "away": 0.0
+        },
+        "-0.25": {
+          "facing": 0.017823,
+          "away": 0.0
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "1": {
+          "facing": 0.062259,
+          "away": 0.003153
+        }
+      },
+      "before": {
+        "facing": 0.33211,
+        "away": 0.202175,
+        "walk": 0.245624,
+        "lunge": 0.306646,
+        "close": 0.180423,
+        "far": 0.359934,
+        "left": 0.354129,
+        "right": 0.309008,
+        "nearAway": 0.138406,
+        "nearFacing": 0.267952
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "32bce8ffd945ea2f0b58c85ef3a1f2a4202993fb0203c260f02557a12b4ae8eb"
+    },
+    "Follow01_2": {
+      "activeFrame": 11,
+      "link": null,
+      "part": "L_Foot",
+      "nativeFrames": 59,
+      "parameters": null,
+      "weightShift": 0,
+      "easedSamples": {
+        "1": 1.031,
+        "2": 1.969,
+        "10": 10.2,
+        "12": 11.73
+      },
+      "quarterFloorBefore": -0.0013854694701637624,
+      "maxLift": 0.0043854694701637624,
+      "checkedNodes": {
+        "MajimaBreaker_Follow01_2": 26
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.0029999722382968996,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.0,
+          "away": 0.063264
+        },
+        "-0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "-0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "1": {
+          "facing": 0.0,
+          "away": 0.0
+        }
+      },
+      "before": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "bf7c2f74f56b173321f94934326503801b91d7041c9e87924e313161055b9e25"
+    },
+    "Finisher02": {
+      "activeFrame": 15,
+      "link": 18,
+      "part": "L_Foot",
+      "nativeFrames": 23,
+      "parameters": [
+        -20,
+        -20
+      ],
+      "weightShift": 0,
+      "adjustedJointsDegrees": {
+        "Bip01_L_Thigh": 28.212
+      },
+      "easedSamples": {
+        "1": 1.07427,
+        "3": 3.05511,
+        "4": 4.09213,
+        "5": 4.95252,
+        "6": 6.11393,
+        "7": 6.91707,
+        "8": 8.02369,
+        "9": 8.89396,
+        "10": 9.92805,
+        "11": 10.95382,
+        "14": 14.2,
+        "16": 15.75702,
+        "17": 16.93567
+      },
+      "quarterFloorBefore": -0.0053606920652023715,
+      "maxLift": 0.00836069206520237,
+      "overlapWith": "Finisher02_2",
+      "checkedNodes": {
+        "MajimaBreaker_Finisher02": 15
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.002999920940966891,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.110293,
+          "away": 0.353912
+        },
+        "-0.5": {
+          "facing": 0.0,
+          "away": 0.138861
+        },
+        "-0.25": {
+          "facing": 0.0,
+          "away": 0.031707
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.5": {
+          "facing": 0.0,
+          "away": 0.018308
+        },
+        "1": {
+          "facing": 0.191582,
+          "away": 0.188859
+        }
+      },
+      "before": {
+        "facing": 0.002904,
+        "away": 0.305202,
+        "walk": 0.005978,
+        "lunge": 0.032196,
+        "close": 0.0,
+        "far": 0.025966,
+        "left": 0.0,
+        "right": 0.062068,
+        "nearAway": 0.254266,
+        "nearFacing": 0.0
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "998788d00fc325a461bd3ab77f3099608a0b62418ff717b61417f116d1bf9e5a"
+    },
+    "Finisher02_2": {
+      "activeFrame": 3,
+      "link": 8,
+      "part": "R_Foot",
+      "nativeFrames": 13,
+      "parameters": [
+        -3,
+        -22
+      ],
+      "weightShift": 0,
+      "adjustedJointsDegrees": {
+        "Bip01_R_Thigh": 22.201
+      },
+      "easedSamples": {
+        "2": 2.2,
+        "4": 3.73
+      },
+      "quarterFloorBefore": 0.005562771237106204,
+      "maxLift": 0.0,
+      "overlapWith": "Finisher02_3",
+      "checkedNodes": {
+        "MajimaBreaker_Finisher02_2": 4
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.005562777736540445,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.0,
+          "away": 0.120396
+        },
+        "-0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "-0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "1": {
+          "facing": 0.059578,
+          "away": 0.0
+        }
+      },
+      "before": {
+        "facing": 0.0,
+        "away": 0.183591,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.013152,
+        "right": 0.0,
+        "nearAway": 0.158403,
+        "nearFacing": 0.0
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "d7b167a6c8078241997c6dbc3458a4ec5b2618c2bbf88dca8fc8cdfad8493f32"
+    },
+    "Finisher02_3": {
+      "activeFrame": 6,
+      "link": 9,
+      "part": "R_Foot",
+      "nativeFrames": 14,
+      "parameters": [
+        -4,
+        -5
+      ],
+      "weightShift": 0,
+      "adjustedJointsDegrees": {
+        "Bip01_R_Thigh": 6.402
+      },
+      "easedSamples": {
+        "5": 5.2,
+        "7": 6.73
+      },
+      "quarterFloorBefore": 0.005311931514112342,
+      "maxLift": 0.0,
+      "overlapWith": "Finisher02_4",
+      "checkedNodes": {
+        "MajimaBreaker_Finisher02_3": 15
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.005239783096984599,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.045793,
+          "away": 0.198728
+        },
+        "-0.5": {
+          "facing": 0.0,
+          "away": 0.071894
+        },
+        "-0.25": {
+          "facing": 0.0,
+          "away": 0.004788
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "1": {
+          "facing": 0.064058,
+          "away": 0.0
+        }
+      },
+      "before": {
+        "facing": 0.0,
+        "away": 0.012936,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "8b997f92f289b200950ff572d4c42a1e058d2009decdaa11e961825499d49413"
+    },
+    "Finisher02_4": {
+      "activeFrame": 4,
+      "link": 30,
+      "part": "L_Foot",
+      "nativeFrames": 69,
+      "parameters": [
+        8,
+        -7
+      ],
+      "weightShift": 0,
+      "adjustedJointsDegrees": {
+        "Bip01_L_Thigh": 10.626
+      },
+      "easedSamples": {
+        "3": 3.2,
+        "5": 4.73,
+        "8": 8.06356,
+        "9": 8.93644
+      },
+      "quarterFloorBefore": 0.0009201787785722282,
+      "maxLift": 0.002079821221427772,
+      "checkedNodes": {
+        "MajimaBreaker_Finisher02_4": 22
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.0029999310027877257,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.011016,
+          "away": 0.164964
+        },
+        "-0.5": {
+          "facing": 0.0,
+          "away": 0.055268
+        },
+        "-0.25": {
+          "facing": 0.0,
+          "away": 0.007902
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "1": {
+          "facing": 0.00494,
+          "away": 0.046076
+        }
+      },
+      "before": {
+        "facing": 0.0,
+        "away": 0.041111,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.018994,
+        "right": 0.0,
+        "nearAway": 0.016407,
+        "nearFacing": 0.0
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "0dc9e1209ca4836488394b1d9d666c55566b666371966809e15101ba4f36fa3a"
+    },
+    "Follow02": {
+      "activeFrame": 16,
+      "link": 21,
+      "part": "L_Foot",
+      "nativeFrames": 26,
+      "parameters": [
+        -5,
+        -19
+      ],
+      "weightShift": 0,
+      "adjustedJointsDegrees": {
+        "Bip01_L_Thigh": 19.641
+      },
+      "easedSamples": {
+        "3": 3.02399,
+        "5": 4.96365,
+        "15": 15.2,
+        "17": 16.73,
+        "20": 20.11473
+      },
+      "quarterFloorBefore": 0.001104619467943213,
+      "maxLift": 0.001895380532056787,
+      "overlapWith": "Follow02_2",
+      "checkedNodes": {
+        "MajimaBreaker_Follow02": 16
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.0030000885827502627,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.0,
+          "away": 0.02736
+        },
+        "-0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "-0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "1": {
+          "facing": 0.0,
+          "away": 0.0
+        }
+      },
+      "before": {
+        "facing": 0.0,
+        "away": 0.166851,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.117408,
+        "nearFacing": 0.0
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "1dd059ca12fc9d5b69f9cd0011f08dded588ff2c1c428ac0245a20b436a2dd48"
+    },
+    "Follow02_2": {
+      "activeFrame": 6,
+      "link": 16,
+      "part": "L_Foot",
+      "nativeFrames": 21,
+      "parameters": [
+        12,
+        10
+      ],
+      "weightShift": 0,
+      "adjustedJointsDegrees": {
+        "Bip01_L_Thigh": 15.609
+      },
+      "easedSamples": {
+        "1": 0.97319,
+        "2": 1.97747,
+        "3": 2.87451,
+        "5": 5.2,
+        "7": 6.73
+      },
+      "quarterFloorBefore": 0.0007214483875921662,
+      "maxLift": 0.002278551612407834,
+      "overlapWith": "Follow02_3",
+      "checkedNodes": {
+        "MajimaBreaker_Follow02_2": 27
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.0030000885827502627,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.099542,
+          "away": 0.062295
+        },
+        "-0.5": {
+          "facing": 0.017587,
+          "away": 0.0
+        },
+        "-0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.5": {
+          "facing": 0.046088,
+          "away": 0.0
+        },
+        "1": {
+          "facing": 0.155216,
+          "away": 0.015602
+        }
+      },
+      "before": {
+        "facing": 0.078115,
+        "away": 0.0,
+        "walk": 0.003503,
+        "lunge": 0.075909,
+        "close": 0.0,
+        "far": 0.097382,
+        "left": 0.141782,
+        "right": 0.020732,
+        "nearAway": 0.0,
+        "nearFacing": 0.036163
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "2a91157a3cb418c2d56f9786a26784fd0513a6cd63b77ef003e467dd84a43e7d"
+    },
+    "Follow02_3": {
+      "activeFrame": 10,
+      "link": 12,
+      "part": "L_Foot",
+      "nativeFrames": 17,
+      "parameters": [
+        15,
+        8
+      ],
+      "weightShift": 0,
+      "adjustedJointsDegrees": {
+        "Bip01_L_Thigh": 16.989
+      },
+      "easedSamples": {
+        "9": 9.2,
+        "11": 10.73
+      },
+      "quarterFloorBefore": 0.0044236763632358594,
+      "maxLift": 0.0,
+      "overlapWith": "Follow02_4",
+      "checkedNodes": {
+        "MajimaBreaker_Follow02_3": 47
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.004423346813853576,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.186761,
+          "away": 0.158646
+        },
+        "-0.5": {
+          "facing": 0.053834,
+          "away": 0.014728
+        },
+        "-0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.5": {
+          "facing": 0.013594,
+          "away": 0.0
+        },
+        "1": {
+          "facing": 0.083538,
+          "away": 0.0
+        }
+      },
+      "before": {
+        "facing": 0.078383,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.07155,
+        "close": 0.0,
+        "far": 0.103531,
+        "left": 0.121171,
+        "right": 0.035824,
+        "nearAway": 0.0,
+        "nearFacing": 0.019705
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "619eebae91f84352ab78a0ca868ac3f0164abe81ff2ac91ffa3c6177e5dda63f"
+    },
+    "Follow02_4": {
+      "activeFrame": 3,
+      "link": null,
+      "part": "R_Foot",
+      "nativeFrames": 45,
+      "parameters": [
+        -1,
+        0,
+        [
+          0.0,
+          0.38,
+          0.65
+        ],
+        0,
+        0,
+        15
+      ],
+      "weightShift": 0.018,
+      "adjustedJointsDegrees": {
+        "Bip01_R_Thigh": 32.02,
+        "Bip01_R_Calf": 34.359,
+        "Bip01_R_Foot": 15.0
+      },
+      "easedSamples": {
+        "2": 2.2,
+        "4": 3.73
+      },
+      "quarterFloorBefore": 0.005392005126603927,
+      "maxLift": 0.0,
+      "checkedNodes": {
+        "MajimaBreaker_Follow02_4": 52
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.005392067276619311,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.114744,
+          "away": 0.045707
+        },
+        "-0.5": {
+          "facing": 0.03765,
+          "away": 0.0
+        },
+        "-0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "1": {
+          "facing": 0.068697,
+          "away": 0.0
+        }
+      },
+      "before": {
+        "facing": 0.098881,
+        "away": 0.048863,
+        "walk": 0.125818,
+        "lunge": 0.069703,
+        "close": 0.0,
+        "far": 0.124039,
+        "left": 0.054406,
+        "right": 0.148294,
+        "nearAway": 0.002124,
+        "nearFacing": 0.042809
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "ce97840333370c25e225f25db2e558911d932161f3aef11367ef6a96123d0e9c"
+    },
+    "Finisher03": {
+      "activeFrame": 15,
+      "link": 22,
+      "part": "R_Foot",
+      "nativeFrames": 27,
+      "parameters": [
+        0,
+        0,
+        [
+          0.05,
+          0.81,
+          0.7
+        ],
+        0,
+        18,
+        0
+      ],
+      "weightShift": 0.037,
+      "adjustedJointsDegrees": {
+        "Bip01_R_Thigh": 11.469,
+        "Bip01_R_Calf": 21.469,
+        "Bip01_R_Foot": 18.0
+      },
+      "easedSamples": {
+        "8": 8.09267,
+        "9": 8.93402,
+        "10": 9.97331,
+        "13": 13.19583,
+        "14": 14.12182,
+        "16": 15.79708,
+        "17": 16.96438,
+        "19": 18.8872
+      },
+      "quarterFloorBefore": -0.006590720856415568,
+      "maxLift": 0.009590720856415567,
+      "overlapWith": "Finisher03_2",
+      "checkedNodes": {
+        "MajimaBreaker_Finisher03": 15
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.002999859932316832,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.273437,
+          "away": 0.263292
+        },
+        "-0.5": {
+          "facing": 0.0,
+          "away": 0.029716
+        },
+        "-0.25": {
+          "facing": 0.011255,
+          "away": 0.0
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "1": {
+          "facing": 0.177091,
+          "away": 0.128787
+        }
+      },
+      "before": {
+        "facing": 0.055705,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.024763,
+        "close": 0.0,
+        "far": 0.075101,
+        "left": 0.006557,
+        "right": 0.084168,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "d904a878116062196708660a17bb9ccfb581b51ba5777a0362f2b4fa04e66bc8"
+    },
+    "Finisher03_2": {
+      "activeFrame": 7,
+      "link": 10,
+      "part": "L_Foot",
+      "nativeFrames": 15,
+      "parameters": null,
+      "weightShift": 0,
+      "easedSamples": {
+        "1": 0.81777,
+        "6": 6.2,
+        "8": 7.73
+      },
+      "quarterFloorBefore": -0.0007316810594272388,
+      "maxLift": 0.003731681059427239,
+      "overlapWith": "Finisher03_3",
+      "checkedNodes": {
+        "MajimaBreaker_Finisher03_2": 9
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.0028123639753263943,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.025851,
+          "away": 0.0
+        },
+        "-0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "-0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "1": {
+          "facing": 0.157368,
+          "away": 0.103699
+        }
+      },
+      "before": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "175cadba6ee40ee5cd09dc7da0afa74eed8c6e0ed95c2fb938cf95683d0bd67d"
+    },
+    "Finisher03_3": {
+      "activeFrame": 4,
+      "link": 9,
+      "part": "R_Foot",
+      "nativeFrames": 14,
+      "parameters": null,
+      "weightShift": 0,
+      "easedSamples": {
+        "3": 3.2,
+        "5": 4.73
+      },
+      "quarterFloorBefore": -0.006808203767781643,
+      "maxLift": 0.009808203767781642,
+      "overlapWith": "Finisher03_4",
+      "checkedNodes": {
+        "MajimaBreaker_Finisher03_3": 16
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.0029999707449335916,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.080525,
+          "away": 0.011526
+        },
+        "-0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "-0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.5": {
+          "facing": 0.037797,
+          "away": 0.0
+        },
+        "1": {
+          "facing": 0.1931,
+          "away": 0.118857
+        }
+      },
+      "before": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "fce7d2fb771e0198e9e1c8942ce66e026eb70035206673ee81b7afd17906331a"
+    },
+    "Finisher03_4": {
+      "activeFrame": 6,
+      "link": 11,
+      "part": "R_Foot",
+      "nativeFrames": 16,
+      "parameters": null,
+      "weightShift": 0,
+      "easedSamples": {
+        "3": 3.10483,
+        "4": 3.89517,
+        "5": 5.2,
+        "7": 6.73,
+        "9": 9.06681,
+        "10": 9.93319
+      },
+      "quarterFloorBefore": -0.006808203767781643,
+      "maxLift": 0.009808203767781642,
+      "overlapWith": "Finisher03_5",
+      "checkedNodes": {
+        "MajimaBreaker_Finisher03_4": 27
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.0029999707449335916,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.106801,
+          "away": 0.14352
+        },
+        "-0.5": {
+          "facing": 0.008033,
+          "away": 0.008732
+        },
+        "-0.25": {
+          "facing": 0.000865,
+          "away": 0.0
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "1": {
+          "facing": 0.024636,
+          "away": 0.0
+        }
+      },
+      "before": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "8513d6d5d47457a6969f1104a19ca2a0593d6048e2870a70c797c0dd56e7139e"
+    },
+    "Finisher03_5": {
+      "activeFrame": 6,
+      "link": 28,
+      "part": "R_Foot",
+      "nativeFrames": 69,
+      "parameters": null,
+      "weightShift": 0,
+      "easedSamples": {
+        "2": 2.3,
+        "3": 2.7,
+        "4": 4.05484,
+        "5": 5.47697,
+        "7": 6.74173,
+        "8": 7.97942,
+        "9": 8.9424,
+        "10": 9.95489,
+        "13": 12.89977
+      },
+      "quarterFloorBefore": -0.011318318294004759,
+      "maxLift": 0.014318318294004758,
+      "checkedNodes": {
+        "MajimaBreaker_Finisher03_5": 3
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.0029998932865268196,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.330461,
+          "away": 0.205934
+        },
+        "-0.5": {
+          "facing": 0.095631,
+          "away": 0.060674
+        },
+        "-0.25": {
+          "facing": 0.003127,
+          "away": 0.0
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.5": {
+          "facing": 0.090081,
+          "away": 0.041164
+        },
+        "1": {
+          "facing": 0.29968,
+          "away": 0.282842
+        }
+      },
+      "before": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "eb521f0e5a4b8c25cd2550f3c5d3dab0645a7699a54444d356df52033e5712cd"
+    },
+    "Follow03": {
+      "activeFrame": 13,
+      "link": 19,
+      "part": "R_Foot",
+      "nativeFrames": 24,
+      "parameters": [
+        -8,
+        6
+      ],
+      "weightShift": 0.052,
+      "adjustedJointsDegrees": {
+        "Bip01_R_Thigh": 9.997
+      },
+      "easedSamples": {
+        "7": 7.19226,
+        "8": 7.80774,
+        "12": 12.2,
+        "14": 13.73
+      },
+      "quarterFloorBefore": -0.026149017636020455,
+      "maxLift": 0.029149017636020454,
+      "overlapWith": "Follow03_2",
+      "checkedNodes": {
+        "MajimaBreaker_Follow03": 13
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.0030000124477310153,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "-0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "-0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "1": {
+          "facing": 0.0,
+          "away": 0.0
+        }
+      },
+      "before": {
+        "facing": 0.047082,
+        "away": 0.0,
+        "walk": 0.054738,
+        "lunge": 0.014957,
+        "close": 0.0,
+        "far": 0.073589,
+        "left": 0.01911,
+        "right": 0.08744,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "8cd7f800e20b00960d0fe7f9ecf2c1d5829cc1f446d5a70e84f3591dd6e457c7"
+    },
+    "Follow03_2": {
+      "activeFrame": 7,
+      "link": 15,
+      "part": "L_Foot",
+      "nativeFrames": 20,
+      "parameters": [
+        -4,
+        19
+      ],
+      "weightShift": 0.092,
+      "adjustedJointsDegrees": {
+        "Bip01_L_Thigh": 19.413
+      },
+      "easedSamples": {
+        "2": 2.23982,
+        "3": 2.92289,
+        "4": 3.83728,
+        "6": 6.29015,
+        "8": 7.69951,
+        "9": 8.86323
+      },
+      "quarterFloorBefore": 0.0007522865840849102,
+      "maxLift": 0.00224771341591509,
+      "overlapWith": "Follow03_3",
+      "checkedNodes": {
+        "MajimaBreaker_Follow03_2": 26
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.002999939119077616,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.102097,
+          "away": 0.001294
+        },
+        "-0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "-0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.003918
+        },
+        "0.5": {
+          "facing": 0.089881,
+          "away": 0.164241
+        },
+        "1": {
+          "facing": 0.11807,
+          "away": 0.345089
+        }
+      },
+      "before": {
+        "facing": 0.05896,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.029314,
+        "close": 0.0,
+        "far": 0.078121,
+        "left": 0.012261,
+        "right": 0.088386,
+        "nearAway": 0.0,
+        "nearFacing": 0.001264
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "76eae1c667f18abac13f3055c60f3c46cc4ed2f38f7c2628f960f8cf9f2b94b2"
+    },
+    "Follow03_3": {
+      "activeFrame": 9,
+      "link": null,
+      "part": "R_Foot",
+      "nativeFrames": 57,
+      "parameters": [
+        -18,
+        0
+      ],
+      "weightShift": 0,
+      "adjustedJointsDegrees": {
+        "Bip01_R_Thigh": 18.0
+      },
+      "easedSamples": {
+        "4": 4.09748,
+        "5": 5.12898,
+        "6": 5.87056,
+        "7": 7.02109,
+        "8": 8.15571,
+        "10": 9.75665,
+        "11": 11.0535,
+        "12": 11.88305,
+        "16": 16.07989,
+        "17": 16.92011
+      },
+      "quarterFloorBefore": -0.013059965068675544,
+      "maxLift": 0.016059965068675543,
+      "checkedNodes": {
+        "MajimaBreaker_Follow03_3": 43
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.0029999221696781486,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.267168,
+          "away": 0.354973
+        },
+        "-0.5": {
+          "facing": 0.050423,
+          "away": 0.094383
+        },
+        "-0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "1": {
+          "facing": 0.117138,
+          "away": 0.062802
+        }
+      },
+      "before": {
+        "facing": 0.001479,
+        "away": 0.04679,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.028521,
+        "left": 0.0,
+        "right": 0.073058,
+        "nearAway": 0.010222,
+        "nearFacing": 0.0
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "bde0cb78a5001770ff848b6f8eaccbb0cf7b4226a1ec1dae0b59b82aa334f082"
+    },
+    "Finisher04": {
+      "activeFrame": 15,
+      "link": 19,
+      "part": "R_Hand",
+      "nativeFrames": 24,
+      "parameters": [
+        0,
+        0,
+        [
+          0.028,
+          0.55,
+          0.74
+        ],
+        0
+      ],
+      "weightShift": 0,
+      "adjustedJointsDegrees": {
+        "Bip01_R_UpperArm": 71.024,
+        "Bip01_R_Forearm": 10.957
+      },
+      "easedSamples": {
+        "5": 5.03203,
+        "6": 5.96797,
+        "7": 7.09053,
+        "8": 7.9367,
+        "9": 8.97276,
+        "10": 10.03457,
+        "11": 10.96543,
+        "14": 14.2,
+        "16": 15.73
+      },
+      "quarterFloorBefore": -0.020487338110405137,
+      "maxLift": 0.023487338110405136,
+      "overlapWith": "Finisher04_2",
+      "checkedNodes": {
+        "MajimaBreaker_Finisher04": 15
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.002999896813686509,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.033394,
+          "away": 0.00186
+        },
+        "-0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "-0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "1": {
+          "facing": 0.0,
+          "away": 0.0
+        }
+      },
+      "before": {
+        "facing": 0.27878,
+        "away": 0.212175,
+        "walk": 0.220401,
+        "lunge": 0.260836,
+        "close": 0.113156,
+        "far": 0.30848,
+        "left": 0.299657,
+        "right": 0.280075,
+        "nearAway": 0.143042,
+        "nearFacing": 0.209813
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "8a40ba0673406b7e92d0397354e679bb6631ec1a40d1c9272dd713ca336113d9"
+    },
+    "Finisher04_2": {
+      "activeFrame": 4,
+      "link": 8,
+      "part": "L_Foot",
+      "nativeFrames": 13,
+      "parameters": [
+        0,
+        0,
+        [
+          0.106,
+          0.65,
+          0.67
+        ],
+        0,
+        23,
+        -23
+      ],
+      "weightShift": 0.045,
+      "adjustedJointsDegrees": {
+        "Bip01_L_Thigh": 17.323,
+        "Bip01_L_Calf": 46.864,
+        "Bip01_L_Foot": 32.417
+      },
+      "easedSamples": {
+        "1": 1.1777,
+        "2": 1.85963,
+        "3": 3.13561,
+        "5": 4.73
+      },
+      "quarterFloorBefore": -0.045756545302042984,
+      "maxLift": 0.048756545302042986,
+      "overlapWith": "Finisher04_3",
+      "checkedNodes": {
+        "MajimaBreaker_Finisher04_2": 5
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.002999896813686509,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.129363,
+          "away": 0.047851
+        },
+        "-0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "-0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "1": {
+          "facing": 0.0,
+          "away": 0.0
+        }
+      },
+      "before": {
+        "facing": 0.247208,
+        "away": 0.138851,
+        "walk": 0.166183,
+        "lunge": 0.233331,
+        "close": 0.097798,
+        "far": 0.275937,
+        "left": 0.223461,
+        "right": 0.253458,
+        "nearAway": 0.090337,
+        "nearFacing": 0.181776
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "c63069a2745301a7104a40762e9e6b58281addfe721941c3c2729feac5ad3098"
+    },
+    "Finisher04_3": {
+      "activeFrame": 4,
+      "link": 13,
+      "part": "L_Foot",
+      "nativeFrames": 18,
+      "parameters": null,
+      "weightShift": 0,
+      "easedSamples": {
+        "3": 3.2,
+        "5": 4.7398,
+        "6": 6.11951,
+        "7": 6.85716
+      },
+      "quarterFloorBefore": -0.001433998698910366,
+      "maxLift": 0.004433998698910366,
+      "overlapWith": "Finisher04_4",
+      "checkedNodes": {
+        "MajimaBreaker_Finisher04_3": 13
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.0030000198703620667,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.0,
+          "away": 0.086193
+        },
+        "-0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "-0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "1": {
+          "facing": 0.0,
+          "away": 0.0
+        }
+      },
+      "before": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "31ea82244d497a56aecc19c9d2dfeaee0a9b7b95807e788a14031502ef87a579"
+    },
+    "Finisher04_4": {
+      "activeFrame": 10,
+      "link": 35,
+      "part": "R_Foot",
+      "nativeFrames": 71,
+      "parameters": [
+        0,
+        0,
+        [
+          0.065,
+          0.87,
+          0.69
+        ],
+        0,
+        27,
+        -16
+      ],
+      "weightShift": 0.03,
+      "adjustedJointsDegrees": {
+        "Bip01_R_Thigh": 29.022,
+        "Bip01_R_Calf": 37.551,
+        "Bip01_R_Foot": 31.309
+      },
+      "easedSamples": {
+        "1": 0.78443,
+        "5": 5.19441,
+        "6": 5.86002,
+        "7": 6.93491,
+        "9": 9.2,
+        "11": 10.73
+      },
+      "quarterFloorBefore": -0.0032592802446123753,
+      "maxLift": 0.006259280244612375,
+      "checkedNodes": {
+        "MajimaBreaker_Finisher04_4": 12
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.002999994281308732,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.0,
+          "away": 0.047684
+        },
+        "-0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "-0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "1": {
+          "facing": 0.047658,
+          "away": 0.0
+        }
+      },
+      "before": {
+        "facing": 0.069763,
+        "away": 0.0,
+        "walk": 0.05645,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.091079,
+        "left": 0.068142,
+        "right": 0.045787,
+        "nearAway": 0.0,
+        "nearFacing": 0.024612
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "147d226abf5268533bbb5ab0176c4cfe0f41cfd8778754edb28aafcef311c096"
+    },
+    "Follow04": {
+      "activeFrame": 15,
+      "link": 23,
+      "part": "L_Hand",
+      "nativeFrames": 28,
+      "parameters": [
+        0,
+        0,
+        [
+          0.08,
+          0.68,
+          0.8
+        ],
+        30,
+        0,
+        0,
+        17
+      ],
+      "weightShift": 0,
+      "adjustedJointsDegrees": {
+        "Bip01_Spine": 30.0,
+        "Bip01_Spine1": 17.0,
+        "Bip01_L_UpperArm": 90.951,
+        "Bip01_L_Forearm": 17.123
+      },
+      "easedSamples": {
+        "10": 10.02501,
+        "11": 10.97256,
+        "14": 14.19767,
+        "16": 15.78609,
+        "17": 16.96551,
+        "18": 18.07482,
+        "19": 19.05369,
+        "20": 19.77244
+      },
+      "quarterFloorBefore": -0.0027886054888348333,
+      "maxLift": 0.005788605488834833,
+      "overlapWith": "Follow04_2",
+      "checkedNodes": {
+        "MajimaBreaker_Follow04": 15
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.0029999300042971855,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.081899,
+          "away": 0.052545
+        },
+        "-0.5": {
+          "facing": 0.028676,
+          "away": 0.0
+        },
+        "-0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.5": {
+          "facing": 0.054889,
+          "away": 0.000854
+        },
+        "1": {
+          "facing": 0.232216,
+          "away": 0.176039
+        }
+      },
+      "before": {
+        "facing": 0.346236,
+        "away": 0.268999,
+        "walk": 0.292033,
+        "lunge": 0.29777,
+        "close": 0.180523,
+        "far": 0.375811,
+        "left": 0.359325,
+        "right": 0.351347,
+        "nearAway": 0.200194,
+        "nearFacing": 0.277584
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "a1f9e80036fadf68f7a67e6830b0f585df80a98dc589791c1cd170e9a8c27fd1"
+    },
+    "Follow04_2": {
+      "activeFrame": 9,
+      "link": null,
+      "part": "R_Foot",
+      "nativeFrames": 78,
+      "parameters": [
+        -1,
+        0
+      ],
+      "weightShift": 0.024,
+      "adjustedJointsDegrees": {
+        "Bip01_R_Thigh": 0.999
+      },
+      "easedSamples": {
+        "7": 7.09213,
+        "8": 8.16131,
+        "10": 9.73
+      },
+      "quarterFloorBefore": 0.002435830000391423,
+      "maxLift": 0.0005641699996085771,
+      "checkedNodes": {
+        "MajimaBreaker_Follow04_2": 32
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.002999940663838352,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "-0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "-0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "1": {
+          "facing": 0.0,
+          "away": 0.0
+        }
+      },
+      "before": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.008383,
+        "left": 0.005285,
+        "right": 0.013202,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "f3f9e61b530a871595ce49912e2561f2e3be9391c8b8366d8656478c9d66a838"
+    },
+    "Heavy": {
+      "activeFrame": 16,
+      "link": null,
+      "part": "R_Foot",
+      "nativeFrames": 51,
+      "parameters": [
+        8,
+        -12
+      ],
+      "weightShift": 0,
+      "adjustedJointsDegrees": {
+        "Bip01_R_Thigh": 14.414
+      },
+      "easedSamples": {
+        "14": 14.09572,
+        "15": 15.1598,
+        "17": 16.69211
+      },
+      "quarterFloorBefore": 0.0020111168203690456,
+      "maxLift": 0.0009888831796309545,
+      "checkedNodes": {
+        "MajimaBreaker_Heavy": 16
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.0029999625558151197,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.171394,
+          "away": 0.054969
+        },
+        "-0.5": {
+          "facing": 0.031276,
+          "away": 0.028979
+        },
+        "-0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.024017
+        },
+        "0.5": {
+          "facing": 0.04028,
+          "away": 0.063963
+        },
+        "1": {
+          "facing": 0.217367,
+          "away": 0.139891
+        }
+      },
+      "before": {
+        "facing": 0.0,
+        "away": 0.084076,
+        "walk": 0.029437,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.029861,
+        "right": 0.0,
+        "nearAway": 0.022716,
+        "nearFacing": 0.0
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "e18424c4f1ccda9fdf9a7c8d9574afb75288c25489c5528f57599180b7d67e22"
+    },
+    "Ground": {
+      "activeFrame": 12,
+      "link": null,
+      "part": "R_Foot",
+      "nativeFrames": 55,
+      "parameters": null,
+      "weightShift": 0,
+      "easedSamples": {
+        "10": 10.03638,
+        "11": 11.18472,
+        "13": 12.74126,
+        "14": 13.97318
+      },
+      "quarterFloorBefore": -0.0014030564015150362,
+      "maxLift": 0.004403056401515036,
+      "checkedNodes": {
+        "MajimaBreaker_Ground": 12,
+        "MajimaBreaker_Ground_Stomp": 12
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.0029999586118560385,
+      "adjacentGaps": {
+        "-1": {
+          "onBack": 0.042766,
+          "onFront": 0.0
+        },
+        "-0.5": {
+          "onBack": 0.0,
+          "onFront": 0.0
+        },
+        "-0.25": {
+          "onBack": 0.0,
+          "onFront": 0.0
+        },
+        "0": {
+          "onBack": 0.0,
+          "onFront": 0.0
+        },
+        "0.25": {
+          "onBack": 0.0,
+          "onFront": 0.0
+        },
+        "0.5": {
+          "onBack": 0.0,
+          "onFront": 0.0
+        },
+        "1": {
+          "onBack": 0.0,
+          "onFront": 0.0
+        }
+      },
+      "before": {
+        "onBack": 0.0,
+        "onFront": 0.0,
+        "reverseBack": 0.0,
+        "reverseFront": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "after": {
+        "onBack": 0.0,
+        "onFront": 0.0,
+        "reverseBack": 0.0,
+        "reverseFront": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "e1e39c4748b971fcc20f877f906a56c472a11a8b4c5ffa05c5f8719e5854a43e"
+    },
+    "Charged": {
+      "activeFrame": 22,
+      "link": null,
+      "part": "R_Foot",
+      "nativeFrames": 66,
+      "parameters": [
+        0,
+        0,
+        [
+          0.01,
+          0.74,
+          0.65
+        ],
+        0,
+        29,
+        15
+      ],
+      "weightShift": 0.083,
+      "adjustedJointsDegrees": {
+        "Bip01_R_Thigh": 41.897,
+        "Bip01_R_Calf": 81.82,
+        "Bip01_R_Foot": 32.576
+      },
+      "easedSamples": {
+        "21": 21.2,
+        "23": 22.73
+      },
+      "quarterFloorBefore": 0.0012830803422698572,
+      "maxLift": 0.0017169196577301428,
+      "checkedNodes": {
+        "MajimaBreaker_Charged": 22
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.0029999143116701543,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.114323,
+          "away": 0.098332
+        },
+        "-0.5": {
+          "facing": 0.012549,
+          "away": 0.0
+        },
+        "-0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "1": {
+          "facing": 0.057682,
+          "away": 0.046913
+        }
+      },
+      "before": {
+        "facing": 0.238469,
+        "away": 0.129981,
+        "walk": 0.246898,
+        "lunge": 0.160234,
+        "close": 0.120539,
+        "far": 0.249852,
+        "left": 0.237172,
+        "right": 0.226001,
+        "nearAway": 0.064074,
+        "nearFacing": 0.199167
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "3d2eb92794731a52eb842d63a4665d7f895666dcc0a29e553d2bc9251f7c3f6e"
+    },
+    "RunTackle": {
+      "activeFrame": 19,
+      "link": null,
+      "part": "L_Hand",
+      "nativeFrames": 59,
+      "parameters": [
+        0,
+        0,
+        [
+          0.03,
+          0.8,
+          0.72
+        ],
+        17
+      ],
+      "weightShift": 0,
+      "adjustedJointsDegrees": {
+        "Bip01_Spine": 17.0,
+        "Bip01_L_UpperArm": 64.167,
+        "Bip01_L_Forearm": 76.749
+      },
+      "easedSamples": {
+        "1": 1.03653,
+        "7": 7.06224,
+        "8": 7.93776,
+        "9": 9.02364,
+        "10": 10.04547,
+        "11": 10.93089,
+        "12": 12.17786,
+        "14": 13.80896,
+        "15": 15.07826,
+        "16": 15.92174,
+        "17": 17.08979,
+        "18": 18.16229,
+        "20": 19.73
+      },
+      "quarterFloorBefore": 0.0004508528837277592,
+      "maxLift": 0.002549147116272241,
+      "checkedNodes": {
+        "MajimaBreaker_RunLeft": 19,
+        "MajimaBreaker_RunRight": 19,
+        "MajimaBreaker_RunKnee": 19
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.0030000473813133026,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.012179,
+          "away": 0.0
+        },
+        "-0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "-0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "1": {
+          "facing": 0.0,
+          "away": 0.0
+        }
+      },
+      "before": {
+        "facing": 0.146746,
+        "away": 0.266787,
+        "walk": 0.227277,
+        "lunge": 0.048705,
+        "close": 0.088451,
+        "far": 0.164104,
+        "left": 0.124659,
+        "right": 0.184179,
+        "nearAway": 0.21916,
+        "nearFacing": 0.110088
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "ee4184131f78e72628208df47cf01c873a1f0de6afe796abbb6fa5bb4bdff249"
+    },
+    "RunHeavy": {
+      "activeFrame": 15,
+      "link": null,
+      "part": "R_Foot",
+      "nativeFrames": 65,
+      "parameters": [
+        -10,
+        0
+      ],
+      "weightShift": 0,
+      "adjustedJointsDegrees": {
+        "Bip01_R_Thigh": 10.0
+      },
+      "easedSamples": {
+        "11": 11.09583,
+        "12": 11.90417,
+        "14": 14.5,
+        "16": 15.50976,
+        "17": 17.05126,
+        "18": 17.94874
+      },
+      "quarterFloorBefore": -0.004430528703368214,
+      "maxLift": 0.007430528703368214,
+      "checkedNodes": {
+        "MajimaBreaker_RunDropkick": 15
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.0029999973848147676,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.268072,
+          "away": 0.144579
+        },
+        "-0.5": {
+          "facing": 0.052094,
+          "away": 0.028138
+        },
+        "-0.25": {
+          "facing": 0.034556,
+          "away": 0.005613
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.032007
+        },
+        "0.5": {
+          "facing": 0.0,
+          "away": 0.123825
+        },
+        "1": {
+          "facing": 0.0,
+          "away": 0.163682
+        }
+      },
+      "before": {
+        "facing": 0.0,
+        "away": 0.046636,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.02789,
+        "nearAway": 0.000181,
+        "nearFacing": 0.0
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "471056a6a7c067386a4de6f061b63a1d935642698c35dc02a20922aac9b85410"
+    },
+    "StepAttack01": {
+      "activeFrame": 8,
+      "link": null,
+      "part": "R_Hand",
+      "nativeFrames": 57,
+      "parameters": [
+        -28,
+        3
+      ],
+      "weightShift": 0,
+      "adjustedJointsDegrees": {
+        "Bip01_R_UpperArm": 28.157
+      },
+      "easedSamples": {
+        "6": 6.08679,
+        "7": 7.16355,
+        "9": 8.73
+      },
+      "quarterFloorBefore": -0.012024777363641138,
+      "maxLift": 0.015024777363641138,
+      "checkedNodes": {
+        "MajimaBreaker_StepAttack01": 8
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.002999915337181329,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.257491,
+          "away": 0.252552
+        },
+        "-0.5": {
+          "facing": 0.074997,
+          "away": 0.082765
+        },
+        "-0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "1": {
+          "facing": 0.0,
+          "away": 0.0
+        }
+      },
+      "before": {
+        "facing": 0.071811,
+        "away": 0.066461,
+        "walk": 0.044925,
+        "lunge": 0.069915,
+        "close": 0.0,
+        "far": 0.078506,
+        "left": 0.0,
+        "right": 0.141218,
+        "nearAway": 0.032201,
+        "nearFacing": 0.038387
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "31728b684851d454d7f1c97137f91b62aa1a345bebf8ee22ec44a1922bff7534"
+    },
+    "StepAttack02": {
+      "activeFrame": 8,
+      "link": null,
+      "part": "R_Hand",
+      "nativeFrames": 57,
+      "parameters": [
+        -28,
+        3
+      ],
+      "weightShift": 0,
+      "adjustedJointsDegrees": {
+        "Bip01_R_UpperArm": 28.157
+      },
+      "easedSamples": {
+        "6": 6.08835,
+        "7": 7.16289,
+        "9": 8.73
+      },
+      "quarterFloorBefore": -0.011908668201897267,
+      "maxLift": 0.014908668201897266,
+      "checkedNodes": {
+        "MajimaBreaker_StepAttack02": 8
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.0029999604347634157,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.268884,
+          "away": 0.257991
+        },
+        "-0.5": {
+          "facing": 0.074589,
+          "away": 0.091767
+        },
+        "-0.25": {
+          "facing": 0.0,
+          "away": 0.003406
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "1": {
+          "facing": 0.0,
+          "away": 0.0
+        }
+      },
+      "before": {
+        "facing": 0.071434,
+        "away": 0.073274,
+        "walk": 0.062489,
+        "lunge": 0.067472,
+        "close": 0.0,
+        "far": 0.07813,
+        "left": 0.0,
+        "right": 0.137378,
+        "nearAway": 0.039008,
+        "nearFacing": 0.034552
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "ca9dade033fd9f3090219d41cffe065afa072f1bb2f07b44e94096fbcf4ccd96"
+    },
+    "StepAttack03": {
+      "activeFrame": 8,
+      "link": null,
+      "part": "R_Hand",
+      "nativeFrames": 57,
+      "parameters": [
+        -28,
+        3
+      ],
+      "weightShift": 0,
+      "adjustedJointsDegrees": {
+        "Bip01_R_UpperArm": 28.157
+      },
+      "easedSamples": {
+        "1": 1.10234,
+        "2": 1.89766,
+        "6": 6.08629,
+        "7": 7.16376,
+        "9": 8.73
+      },
+      "quarterFloorBefore": -0.017600473823549206,
+      "maxLift": 0.020600473823549206,
+      "checkedNodes": {
+        "MajimaBreaker_StepAttack03": 8
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.002999970836297966,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.257356,
+          "away": 0.25232
+        },
+        "-0.5": {
+          "facing": 0.074652,
+          "away": 0.082688
+        },
+        "-0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "1": {
+          "facing": 0.0,
+          "away": 0.0
+        }
+      },
+      "before": {
+        "facing": 0.07177,
+        "away": 0.066603,
+        "walk": 0.045245,
+        "lunge": 0.069912,
+        "close": 0.0,
+        "far": 0.078465,
+        "left": 0.0,
+        "right": 0.141199,
+        "nearAway": 0.03235,
+        "nearFacing": 0.038368
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "c19645472dd77fe5706f04146c48ceca316cae62da0b7e97183461b90e34c722"
+    },
+    "StepAttack04": {
+      "activeFrame": 8,
+      "link": null,
+      "part": "R_Hand",
+      "nativeFrames": 57,
+      "parameters": [
+        -20,
+        3
+      ],
+      "weightShift": 0,
+      "adjustedJointsDegrees": {
+        "Bip01_R_UpperArm": 20.221
+      },
+      "easedSamples": {
+        "2": 2.02276,
+        "3": 2.97724,
+        "7": 7.2,
+        "9": 8.73
+      },
+      "quarterFloorBefore": -0.010507227981206207,
+      "maxLift": 0.013507227981206207,
+      "checkedNodes": {
+        "MajimaBreaker_StepAttack04": 8
+      },
+      "maxBindError": 0.0,
+      "minSkinQuarterFrames": 0.0029999256136359325,
+      "adjacentGaps": {
+        "-1": {
+          "facing": 0.060049,
+          "away": 0.060038
+        },
+        "-0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "-0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.25": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "0.5": {
+          "facing": 0.0,
+          "away": 0.0
+        },
+        "1": {
+          "facing": 0.0,
+          "away": 0.0
+        }
+      },
+      "before": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.00639,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.051517,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "after": {
+        "facing": 0.0,
+        "away": 0.0,
+        "walk": 0.0,
+        "lunge": 0.0,
+        "close": 0.0,
+        "far": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "nearAway": 0.0,
+        "nearFacing": 0.0
+      },
+      "sha256": "0a6dd77b5547e3bc88d96383b95417e511e07773b6404892d379b79dd77d9b3f"
+    }
+  }
+}

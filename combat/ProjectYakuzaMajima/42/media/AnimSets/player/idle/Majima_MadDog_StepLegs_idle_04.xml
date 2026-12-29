@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<animNode>
+  <m_Name>Majima_MadDog_StepLegs_idle_04</m_Name>
+  <m_AnimName>Bob_Strafe_Right</m_AnimName>
+  <m_Priority>4</m_Priority>
+  <m_ConditionPriority>230</m_ConditionPriority>
+  <m_Looped>true</m_Looped>
+  <m_SpeedScale>1.15</m_SpeedScale>
+  <m_BlendTime>0.06</m_BlendTime>
+  <m_BlendOutTime>0.09</m_BlendOutTime>
+  <m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+  <m_Conditions>
+    <m_Name>ProjectYakuzaStyle</m_Name>
+    <m_Type>STRING</m_Type>
+    <m_Value>majima.mad_dog</m_Value>
+  </m_Conditions>
+  <m_Conditions>
+    <m_Name>ProjectYakuzaWeaponProfile</m_Name>
+    <m_Type>STRING</m_Type>
+    <m_Value>knife</m_Value>
+  </m_Conditions>
+  <m_Conditions>
+    <m_Name>PerformingAction</m_Name>
+    <m_Type>STRING</m_Type>
+    <m_Value>Majima_MadDog_Quickstep04</m_Value>
+  </m_Conditions>
+</animNode>

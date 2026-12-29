@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<animNode>
+  <m_Name>Majima_MadDog_Hurt_Default</m_Name>
+  <m_AnimName>Majima_MadDog_Hurt_Default</m_AnimName>
+  <m_SpeedScale>0.23</m_SpeedScale>
+  <m_Conditions>
+    <m_Name>MajimaMadDogReaction</m_Name>
+    <m_Type>BOOL</m_Type>
+    <m_Value>true</m_Value>
+  </m_Conditions>
+  <m_Conditions>
+    <m_Name>ProjectYakuzaHeatRushVictim</m_Name>
+    <m_Type>BOOL</m_Type>
+    <m_Value>false</m_Value>
+  </m_Conditions>
+  <m_Conditions>
+    <m_Name>ProjectYakuzaGrabbed</m_Name>
+    <m_Type>BOOL</m_Type>
+    <m_Value>false</m_Value>
+  </m_Conditions>
+  <m_Conditions>
+    <m_Name>MajimaMadDogHitOnly</m_Name>
+    <m_Type>BOOL</m_Type>
+    <m_Value>true</m_Value>
+  </m_Conditions>
+  <m_Priority>2</m_Priority>
+  <m_ConditionPriority>100</m_ConditionPriority>
+</animNode>

@@ -1,0 +1,299 @@
+{
+  "Majima_MadDog_Light01": {
+    "frames": 157,
+    "joints": 3297,
+    "markerMaxModelError": 2.7516760397880357e-07,
+    "max120HzModelError": 0.001397840036924759,
+    "grip480Hz": {
+      "samples": 625,
+      "keyModelError": 3.97e-07,
+      "interpolatedModelError": 0.000792895
+    }
+  },
+  "Majima_MadDog_Light02": {
+    "frames": 201,
+    "joints": 4221,
+    "markerMaxModelError": 2.255262563774781e-07,
+    "max120HzModelError": 0.001038344831802699,
+    "grip480Hz": {
+      "samples": 801,
+      "keyModelError": 3.22e-07,
+      "interpolatedModelError": 0.000624844
+    }
+  },
+  "Majima_MadDog_Light03": {
+    "frames": 185,
+    "joints": 3885,
+    "markerMaxModelError": 4.502528086067777e-07,
+    "max120HzModelError": 0.002190188282647421,
+    "grip480Hz": {
+      "samples": 737,
+      "keyModelError": 6.98e-07,
+      "interpolatedModelError": 0.000535282
+    }
+  },
+  "Majima_MadDog_Light04": {
+    "frames": 169,
+    "joints": 3549,
+    "markerMaxModelError": 2.9737058346681454e-07,
+    "max120HzModelError": 0.000563675951099474,
+    "grip480Hz": {
+      "samples": 673,
+      "keyModelError": 4.02e-07,
+      "interpolatedModelError": 0.000349181
+    }
+  },
+  "Majima_MadDog_Finisher01": {
+    "frames": 105,
+    "joints": 2205,
+    "markerMaxModelError": 3.8167412621060435e-07,
+    "max120HzModelError": 0.0013169629901846472,
+    "grip480Hz": {
+      "samples": 417,
+      "keyModelError": 3.24e-07,
+      "interpolatedModelError": 0.000662763
+    }
+  },
+  "Majima_MadDog_Finisher01_Blade": {
+    "frames": 193,
+    "joints": 4053,
+    "markerMaxModelError": 2.981163415870451e-07,
+    "max120HzModelError": 0.0009758838234158051,
+    "grip480Hz": {
+      "samples": 769,
+      "keyModelError": 4.33e-07,
+      "interpolatedModelError": 0.000863012
+    }
+  },
+  "Majima_MadDog_Finisher02": {
+    "frames": 105,
+    "joints": 2205,
+    "markerMaxModelError": 3.21326533747432e-07,
+    "max120HzModelError": 0.0007538727515557987,
+    "grip480Hz": {
+      "samples": 417,
+      "keyModelError": 2.87e-07,
+      "interpolatedModelError": 0.000377299
+    }
+  },
+  "Majima_MadDog_Finisher02_Blade": {
+    "frames": 189,
+    "joints": 3969,
+    "markerMaxModelError": 3.8628224721001747e-07,
+    "max120HzModelError": 0.0006660302966774539,
+    "grip480Hz": {
+      "samples": 753,
+      "keyModelError": 4.75e-07,
+      "interpolatedModelError": 0.000636866
+    }
+  },
+  "Majima_MadDog_Finisher04": {
+    "frames": 85,
+    "joints": 1785,
+    "markerMaxModelError": 4.0027373164025876e-07,
+    "max120HzModelError": 0.0011925849271659144,
+    "grip480Hz": {
+      "samples": 337,
+      "keyModelError": 8.5e-07,
+      "interpolatedModelError": 0.000365553
+    }
+  },
+  "Majima_MadDog_Finisher04_Blade": {
+    "frames": 201,
+    "joints": 4221,
+    "markerMaxModelError": 3.6991213522274523e-07,
+    "max120HzModelError": 0.0007343027106985576,
+    "grip480Hz": {
+      "samples": 801,
+      "keyModelError": 6.72e-07,
+      "interpolatedModelError": 0.0006363
+    }
+  },
+  "Majima_MadDog_Finisher03": {
+    "frames": 73,
+    "joints": 1533,
+    "markerMaxModelError": 2.666641796853137e-07,
+    "max120HzModelError": 0.0009052824147293461,
+    "grip480Hz": {
+      "samples": 289,
+      "keyModelError": 2.83e-07,
+      "interpolatedModelError": 0.000405442
+    }
+  },
+  "Majima_MadDog_Finisher03_Sweep": {
+    "frames": 97,
+    "joints": 2037,
+    "markerMaxModelError": 4.174985207951635e-07,
+    "max120HzModelError": 0.0008507556890241197,
+    "grip480Hz": {
+      "samples": 385,
+      "keyModelError": 2.83e-07,
+      "interpolatedModelError": 0.000374492
+    }
+  },
+  "Majima_MadDog_Finisher03_Blade": {
+    "frames": 185,
+    "joints": 3885,
+    "markerMaxModelError": 2.9916191865375417e-07,
+    "max120HzModelError": 0.0009766038674903403,
+    "grip480Hz": {
+      "samples": 737,
+      "keyModelError": 5.16e-07,
+      "interpolatedModelError": 0.000862459
+    }
+  },
+  "Majima_MadDog_Heavy": {
+    "frames": 137,
+    "joints": 2877,
+    "markerMaxModelError": 2.75394463215414e-07,
+    "max120HzModelError": 0.0005230286606993838,
+    "grip480Hz": {
+      "samples": 545,
+      "keyModelError": 3.54e-07,
+      "interpolatedModelError": 0.000356156
+    }
+  },
+  "Majima_MadDog_HeavyBack": {
+    "frames": 121,
+    "joints": 2541,
+    "markerMaxModelError": 4.81989800621148e-07,
+    "max120HzModelError": 0.0005215581754734383,
+    "grip480Hz": {
+      "samples": 481,
+      "keyModelError": 9.27e-07,
+      "interpolatedModelError": 0.000348989
+    }
+  },
+  "Majima_MadDog_ChargedSlash": {
+    "frames": 169,
+    "joints": 3549,
+    "markerMaxModelError": 3.111676807368038e-07,
+    "max120HzModelError": 0.0008195087961638733,
+    "grip480Hz": {
+      "samples": 673,
+      "keyModelError": 4.78e-07,
+      "interpolatedModelError": 0.000389865
+    }
+  },
+  "Majima_MadDog_Ground": {
+    "frames": 193,
+    "joints": 4053,
+    "markerMaxModelError": 1.7402218717612535e-07,
+    "max120HzModelError": 0.0006112645959844658,
+    "grip480Hz": {
+      "samples": 769,
+      "keyModelError": 2.84e-07,
+      "interpolatedModelError": 0.000572604
+    }
+  },
+  "Majima_MadDog_RunSlash": {
+    "frames": 241,
+    "joints": 5061,
+    "markerMaxModelError": 2.8672637648722316e-07,
+    "max120HzModelError": 0.0006894961998308686,
+    "grip480Hz": {
+      "samples": 961,
+      "keyModelError": 6.8e-07,
+      "interpolatedModelError": 0.000496165
+    }
+  },
+  "Majima_MadDog_QuickstepAttack01": {
+    "frames": 173,
+    "joints": 3633,
+    "markerMaxModelError": 3.2341441944894414e-07,
+    "max120HzModelError": 0.0006630635116611672,
+    "grip480Hz": {
+      "samples": 689,
+      "keyModelError": 4.35e-07,
+      "interpolatedModelError": 0.000634274
+    }
+  },
+  "Majima_MadDog_QuickstepAttack02": {
+    "frames": 165,
+    "joints": 3465,
+    "markerMaxModelError": 3.01357335092972e-07,
+    "max120HzModelError": 0.0009325516448975135,
+    "grip480Hz": {
+      "samples": 657,
+      "keyModelError": 5.99e-07,
+      "interpolatedModelError": 0.000863624
+    }
+  },
+  "Majima_MadDog_QuickstepAttack03": {
+    "frames": 193,
+    "joints": 4053,
+    "markerMaxModelError": 1.9571074152832773e-07,
+    "max120HzModelError": 0.0009710291026975917,
+    "grip480Hz": {
+      "samples": 769,
+      "keyModelError": 2.98e-07,
+      "interpolatedModelError": 0.000674851
+    }
+  },
+  "Majima_MadDog_QuickstepAttack04": {
+    "frames": 205,
+    "joints": 4305,
+    "markerMaxModelError": 2.828278079048143e-07,
+    "max120HzModelError": 0.0006637769947714009,
+    "grip480Hz": {
+      "samples": 817,
+      "keyModelError": 5.24e-07,
+      "interpolatedModelError": 0.000634297
+    }
+  },
+  "Majima_MadDog_SweepKick": {
+    "frames": 121,
+    "joints": 2541,
+    "markerMaxModelError": 4.086967751950764e-07,
+    "max120HzModelError": 0.0006087679477262725,
+    "grip480Hz": {
+      "samples": 481,
+      "keyModelError": 3.29e-07,
+      "interpolatedModelError": 0.000340157
+    }
+  },
+  "Majima_MadDog_Frenzy": {
+    "frames": 113,
+    "joints": 2373,
+    "markerMaxModelError": 4.5399659087008604e-07,
+    "max120HzModelError": 0.0006848370590136788,
+    "grip480Hz": {
+      "samples": 449,
+      "keyModelError": 4.22e-07,
+      "interpolatedModelError": 0.000341742
+    }
+  },
+  "Majima_MadDog_FrenzyFinish": {
+    "frames": 233,
+    "joints": 4893,
+    "markerMaxModelError": 3.0071193085030563e-07,
+    "max120HzModelError": 0.0009813666630406395,
+    "grip480Hz": {
+      "samples": 929,
+      "keyModelError": 4.8e-07,
+      "interpolatedModelError": 0.000787958
+    }
+  },
+  "MajimaRepeat_Left": {
+    "frames": 153,
+    "joints": 3213,
+    "markerMaxModelError": 3.476316674735607e-07,
+    "max120HzModelError": 0.0009329231127534228,
+    "grip480Hz": {
+      "samples": 609,
+      "keyModelError": 4.31e-07,
+      "interpolatedModelError": 0.000864203
+    }
+  },
+  "MajimaRepeat_Right": {
+    "frames": 165,
+    "joints": 3465,
+    "markerMaxModelError": 3.2313538256587746e-07,
+    "max120HzModelError": 0.0006638406007764092,
+    "grip480Hz": {
+      "samples": 657,
+      "keyModelError": 3.26e-07,
+      "interpolatedModelError": 0.000635167
+    }
+  }
+}

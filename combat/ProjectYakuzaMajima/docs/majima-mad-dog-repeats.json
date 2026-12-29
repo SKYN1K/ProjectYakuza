@@ -1,0 +1,160 @@
+{
+  "L": {
+    "animation": "MajimaRepeat_Left",
+    "source": "P_MJK_CMB_finW_l_en",
+    "sha256": "fa61cfe52604335d16b62b04de2d5ad26a2e84caacda2c078b854acf740e17af",
+    "outputSha256": "5cf427df1ac3c5aff25bb8a16e5136950cc18a5bcfca695a3b1bd8d41702b7c4",
+    "offset": 2412544,
+    "fps": 30,
+    "lastFrame": 38,
+    "hit": {
+      "start": 6,
+      "end": 9,
+      "slot": 0,
+      "damage": 35,
+      "heat": 10,
+      "locationMask": [
+        4,
+        32768
+      ],
+      "effect": 19,
+      "strength": 3,
+      "location": 0,
+      "flags": 511,
+      "value": 2684354560,
+      "offset": 1440980
+    },
+    "contact": 7,
+    "recovery": 13,
+    "points": [
+      {
+        "frame": 6,
+        "xyz": [
+          -0.54392,
+          0.81006,
+          0.21248
+        ]
+      },
+      {
+        "frame": 7,
+        "xyz": [
+          -0.1381,
+          0.59302,
+          0.86742
+        ]
+      },
+      {
+        "frame": 8,
+        "xyz": [
+          0.52836,
+          0.34804,
+          0.77513
+        ]
+      },
+      {
+        "frame": 9,
+        "xyz": [
+          0.68704,
+          0.21596,
+          0.2401
+        ]
+      }
+    ],
+    "heatCost": 2000,
+    "travel": [
+      0.0,
+      0.10721,
+      0.24433,
+      0.423636,
+      0.621984,
+      0.776848,
+      0.87067,
+      0.926562,
+      0.969062,
+      1.0
+    ]
+  },
+  "R": {
+    "animation": "MajimaRepeat_Right",
+    "source": "P_MJK_CMB_finW_r_en",
+    "sha256": "314ab82ee43dc39595a74727a7c6d96aea0701ba1139ded9c65da8414e7dea82",
+    "outputSha256": "d99a1dbbf8f48350d62f1a20c6e69c262a9d01b1a929b31fbacc070dc2df4f16",
+    "offset": 2467840,
+    "fps": 30,
+    "lastFrame": 41,
+    "hit": {
+      "start": 6,
+      "end": 10,
+      "slot": 0,
+      "damage": 35,
+      "heat": 10,
+      "locationMask": [
+        4,
+        32768
+      ],
+      "effect": 19,
+      "strength": 3,
+      "location": 0,
+      "flags": 1023,
+      "value": 2684354560,
+      "offset": 1441768
+    },
+    "contact": 7,
+    "recovery": 13,
+    "points": [
+      {
+        "frame": 6,
+        "xyz": [
+          0.59772,
+          0.15843,
+          0.27694
+        ]
+      },
+      {
+        "frame": 7,
+        "xyz": [
+          0.25612,
+          0.27982,
+          0.84305
+        ]
+      },
+      {
+        "frame": 8,
+        "xyz": [
+          -0.11519,
+          0.58452,
+          0.7946
+        ]
+      },
+      {
+        "frame": 9,
+        "xyz": [
+          -0.50787,
+          0.72248,
+          0.24116
+        ]
+      },
+      {
+        "frame": 10,
+        "xyz": [
+          -0.44684,
+          0.70881,
+          -0.53439
+        ]
+      }
+    ],
+    "heatCost": 2000,
+    "travel": [
+      0.0,
+      0.129485,
+      0.280722,
+      0.440872,
+      0.597092,
+      0.736541,
+      0.846377,
+      0.915065,
+      0.959017,
+      1.0
+    ]
+  }
+}

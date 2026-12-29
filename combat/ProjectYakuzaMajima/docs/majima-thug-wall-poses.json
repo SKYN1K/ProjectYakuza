@@ -1,0 +1,286 @@
+{
+  "WallSlam": {
+    "scene": "h11230_umekomi",
+    "cmnSha256": "20b70ec2e4d70770282448875548150b3d623d51770e6f324fbb9405770071d7",
+    "wallDepth": 0.95,
+    "sources": {
+      "h11230_000_1.gmt": "beacbf77ae380d4f773a075cb81a658a6a0ab61bf09367fd2d63c7b1f2660efa",
+      "h11230_000_3.gmt": "1e84c0dc6dce2d9da46a03b7b3402684c88149003e3c4a6d09e217c89206d49f"
+    },
+    "clips": [
+      {
+        "name": "MajimaThug_WallSlam",
+        "frames": 251,
+        "bindError": 2.038477620036616e-08,
+        "floor": 0.01004830002784729,
+        "floorFrame": 123.5,
+        "skinWallClearance": 0.003999960422515825,
+        "minimumWallFrame": 80.0,
+        "rootWallClearance": 0.45476150416899996,
+        "maxStep": 0.08179694485227737,
+        "sha256": "ce269c061907b6389fdd692b77e0860f53a766a954e629457f7c3bbc9d435375"
+      },
+      {
+        "name": "MajimaThug_WallSlamVictim",
+        "frames": 251,
+        "bindError": 2.038477620036616e-08,
+        "floor": 0.0063874488696455956,
+        "floorFrame": 138.5,
+        "skinWallClearance": 0.003719997406005815,
+        "minimumWallFrame": 123.5,
+        "rootWallClearance": 0.21177899026899993,
+        "maxStep": 0.06156861273800476,
+        "sha256": "6614335a6f4f3ee8eb9827436bd03e6671280b760df22050779d5f5fdfeee177"
+      }
+    ],
+    "contacts": [
+      {
+        "frame": 24,
+        "damage": 100,
+        "patches": [
+          [
+            "R_Hand",
+            "R_Finger"
+          ],
+          [
+            "Head"
+          ]
+        ],
+        "gap": -0.0025001151791710363,
+        "meshIntersections": 10,
+        "nearDistance": 0.0012447076151147485,
+        "wallDistance": 0.003999960422515825,
+        "greatestOverlap": 0.006047273792435137,
+        "overlapFrame": 22.375,
+        "anchorError": 2.1696418173178245e-07,
+        "actorPoint": [
+          0.04270433261990547,
+          1.3332304954528809,
+          -0.7515695095062256
+        ],
+        "victimPoint": [
+          0.04187721014022827,
+          1.3330812454223633,
+          -0.7524875998497009
+        ]
+      },
+      {
+        "frame": 65,
+        "damage": 50,
+        "patches": [
+          [
+            "R_Hand",
+            "R_Finger"
+          ],
+          [
+            "Head"
+          ]
+        ],
+        "gap": -0.0025000355798840967,
+        "meshIntersections": 6,
+        "nearDistance": 0.0020999987609684467,
+        "wallDistance": 0.0039997816085814986,
+        "greatestOverlap": 0.0029641753179180386,
+        "overlapFrame": 64.875,
+        "anchorError": 2.7486484555083734e-07,
+        "actorPoint": [
+          -0.06380297243595123,
+          1.3934228420257568,
+          -0.7727235555648804
+        ],
+        "victimPoint": [
+          -0.06332500278949738,
+          1.3946348428726196,
+          -0.7710765600204468
+        ]
+      },
+      {
+        "frame": 80,
+        "damage": 50,
+        "patches": [
+          [
+            "R_Hand",
+            "R_Finger"
+          ],
+          [
+            "Head"
+          ]
+        ],
+        "gap": -0.0025001220195229323,
+        "meshIntersections": 10,
+        "nearDistance": 0.00042614247649908066,
+        "wallDistance": 0.006625247001647905,
+        "greatestOverlap": 0.004855656609309866,
+        "overlapFrame": 80.5,
+        "anchorError": 3.129243850708008e-07,
+        "actorPoint": [
+          -0.04073873534798622,
+          1.359641194343567,
+          -0.7703935503959656
+        ],
+        "victimPoint": [
+          -0.04096558690071106,
+          1.3595179319381714,
+          -0.770732581615448
+        ]
+      },
+      {
+        "frame": 94,
+        "damage": 50,
+        "patches": [
+          [
+            "R_Hand",
+            "R_Finger"
+          ],
+          [
+            "Head"
+          ]
+        ],
+        "gap": -0.0025000244413040384,
+        "meshIntersections": 8,
+        "nearDistance": 0.00025745120365172625,
+        "wallDistance": 0.003999900817871049,
+        "greatestOverlap": 0.003880871335869507,
+        "overlapFrame": 93.625,
+        "anchorError": 7.028863535651908e-08,
+        "actorPoint": [
+          -0.1146802231669426,
+          1.3371078968048096,
+          -0.7466241121292114
+        ],
+        "victimPoint": [
+          -0.11485365033149719,
+          1.3370622396469116,
+          -0.7464393973350525
+        ]
+      },
+      {
+        "frame": 125,
+        "damage": 250,
+        "patches": [
+          [
+            "R_Hand",
+            "R_Finger"
+          ],
+          [
+            "Head"
+          ]
+        ],
+        "gap": -0.0025000345921321054,
+        "meshIntersections": 9,
+        "nearDistance": 0.00016559750656597316,
+        "wallDistance": 0.0039997816085814986,
+        "greatestOverlap": 0.0025000345921321054,
+        "overlapFrame": 125.0,
+        "anchorError": 7.450580596923828e-08,
+        "actorPoint": [
+          0.1361953169107437,
+          1.271018147468567,
+          -0.7928834557533264
+        ],
+        "victimPoint": [
+          0.13604699075222015,
+          1.2710163593292236,
+          -0.792957067489624
+        ]
+      }
+    ]
+  },
+  "WallKick": {
+    "scene": "h23070_haiheki_kick",
+    "cmnSha256": "2c4eaa8bfa7bd218f827d15fbb735855a6c8571633dba3960d45d73dbafae2f0",
+    "wallDepth": 0.95,
+    "sources": {
+      "h23070_000_6.gmt": "59f994274169b7111917fba6e23f5d424191edeca6e311f8781bca2de8cf67dd",
+      "h23070_000_4.gmt": "1c7336da8a94eb299e6e9cd1e7cd78efa3277cc379eb755f3f2dc5e14ff04651"
+    },
+    "clips": [
+      {
+        "name": "MajimaThug_WallKick",
+        "frames": 201,
+        "bindError": 2.7015627859783287e-08,
+        "floor": 0.008060423657298088,
+        "floorFrame": 121.5,
+        "skinWallClearance": 0.003999841213226274,
+        "minimumWallFrame": 51.0,
+        "rootWallClearance": 0.21862944149999997,
+        "maxStep": 0.05423179552263859,
+        "sha256": "bfb354ff5ee5a0131701f15f7c91f2a7ad93b4694e2766363701347b4d34ec0c"
+      },
+      {
+        "name": "MajimaThug_WallKickVictim",
+        "frames": 201,
+        "bindError": 2.7015627859783287e-08,
+        "floor": 0.006000210531055927,
+        "floorFrame": 132.5,
+        "skinWallClearance": 0.002999913692474321,
+        "minimumWallFrame": 10.5,
+        "rootWallClearance": 0.27716991004399993,
+        "maxStep": 0.10493414020435665,
+        "sha256": "49c1e88c6611267f15d570faef1973e00429de77d67402eebc298831a34ad939"
+      }
+    ],
+    "contacts": [
+      {
+        "frame": 67,
+        "damage": 250,
+        "patches": [
+          [
+            "L_Hand",
+            "L_Finger"
+          ],
+          [
+            "R_Calf"
+          ]
+        ],
+        "gap": -0.00250002553959075,
+        "meshIntersections": 8,
+        "nearDistance": 0.0024490307550877333,
+        "wallDistance": 0.0039997816085814986,
+        "greatestOverlap": 0.0025079639467348314,
+        "overlapFrame": 66.5,
+        "anchorError": 7.450580596923828e-08,
+        "actorPoint": [
+          -0.1989918053150177,
+          0.7331870198249817,
+          -0.6696430444717407
+        ],
+        "victimPoint": [
+          -0.20123739540576935,
+          0.7338290810585022,
+          -0.6689062714576721
+        ]
+      },
+      {
+        "frame": 130,
+        "damage": 350,
+        "patches": [
+          [
+            "L_Foot",
+            "L_Toe0"
+          ],
+          [
+            "Head"
+          ]
+        ],
+        "gap": -0.0025001559194487433,
+        "meshIntersections": 5,
+        "nearDistance": 0.0057004354894161224,
+        "wallDistance": null,
+        "greatestOverlap": 0.0025001559194487433,
+        "overlapFrame": 130.0,
+        "anchorError": 2.9802322387695312e-08,
+        "actorPoint": [
+          0.215842604637146,
+          1.099145531654358,
+          0.4451332986354828
+        ],
+        "victimPoint": [
+          0.212385356426239,
+          1.0989699363708496,
+          0.4496622681617737
+        ]
+      }
+    ]
+  }
+}

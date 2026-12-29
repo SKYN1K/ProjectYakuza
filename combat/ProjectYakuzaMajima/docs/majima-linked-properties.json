@@ -1,0 +1,1816 @@
+{
+  "E_SH5430_knock_table110": {
+    "offset": 352700,
+    "gmt": "E_SH5430_knock_table110",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_SH1520_oiuchi_head_punch_Ao": {
+    "offset": 512796,
+    "gmt": "P_SH1520_oiuchi_head_punch_Ao",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_SH5430_knock_table110": {
+    "offset": 513052,
+    "gmt": "P_SH5430_knock_table110",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_MJM_DAM_head_B_rev_heavy_l": {
+    "offset": 709476,
+    "gmt": "P_MJM_DAM_head_B_rev_heavy_l",
+    "mep": null,
+    "hits": [
+      {
+        "start": 21,
+        "end": 25,
+        "slot": 0,
+        "damage": 20,
+        "heat": 10,
+        "locationMask": [
+          10272,
+          0
+        ],
+        "effect": 3,
+        "strength": 2,
+        "location": 1,
+        "flags": 255,
+        "value": 2147483648,
+        "offset": 709700
+      }
+    ],
+    "followups": [],
+    "controls": [
+      {
+        "start": 47,
+        "end": 56,
+        "slot": 0
+      }
+    ],
+    "extra": [
+      {
+        "start": 0,
+        "end": 25,
+        "slot": 0,
+        "type": 26,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 0
+      },
+      {
+        "start": 21,
+        "end": 25,
+        "slot": 24,
+        "type": 29,
+        "modifier": 252,
+        "subtype": 0,
+        "value": 0,
+        "amount": -1000
+      }
+    ]
+  },
+  "P_MJM_DAM_head_B_rev_heavy_r": {
+    "offset": 709816,
+    "gmt": "P_MJM_DAM_head_B_rev_heavy_r",
+    "mep": null,
+    "hits": [
+      {
+        "start": 21,
+        "end": 26,
+        "slot": 0,
+        "damage": 20,
+        "heat": 10,
+        "locationMask": [
+          17536,
+          0
+        ],
+        "effect": 3,
+        "strength": 2,
+        "location": 1,
+        "flags": 255,
+        "value": 2147483648,
+        "offset": 710024
+      }
+    ],
+    "followups": [],
+    "controls": [
+      {
+        "start": 46,
+        "end": 56,
+        "slot": 0
+      }
+    ],
+    "extra": [
+      {
+        "start": 0,
+        "end": 26,
+        "slot": 0,
+        "type": 26,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 0
+      },
+      {
+        "start": 22,
+        "end": 26,
+        "slot": 24,
+        "type": 29,
+        "modifier": 252,
+        "subtype": 0,
+        "value": 0,
+        "amount": -1000
+      }
+    ]
+  },
+  "P_MJM_DAM_head_B_rev_l": {
+    "offset": 710140,
+    "gmt": "P_MJM_DAM_head_B_rev_l",
+    "mep": null,
+    "hits": [
+      {
+        "start": 10,
+        "end": 11,
+        "slot": 0,
+        "damage": 15,
+        "heat": 10,
+        "locationMask": [
+          20,
+          0
+        ],
+        "effect": 6,
+        "strength": 2,
+        "location": 0,
+        "flags": 255,
+        "value": 2147483648,
+        "offset": 710348
+      }
+    ],
+    "followups": [],
+    "controls": [
+      {
+        "start": 0,
+        "end": 43,
+        "slot": 0
+      }
+    ],
+    "extra": [
+      {
+        "start": 0,
+        "end": 11,
+        "slot": 0,
+        "type": 26,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 0
+      },
+      {
+        "start": 7,
+        "end": 11,
+        "slot": 224,
+        "type": 29,
+        "modifier": 252,
+        "subtype": 0,
+        "value": 0,
+        "amount": -800
+      }
+    ]
+  },
+  "P_MJM_DAM_head_B_rev_r": {
+    "offset": 710464,
+    "gmt": "P_MJM_DAM_head_B_rev_r",
+    "mep": null,
+    "hits": [
+      {
+        "start": 11,
+        "end": 12,
+        "slot": 0,
+        "damage": 15,
+        "heat": 10,
+        "locationMask": [
+          20,
+          0
+        ],
+        "effect": 6,
+        "strength": 2,
+        "location": 0,
+        "flags": 1023,
+        "value": 2147483648,
+        "offset": 710672
+      }
+    ],
+    "followups": [],
+    "controls": [
+      {
+        "start": 39,
+        "end": 50,
+        "slot": 0
+      }
+    ],
+    "extra": [
+      {
+        "start": 0,
+        "end": 12,
+        "slot": 0,
+        "type": 26,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 0
+      },
+      {
+        "start": 8,
+        "end": 12,
+        "slot": 224,
+        "type": 29,
+        "modifier": 252,
+        "subtype": 0,
+        "value": 0,
+        "amount": -800
+      }
+    ]
+  },
+  "P_MJM_DAM_head_F_rev_f": {
+    "offset": 710788,
+    "gmt": "P_MJM_DAM_head_F_rev_f",
+    "mep": null,
+    "hits": [
+      {
+        "start": 8,
+        "end": 10,
+        "slot": 0,
+        "damage": 15,
+        "heat": 10,
+        "locationMask": [
+          20,
+          0
+        ],
+        "effect": 6,
+        "strength": 2,
+        "location": 0,
+        "flags": 255,
+        "value": 2147483648,
+        "offset": 710980
+      }
+    ],
+    "followups": [],
+    "controls": [
+      {
+        "start": 40,
+        "end": 45,
+        "slot": 0
+      }
+    ],
+    "extra": [
+      {
+        "start": 0,
+        "end": 10,
+        "slot": 0,
+        "type": 26,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 0
+      },
+      {
+        "start": 6,
+        "end": 10,
+        "slot": 224,
+        "type": 29,
+        "modifier": 252,
+        "subtype": 0,
+        "value": 0,
+        "amount": -800
+      }
+    ]
+  },
+  "P_MJM_DAM_head_F_rev_heavy_f": {
+    "offset": 711076,
+    "gmt": "P_MJM_DAM_head_F_rev_heavy_f",
+    "mep": null,
+    "hits": [
+      {
+        "start": 23,
+        "end": 26,
+        "slot": 0,
+        "damage": 20,
+        "heat": 10,
+        "locationMask": [
+          20,
+          0
+        ],
+        "effect": 3,
+        "strength": 2,
+        "location": 1,
+        "flags": 255,
+        "value": 2147483648,
+        "offset": 711332
+      }
+    ],
+    "followups": [],
+    "controls": [
+      {
+        "start": 49,
+        "end": 59,
+        "slot": 0
+      }
+    ],
+    "extra": [
+      {
+        "start": 0,
+        "end": 26,
+        "slot": 0,
+        "type": 26,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 0
+      },
+      {
+        "start": 22,
+        "end": 26,
+        "slot": 24,
+        "type": 29,
+        "modifier": 252,
+        "subtype": 0,
+        "value": 0,
+        "amount": -1000
+      }
+    ]
+  },
+  "P_MJM_SYNC1_lapel_ATK_elbow": {
+    "offset": 711468,
+    "gmt": "P_MJM_SYNC1_lapel_ATK_elbow",
+    "mep": "P_MJM_SYNC1_lapel_ATK_elbow",
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": [
+      {
+        "start": 18,
+        "end": 18,
+        "slot": 30,
+        "type": 10,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 30,
+        "amount": 30
+      }
+    ]
+  },
+  "P_MJM_SYNC1_lapel_CMB_01": {
+    "offset": 711652,
+    "gmt": "P_MJM_SYNC1_lapel_CMB_01",
+    "mep": "P_MJM_SYNC1_lapel_CMB_01",
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": [
+      {
+        "start": 17,
+        "end": 17,
+        "slot": 10,
+        "type": 10,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 20,
+        "amount": 10
+      }
+    ]
+  },
+  "P_MJM_SYNC1_lapel_CMB_02": {
+    "offset": 711768,
+    "gmt": "P_MJM_SYNC1_lapel_CMB_02",
+    "mep": "P_MJM_SYNC1_lapel_CMB_02",
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": [
+      {
+        "start": 11,
+        "end": 11,
+        "slot": 20,
+        "type": 10,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 30,
+        "amount": 20
+      }
+    ]
+  },
+  "P_MJM_SYNC1_lapel_CMB_03": {
+    "offset": 711884,
+    "gmt": "P_MJM_SYNC1_lapel_CMB_03",
+    "mep": "P_MJM_SYNC1_lapel_CMB_03",
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": [
+      {
+        "start": 24,
+        "end": 24,
+        "slot": 30,
+        "type": 10,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 30,
+        "amount": 30
+      }
+    ]
+  },
+  "P_MJM_SYNC1_lapel_lp": {
+    "offset": 712088,
+    "gmt": "P_MJM_SYNC1_lapel_lp",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_MJM_SYNC1_lapel_nage": {
+    "offset": 712152,
+    "gmt": "P_MJM_SYNC1_lapel_nage",
+    "mep": "P_MJM_SYNC1_lapel_nage",
+    "hits": [
+      {
+        "start": 38,
+        "end": 43,
+        "slot": 0,
+        "damage": 10,
+        "heat": 5,
+        "locationMask": [
+          65534,
+          0
+        ],
+        "effect": 6,
+        "strength": 3,
+        "location": 0,
+        "flags": 255,
+        "value": 268435456,
+        "offset": 712344
+      }
+    ],
+    "followups": [],
+    "controls": [],
+    "extra": [
+      {
+        "start": 43,
+        "end": 43,
+        "slot": 60,
+        "type": 10,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 30,
+        "amount": 60
+      }
+    ]
+  },
+  "P_MJM_SYNC1_lapel_off": {
+    "offset": 712440,
+    "gmt": "P_MJM_SYNC1_lapel_off",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [
+      {
+        "start": 50,
+        "end": 55,
+        "slot": 0
+      }
+    ],
+    "extra": []
+  },
+  "P_MJM_SYNC1_lapel_press": {
+    "offset": 712664,
+    "gmt": "P_MJM_SYNC1_lapel_press",
+    "mep": "P_MJM_SYNC1_lapel_press",
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_MJM_SYNC1_lapel_provoke": {
+    "offset": 713016,
+    "gmt": "P_MJM_SYNC1_lapel_provoke",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_MJM_SYNC1_lapel_resist": {
+    "offset": 713080,
+    "gmt": "P_MJM_SYNC1_lapel_resist",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_MJM_SYNC1_lapel_st": {
+    "offset": 713180,
+    "gmt": "P_MJM_SYNC1_lapel_st",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_MJM_SYNC1_lapel_to_neck_l": {
+    "offset": 713280,
+    "gmt": "P_MJM_SYNC1_lapel_to_neck_l",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_MJM_SYNC1_lapel_to_neck_r": {
+    "offset": 713380,
+    "gmt": "P_MJM_SYNC1_lapel_to_neck_r",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_MJM_SYNC1_lapel_walk_b": {
+    "offset": 713544,
+    "gmt": "P_MJM_SYNC1_lapel_walk_b",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_MJM_SYNC1_neck_ATK_elbow": {
+    "offset": 713608,
+    "gmt": "P_MJM_SYNC1_neck_ATK_elbow",
+    "mep": "P_MJM_SYNC1_neck_ATK_elbow",
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": [
+      {
+        "start": 18,
+        "end": 18,
+        "slot": 30,
+        "type": 10,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 30,
+        "amount": 30
+      }
+    ]
+  },
+  "P_MJM_SYNC1_neck_CMB_01": {
+    "offset": 713792,
+    "gmt": "P_MJM_SYNC1_neck_CMB_01",
+    "mep": "P_MJM_SYNC1_neck_CMB_01",
+    "hits": [],
+    "followups": [
+      {
+        "start": 16,
+        "end": 16,
+        "slot": 0
+      }
+    ],
+    "controls": [],
+    "extra": [
+      {
+        "start": 14,
+        "end": 14,
+        "slot": 20,
+        "type": 10,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 30,
+        "amount": 20
+      }
+    ]
+  },
+  "P_MJM_SYNC1_neck_CMB_02": {
+    "offset": 713924,
+    "gmt": "P_MJM_SYNC1_neck_CMB_02",
+    "mep": "P_MJM_SYNC1_neck_CMB_02",
+    "hits": [],
+    "followups": [
+      {
+        "start": 13,
+        "end": 13,
+        "slot": 0
+      }
+    ],
+    "controls": [],
+    "extra": [
+      {
+        "start": 10,
+        "end": 10,
+        "slot": 20,
+        "type": 10,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 30,
+        "amount": 20
+      }
+    ]
+  },
+  "P_MJM_SYNC1_neck_CMB_03": {
+    "offset": 714056,
+    "gmt": "P_MJM_SYNC1_neck_CMB_03",
+    "mep": "P_MJM_SYNC1_neck_CMB_03",
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": [
+      {
+        "start": 20,
+        "end": 20,
+        "slot": 20,
+        "type": 10,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 35,
+        "amount": 20
+      },
+      {
+        "start": 29,
+        "end": 29,
+        "slot": 10,
+        "type": 10,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 0,
+        "amount": 10
+      }
+    ]
+  },
+  "P_MJM_SYNC1_neck_lp": {
+    "offset": 714276,
+    "gmt": "P_MJM_SYNC1_neck_lp",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_MJM_SYNC1_neck_nage": {
+    "offset": 714340,
+    "gmt": "P_MJM_SYNC1_neck_nage",
+    "mep": null,
+    "hits": [
+      {
+        "start": 39,
+        "end": 45,
+        "slot": 0,
+        "damage": 10,
+        "heat": 0,
+        "locationMask": [
+          65518,
+          0
+        ],
+        "effect": 6,
+        "strength": 3,
+        "location": 0,
+        "flags": 255,
+        "value": 268435456,
+        "offset": 714532
+      }
+    ],
+    "followups": [],
+    "controls": [],
+    "extra": [
+      {
+        "start": 44,
+        "end": 44,
+        "slot": 60,
+        "type": 10,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 38,
+        "amount": 60
+      }
+    ]
+  },
+  "P_MJM_SYNC1_neck_off": {
+    "offset": 714648,
+    "gmt": "P_MJM_SYNC1_neck_off",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [
+      {
+        "start": 50,
+        "end": 55,
+        "slot": 0
+      }
+    ],
+    "extra": []
+  },
+  "P_MJM_SYNC1_neck_press": {
+    "offset": 714924,
+    "gmt": "P_MJM_SYNC1_neck_press",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_MJM_SYNC1_neck_resist": {
+    "offset": 715132,
+    "gmt": "P_MJM_SYNC1_neck_resist",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_MJM_SYNC1_neck_st": {
+    "offset": 715232,
+    "gmt": "P_MJM_SYNC1_neck_st",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_MJM_SYNC1_neck_to_lapel_l": {
+    "offset": 715296,
+    "gmt": "P_MJM_SYNC1_neck_to_lapel_l",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_MJM_SYNC1_neck_to_lapel_r": {
+    "offset": 715360,
+    "gmt": "P_MJM_SYNC1_neck_to_lapel_r",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_MJM_SYNC1_neck_walk_b": {
+    "offset": 715488,
+    "gmt": "P_MJM_SYNC1_neck_walk_b",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_MJM_SYNC_lapel_ATK_elbow": {
+    "offset": 715552,
+    "gmt": "P_MJM_SYNC_lapel_ATK_elbow",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [
+      {
+        "start": 30,
+        "end": 40,
+        "slot": 0
+      }
+    ],
+    "extra": []
+  },
+  "P_MJM_SYNC_lapel_CMB_01": {
+    "offset": 715964,
+    "gmt": "P_MJM_SYNC_lapel_CMB_01",
+    "mep": null,
+    "hits": [],
+    "followups": [
+      {
+        "start": 19,
+        "end": 19,
+        "slot": 0
+      }
+    ],
+    "controls": [],
+    "extra": []
+  },
+  "P_MJM_SYNC_lapel_CMB_02": {
+    "offset": 716308,
+    "gmt": "P_MJM_SYNC_lapel_CMB_02",
+    "mep": null,
+    "hits": [],
+    "followups": [
+      {
+        "start": 15,
+        "end": 15,
+        "slot": 0
+      }
+    ],
+    "controls": [],
+    "extra": []
+  },
+  "P_MJM_SYNC_lapel_CMB_03": {
+    "offset": 716596,
+    "gmt": "P_MJM_SYNC_lapel_CMB_03",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [
+      {
+        "start": 55,
+        "end": 64,
+        "slot": 0
+      }
+    ],
+    "extra": []
+  },
+  "P_MJM_SYNC_lapel_lp": {
+    "offset": 717044,
+    "gmt": "P_MJM_SYNC_lapel_lp",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_MJM_SYNC_lapel_nage": {
+    "offset": 717124,
+    "gmt": "P_MJM_SYNC_lapel_nage",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [
+      {
+        "start": 57,
+        "end": 61,
+        "slot": 0
+      }
+    ],
+    "extra": [
+      {
+        "start": 0,
+        "end": 12,
+        "slot": 0,
+        "type": 11,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 0
+      }
+    ]
+  },
+  "P_MJM_SYNC_lapel_off": {
+    "offset": 717784,
+    "gmt": "P_MJM_SYNC_lapel_off",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [
+      {
+        "start": 50,
+        "end": 55,
+        "slot": 0
+      }
+    ],
+    "extra": []
+  },
+  "P_MJM_SYNC_lapel_press": {
+    "offset": 718004,
+    "gmt": "P_MJM_SYNC_lapel_press",
+    "mep": "P_MJM_SYNC_lapel_press",
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": [
+      {
+        "start": 38,
+        "end": 38,
+        "slot": 50,
+        "type": 10,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 0,
+        "amount": 50
+      }
+    ]
+  },
+  "P_MJM_SYNC_lapel_provoke": {
+    "offset": 718292,
+    "gmt": "P_MJM_SYNC_lapel_provoke",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": [
+      {
+        "start": 20,
+        "end": 20,
+        "slot": 26,
+        "type": 30,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 0
+      },
+      {
+        "start": 22,
+        "end": 23,
+        "slot": 232,
+        "type": 29,
+        "modifier": 3,
+        "subtype": 0,
+        "value": 0,
+        "amount": 1000
+      }
+    ]
+  },
+  "P_MJM_SYNC_lapel_resist": {
+    "offset": 718544,
+    "gmt": "P_MJM_SYNC_lapel_resist",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_MJM_SYNC_lapel_st": {
+    "offset": 718928,
+    "gmt": "P_MJM_SYNC_lapel_st",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_MJM_SYNC_lapel_to_neck_l": {
+    "offset": 719112,
+    "gmt": "P_MJM_SYNC_lapel_to_neck_l",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": [
+      {
+        "start": 4,
+        "end": 14,
+        "slot": 250,
+        "type": 29,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 0,
+        "amount": 250
+      }
+    ]
+  },
+  "P_MJM_SYNC_lapel_to_neck_r": {
+    "offset": 719404,
+    "gmt": "P_MJM_SYNC_lapel_to_neck_r",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": [
+      {
+        "start": 4,
+        "end": 14,
+        "slot": 250,
+        "type": 29,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 0,
+        "amount": 250
+      }
+    ]
+  },
+  "P_MJM_SYNC_lapel_walk_b": {
+    "offset": 719792,
+    "gmt": "P_MJM_SYNC_lapel_walk_b",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_MJM_SYNC_neck_ATK_elbow": {
+    "offset": 719888,
+    "gmt": "P_MJM_SYNC_neck_ATK_elbow",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [
+      {
+        "start": 30,
+        "end": 40,
+        "slot": 0
+      }
+    ],
+    "extra": []
+  },
+  "P_MJM_SYNC_neck_CMB_01": {
+    "offset": 720284,
+    "gmt": "P_MJM_SYNC_neck_CMB_01",
+    "mep": null,
+    "hits": [],
+    "followups": [
+      {
+        "start": 16,
+        "end": 16,
+        "slot": 0
+      }
+    ],
+    "controls": [],
+    "extra": []
+  },
+  "P_MJM_SYNC_neck_CMB_02": {
+    "offset": 720628,
+    "gmt": "P_MJM_SYNC_neck_CMB_02",
+    "mep": null,
+    "hits": [],
+    "followups": [
+      {
+        "start": 13,
+        "end": 13,
+        "slot": 0
+      }
+    ],
+    "controls": [],
+    "extra": []
+  },
+  "P_MJM_SYNC_neck_CMB_03": {
+    "offset": 720916,
+    "gmt": "P_MJM_SYNC_neck_CMB_03",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [
+      {
+        "start": 42,
+        "end": 49,
+        "slot": 0
+      }
+    ],
+    "extra": []
+  },
+  "P_MJM_SYNC_neck_lp": {
+    "offset": 721348,
+    "gmt": "P_MJM_SYNC_neck_lp",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_MJM_SYNC_neck_nage": {
+    "offset": 721428,
+    "gmt": "P_MJM_SYNC_neck_nage",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [
+      {
+        "start": 56,
+        "end": 60,
+        "slot": 0
+      }
+    ],
+    "extra": [
+      {
+        "start": 0,
+        "end": 12,
+        "slot": 0,
+        "type": 11,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 0
+      }
+    ]
+  },
+  "P_MJM_SYNC_neck_off": {
+    "offset": 722056,
+    "gmt": "P_MJM_SYNC_neck_off",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [
+      {
+        "start": 50,
+        "end": 55,
+        "slot": 0
+      }
+    ],
+    "extra": []
+  },
+  "P_MJM_SYNC_neck_press": {
+    "offset": 722312,
+    "gmt": "P_MJM_SYNC_neck_press",
+    "mep": "P_MJM_SYNC_neck_press",
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": [
+      {
+        "start": 36,
+        "end": 36,
+        "slot": 30,
+        "type": 10,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 0,
+        "amount": 30
+      }
+    ]
+  },
+  "P_MJM_SYNC_neck_resist": {
+    "offset": 722816,
+    "gmt": "P_MJM_SYNC_neck_resist",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_MJM_SYNC_neck_st": {
+    "offset": 722912,
+    "gmt": "P_MJM_SYNC_neck_st",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_MJM_SYNC_neck_to_lapel_l": {
+    "offset": 723096,
+    "gmt": "P_MJM_SYNC_neck_to_lapel_l",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": [
+      {
+        "start": 4,
+        "end": 14,
+        "slot": 250,
+        "type": 29,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 0,
+        "amount": 250
+      }
+    ]
+  },
+  "P_MJM_SYNC_neck_to_lapel_r": {
+    "offset": 723388,
+    "gmt": "P_MJM_SYNC_neck_to_lapel_r",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": [
+      {
+        "start": 4,
+        "end": 14,
+        "slot": 250,
+        "type": 29,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 0,
+        "amount": 250
+      }
+    ]
+  },
+  "P_MJM_SYNC_neck_walk_b": {
+    "offset": 723776,
+    "gmt": "P_MJM_SYNC_neck_walk_b",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_MJM_seize_miss": {
+    "offset": 777212,
+    "gmt": "P_MJM_seize_miss",
+    "mep": null,
+    "hits": [
+      {
+        "start": 7,
+        "end": 8,
+        "slot": 0,
+        "damage": 0,
+        "heat": 0,
+        "locationMask": [
+          10,
+          0
+        ],
+        "effect": 6,
+        "strength": 1,
+        "location": 0,
+        "flags": 255,
+        "value": 16777216,
+        "offset": 777340
+      }
+    ],
+    "followups": [],
+    "controls": [
+      {
+        "start": 53,
+        "end": 58,
+        "slot": 0
+      }
+    ],
+    "extra": []
+  },
+  "P_SH23030_majima_bat": {
+    "offset": 778308,
+    "gmt": "P_SH23030_majima_bat",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": [
+      {
+        "start": 19,
+        "end": 22,
+        "slot": 22,
+        "type": 30,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 0
+      }
+    ]
+  },
+  "P_SH1621_mount_c": {
+    "offset": 784712,
+    "gmt": "P_SH1621_mount_c",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": [
+      {
+        "start": 11,
+        "end": 23,
+        "slot": 20,
+        "type": 30,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 0
+      }
+    ]
+  },
+  "E_KAS_SYNC1_lapel_ya_nage": {
+    "offset": 1149056,
+    "gmt": "E_KAS_SYNC1_lapel_ya_nage",
+    "mep": "E_KAS_SYNC1_lapel_ya_nage",
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": [
+      {
+        "start": 17,
+        "end": 17,
+        "slot": 30,
+        "type": 10,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 10,
+        "amount": 30
+      },
+      {
+        "start": 27,
+        "end": 27,
+        "slot": 60,
+        "type": 10,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 10,
+        "amount": 60
+      },
+      {
+        "start": 12,
+        "end": 13,
+        "slot": 21,
+        "type": 30,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 0
+      },
+      {
+        "start": 23,
+        "end": 24,
+        "slot": 21,
+        "type": 30,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 0
+      }
+    ]
+  },
+  "E_KAS_SYNC_lapel_ya_nage": {
+    "offset": 1149920,
+    "gmt": "E_KAS_SYNC_lapel_ya_nage",
+    "mep": "E_KAS_SYNC_lapel_ya_nage",
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": [
+      {
+        "start": 2,
+        "end": 3,
+        "slot": 18,
+        "type": 30,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 0
+      },
+      {
+        "start": 16,
+        "end": 17,
+        "slot": 18,
+        "type": 30,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 0
+      }
+    ]
+  },
+  "E_KTA_SYNC1_lapel_resist": {
+    "offset": 1427964,
+    "gmt": "E_KTA_SYNC1_lapel_resist",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": [
+      {
+        "start": 6,
+        "end": 6,
+        "slot": 10,
+        "type": 10,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 0,
+        "amount": 10
+      }
+    ]
+  },
+  "E_KTA_SYNC1_neck_resist": {
+    "offset": 1428688,
+    "gmt": "E_KTA_SYNC1_neck_resist",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": [
+      {
+        "start": 10,
+        "end": 10,
+        "slot": 10,
+        "type": 10,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 0,
+        "amount": 10
+      }
+    ]
+  },
+  "E_KTA_SYNC_lapel_resist": {
+    "offset": 1430052,
+    "gmt": "E_KTA_SYNC_lapel_resist",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "E_KTA_SYNC_neck_resist": {
+    "offset": 1431060,
+    "gmt": "E_KTA_SYNC_neck_resist",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_MJM_SYNC1_lapel_off_hiza": {
+    "offset": 1545988,
+    "gmt": "P_MJM_SYNC1_lapel_off_hiza",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [
+      {
+        "start": 70,
+        "end": 75,
+        "slot": 0
+      }
+    ],
+    "extra": []
+  },
+  "P_MJM_SYNC1_neck_off_uraken": {
+    "offset": 1546176,
+    "gmt": "P_MJM_SYNC1_neck_off_uraken",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [
+      {
+        "start": 80,
+        "end": 85,
+        "slot": 0
+      }
+    ],
+    "extra": []
+  },
+  "P_MJM_SYNC_lapel_off_hiza": {
+    "offset": 1546380,
+    "gmt": "P_MJM_SYNC_lapel_off_hiza",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [
+      {
+        "start": 70,
+        "end": 75,
+        "slot": 0
+      }
+    ],
+    "extra": [
+      {
+        "start": 32,
+        "end": 32,
+        "slot": 20,
+        "type": 10,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 0,
+        "amount": 20
+      }
+    ]
+  },
+  "P_MJM_SYNC_neck_off_uraken": {
+    "offset": 1546848,
+    "gmt": "P_MJM_SYNC_neck_off_uraken",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [
+      {
+        "start": 80,
+        "end": 85,
+        "slot": 0
+      }
+    ],
+    "extra": [
+      {
+        "start": 36,
+        "end": 36,
+        "slot": 20,
+        "type": 10,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 0,
+        "amount": 20
+      }
+    ]
+  },
+  "E_SH11230_umekomi": {
+    "offset": 1576168,
+    "gmt": "E_SH11230_umekomi",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "E_SH23040_mjm_keritobashi": {
+    "offset": 1576424,
+    "gmt": "E_SH23040_mjm_keritobashi",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "E_SH23340_backcrush_mjm": {
+    "offset": 1576488,
+    "gmt": "E_SH23340_backcrush_mjm",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_SH11230_umekomi": {
+    "offset": 1576616,
+    "gmt": "P_SH11230_umekomi",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_SH1511_oi_kickover_utu_c": {
+    "offset": 1576680,
+    "gmt": "P_SH1511_oi_kickover_utu_c",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_SH23040_mjm_keritobashi": {
+    "offset": 1576936,
+    "gmt": "P_SH23040_mjm_keritobashi",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": [
+      {
+        "start": 4,
+        "end": 5,
+        "slot": 19,
+        "type": 30,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 0
+      }
+    ]
+  },
+  "P_SH23160_bukinusumi_dosu": {
+    "offset": 1577144,
+    "gmt": "P_SH23160_bukinusumi_dosu",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_SH23180_dosubat": {
+    "offset": 1577208,
+    "gmt": "P_SH23180_dosubat",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_SH23230_kubiuchi": {
+    "offset": 1577272,
+    "gmt": "P_SH23230_kubiuchi",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_SH23240_dosunagashi": {
+    "offset": 1577336,
+    "gmt": "P_SH23240_dosunagashi",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": [
+      {
+        "start": 0,
+        "end": 3,
+        "slot": 22,
+        "type": 30,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 0
+      }
+    ]
+  },
+  "P_SH23340_backcrush_mjm": {
+    "offset": 1577496,
+    "gmt": "P_SH23340_backcrush_mjm",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "E_SH11060_kyougeki": {
+    "offset": 1581088,
+    "gmt": "E_SH11060_kyougeki",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "E_SH11065_kyougeki": {
+    "offset": 1581152,
+    "gmt": "E_SH11065_kyougeki",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "E_SH5460_knock_table110_back": {
+    "offset": 1581216,
+    "gmt": "E_SH5460_knock_table110_back",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_SH11060_kyougeki": {
+    "offset": 1581280,
+    "gmt": "P_SH11060_kyougeki",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": [
+      {
+        "start": 5,
+        "end": 16,
+        "slot": 20,
+        "type": 30,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 0
+      }
+    ]
+  },
+  "P_SH11065_kyougeki": {
+    "offset": 1581360,
+    "gmt": "P_SH11065_kyougeki",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": [
+      {
+        "start": 8,
+        "end": 11,
+        "slot": 19,
+        "type": 30,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 0
+      }
+    ]
+  },
+  "P_SH1550_oi_combo": {
+    "offset": 1581440,
+    "gmt": "P_SH1550_oi_combo",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_SH20351_mikan": {
+    "offset": 1581568,
+    "gmt": "P_SH20351_mikan",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_SH5460_knock_table110_back": {
+    "offset": 1581824,
+    "gmt": "P_SH5460_knock_table110_back",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_SH2520_stick_knife_wall": {
+    "offset": 1582016,
+    "gmt": "P_SH2520_stick_knife_wall",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "E_SH5470_gao_kneekick": {
+    "offset": 1582416,
+    "gmt": "E_SH5470_gao_kneekick",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_SH3220_bat": {
+    "offset": 1582544,
+    "gmt": "P_SH3220_bat",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": [
+      {
+        "start": 15,
+        "end": 17,
+        "slot": 19,
+        "type": 30,
+        "modifier": 0,
+        "subtype": 0,
+        "value": 0
+      }
+    ]
+  },
+  "P_SH5470_gao_kneekick": {
+    "offset": 1582688,
+    "gmt": "P_SH5470_gao_kneekick",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_SH3060_drink": {
+    "offset": 1590252,
+    "gmt": "P_SH3060_drink",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_MJM_SYNC1_lapel_to_neck_l_02": {
+    "offset": 1592404,
+    "gmt": "P_MJM_SYNC1_lapel_to_neck_l_02",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_MJM_SYNC1_lapel_to_neck_r_02": {
+    "offset": 1592504,
+    "gmt": "P_MJM_SYNC1_lapel_to_neck_r_02",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_MJM_SYNC1_neck_to_lapel_l_02": {
+    "offset": 1592604,
+    "gmt": "P_MJM_SYNC1_neck_to_lapel_l_02",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_MJM_SYNC1_neck_to_lapel_r_02": {
+    "offset": 1592668,
+    "gmt": "P_MJM_SYNC1_neck_to_lapel_r_02",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_MJM_SYNC_lapel_to_neck_l_02": {
+    "offset": 1592732,
+    "gmt": "P_MJM_SYNC_lapel_to_neck_l_02",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_MJM_SYNC_lapel_to_neck_r_02": {
+    "offset": 1593008,
+    "gmt": "P_MJM_SYNC_lapel_to_neck_r_02",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_MJM_SYNC_neck_to_lapel_l_02": {
+    "offset": 1593284,
+    "gmt": "P_MJM_SYNC_neck_to_lapel_l_02",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  },
+  "P_MJM_SYNC_neck_to_lapel_r_02": {
+    "offset": 1593560,
+    "gmt": "P_MJM_SYNC_neck_to_lapel_r_02",
+    "mep": null,
+    "hits": [],
+    "followups": [],
+    "controls": [],
+    "extra": []
+  }
+}

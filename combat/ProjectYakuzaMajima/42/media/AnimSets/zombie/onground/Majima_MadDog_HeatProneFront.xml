@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<animNode>
+  <m_Name>Majima_MadDog_HeatProneFront</m_Name>
+  <m_AnimName>Zombie_Idle_FloorOnFront</m_AnimName>
+  <m_BlendTime>0</m_BlendTime>
+  <m_SpeedScale>0.80</m_SpeedScale>
+  <m_Conditions x_name="0ce9df5c-71aa-474a-9849-3788f4043263">
+    <m_Name>fallOnFront</m_Name>
+    <m_Type>BOOL</m_Type>
+    <m_Value>true</m_Value>
+  </m_Conditions>
+  <m_Priority>6</m_Priority>
+  <m_ConditionPriority>190</m_ConditionPriority>
+  <m_Conditions>
+    <m_Name>MajimaHeatProne</m_Name>
+    <m_Type>STRING</m_Type>
+    <m_Value>true</m_Value>
+  </m_Conditions>
+</animNode>

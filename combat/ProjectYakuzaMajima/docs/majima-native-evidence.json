@@ -1,0 +1,47 @@
+{
+  "executable": "b18f1c5bf81845943f1c05e6bc34dd2cf7a43aefee7290c521f04c8b2bbb3a63",
+  "evidence": {
+    "strings": "ev_6f2f41ebbe58444f883f4f5f2290578248d5de078b13e8ee0aed6af2ac3b3f1d",
+    "d2": "ev_a1d5044545f58c26e09b5990293398d4fa535f967315574fb2d06e052069b680",
+    "battle10": "ev_dac4ec7695449a07e862fea1ea0bbaa8c9099fb9f4a7902962c36dbd95142b70",
+    "battle20": "ev_bbdb6ca5ed207ac100827eb81c3d1bb1a5dbbc114966588521f93a97b140b0a2",
+    "gear1": "ev_e54dd4ab5fdc6475642858366ea37e7fde898bedd4be8c94887d8c96e7ca6d95",
+    "gear2": "ev_ae6aaed4e02db0cc0b86fd2e608e020991b1e11e88e2ab1f7ca93d2f84b03e95",
+    "gear3": "ev_44a829e0d1bd29a55723320651e99181feae78afb1173bca9672ebd5ad637d81",
+    "gear4": "ev_f02022238fbfd5d240279a056587eb2a8da1f9ffff44c135ce2c67ad1f7e55fe",
+    "vtable": "ev_8e52c311cd4de2ed168a5f252976547586dc52742ad83b4a579b3552d7dc96dc",
+    "status": "ev_e5faf3f78d8dbdde174cc055701c405311426553857f008223e92be2c11ec376",
+    "delta": "ev_f6610db04eea12e221112650b145d4e12816fc3bda11202b32d44780e71615aa",
+    "other": "ev_4ec9bef64b441c53f3e456faf477ba4827c55e1c3f528472731cbf12abf2f6d2",
+    "decay": "ev_988fe7a9bb1e6b415f80b0333ae4cec2254af85d16c4825c88fe617cafd1b1dd",
+    "clamp": "ev_15a9bfd9e4a4cc46accf6ba9277832b2905b51503e908ddfdcbfca40ff872313"
+  },
+  "findings": [
+    [
+      "d2, vtable, status",
+      "0x1400eacc0, 0x140364fa0, 0x140365070",
+      "The ability_status_table loader populates per-band low/high float pairs from column 5 (neet_heat)."
+    ],
+    [
+      "gear1, gear2, gear3, gear4, clamp",
+      "0x1402de5e0, 0x1400ee750, 0x1402def10, 0x1400ef1b0, 0x140365430, 0x1407ec080",
+      "Add the signed amount, clamp to 0..unlocked maximum and find the first upper bound greater than the current value. Use the three bands documented in the tutorial."
+    ],
+    [
+      "battle10, battle20, gear2",
+      "0x1402ded40, 0x1403532b0, 0x140353c20, 0x1402e3230, 0x14036a340",
+      "Gain multiplies an attack field by parameter 7. Incoming loss selects rows 4,5,6 by hit level and scales by row 3. Dancer normal and finisher speeds use rows 11–13 and 61–63. Action damage uses the style and gear ratio."
+    ],
+    [
+      "decay, clamp",
+      "0x1402de840, 0x1402deb10",
+      "After six seconds without a reset the base loss is 60 × 30 raw units per second. Special equipment and unlock modifiers are excluded in this port."
+    ],
+    [
+      "delta, other",
+      "0x1401e6cd0, 0x1400eee20, 0x140361ab0",
+      "Signed scene amounts traverse gauge bands in hundredths. Type 29 motion changes use the signed short multiplied by elapsed time and 30, with additional game flags and an engine scalar. The port assumes nominal scalar 1 and uses the actual animation timeline."
+    ]
+  ],
+  "limitations": "Static inspection of the local PC build, not a Yakuza 0 execution trace. The PZ adaptation uses the CAPR Heat byte for gain, injury severity buckets, one native hit per authored stage, and debits on committed scene start."
+}

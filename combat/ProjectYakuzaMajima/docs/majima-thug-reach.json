@@ -1,0 +1,7913 @@
+{
+  "method": {
+    "reference": "MaleBody.x, full B42 vertex weights for attacker and target at 1.5 tiles/unit. Inputs are Zombie_Idle or Zombie_Idle_FloorOnBack facing the player, with model Y turned by pi. Coordinates are right, up, back in tiles. BVH triangle intersections use the indicated striking limb. Core counts omit victim arm and hand interference.",
+    "gapBound": "At separation this is the upper bound from the nearest striking vertex to the opposite triangles. Mesh intersection is recorded as zero. Points identify the closest sampled vertex and triangle, not a penetration-depth measurement.",
+    "idle": "Binary mesh contacts for target frames 0,10,20 each at 0.76, 0.82 and 0.90 tile, at the exact owner marker.",
+    "offset": "Target frame 0, at 0.76, 0.82 and 0.90 tile, each with a lateral offset of minus and plus 0.08 tile.",
+    "otherRange": "Frame 0 at 0.68, 0.98, 1.05 and 1.15 tiles. Diagnostic only.",
+    "walk": "Zombie_Walk at 25% then 75% of clip duration, each at 0.76 and 0.90 tile. Diagnostic only.",
+    "front": "Also tests Zombie_Idle_FloorOnFront at 0.76, 0.82 and 0.90 tile.",
+    "quarterFrames": "Frame minus one through plus one at quarter-frame intervals against frame zero at 0.90 tile.",
+    "adjustment": "[forward, right, [[pivot, tip, dx, dy, dz], ...]]. Translation is eased in and out in the rendered skeleton. Aim deltas turn bones without stretching them. Support knees use a length-preserving two-bone solve. No player or victim coordinates are changed.",
+    "limits": "No live game here. An offline intersection establishes physical reach in the specified pose, not damage, target selection, collision range or hit probability. Counter uses the original property contact, while Project Yakuza applies its own parry logic. No movement, clothing, blending between different actions or network lag is simulated."
+  },
+  "owners": {
+    "Rush1": {
+      "clip": "MajimaThug_Rush1",
+      "contactFrame": 5
+    },
+    "Rush2": {
+      "clip": "MajimaThug_Rush2",
+      "contactFrame": 9
+    },
+    "Rush3": {
+      "clip": "MajimaThug_Rush3",
+      "contactFrame": 10
+    },
+    "Rush4": {
+      "clip": "MajimaThug_Rush4",
+      "contactFrame": 11
+    },
+    "Rush5": {
+      "clip": "MajimaThug_Rush5",
+      "contactFrame": 8
+    },
+    "Rush6": {
+      "clip": "MajimaThug_Rush6",
+      "contactFrame": 7
+    },
+    "Rush7": {
+      "clip": "MajimaThug_Rush7",
+      "contactFrame": 7
+    },
+    "Rush8": {
+      "clip": "MajimaThug_Rush8",
+      "contactFrame": 7
+    },
+    "RushRepeat": {
+      "clip": "MajimaThug_RushRepeat",
+      "contactFrame": 6
+    },
+    "Finish1": {
+      "clip": "MajimaThug_Finish1",
+      "contactFrame": 13
+    },
+    "Finish2": {
+      "clip": "MajimaThug_Finish2",
+      "contactFrame": 17
+    },
+    "Finish3": {
+      "clip": "MajimaThug_Finish3",
+      "contactFrame": 17
+    },
+    "Finish4": {
+      "clip": "MajimaThug_Finish4",
+      "contactFrame": 17
+    },
+    "Finish5": {
+      "clip": "MajimaThug_Finish5",
+      "contactFrame": 13
+    },
+    "Finish6": {
+      "clip": "MajimaThug_Finish5",
+      "contactFrame": 13
+    },
+    "Finish7": {
+      "clip": "MajimaThug_Finish5",
+      "contactFrame": 13
+    },
+    "Finish8": {
+      "clip": "MajimaThug_Finish5",
+      "contactFrame": 13
+    },
+    "Reverse1": {
+      "clip": "MajimaThug_Reverse1",
+      "contactFrame": 17
+    },
+    "Reverse2": {
+      "clip": "MajimaThug_Reverse2",
+      "contactFrame": 17
+    },
+    "Reverse3": {
+      "clip": "MajimaThug_Reverse3",
+      "contactFrame": 21
+    },
+    "Reverse4": {
+      "clip": "MajimaThug_Reverse4",
+      "contactFrame": 13
+    },
+    "Heavy": {
+      "clip": "MajimaThug_Heavy",
+      "contactFrame": 10
+    },
+    "Charged": {
+      "clip": "MajimaThug_Charged",
+      "contactFrame": 12
+    },
+    "Ground": {
+      "clip": "MajimaThug_Ground",
+      "contactFrame": 9
+    },
+    "Rear": {
+      "clip": "MajimaThug_Rear",
+      "contactFrame": 8
+    },
+    "EvadeStrike1": {
+      "clip": "MajimaThug_EvadeStrike1",
+      "contactFrame": 10
+    },
+    "EvadeStrike2": {
+      "clip": "MajimaThug_EvadeStrike2",
+      "contactFrame": 7
+    },
+    "EvadeStrike3": {
+      "clip": "MajimaThug_EvadeStrike3",
+      "contactFrame": 8
+    },
+    "EvadeStrike4": {
+      "clip": "MajimaThug_EvadeStrike4",
+      "contactFrame": 8
+    },
+    "Run1": {
+      "clip": "MajimaThug_Run1",
+      "contactFrame": 13
+    },
+    "Run2": {
+      "clip": "MajimaThug_Run1",
+      "contactFrame": 13
+    },
+    "Run3": {
+      "clip": "MajimaThug_Run1",
+      "contactFrame": 13
+    },
+    "Run4": {
+      "clip": "MajimaThug_Run1",
+      "contactFrame": 13
+    },
+    "Counter": {
+      "clip": "MajimaThug_Counter",
+      "contactFrame": 5
+    }
+  },
+  "clips": {
+    "MajimaThug_Rush1": {
+      "source": "P_MJA_CMB_01",
+      "frame": 5,
+      "region": [
+        "L_Hand",
+        "L_Finger"
+      ],
+      "before": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 45,
+            "gapBound": 0,
+            "limb": "L_Hand",
+            "victim": "Spine1",
+            "actorPoint": [
+              -0.0313187,
+              1.1391115,
+              -0.6133559
+            ],
+            "victimPoint": [
+              -0.0312122,
+              1.139153,
+              -0.61409
+            ],
+            "pairsByBone": [
+              [
+                "L_Hand",
+                "Spine1",
+                18
+              ],
+              [
+                "L_Hand",
+                "Head",
+                15
+              ],
+              [
+                "L_Finger0",
+                "Spine1",
+                9
+              ],
+              [
+                "L_Hand",
+                "Neck",
+                2
+              ],
+              [
+                "L_Finger1",
+                "Spine1",
+                1
+              ]
+            ],
+            "corePairs": 45
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 42,
+            "gapBound": 0,
+            "limb": "L_Hand",
+            "victim": "Head",
+            "actorPoint": [
+              -0.1004869,
+              1.1111647,
+              -0.6672099
+            ],
+            "victimPoint": [
+              -0.0978461,
+              1.1159894,
+              -0.6681917
+            ],
+            "pairsByBone": [
+              [
+                "L_Hand",
+                "Head",
+                34
+              ],
+              [
+                "L_Finger1",
+                "Head",
+                8
+              ]
+            ],
+            "corePairs": 42
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "otherRange": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "walk": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "after": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 49,
+            "gapBound": 0,
+            "limb": "L_Hand",
+            "victim": "Spine1",
+            "actorPoint": [
+              -0.0269168,
+              1.2008249,
+              -0.6923466
+            ],
+            "victimPoint": [
+              -0.0268157,
+              1.2019593,
+              -0.6927972
+            ],
+            "pairsByBone": [
+              [
+                "L_Hand",
+                "Spine1",
+                18
+              ],
+              [
+                "L_Hand",
+                "Neck",
+                12
+              ],
+              [
+                "L_Finger0",
+                "Spine1",
+                8
+              ],
+              [
+                "L_Finger0",
+                "L_Clavicle",
+                5
+              ],
+              [
+                "L_Hand",
+                "Head",
+                3
+              ],
+              [
+                "L_Hand",
+                "L_Clavicle",
+                2
+              ],
+              [
+                "L_Finger1",
+                "Spine1",
+                1
+              ]
+            ],
+            "corePairs": 49
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 22,
+            "gapBound": 0,
+            "limb": "L_Finger0",
+            "victim": "Head",
+            "actorPoint": [
+              -0.109234,
+              1.1282037,
+              -0.665278
+            ],
+            "victimPoint": [
+              -0.1115336,
+              1.1269642,
+              -0.6653572
+            ],
+            "pairsByBone": [
+              [
+                "L_Finger0",
+                "Head",
+                12
+              ],
+              [
+                "L_Finger1",
+                "Neck",
+                5
+              ],
+              [
+                "L_Hand",
+                "Neck",
+                3
+              ],
+              [
+                "L_Finger1",
+                "Head",
+                2
+              ]
+            ],
+            "corePairs": 22
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "otherRange": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "bindDeviation": 0.0,
+      "endpointDeviation": 4e-07,
+      "minimumSkinHeight": 0.0086746,
+      "angularPeak": [
+        52.7795915,
+        3,
+        "Bip01_L_UpperArm"
+      ],
+      "adjustment": [
+        0.03,
+        -0.003,
+        [
+          [
+            "L_UpperArm",
+            "L_Hand",
+            0.002,
+            0.061,
+            0.022
+          ]
+        ]
+      ],
+      "sha256": "c5251f86d290919c658a1244f271cef974501c116e1d87b9af17c52b2aa7c3c7"
+    },
+    "MajimaThug_Rush2": {
+      "source": "P_MJA_CMB_02",
+      "frame": 9,
+      "region": [
+        "L_Hand",
+        "L_Finger"
+      ],
+      "before": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 54,
+            "gapBound": 0,
+            "limb": "L_Hand",
+            "victim": "R_Clavicle",
+            "actorPoint": [
+              0.0911724,
+              1.0521107,
+              -0.6933489
+            ],
+            "victimPoint": [
+              0.0896991,
+              1.052008,
+              -0.6946244
+            ],
+            "pairsByBone": [
+              [
+                "L_Hand",
+                "R_Clavicle",
+                20
+              ],
+              [
+                "L_Finger1",
+                "Spine1",
+                11
+              ],
+              [
+                "L_Hand",
+                "R_UpperArm",
+                7
+              ],
+              [
+                "L_Finger1",
+                "R_UpperArm",
+                7
+              ],
+              [
+                "L_Hand",
+                "Spine1",
+                6
+              ],
+              [
+                "L_Finger0",
+                "Spine1",
+                2
+              ],
+              [
+                "L_Finger0",
+                "R_Clavicle",
+                1
+              ]
+            ],
+            "corePairs": 40
+          },
+          "0.9": {
+            "hit": false,
+            "pairs": 0,
+            "gapBound": 0.0010715,
+            "limb": "L_Finger0",
+            "victim": "Head",
+            "actorPoint": [
+              -0.009943,
+              1.1149268,
+              -0.6649565
+            ],
+            "victimPoint": [
+              -0.0103504,
+              1.1159039,
+              -0.6651222
+            ],
+            "pairsByBone": [],
+            "corePairs": 0
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "otherRange": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "walk": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "after": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 26,
+            "gapBound": 0,
+            "limb": "L_Hand",
+            "victim": "Spine1",
+            "actorPoint": [
+              -0.0197924,
+              1.159616,
+              -0.7818645
+            ],
+            "victimPoint": [
+              -0.0195903,
+              1.1600144,
+              -0.7820803
+            ],
+            "pairsByBone": [
+              [
+                "L_Hand",
+                "Spine1",
+                12
+              ],
+              [
+                "L_Hand",
+                "Head",
+                6
+              ],
+              [
+                "L_Hand",
+                "R_Clavicle",
+                4
+              ],
+              [
+                "L_Hand",
+                "Neck",
+                4
+              ]
+            ],
+            "corePairs": 26
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 46,
+            "gapBound": 0,
+            "limb": "L_Hand",
+            "victim": "Head",
+            "actorPoint": [
+              -0.0278347,
+              1.1401618,
+              -0.7564571
+            ],
+            "victimPoint": [
+              -0.0282472,
+              1.1400008,
+              -0.7536122
+            ],
+            "pairsByBone": [
+              [
+                "L_Hand",
+                "Head",
+                26
+              ],
+              [
+                "L_Finger1",
+                "Head",
+                7
+              ],
+              [
+                "L_Hand",
+                "Neck",
+                5
+              ],
+              [
+                "L_Finger1",
+                "Neck",
+                4
+              ],
+              [
+                "L_Finger1",
+                "Spine1",
+                3
+              ],
+              [
+                "L_Hand",
+                "Spine1",
+                1
+              ]
+            ],
+            "corePairs": 46
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "otherRange": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "bindDeviation": 0.0,
+      "endpointDeviation": 4e-07,
+      "minimumSkinHeight": 0.0072784,
+      "angularPeak": [
+        72.1168622,
+        8,
+        "Bip01_L_Forearm"
+      ],
+      "adjustment": [
+        0.038,
+        -0.014,
+        [
+          [
+            "L_UpperArm",
+            "L_Hand",
+            -0.034,
+            0.061,
+            -0.016
+          ]
+        ]
+      ],
+      "sha256": "f73d4c9b437e6b5741c5b86cfc84d2cd4c7c62e34e3379d67d6a48bafcf2e17b"
+    },
+    "MajimaThug_Rush3": {
+      "source": "P_MJA_CMB_03",
+      "frame": 10,
+      "region": [
+        "R_Forearm",
+        "R_Hand",
+        "R_Finger"
+      ],
+      "before": {
+        "center": {
+          "0.76": {
+            "hit": false,
+            "pairs": 0,
+            "gapBound": 0.2051925,
+            "limb": "R_Forearm",
+            "victim": "R_UpperArm",
+            "actorPoint": [
+              0.1509143,
+              0.9377869,
+              -0.4243464
+            ],
+            "victimPoint": [
+              0.1386488,
+              0.9987068,
+              -0.6199027
+            ],
+            "pairsByBone": [],
+            "corePairs": 0
+          },
+          "0.9": {
+            "hit": false,
+            "pairs": 0,
+            "gapBound": 0.3055809,
+            "limb": "R_Forearm",
+            "victim": "Head",
+            "actorPoint": [
+              0.1509143,
+              0.9377869,
+              -0.4243464
+            ],
+            "victimPoint": [
+              -0.0085346,
+              1.1447301,
+              -0.5828716
+            ],
+            "pairsByBone": [],
+            "corePairs": 0
+          }
+        },
+        "samples": {
+          "idle": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offset": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "otherRange": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "walk": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "after": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 72,
+            "gapBound": 0,
+            "limb": "R_Forearm",
+            "victim": "Spine1",
+            "actorPoint": [
+              -0.0242426,
+              1.0371327,
+              -0.6471646
+            ],
+            "victimPoint": [
+              -0.0241797,
+              1.0371354,
+              -0.6473954
+            ],
+            "pairsByBone": [
+              [
+                "R_Forearm",
+                "Spine1",
+                43
+              ],
+              [
+                "R_Forearm",
+                "R_UpperArm",
+                10
+              ],
+              [
+                "R_Hand",
+                "R_UpperArm",
+                9
+              ],
+              [
+                "R_Hand",
+                "Spine1",
+                4
+              ],
+              [
+                "R_Forearm",
+                "R_Clavicle",
+                2
+              ],
+              [
+                "R_Forearm",
+                "L_Clavicle",
+                2
+              ],
+              [
+                "R_Forearm",
+                "Spine",
+                1
+              ],
+              [
+                "R_Hand",
+                "Spine",
+                1
+              ]
+            ],
+            "corePairs": 53
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 43,
+            "gapBound": 0,
+            "limb": "R_Forearm",
+            "victim": "Head",
+            "actorPoint": [
+              -0.080571,
+              1.1036384,
+              -0.7524295
+            ],
+            "victimPoint": [
+              -0.0800718,
+              1.1038524,
+              -0.7511936
+            ],
+            "pairsByBone": [
+              [
+                "R_Forearm",
+                "Head",
+                43
+              ]
+            ],
+            "corePairs": 43
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "otherRange": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false
+        ]
+      },
+      "bindDeviation": 0.0,
+      "endpointDeviation": 4e-07,
+      "minimumSkinHeight": 0.0030003,
+      "angularPeak": [
+        63.5802086,
+        10,
+        "Bip01_R_Clavicle"
+      ],
+      "adjustment": [
+        0.318,
+        0.003,
+        [
+          [
+            "R_UpperArm",
+            "R_Forearm",
+            -0.03,
+            0.033,
+            -0.053
+          ],
+          [
+            "Spine1",
+            "R_UpperArm",
+            -0.098,
+            0.001,
+            0.006
+          ],
+          [
+            "R_Clavicle",
+            "R_UpperArm",
+            -0.02,
+            0.111,
+            -0.03
+          ]
+        ]
+      ],
+      "sha256": "f331562912177f0ca098dcc8c24598ab0bc1b0436db6b1c57e7b91c360eb40ca"
+    },
+    "MajimaThug_Rush4": {
+      "source": "P_MJA_CMB_04",
+      "frame": 11,
+      "region": [
+        "L_Foot",
+        "L_Calf"
+      ],
+      "before": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 110,
+            "gapBound": 0,
+            "limb": "L_Calf",
+            "victim": "Head",
+            "actorPoint": [
+              -0.1289329,
+              1.2168348,
+              -0.5494124
+            ],
+            "victimPoint": [
+              -0.1289806,
+              1.2168554,
+              -0.549431
+            ],
+            "pairsByBone": [
+              [
+                "L_Calf",
+                "Head",
+                68
+              ],
+              [
+                "L_Foot",
+                "Head",
+                28
+              ],
+              [
+                "L_Foot",
+                "Neck",
+                13
+              ],
+              [
+                "L_Foot",
+                "Spine1",
+                1
+              ]
+            ],
+            "corePairs": 110
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 73,
+            "gapBound": 0,
+            "limb": "L_Foot",
+            "victim": "Head",
+            "actorPoint": [
+              0.022826,
+              1.183609,
+              -0.5980914
+            ],
+            "victimPoint": [
+              0.0187394,
+              1.185167,
+              -0.5982913
+            ],
+            "pairsByBone": [
+              [
+                "L_Foot",
+                "Head",
+                62
+              ],
+              [
+                "L_Calf",
+                "Head",
+                11
+              ]
+            ],
+            "corePairs": 73
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "otherRange": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "after": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 110,
+            "gapBound": 0,
+            "limb": "L_Calf",
+            "victim": "Head",
+            "actorPoint": [
+              -0.1289329,
+              1.2168348,
+              -0.5494124
+            ],
+            "victimPoint": [
+              -0.1289806,
+              1.2168554,
+              -0.549431
+            ],
+            "pairsByBone": [
+              [
+                "L_Calf",
+                "Head",
+                68
+              ],
+              [
+                "L_Foot",
+                "Head",
+                28
+              ],
+              [
+                "L_Foot",
+                "Neck",
+                13
+              ],
+              [
+                "L_Foot",
+                "Spine1",
+                1
+              ]
+            ],
+            "corePairs": 110
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 73,
+            "gapBound": 0,
+            "limb": "L_Foot",
+            "victim": "Head",
+            "actorPoint": [
+              0.022826,
+              1.183609,
+              -0.5980914
+            ],
+            "victimPoint": [
+              0.0187394,
+              1.185167,
+              -0.5982913
+            ],
+            "pairsByBone": [
+              [
+                "L_Foot",
+                "Head",
+                62
+              ],
+              [
+                "L_Calf",
+                "Head",
+                11
+              ]
+            ],
+            "corePairs": 73
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "otherRange": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "bindDeviation": 0.0,
+      "endpointDeviation": 0.0,
+      "minimumSkinHeight": 0.0115267,
+      "angularPeak": [
+        50.1013262,
+        10,
+        "Bip01_L_Calf"
+      ],
+      "adjustment": null,
+      "sha256": "6a3d3e9e185da7ffcb84307700277a44584da3812d91d78994f15700441c551d"
+    },
+    "MajimaThug_Rush5": {
+      "source": "P_MJA_CMB_05",
+      "frame": 8,
+      "region": [
+        "L_Hand",
+        "L_Finger"
+      ],
+      "before": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 10,
+            "gapBound": 0,
+            "limb": "L_Finger1",
+            "victim": "Spine1",
+            "actorPoint": [
+              -0.0710885,
+              0.9807099,
+              -0.6992536
+            ],
+            "victimPoint": [
+              -0.075164,
+              0.9767094,
+              -0.6932574
+            ],
+            "pairsByBone": [
+              [
+                "L_Finger1",
+                "Spine1",
+                5
+              ],
+              [
+                "L_Hand",
+                "Spine1",
+                3
+              ],
+              [
+                "L_Finger1",
+                "Spine",
+                2
+              ]
+            ],
+            "corePairs": 10
+          },
+          "0.9": {
+            "hit": false,
+            "pairs": 0,
+            "gapBound": 0.059095,
+            "limb": "L_Hand",
+            "victim": "Head",
+            "actorPoint": [
+              -0.0700788,
+              1.0256745,
+              -0.6502382
+            ],
+            "victimPoint": [
+              -0.0598377,
+              1.083133,
+              -0.6595041
+            ],
+            "pairsByBone": [],
+            "corePairs": 0
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offset": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "otherRange": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "walk": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "after": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 61,
+            "gapBound": 0,
+            "limb": "L_Finger0",
+            "victim": "Spine1",
+            "actorPoint": [
+              -0.1554109,
+              1.0410695,
+              -0.8062516
+            ],
+            "victimPoint": [
+              -0.1550029,
+              1.0410411,
+              -0.8061787
+            ],
+            "pairsByBone": [
+              [
+                "L_Finger0",
+                "Spine1",
+                21
+              ],
+              [
+                "L_Finger0",
+                "L_UpperArm",
+                14
+              ],
+              [
+                "L_Hand",
+                "L_UpperArm",
+                12
+              ],
+              [
+                "L_Hand",
+                "Spine1",
+                8
+              ],
+              [
+                "L_Finger1",
+                "Spine1",
+                3
+              ],
+              [
+                "L_Finger1",
+                "Spine",
+                3
+              ]
+            ],
+            "corePairs": 35
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 37,
+            "gapBound": 0,
+            "limb": "L_Hand",
+            "victim": "Spine1",
+            "actorPoint": [
+              -0.1291626,
+              1.0238993,
+              -0.8449101
+            ],
+            "victimPoint": [
+              -0.1304715,
+              1.0233629,
+              -0.8434393
+            ],
+            "pairsByBone": [
+              [
+                "L_Hand",
+                "Spine1",
+                17
+              ],
+              [
+                "L_Hand",
+                "Head",
+                16
+              ],
+              [
+                "L_Finger1",
+                "Spine1",
+                4
+              ]
+            ],
+            "corePairs": 37
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "otherRange": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "bindDeviation": 0.0,
+      "endpointDeviation": 4e-07,
+      "minimumSkinHeight": 0.0056534,
+      "angularPeak": [
+        60.9604172,
+        8,
+        "Bip01_L_Clavicle"
+      ],
+      "adjustment": [
+        0.157,
+        0.003,
+        [
+          [
+            "L_UpperArm",
+            "L_Hand",
+            -0.0,
+            0.056,
+            0.007
+          ]
+        ]
+      ],
+      "sha256": "90b17c0edc185a96d422d5ad4a4b97a5bb2f44f802e239e9218fba2ad695da77"
+    },
+    "MajimaThug_Rush6": {
+      "source": "P_MJA_CMB_06",
+      "frame": 7,
+      "region": [
+        "R_Hand",
+        "R_Finger"
+      ],
+      "before": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 44,
+            "gapBound": 0,
+            "limb": "R_Hand",
+            "victim": "Pelvis",
+            "actorPoint": [
+              0.1741093,
+              0.8301862,
+              -0.7542091
+            ],
+            "victimPoint": [
+              0.175241,
+              0.8306405,
+              -0.7530599
+            ],
+            "pairsByBone": [
+              [
+                "R_Hand",
+                "Pelvis",
+                14
+              ],
+              [
+                "R_Hand",
+                "R_Forearm",
+                12
+              ],
+              [
+                "R_Finger0",
+                "R_Forearm",
+                8
+              ],
+              [
+                "R_Finger1",
+                "Pelvis",
+                5
+              ],
+              [
+                "R_Hand",
+                "Spine",
+                3
+              ],
+              [
+                "R_Hand",
+                "R_UpperArm",
+                2
+              ]
+            ],
+            "corePairs": 42
+          },
+          "0.9": {
+            "hit": false,
+            "pairs": 0,
+            "gapBound": 0.0148242,
+            "limb": "R_Finger1",
+            "victim": "R_Forearm",
+            "actorPoint": [
+              0.140128,
+              0.785486,
+              -0.8107941
+            ],
+            "victimPoint": [
+              0.1500662,
+              0.7888659,
+              -0.8212613
+            ],
+            "pairsByBone": [],
+            "corePairs": 0
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "otherRange": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "walk": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "after": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 25,
+            "gapBound": 0,
+            "limb": "R_Hand",
+            "victim": "Spine1",
+            "actorPoint": [
+              0.0282609,
+              1.1145577,
+              -0.8113216
+            ],
+            "victimPoint": [
+              0.0279758,
+              1.1141233,
+              -0.8108523
+            ],
+            "pairsByBone": [
+              [
+                "R_Hand",
+                "Spine1",
+                21
+              ],
+              [
+                "R_Finger1",
+                "Spine1",
+                4
+              ]
+            ],
+            "corePairs": 25
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 53,
+            "gapBound": 0,
+            "limb": "R_Hand",
+            "victim": "R_Clavicle",
+            "actorPoint": [
+              0.1074664,
+              1.0682683,
+              -0.8444546
+            ],
+            "victimPoint": [
+              0.1056305,
+              1.0693446,
+              -0.8473423
+            ],
+            "pairsByBone": [
+              [
+                "R_Hand",
+                "R_Clavicle",
+                17
+              ],
+              [
+                "R_Hand",
+                "Spine1",
+                13
+              ],
+              [
+                "R_Hand",
+                "R_UpperArm",
+                8
+              ],
+              [
+                "R_Finger1",
+                "Spine1",
+                6
+              ],
+              [
+                "R_Finger1",
+                "R_UpperArm",
+                5
+              ],
+              [
+                "R_Finger0",
+                "R_Clavicle",
+                2
+              ],
+              [
+                "R_Finger0",
+                "R_UpperArm",
+                2
+              ]
+            ],
+            "corePairs": 38
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "otherRange": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "bindDeviation": 0.0,
+      "endpointDeviation": 4e-07,
+      "minimumSkinHeight": 0.0030001,
+      "angularPeak": [
+        69.7302427,
+        6,
+        "Bip01_R_Forearm"
+      ],
+      "adjustment": [
+        0.075,
+        0.003,
+        [
+          [
+            "R_UpperArm",
+            "R_Hand",
+            -0.02,
+            0.174,
+            0.106
+          ]
+        ]
+      ],
+      "sha256": "7153f62dda8f874a5acdff808cb7bba2b47c0cbe4b2e720d68fdd32689472839"
+    },
+    "MajimaThug_Rush7": {
+      "source": "P_MJA_CMB_07",
+      "frame": 7,
+      "region": [
+        "L_Hand",
+        "L_Finger"
+      ],
+      "before": {
+        "center": {
+          "0.76": {
+            "hit": false,
+            "pairs": 0,
+            "gapBound": 0.0252506,
+            "limb": "L_Hand",
+            "victim": "R_UpperArm",
+            "actorPoint": [
+              0.0889373,
+              1.0956383,
+              -0.5689914
+            ],
+            "victimPoint": [
+              0.0837279,
+              1.0974514,
+              -0.5936322
+            ],
+            "pairsByBone": [],
+            "corePairs": 0
+          },
+          "0.9": {
+            "hit": false,
+            "pairs": 0,
+            "gapBound": 0.0472419,
+            "limb": "L_Finger1",
+            "victim": "Head",
+            "actorPoint": [
+              0.0560903,
+              1.1532151,
+              -0.5745897
+            ],
+            "victimPoint": [
+              0.0131982,
+              1.1715086,
+              -0.5821666
+            ],
+            "pairsByBone": [],
+            "corePairs": 0
+          }
+        },
+        "samples": {
+          "idle": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offset": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "otherRange": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "walk": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "after": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 52,
+            "gapBound": 0,
+            "limb": "L_Hand",
+            "victim": "Spine1",
+            "actorPoint": [
+              0.0474734,
+              1.1839584,
+              -0.684271
+            ],
+            "victimPoint": [
+              0.0475811,
+              1.1843785,
+              -0.6842216
+            ],
+            "pairsByBone": [
+              [
+                "L_Hand",
+                "Spine1",
+                21
+              ],
+              [
+                "L_Finger0",
+                "Spine1",
+                14
+              ],
+              [
+                "L_Hand",
+                "R_Clavicle",
+                8
+              ],
+              [
+                "L_Finger1",
+                "Spine1",
+                5
+              ],
+              [
+                "L_Finger1",
+                "Neck",
+                3
+              ],
+              [
+                "L_Hand",
+                "Neck",
+                1
+              ]
+            ],
+            "corePairs": 52
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 44,
+            "gapBound": 0,
+            "limb": "L_Hand",
+            "victim": "Head",
+            "actorPoint": [
+              0.0145986,
+              1.1583806,
+              -0.6987184
+            ],
+            "victimPoint": [
+              0.0145266,
+              1.1584047,
+              -0.6987052
+            ],
+            "pairsByBone": [
+              [
+                "L_Hand",
+                "Head",
+                25
+              ],
+              [
+                "L_Finger0",
+                "Head",
+                18
+              ],
+              [
+                "L_Finger1",
+                "Head",
+                1
+              ]
+            ],
+            "corePairs": 44
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "otherRange": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      "bindDeviation": 0.0,
+      "endpointDeviation": 4e-07,
+      "minimumSkinHeight": 0.003,
+      "angularPeak": [
+        107.018627,
+        6,
+        "Bip01_L_Thigh"
+      ],
+      "adjustment": [
+        0.148,
+        -0.044,
+        [
+          [
+            "L_UpperArm",
+            "L_Hand",
+            -0.109,
+            0.024,
+            -0.043
+          ]
+        ]
+      ],
+      "sha256": "7461d04ed8e7554ba5c342a9fb00ab576b5c0b4634c49ae4f0d212b794a5fe3f"
+    },
+    "MajimaThug_Rush8": {
+      "source": "P_MJA_CMB_08",
+      "frame": 7,
+      "region": [
+        "R_Hand",
+        "R_Finger"
+      ],
+      "before": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 49,
+            "gapBound": 0,
+            "limb": "R_Hand",
+            "victim": "R_Thigh",
+            "actorPoint": [
+              0.0949877,
+              0.6475341,
+              -0.7511799
+            ],
+            "victimPoint": [
+              0.09397,
+              0.6460511,
+              -0.7509845
+            ],
+            "pairsByBone": [
+              [
+                "R_Hand",
+                "R_Thigh",
+                22
+              ],
+              [
+                "R_Hand",
+                "R_Finger1",
+                8
+              ],
+              [
+                "R_Finger0",
+                "R_Thigh",
+                8
+              ],
+              [
+                "R_Hand",
+                "R_Finger0",
+                7
+              ],
+              [
+                "R_Hand",
+                "R_Hand",
+                4
+              ]
+            ],
+            "corePairs": 30
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 25,
+            "gapBound": 0,
+            "limb": "R_Finger1",
+            "victim": "R_Hand",
+            "actorPoint": [
+              0.089814,
+              0.6490044,
+              -0.8455068
+            ],
+            "victimPoint": [
+              0.0925296,
+              0.6529619,
+              -0.8460281
+            ],
+            "pairsByBone": [
+              [
+                "R_Finger1",
+                "R_Hand",
+                14
+              ],
+              [
+                "R_Finger1",
+                "R_Finger0",
+                8
+              ],
+              [
+                "R_Hand",
+                "R_Finger0",
+                2
+              ],
+              [
+                "R_Finger1",
+                "R_Finger1",
+                1
+              ]
+            ],
+            "corePairs": 0
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "otherRange": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        "quarterFrames": [
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "after": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 38,
+            "gapBound": 0,
+            "limb": "R_Hand",
+            "victim": "R_Thigh",
+            "actorPoint": [
+              0.0312559,
+              0.7012067,
+              -0.9090119
+            ],
+            "victimPoint": [
+              0.0330457,
+              0.6998922,
+              -0.9085026
+            ],
+            "pairsByBone": [
+              [
+                "R_Hand",
+                "R_Thigh",
+                11
+              ],
+              [
+                "R_Hand",
+                "Pelvis",
+                11
+              ],
+              [
+                "R_Hand",
+                "L_Thigh",
+                9
+              ],
+              [
+                "R_Finger1",
+                "Pelvis",
+                7
+              ]
+            ],
+            "corePairs": 38
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 56,
+            "gapBound": 0,
+            "limb": "R_Hand",
+            "victim": "R_Thigh",
+            "actorPoint": [
+              0.0335054,
+              0.7120469,
+              -0.8847158
+            ],
+            "victimPoint": [
+              0.0331423,
+              0.7123342,
+              -0.8838924
+            ],
+            "pairsByBone": [
+              [
+                "R_Hand",
+                "R_Thigh",
+                26
+              ],
+              [
+                "R_Finger0",
+                "R_Thigh",
+                14
+              ],
+              [
+                "R_Hand",
+                "R_Finger0",
+                8
+              ],
+              [
+                "R_Finger0",
+                "Pelvis",
+                7
+              ],
+              [
+                "R_Finger1",
+                "R_Thigh",
+                1
+              ]
+            ],
+            "corePairs": 48
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "otherRange": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "bindDeviation": 0.0,
+      "endpointDeviation": 4e-07,
+      "minimumSkinHeight": 0.0034422,
+      "angularPeak": [
+        72.4486556,
+        5,
+        "Bip01_L_Thigh"
+      ],
+      "adjustment": [
+        0.121,
+        -0.007,
+        [
+          [
+            "R_UpperArm",
+            "R_Hand",
+            -0.019,
+            -0.005,
+            0.006
+          ]
+        ]
+      ],
+      "sha256": "0c53b598fe01681a846d98ce9abaf6aaf0e2c668a4b863e21dd78cddadb3f7ac"
+    },
+    "MajimaThug_RushRepeat": {
+      "source": "P_MJA_CMB_05_re",
+      "frame": 6,
+      "region": [
+        "L_Hand",
+        "L_Finger"
+      ],
+      "before": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 10,
+            "gapBound": 0,
+            "limb": "L_Finger1",
+            "victim": "Spine1",
+            "actorPoint": [
+              -0.0709388,
+              0.9812783,
+              -0.6991882
+            ],
+            "victimPoint": [
+              -0.0751625,
+              0.9771324,
+              -0.6929742
+            ],
+            "pairsByBone": [
+              [
+                "L_Finger1",
+                "Spine1",
+                5
+              ],
+              [
+                "L_Hand",
+                "Spine1",
+                3
+              ],
+              [
+                "L_Finger1",
+                "Spine",
+                2
+              ]
+            ],
+            "corePairs": 10
+          },
+          "0.9": {
+            "hit": false,
+            "pairs": 0,
+            "gapBound": 0.0584822,
+            "limb": "L_Hand",
+            "victim": "Head",
+            "actorPoint": [
+              -0.0699433,
+              1.0262851,
+              -0.6502112
+            ],
+            "victimPoint": [
+              -0.0598377,
+              1.083133,
+              -0.6595041
+            ],
+            "pairsByBone": [],
+            "corePairs": 0
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offset": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "otherRange": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "walk": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "after": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 61,
+            "gapBound": 0,
+            "limb": "L_Finger0",
+            "victim": "Spine1",
+            "actorPoint": [
+              -0.1552685,
+              1.0416827,
+              -0.8062654
+            ],
+            "victimPoint": [
+              -0.1549544,
+              1.0416609,
+              -0.8062092
+            ],
+            "pairsByBone": [
+              [
+                "L_Finger0",
+                "Spine1",
+                21
+              ],
+              [
+                "L_Finger0",
+                "L_UpperArm",
+                14
+              ],
+              [
+                "L_Hand",
+                "L_UpperArm",
+                12
+              ],
+              [
+                "L_Hand",
+                "Spine1",
+                8
+              ],
+              [
+                "L_Finger1",
+                "Spine1",
+                3
+              ],
+              [
+                "L_Finger1",
+                "Spine",
+                3
+              ]
+            ],
+            "corePairs": 35
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 37,
+            "gapBound": 0,
+            "limb": "L_Hand",
+            "victim": "Spine1",
+            "actorPoint": [
+              -0.1290087,
+              1.02448,
+              -0.8449017
+            ],
+            "victimPoint": [
+              -0.1304749,
+              1.0238792,
+              -0.843254
+            ],
+            "pairsByBone": [
+              [
+                "L_Hand",
+                "Spine1",
+                17
+              ],
+              [
+                "L_Hand",
+                "Head",
+                16
+              ],
+              [
+                "L_Finger1",
+                "Spine1",
+                4
+              ]
+            ],
+            "corePairs": 37
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "otherRange": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "bindDeviation": 0.0,
+      "endpointDeviation": 4e-07,
+      "minimumSkinHeight": 0.0030002,
+      "angularPeak": [
+        69.9343213,
+        3,
+        "Bip01"
+      ],
+      "adjustment": [
+        0.157,
+        0.003,
+        [
+          [
+            "L_UpperArm",
+            "L_Hand",
+            -0.0,
+            0.056,
+            0.007
+          ]
+        ]
+      ],
+      "sha256": "c3aeb0dbde5400d4a5485ee84aa49fb4bd8f9772866fb15320c547c388726595"
+    },
+    "MajimaThug_Finish1": {
+      "source": "P_MJA_CMB_01_fin",
+      "frame": 13,
+      "region": [
+        "R_Foot",
+        "R_Calf",
+        "R_Thigh"
+      ],
+      "before": {
+        "center": {
+          "0.76": {
+            "hit": false,
+            "pairs": 0,
+            "gapBound": 0.0676597,
+            "limb": "R_Foot",
+            "victim": "Head",
+            "actorPoint": [
+              0.0933601,
+              1.2184241,
+              -0.4332424
+            ],
+            "victimPoint": [
+              0.0275633,
+              1.2130867,
+              -0.4480789
+            ],
+            "pairsByBone": [],
+            "corePairs": 0
+          },
+          "0.9": {
+            "hit": false,
+            "pairs": 0,
+            "gapBound": 0.1465934,
+            "limb": "R_Foot",
+            "victim": "Head",
+            "actorPoint": [
+              0.0919164,
+              1.1657547,
+              -0.4479583
+            ],
+            "victimPoint": [
+              0.0030592,
+              1.2026721,
+              -0.5585526
+            ],
+            "pairsByBone": [],
+            "corePairs": 0
+          }
+        },
+        "samples": {
+          "idle": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offset": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "otherRange": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "walk": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "after": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 135,
+            "gapBound": 0,
+            "limb": "R_Foot",
+            "victim": "Head",
+            "actorPoint": [
+              0.0049759,
+              1.188121,
+              -0.7227775
+            ],
+            "victimPoint": [
+              0.0049068,
+              1.1873461,
+              -0.7224697
+            ],
+            "pairsByBone": [
+              [
+                "R_Foot",
+                "Head",
+                55
+              ],
+              [
+                "R_Calf",
+                "Head",
+                26
+              ],
+              [
+                "R_Foot",
+                "Spine1",
+                24
+              ],
+              [
+                "R_Foot",
+                "Neck",
+                17
+              ],
+              [
+                "R_Calf",
+                "R_UpperArm",
+                6
+              ],
+              [
+                "R_Calf",
+                "R_Clavicle",
+                4
+              ],
+              [
+                "R_Calf",
+                "Neck",
+                3
+              ]
+            ],
+            "corePairs": 129
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 41,
+            "gapBound": 0,
+            "limb": "R_Foot",
+            "victim": "Head",
+            "actorPoint": [
+              -0.0758047,
+              1.1111897,
+              -0.6173477
+            ],
+            "victimPoint": [
+              -0.0749812,
+              1.1126357,
+              -0.6169869
+            ],
+            "pairsByBone": [
+              [
+                "R_Foot",
+                "Head",
+                36
+              ],
+              [
+                "R_Calf",
+                "Head",
+                5
+              ]
+            ],
+            "corePairs": 41
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "otherRange": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "bindDeviation": 0.0,
+      "endpointDeviation": 4e-07,
+      "minimumSkinHeight": 0.0027684,
+      "angularPeak": [
+        86.1078371,
+        12,
+        "Bip01_L_Calf"
+      ],
+      "adjustment": [
+        0.201,
+        -0.006,
+        [
+          [
+            "R_Thigh",
+            "R_Foot",
+            -0.144,
+            -0.002,
+            0.03
+          ],
+          [
+            "R_Calf",
+            "R_Foot",
+            0.02,
+            0.012,
+            -0.129
+          ]
+        ]
+      ],
+      "sha256": "f55fcf6faf3f70d28989e7009ab280a1c3d98a9d6dc37256ae17cd737832df7a"
+    },
+    "MajimaThug_Finish2": {
+      "source": "P_MJA_CMB_02_fin",
+      "frame": 17,
+      "region": [
+        "R_Hand",
+        "R_Finger"
+      ],
+      "before": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 34,
+            "gapBound": 0,
+            "limb": "R_Hand",
+            "victim": "Spine1",
+            "actorPoint": [
+              -0.0557096,
+              1.220449,
+              -0.6831713
+            ],
+            "victimPoint": [
+              -0.0565529,
+              1.21069,
+              -0.6787457
+            ],
+            "pairsByBone": [
+              [
+                "R_Hand",
+                "Spine1",
+                9
+              ],
+              [
+                "R_Hand",
+                "Neck",
+                9
+              ],
+              [
+                "R_Hand",
+                "Head",
+                7
+              ],
+              [
+                "R_Finger1",
+                "Spine1",
+                5
+              ],
+              [
+                "R_Finger1",
+                "Neck",
+                3
+              ],
+              [
+                "R_Hand",
+                "L_Clavicle",
+                1
+              ]
+            ],
+            "corePairs": 34
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 52,
+            "gapBound": 0,
+            "limb": "R_Hand",
+            "victim": "Head",
+            "actorPoint": [
+              -0.1370317,
+              1.214889,
+              -0.6521878
+            ],
+            "victimPoint": [
+              -0.1352531,
+              1.2155422,
+              -0.6523694
+            ],
+            "pairsByBone": [
+              [
+                "R_Hand",
+                "Head",
+                38
+              ],
+              [
+                "R_Finger1",
+                "Head",
+                8
+              ],
+              [
+                "R_Finger0",
+                "Head",
+                6
+              ]
+            ],
+            "corePairs": 52
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "otherRange": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "after": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 45,
+            "gapBound": 0,
+            "limb": "R_Hand",
+            "victim": "Spine1",
+            "actorPoint": [
+              -0.0675445,
+              1.1311202,
+              -0.649438
+            ],
+            "victimPoint": [
+              -0.0697498,
+              1.1296782,
+              -0.6487051
+            ],
+            "pairsByBone": [
+              [
+                "R_Hand",
+                "Spine1",
+                21
+              ],
+              [
+                "R_Finger1",
+                "Spine1",
+                9
+              ],
+              [
+                "R_Hand",
+                "Neck",
+                6
+              ],
+              [
+                "R_Hand",
+                "Head",
+                6
+              ],
+              [
+                "R_Finger1",
+                "Neck",
+                2
+              ],
+              [
+                "R_Hand",
+                "L_Clavicle",
+                1
+              ]
+            ],
+            "corePairs": 45
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 45,
+            "gapBound": 0,
+            "limb": "R_Finger0",
+            "victim": "Head",
+            "actorPoint": [
+              -0.1122454,
+              1.2402368,
+              -0.6998847
+            ],
+            "victimPoint": [
+              -0.1150862,
+              1.2415997,
+              -0.7014596
+            ],
+            "pairsByBone": [
+              [
+                "R_Finger0",
+                "Head",
+                25
+              ],
+              [
+                "R_Hand",
+                "Head",
+                16
+              ],
+              [
+                "R_Finger1",
+                "Head",
+                4
+              ]
+            ],
+            "corePairs": 45
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "otherRange": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "bindDeviation": 0.0,
+      "endpointDeviation": 4e-07,
+      "minimumSkinHeight": 0.0036325,
+      "angularPeak": [
+        78.0000072,
+        17,
+        "Bip01_R_Forearm"
+      ],
+      "adjustment": [
+        0.033,
+        -0.001,
+        [
+          [
+            "R_UpperArm",
+            "R_Hand",
+            0.033,
+            0.012,
+            -0.022
+          ]
+        ]
+      ],
+      "sha256": "266470ece42aa8b9fd58f8821bb29561770c57193298741bb16686fc447f5138"
+    },
+    "MajimaThug_Finish3": {
+      "source": "P_MJA_CMB_03_fin",
+      "frame": 17,
+      "region": [
+        "L_Foot",
+        "L_Calf"
+      ],
+      "before": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 56,
+            "gapBound": 0,
+            "limb": "L_Calf",
+            "victim": "Head",
+            "actorPoint": [
+              0.0306276,
+              1.2545682,
+              -0.4506133
+            ],
+            "victimPoint": [
+              0.0247613,
+              1.2541692,
+              -0.4505958
+            ],
+            "pairsByBone": [
+              [
+                "L_Calf",
+                "Head",
+                56
+              ]
+            ],
+            "corePairs": 56
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 39,
+            "gapBound": 0,
+            "limb": "L_Foot",
+            "victim": "Head",
+            "actorPoint": [
+              -0.034447,
+              1.2854686,
+              -0.5667559
+            ],
+            "victimPoint": [
+              -0.0345484,
+              1.2851392,
+              -0.5670006
+            ],
+            "pairsByBone": [
+              [
+                "L_Foot",
+                "Head",
+                21
+              ],
+              [
+                "L_Calf",
+                "Head",
+                18
+              ]
+            ],
+            "corePairs": 39
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "otherRange": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      "after": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 96,
+            "gapBound": 0,
+            "limb": "L_Calf",
+            "victim": "Head",
+            "actorPoint": [
+              -0.036682,
+              1.2532783,
+              -0.5989183
+            ],
+            "victimPoint": [
+              -0.036261,
+              1.2541522,
+              -0.5993757
+            ],
+            "pairsByBone": [
+              [
+                "L_Calf",
+                "Head",
+                83
+              ],
+              [
+                "L_Foot",
+                "Head",
+                10
+              ],
+              [
+                "L_Calf",
+                "R_Clavicle",
+                2
+              ],
+              [
+                "L_Foot",
+                "Neck",
+                1
+              ]
+            ],
+            "corePairs": 96
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 56,
+            "gapBound": 0,
+            "limb": "L_Calf",
+            "victim": "Head",
+            "actorPoint": [
+              0.0126028,
+              1.2848607,
+              -0.6709086
+            ],
+            "victimPoint": [
+              0.0104811,
+              1.2838695,
+              -0.6696241
+            ],
+            "pairsByBone": [
+              [
+                "L_Calf",
+                "Head",
+                34
+              ],
+              [
+                "L_Foot",
+                "Head",
+                22
+              ]
+            ],
+            "corePairs": 56
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "otherRange": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "bindDeviation": 0.0,
+      "endpointDeviation": 4e-07,
+      "minimumSkinHeight": 0.0062076,
+      "angularPeak": [
+        89.8129312,
+        17,
+        "Bip01_L_Calf"
+      ],
+      "adjustment": [
+        0.009,
+        -0.008,
+        [
+          [
+            "L_Thigh",
+            "L_Foot",
+            -0.036,
+            0.006,
+            -0.023
+          ]
+        ]
+      ],
+      "sha256": "fc83e9beaa8a9c7a6e73e1838e3635f16500feb94e929b123f7da07af0c514be"
+    },
+    "MajimaThug_Finish4": {
+      "source": "P_MJA_CMB_04_fin",
+      "frame": 17,
+      "region": [
+        "R_Foot",
+        "R_Calf"
+      ],
+      "before": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 117,
+            "gapBound": 0,
+            "limb": "R_Calf",
+            "victim": "Head",
+            "actorPoint": [
+              -0.0627783,
+              1.0980351,
+              -0.5167022
+            ],
+            "victimPoint": [
+              -0.0661032,
+              1.0957373,
+              -0.5149264
+            ],
+            "pairsByBone": [
+              [
+                "R_Calf",
+                "Head",
+                63
+              ],
+              [
+                "R_Foot",
+                "Spine1",
+                29
+              ],
+              [
+                "R_Foot",
+                "L_Clavicle",
+                14
+              ],
+              [
+                "R_Foot",
+                "Neck",
+                8
+              ],
+              [
+                "R_Calf",
+                "Neck",
+                3
+              ]
+            ],
+            "corePairs": 117
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 66,
+            "gapBound": 0,
+            "limb": "R_Foot",
+            "victim": "Head",
+            "actorPoint": [
+              -0.044476,
+              1.2411635,
+              -0.7803085
+            ],
+            "victimPoint": [
+              -0.0459083,
+              1.2381908,
+              -0.7787526
+            ],
+            "pairsByBone": [
+              [
+                "R_Foot",
+                "Head",
+                36
+              ],
+              [
+                "R_Calf",
+                "Head",
+                27
+              ],
+              [
+                "R_Foot",
+                "Neck",
+                3
+              ]
+            ],
+            "corePairs": 66
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "otherRange": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "after": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 138,
+            "gapBound": 0,
+            "limb": "R_Calf",
+            "victim": "Head",
+            "actorPoint": [
+              -0.1135183,
+              1.1434791,
+              -0.6791525
+            ],
+            "victimPoint": [
+              -0.1135571,
+              1.1435105,
+              -0.6790556
+            ],
+            "pairsByBone": [
+              [
+                "R_Calf",
+                "Head",
+                72
+              ],
+              [
+                "R_Foot",
+                "Spine1",
+                37
+              ],
+              [
+                "R_Calf",
+                "Spine1",
+                12
+              ],
+              [
+                "R_Calf",
+                "Neck",
+                9
+              ],
+              [
+                "R_Foot",
+                "L_Clavicle",
+                6
+              ],
+              [
+                "R_Foot",
+                "Neck",
+                1
+              ],
+              [
+                "R_Calf",
+                "L_Clavicle",
+                1
+              ]
+            ],
+            "corePairs": 138
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 102,
+            "gapBound": 0,
+            "limb": "R_Foot",
+            "victim": "Head",
+            "actorPoint": [
+              -0.0629811,
+              1.1092176,
+              -0.6335306
+            ],
+            "victimPoint": [
+              -0.0639675,
+              1.1081951,
+              -0.6330092
+            ],
+            "pairsByBone": [
+              [
+                "R_Foot",
+                "Head",
+                49
+              ],
+              [
+                "R_Calf",
+                "Head",
+                33
+              ],
+              [
+                "R_Foot",
+                "Neck",
+                18
+              ],
+              [
+                "R_Foot",
+                "Spine1",
+                2
+              ]
+            ],
+            "corePairs": 102
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "otherRange": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "bindDeviation": 0.0,
+      "endpointDeviation": 4e-07,
+      "minimumSkinHeight": 0.0072667,
+      "angularPeak": [
+        78.0000072,
+        17,
+        "Bip01_R_Calf"
+      ],
+      "adjustment": [
+        0.02,
+        0,
+        [
+          [
+            "R_Thigh",
+            "R_Foot",
+            0.04,
+            0,
+            0
+          ]
+        ]
+      ],
+      "sha256": "e811b0d35cb81a60fb5c522ff722f7a4f191c56b7cbf39f427236a9003c59dfa"
+    },
+    "MajimaThug_Finish5": {
+      "source": "P_MJA_CMB_05_fin",
+      "frame": 13,
+      "region": [
+        "L_Foot",
+        "L_Calf"
+      ],
+      "before": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 47,
+            "gapBound": 0,
+            "limb": "L_Foot",
+            "victim": "Spine",
+            "actorPoint": [
+              -0.0043393,
+              0.9784557,
+              -0.6664832
+            ],
+            "victimPoint": [
+              -0.0043552,
+              0.9784353,
+              -0.6664394
+            ],
+            "pairsByBone": [
+              [
+                "L_Foot",
+                "Spine",
+                27
+              ],
+              [
+                "L_Calf",
+                "Spine",
+                11
+              ],
+              [
+                "L_Calf",
+                "Spine1",
+                7
+              ],
+              [
+                "L_Foot",
+                "Pelvis",
+                2
+              ]
+            ],
+            "corePairs": 47
+          },
+          "0.9": {
+            "hit": false,
+            "pairs": 0,
+            "gapBound": 0.0047213,
+            "limb": "L_Foot",
+            "victim": "Spine1",
+            "actorPoint": [
+              -0.1021215,
+              0.990514,
+              -0.8358502
+            ],
+            "victimPoint": [
+              -0.0997977,
+              0.9927949,
+              -0.839269
+            ],
+            "pairsByBone": [],
+            "corePairs": 0
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "otherRange": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false
+        ]
+      },
+      "after": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 87,
+            "gapBound": 0,
+            "limb": "L_Foot",
+            "victim": "Spine",
+            "actorPoint": [
+              0.0054223,
+              0.8839948,
+              -0.892637
+            ],
+            "victimPoint": [
+              0.0053132,
+              0.8839518,
+              -0.8924136
+            ],
+            "pairsByBone": [
+              [
+                "L_Foot",
+                "Spine",
+                22
+              ],
+              [
+                "L_Calf",
+                "R_UpperArm",
+                20
+              ],
+              [
+                "L_Calf",
+                "Spine",
+                16
+              ],
+              [
+                "L_Foot",
+                "R_Forearm",
+                10
+              ],
+              [
+                "L_Foot",
+                "Pelvis",
+                8
+              ],
+              [
+                "L_Calf",
+                "R_Forearm",
+                5
+              ],
+              [
+                "L_Foot",
+                "R_UpperArm",
+                4
+              ],
+              [
+                "L_Calf",
+                "Spine1",
+                2
+              ]
+            ],
+            "corePairs": 63
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 37,
+            "gapBound": 0,
+            "limb": "L_Foot",
+            "victim": "Spine",
+            "actorPoint": [
+              0.1165338,
+              0.986326,
+              -0.7717595
+            ],
+            "victimPoint": [
+              0.1246769,
+              0.9926334,
+              -0.7802036
+            ],
+            "pairsByBone": [
+              [
+                "L_Foot",
+                "Spine",
+                18
+              ],
+              [
+                "L_Foot",
+                "R_UpperArm",
+                15
+              ],
+              [
+                "L_Foot",
+                "Spine1",
+                3
+              ],
+              [
+                "L_Calf",
+                "Spine",
+                1
+              ]
+            ],
+            "corePairs": 22
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "otherRange": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      "bindDeviation": 0.0,
+      "endpointDeviation": 4e-07,
+      "minimumSkinHeight": 0.0086327,
+      "angularPeak": [
+        59.1412081,
+        13,
+        "Bip01_L_Thigh"
+      ],
+      "adjustment": [
+        0.044,
+        0,
+        [
+          [
+            "L_Thigh",
+            "L_Foot",
+            0.122,
+            0,
+            0
+          ]
+        ]
+      ],
+      "sha256": "5cd8b77dd3eea9714428f38a40d616e28d6674f22a6a8bbf5e7671bde02d320b"
+    },
+    "MajimaThug_Reverse1": {
+      "source": "P_MJA_CMB_01_B_fin",
+      "frame": 17,
+      "region": [
+        "R_Hand",
+        "R_Finger"
+      ],
+      "before": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 34,
+            "gapBound": 0,
+            "limb": "R_Hand",
+            "victim": "Spine1",
+            "actorPoint": [
+              -0.0557096,
+              1.220449,
+              -0.6831713
+            ],
+            "victimPoint": [
+              -0.0565529,
+              1.21069,
+              -0.6787457
+            ],
+            "pairsByBone": [
+              [
+                "R_Hand",
+                "Spine1",
+                9
+              ],
+              [
+                "R_Hand",
+                "Neck",
+                9
+              ],
+              [
+                "R_Hand",
+                "Head",
+                7
+              ],
+              [
+                "R_Finger1",
+                "Spine1",
+                5
+              ],
+              [
+                "R_Finger1",
+                "Neck",
+                3
+              ],
+              [
+                "R_Hand",
+                "L_Clavicle",
+                1
+              ]
+            ],
+            "corePairs": 34
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 52,
+            "gapBound": 0,
+            "limb": "R_Hand",
+            "victim": "Head",
+            "actorPoint": [
+              -0.1370317,
+              1.214889,
+              -0.6521878
+            ],
+            "victimPoint": [
+              -0.1352531,
+              1.2155422,
+              -0.6523694
+            ],
+            "pairsByBone": [
+              [
+                "R_Hand",
+                "Head",
+                38
+              ],
+              [
+                "R_Finger1",
+                "Head",
+                8
+              ],
+              [
+                "R_Finger0",
+                "Head",
+                6
+              ]
+            ],
+            "corePairs": 52
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "otherRange": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "after": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 45,
+            "gapBound": 0,
+            "limb": "R_Hand",
+            "victim": "Spine1",
+            "actorPoint": [
+              -0.0675445,
+              1.1311202,
+              -0.649438
+            ],
+            "victimPoint": [
+              -0.0697498,
+              1.1296782,
+              -0.6487051
+            ],
+            "pairsByBone": [
+              [
+                "R_Hand",
+                "Spine1",
+                21
+              ],
+              [
+                "R_Finger1",
+                "Spine1",
+                9
+              ],
+              [
+                "R_Hand",
+                "Neck",
+                6
+              ],
+              [
+                "R_Hand",
+                "Head",
+                6
+              ],
+              [
+                "R_Finger1",
+                "Neck",
+                2
+              ],
+              [
+                "R_Hand",
+                "L_Clavicle",
+                1
+              ]
+            ],
+            "corePairs": 45
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 45,
+            "gapBound": 0,
+            "limb": "R_Finger0",
+            "victim": "Head",
+            "actorPoint": [
+              -0.1122454,
+              1.2402368,
+              -0.6998847
+            ],
+            "victimPoint": [
+              -0.1150862,
+              1.2415997,
+              -0.7014596
+            ],
+            "pairsByBone": [
+              [
+                "R_Finger0",
+                "Head",
+                25
+              ],
+              [
+                "R_Hand",
+                "Head",
+                16
+              ],
+              [
+                "R_Finger1",
+                "Head",
+                4
+              ]
+            ],
+            "corePairs": 45
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "otherRange": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "bindDeviation": 0.0,
+      "endpointDeviation": 4e-07,
+      "minimumSkinHeight": 0.0036325,
+      "angularPeak": [
+        78.0000072,
+        17,
+        "Bip01_R_Forearm"
+      ],
+      "adjustment": [
+        0.033,
+        -0.001,
+        [
+          [
+            "R_UpperArm",
+            "R_Hand",
+            0.033,
+            0.012,
+            -0.022
+          ]
+        ]
+      ],
+      "sha256": "3f5645cf5803b2efbf5f97845a9b0678f703834801dc45264f94f3a97f79916e"
+    },
+    "MajimaThug_Reverse2": {
+      "source": "P_MJA_CMB_02_B_fin",
+      "frame": 17,
+      "region": [
+        "L_Foot",
+        "L_Calf"
+      ],
+      "before": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 56,
+            "gapBound": 0,
+            "limb": "L_Calf",
+            "victim": "Head",
+            "actorPoint": [
+              0.0306276,
+              1.2545682,
+              -0.4506133
+            ],
+            "victimPoint": [
+              0.0247613,
+              1.2541692,
+              -0.4505958
+            ],
+            "pairsByBone": [
+              [
+                "L_Calf",
+                "Head",
+                56
+              ]
+            ],
+            "corePairs": 56
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 39,
+            "gapBound": 0,
+            "limb": "L_Foot",
+            "victim": "Head",
+            "actorPoint": [
+              -0.034447,
+              1.2854686,
+              -0.5667559
+            ],
+            "victimPoint": [
+              -0.0345484,
+              1.2851392,
+              -0.5670006
+            ],
+            "pairsByBone": [
+              [
+                "L_Foot",
+                "Head",
+                21
+              ],
+              [
+                "L_Calf",
+                "Head",
+                18
+              ]
+            ],
+            "corePairs": 39
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "otherRange": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      "after": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 96,
+            "gapBound": 0,
+            "limb": "L_Calf",
+            "victim": "Head",
+            "actorPoint": [
+              -0.036682,
+              1.2532783,
+              -0.5989183
+            ],
+            "victimPoint": [
+              -0.036261,
+              1.2541522,
+              -0.5993757
+            ],
+            "pairsByBone": [
+              [
+                "L_Calf",
+                "Head",
+                83
+              ],
+              [
+                "L_Foot",
+                "Head",
+                10
+              ],
+              [
+                "L_Calf",
+                "R_Clavicle",
+                2
+              ],
+              [
+                "L_Foot",
+                "Neck",
+                1
+              ]
+            ],
+            "corePairs": 96
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 56,
+            "gapBound": 0,
+            "limb": "L_Calf",
+            "victim": "Head",
+            "actorPoint": [
+              0.0126028,
+              1.2848607,
+              -0.6709086
+            ],
+            "victimPoint": [
+              0.0104811,
+              1.2838695,
+              -0.6696241
+            ],
+            "pairsByBone": [
+              [
+                "L_Calf",
+                "Head",
+                34
+              ],
+              [
+                "L_Foot",
+                "Head",
+                22
+              ]
+            ],
+            "corePairs": 56
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "otherRange": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "bindDeviation": 0.0,
+      "endpointDeviation": 4e-07,
+      "minimumSkinHeight": 0.0062076,
+      "angularPeak": [
+        89.8129312,
+        17,
+        "Bip01_L_Calf"
+      ],
+      "adjustment": [
+        0.009,
+        -0.008,
+        [
+          [
+            "L_Thigh",
+            "L_Foot",
+            -0.036,
+            0.006,
+            -0.023
+          ]
+        ]
+      ],
+      "sha256": "309674fe5d7ddf2dfd6ec12171945623837cd12b36dc6b67a6110a650518bf5d"
+    },
+    "MajimaThug_Reverse3": {
+      "source": "P_MJA_CMB_03_B_fin",
+      "frame": 21,
+      "region": [
+        "R_Foot",
+        "R_Calf"
+      ],
+      "before": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 117,
+            "gapBound": 0,
+            "limb": "R_Calf",
+            "victim": "Head",
+            "actorPoint": [
+              -0.0626031,
+              1.0982475,
+              -0.5166461
+            ],
+            "victimPoint": [
+              -0.0660937,
+              1.0958353,
+              -0.5147818
+            ],
+            "pairsByBone": [
+              [
+                "R_Calf",
+                "Head",
+                63
+              ],
+              [
+                "R_Foot",
+                "Spine1",
+                29
+              ],
+              [
+                "R_Foot",
+                "L_Clavicle",
+                14
+              ],
+              [
+                "R_Foot",
+                "Neck",
+                8
+              ],
+              [
+                "R_Calf",
+                "Neck",
+                3
+              ]
+            ],
+            "corePairs": 117
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 66,
+            "gapBound": 0,
+            "limb": "R_Foot",
+            "victim": "Head",
+            "actorPoint": [
+              -0.0442984,
+              1.2415299,
+              -0.7801971
+            ],
+            "victimPoint": [
+              -0.0458567,
+              1.2382958,
+              -0.7785044
+            ],
+            "pairsByBone": [
+              [
+                "R_Foot",
+                "Head",
+                36
+              ],
+              [
+                "R_Calf",
+                "Head",
+                27
+              ],
+              [
+                "R_Foot",
+                "Neck",
+                3
+              ]
+            ],
+            "corePairs": 66
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "otherRange": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "after": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 138,
+            "gapBound": 0,
+            "limb": "R_Calf",
+            "victim": "Head",
+            "actorPoint": [
+              -0.1132913,
+              1.143692,
+              -0.6791027
+            ],
+            "victimPoint": [
+              -0.1133214,
+              1.1437163,
+              -0.6790277
+            ],
+            "pairsByBone": [
+              [
+                "R_Calf",
+                "Head",
+                71
+              ],
+              [
+                "R_Foot",
+                "Spine1",
+                37
+              ],
+              [
+                "R_Calf",
+                "Spine1",
+                12
+              ],
+              [
+                "R_Calf",
+                "Neck",
+                10
+              ],
+              [
+                "R_Foot",
+                "L_Clavicle",
+                6
+              ],
+              [
+                "R_Foot",
+                "Neck",
+                1
+              ],
+              [
+                "R_Calf",
+                "L_Clavicle",
+                1
+              ]
+            ],
+            "corePairs": 138
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 102,
+            "gapBound": 0,
+            "limb": "R_Foot",
+            "victim": "Head",
+            "actorPoint": [
+              -0.0627576,
+              1.1094494,
+              -0.6334779
+            ],
+            "victimPoint": [
+              -0.0639291,
+              1.1082349,
+              -0.6328586
+            ],
+            "pairsByBone": [
+              [
+                "R_Foot",
+                "Head",
+                49
+              ],
+              [
+                "R_Calf",
+                "Head",
+                33
+              ],
+              [
+                "R_Foot",
+                "Neck",
+                18
+              ],
+              [
+                "R_Foot",
+                "Spine1",
+                2
+              ]
+            ],
+            "corePairs": 102
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "otherRange": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "bindDeviation": 0.0,
+      "endpointDeviation": 4e-07,
+      "minimumSkinHeight": 0.0072904,
+      "angularPeak": [
+        78.0000289,
+        21,
+        "Bip01_R_Calf"
+      ],
+      "adjustment": [
+        0.02,
+        0,
+        [
+          [
+            "R_Thigh",
+            "R_Foot",
+            0.04,
+            0,
+            0
+          ]
+        ]
+      ],
+      "sha256": "48413ad4529ee074fd69b0b6fbde4b2aa90acdf1817380ca556de1dc0b2f8ba0"
+    },
+    "MajimaThug_Reverse4": {
+      "source": "P_MJA_CMB_04_B_fin",
+      "frame": 13,
+      "region": [
+        "L_Foot",
+        "L_Calf"
+      ],
+      "before": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 47,
+            "gapBound": 0,
+            "limb": "L_Foot",
+            "victim": "Spine",
+            "actorPoint": [
+              -0.0043393,
+              0.9784557,
+              -0.6664832
+            ],
+            "victimPoint": [
+              -0.0043552,
+              0.9784353,
+              -0.6664394
+            ],
+            "pairsByBone": [
+              [
+                "L_Foot",
+                "Spine",
+                27
+              ],
+              [
+                "L_Calf",
+                "Spine",
+                11
+              ],
+              [
+                "L_Calf",
+                "Spine1",
+                7
+              ],
+              [
+                "L_Foot",
+                "Pelvis",
+                2
+              ]
+            ],
+            "corePairs": 47
+          },
+          "0.9": {
+            "hit": false,
+            "pairs": 0,
+            "gapBound": 0.0047213,
+            "limb": "L_Foot",
+            "victim": "Spine1",
+            "actorPoint": [
+              -0.1021215,
+              0.990514,
+              -0.8358502
+            ],
+            "victimPoint": [
+              -0.0997977,
+              0.9927949,
+              -0.839269
+            ],
+            "pairsByBone": [],
+            "corePairs": 0
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "otherRange": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false
+        ]
+      },
+      "after": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 87,
+            "gapBound": 0,
+            "limb": "L_Foot",
+            "victim": "Spine",
+            "actorPoint": [
+              0.0054223,
+              0.8839948,
+              -0.892637
+            ],
+            "victimPoint": [
+              0.0053132,
+              0.8839518,
+              -0.8924136
+            ],
+            "pairsByBone": [
+              [
+                "L_Foot",
+                "Spine",
+                22
+              ],
+              [
+                "L_Calf",
+                "R_UpperArm",
+                20
+              ],
+              [
+                "L_Calf",
+                "Spine",
+                16
+              ],
+              [
+                "L_Foot",
+                "R_Forearm",
+                10
+              ],
+              [
+                "L_Foot",
+                "Pelvis",
+                8
+              ],
+              [
+                "L_Calf",
+                "R_Forearm",
+                5
+              ],
+              [
+                "L_Foot",
+                "R_UpperArm",
+                4
+              ],
+              [
+                "L_Calf",
+                "Spine1",
+                2
+              ]
+            ],
+            "corePairs": 63
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 37,
+            "gapBound": 0,
+            "limb": "L_Foot",
+            "victim": "Spine",
+            "actorPoint": [
+              0.1165338,
+              0.986326,
+              -0.7717595
+            ],
+            "victimPoint": [
+              0.1246769,
+              0.9926334,
+              -0.7802036
+            ],
+            "pairsByBone": [
+              [
+                "L_Foot",
+                "Spine",
+                18
+              ],
+              [
+                "L_Foot",
+                "R_UpperArm",
+                15
+              ],
+              [
+                "L_Foot",
+                "Spine1",
+                3
+              ],
+              [
+                "L_Calf",
+                "Spine",
+                1
+              ]
+            ],
+            "corePairs": 22
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "otherRange": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      "bindDeviation": 0.0,
+      "endpointDeviation": 4e-07,
+      "minimumSkinHeight": 0.0086327,
+      "angularPeak": [
+        59.1412081,
+        13,
+        "Bip01_L_Thigh"
+      ],
+      "adjustment": [
+        0.044,
+        0,
+        [
+          [
+            "L_Thigh",
+            "L_Foot",
+            0.122,
+            0,
+            0
+          ]
+        ]
+      ],
+      "sha256": "a477ac20764c772d6e0b27fe97edeec94e413b00c98b6ef3cd620302f478bc76"
+    },
+    "MajimaThug_Heavy": {
+      "source": "P_MJA_ATK_heavy_f",
+      "frame": 10,
+      "region": [
+        "L_Foot",
+        "L_Calf"
+      ],
+      "before": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 66,
+            "gapBound": 0,
+            "limb": "L_Foot",
+            "victim": "Spine1",
+            "actorPoint": [
+              -0.0967154,
+              1.0271518,
+              -0.6759094
+            ],
+            "victimPoint": [
+              -0.0953943,
+              1.0280554,
+              -0.6785852
+            ],
+            "pairsByBone": [
+              [
+                "L_Foot",
+                "Spine1",
+                30
+              ],
+              [
+                "L_Calf",
+                "Head",
+                26
+              ],
+              [
+                "L_Foot",
+                "Head",
+                7
+              ],
+              [
+                "L_Calf",
+                "Spine1",
+                2
+              ],
+              [
+                "L_Foot",
+                "L_Clavicle",
+                1
+              ]
+            ],
+            "corePairs": 66
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 67,
+            "gapBound": 0,
+            "limb": "L_Foot",
+            "victim": "Head",
+            "actorPoint": [
+              -0.0436487,
+              1.1154628,
+              -0.5985587
+            ],
+            "victimPoint": [
+              -0.0442697,
+              1.1170828,
+              -0.599579
+            ],
+            "pairsByBone": [
+              [
+                "L_Foot",
+                "Head",
+                51
+              ],
+              [
+                "L_Foot",
+                "Neck",
+                9
+              ],
+              [
+                "L_Calf",
+                "Head",
+                6
+              ],
+              [
+                "L_Foot",
+                "Spine1",
+                1
+              ]
+            ],
+            "corePairs": 67
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "otherRange": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "after": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 66,
+            "gapBound": 0,
+            "limb": "L_Foot",
+            "victim": "Spine1",
+            "actorPoint": [
+              -0.0967154,
+              1.0271518,
+              -0.6759094
+            ],
+            "victimPoint": [
+              -0.0953943,
+              1.0280554,
+              -0.6785852
+            ],
+            "pairsByBone": [
+              [
+                "L_Foot",
+                "Spine1",
+                30
+              ],
+              [
+                "L_Calf",
+                "Head",
+                26
+              ],
+              [
+                "L_Foot",
+                "Head",
+                7
+              ],
+              [
+                "L_Calf",
+                "Spine1",
+                2
+              ],
+              [
+                "L_Foot",
+                "L_Clavicle",
+                1
+              ]
+            ],
+            "corePairs": 66
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 67,
+            "gapBound": 0,
+            "limb": "L_Foot",
+            "victim": "Head",
+            "actorPoint": [
+              -0.0436487,
+              1.1154628,
+              -0.5985587
+            ],
+            "victimPoint": [
+              -0.0442697,
+              1.1170828,
+              -0.599579
+            ],
+            "pairsByBone": [
+              [
+                "L_Foot",
+                "Head",
+                51
+              ],
+              [
+                "L_Foot",
+                "Neck",
+                9
+              ],
+              [
+                "L_Calf",
+                "Head",
+                6
+              ],
+              [
+                "L_Foot",
+                "Spine1",
+                1
+              ]
+            ],
+            "corePairs": 67
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "otherRange": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "bindDeviation": 0.0,
+      "endpointDeviation": 0.0,
+      "minimumSkinHeight": 0.003,
+      "angularPeak": [
+        55.2363128,
+        8,
+        "Bip01_L_UpperArm"
+      ],
+      "adjustment": null,
+      "sha256": "7e0527d45d1c2c348f3f49e0e430c3fc088a2a04fa93da1e7863372c56638047"
+    },
+    "MajimaThug_Charged": {
+      "source": "P_MJA_ATK_tame_en",
+      "frame": 12,
+      "region": [
+        "R_Hand",
+        "R_Finger"
+      ],
+      "before": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 15,
+            "gapBound": 0,
+            "limb": "R_Hand",
+            "victim": "Spine",
+            "actorPoint": [
+              0.0751543,
+              0.9142175,
+              -0.7409922
+            ],
+            "victimPoint": [
+              0.0755408,
+              0.9141661,
+              -0.7407159
+            ],
+            "pairsByBone": [
+              [
+                "R_Hand",
+                "Spine",
+                14
+              ],
+              [
+                "R_Hand",
+                "Pelvis",
+                1
+              ]
+            ],
+            "corePairs": 15
+          },
+          "0.9": {
+            "hit": false,
+            "pairs": 0,
+            "gapBound": 0.0421845,
+            "limb": "R_Hand",
+            "victim": "Spine",
+            "actorPoint": [
+              0.0148184,
+              0.9333619,
+              -0.7754899
+            ],
+            "victimPoint": [
+              0.0122025,
+              0.9542845,
+              -0.8120267
+            ],
+            "pairsByBone": [],
+            "corePairs": 0
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "otherRange": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "walk": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "after": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 19,
+            "gapBound": 0,
+            "limb": "R_Hand",
+            "victim": "Spine",
+            "actorPoint": [
+              -0.0961235,
+              0.8874644,
+              -0.897318
+            ],
+            "victimPoint": [
+              -0.0965577,
+              0.8874298,
+              -0.8974786
+            ],
+            "pairsByBone": [
+              [
+                "R_Hand",
+                "Spine",
+                8
+              ],
+              [
+                "R_Hand",
+                "Pelvis",
+                5
+              ],
+              [
+                "R_Finger1",
+                "Spine",
+                4
+              ],
+              [
+                "R_Finger1",
+                "Pelvis",
+                2
+              ]
+            ],
+            "corePairs": 19
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 26,
+            "gapBound": 0,
+            "limb": "R_Hand",
+            "victim": "Spine",
+            "actorPoint": [
+              -0.0574472,
+              0.8757368,
+              -0.8812214
+            ],
+            "victimPoint": [
+              -0.0580632,
+              0.875577,
+              -0.8801771
+            ],
+            "pairsByBone": [
+              [
+                "R_Hand",
+                "Spine",
+                16
+              ],
+              [
+                "R_Finger0",
+                "Spine",
+                5
+              ],
+              [
+                "R_Finger1",
+                "Spine",
+                3
+              ],
+              [
+                "R_Finger1",
+                "Pelvis",
+                2
+              ]
+            ],
+            "corePairs": 26
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "otherRange": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "bindDeviation": 0.0,
+      "endpointDeviation": 4e-07,
+      "minimumSkinHeight": 0.003,
+      "angularPeak": [
+        78.000018,
+        12,
+        "Bip01_R_Forearm"
+      ],
+      "adjustment": [
+        0.111,
+        0,
+        [
+          [
+            "R_UpperArm",
+            "R_Hand",
+            -0.076,
+            0.023,
+            0
+          ]
+        ]
+      ],
+      "sha256": "35d93810a06eea7dc50d29c1a720e9caec0ab23dbbe6f76f69ef3a3a3abcae2b"
+    },
+    "MajimaThug_Ground": {
+      "source": "P_MJA_ATK_down_trample",
+      "frame": 9,
+      "region": [
+        "R_Foot"
+      ],
+      "before": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 22,
+            "gapBound": 0,
+            "limb": "R_Foot",
+            "victim": "R_Thigh",
+            "actorPoint": [
+              0.1292973,
+              0.1812442,
+              -0.4866055
+            ],
+            "victimPoint": [
+              0.1292872,
+              0.1812084,
+              -0.4866065
+            ],
+            "pairsByBone": [
+              [
+                "R_Foot",
+                "R_Thigh",
+                22
+              ]
+            ],
+            "corePairs": 22
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 10,
+            "gapBound": 0,
+            "limb": "R_Foot",
+            "victim": "R_Calf",
+            "actorPoint": [
+              0.1292973,
+              0.1812442,
+              -0.4866055
+            ],
+            "victimPoint": [
+              0.1197035,
+              0.1573704,
+              -0.4984655
+            ],
+            "pairsByBone": [
+              [
+                "R_Foot",
+                "R_Calf",
+                6
+              ],
+              [
+                "R_Foot",
+                "R_Thigh",
+                4
+              ]
+            ],
+            "corePairs": 10
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "otherRange": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "front": [
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "after": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 26,
+            "gapBound": 0,
+            "limb": "R_Foot",
+            "victim": "R_Thigh",
+            "actorPoint": [
+              0.0221407,
+              0.0616044,
+              -0.6574352
+            ],
+            "victimPoint": [
+              0.0220692,
+              0.057967,
+              -0.6582959
+            ],
+            "pairsByBone": [
+              [
+                "R_Foot",
+                "R_Thigh",
+                22
+              ],
+              [
+                "R_Foot",
+                "Pelvis",
+                4
+              ]
+            ],
+            "corePairs": 26
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 21,
+            "gapBound": 0,
+            "limb": "R_Foot",
+            "victim": "R_Thigh",
+            "actorPoint": [
+              0.063659,
+              0.0622926,
+              -0.6730236
+            ],
+            "victimPoint": [
+              0.0614889,
+              0.0516117,
+              -0.6719067
+            ],
+            "pairsByBone": [
+              [
+                "R_Foot",
+                "R_Thigh",
+                21
+              ]
+            ],
+            "corePairs": 21
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "otherRange": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "front": [
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false
+        ]
+      },
+      "bindDeviation": 0.0,
+      "endpointDeviation": 4e-07,
+      "minimumSkinHeight": 0.003,
+      "angularPeak": [
+        66.4593721,
+        8,
+        "Bip01_L_Calf"
+      ],
+      "adjustment": [
+        0.111,
+        0,
+        [
+          [
+            "R_Thigh",
+            "R_Foot",
+            -0.129,
+            0.032,
+            0
+          ]
+        ]
+      ],
+      "sha256": "876832eba442d9610d0fb6dc069bed38ca7f0059ee63f8af9643a09c1ec2c97e"
+    },
+    "MajimaThug_Rear": {
+      "source": "P_MJA_ATK_heavy_b",
+      "frame": 8,
+      "region": [
+        "L_Foot",
+        "L_Calf"
+      ],
+      "before": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 45,
+            "gapBound": 0,
+            "limb": "L_Foot",
+            "victim": "R_Thigh",
+            "actorPoint": [
+              0.0593986,
+              0.3486277,
+              -0.6975132
+            ],
+            "victimPoint": [
+              0.0602977,
+              0.3483061,
+              -0.6944731
+            ],
+            "pairsByBone": [
+              [
+                "L_Foot",
+                "R_Thigh",
+                38
+              ],
+              [
+                "L_Foot",
+                "R_Calf",
+                6
+              ],
+              [
+                "L_Calf",
+                "R_Thigh",
+                1
+              ]
+            ],
+            "corePairs": 45
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 22,
+            "gapBound": 0,
+            "limb": "L_Foot",
+            "victim": "R_Thigh",
+            "actorPoint": [
+              -0.0045714,
+              0.4344289,
+              -0.821058
+            ],
+            "victimPoint": [
+              -0.0054464,
+              0.4348611,
+              -0.8196039
+            ],
+            "pairsByBone": [
+              [
+                "L_Foot",
+                "R_Thigh",
+                20
+              ],
+              [
+                "L_Foot",
+                "R_Calf",
+                2
+              ]
+            ],
+            "corePairs": 22
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "otherRange": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "after": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 52,
+            "gapBound": 0,
+            "limb": "L_Foot",
+            "victim": "R_Calf",
+            "actorPoint": [
+              0.1314143,
+              0.350709,
+              -0.7521874
+            ],
+            "victimPoint": [
+              0.1327743,
+              0.3506923,
+              -0.7515097
+            ],
+            "pairsByBone": [
+              [
+                "L_Foot",
+                "R_Calf",
+                21
+              ],
+              [
+                "L_Foot",
+                "R_Thigh",
+                18
+              ],
+              [
+                "L_Calf",
+                "R_Thigh",
+                13
+              ]
+            ],
+            "corePairs": 52
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 34,
+            "gapBound": 0,
+            "limb": "L_Foot",
+            "victim": "R_Thigh",
+            "actorPoint": [
+              0.0110259,
+              0.4280469,
+              -0.8553236
+            ],
+            "victimPoint": [
+              0.0205218,
+              0.4269468,
+              -0.8564939
+            ],
+            "pairsByBone": [
+              [
+                "L_Foot",
+                "R_Thigh",
+                24
+              ],
+              [
+                "L_Foot",
+                "R_Calf",
+                10
+              ]
+            ],
+            "corePairs": 34
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "otherRange": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "bindDeviation": 0.0,
+      "endpointDeviation": 4e-07,
+      "minimumSkinHeight": 0.0067333,
+      "angularPeak": [
+        78.0000289,
+        8,
+        "Bip01_L_Calf"
+      ],
+      "adjustment": [
+        0.062,
+        -0.006,
+        [
+          [
+            "L_Thigh",
+            "L_Foot",
+            0.01,
+            -0.001,
+            0.045
+          ]
+        ]
+      ],
+      "sha256": "1d704c954c2a06c6881e245088de89a44ced8e23635e0e82eb694753a63a2596"
+    },
+    "MajimaThug_EvadeStrike1": {
+      "source": "P_MJA_ATK_sway_f",
+      "frame": 10,
+      "region": [
+        "R_Hand",
+        "R_Finger"
+      ],
+      "before": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 14,
+            "gapBound": 0,
+            "limb": "R_Hand",
+            "victim": "Spine",
+            "actorPoint": [
+              0.0854124,
+              0.931672,
+              -0.8388195
+            ],
+            "victimPoint": [
+              0.0845864,
+              0.9315462,
+              -0.8383435
+            ],
+            "pairsByBone": [
+              [
+                "R_Hand",
+                "Spine",
+                10
+              ],
+              [
+                "R_Hand",
+                "Spine1",
+                3
+              ],
+              [
+                "R_Hand",
+                "R_UpperArm",
+                1
+              ]
+            ],
+            "corePairs": 13
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 60,
+            "gapBound": 0,
+            "limb": "R_Hand",
+            "victim": "R_UpperArm",
+            "actorPoint": [
+              0.1737333,
+              0.9914814,
+              -0.7959418
+            ],
+            "victimPoint": [
+              0.17446,
+              0.9914113,
+              -0.7952968
+            ],
+            "pairsByBone": [
+              [
+                "R_Hand",
+                "R_UpperArm",
+                29
+              ],
+              [
+                "R_Hand",
+                "Spine1",
+                10
+              ],
+              [
+                "R_Finger0",
+                "R_UpperArm",
+                9
+              ],
+              [
+                "R_Hand",
+                "Spine",
+                7
+              ],
+              [
+                "R_Finger1",
+                "Spine",
+                4
+              ],
+              [
+                "R_Finger1",
+                "R_UpperArm",
+                1
+              ]
+            ],
+            "corePairs": 21
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "otherRange": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "after": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 26,
+            "gapBound": 0,
+            "limb": "R_Hand",
+            "victim": "Spine",
+            "actorPoint": [
+              -0.1266312,
+              1.0292065,
+              -0.8743308
+            ],
+            "victimPoint": [
+              -0.1275307,
+              1.0294129,
+              -0.8758096
+            ],
+            "pairsByBone": [
+              [
+                "R_Hand",
+                "Spine",
+                14
+              ],
+              [
+                "R_Finger1",
+                "L_Forearm",
+                5
+              ],
+              [
+                "R_Finger0",
+                "Spine",
+                4
+              ],
+              [
+                "R_Hand",
+                "Spine1",
+                2
+              ],
+              [
+                "R_Finger1",
+                "L_UpperArm",
+                1
+              ]
+            ],
+            "corePairs": 25
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 25,
+            "gapBound": 0,
+            "limb": "R_Hand",
+            "victim": "Spine",
+            "actorPoint": [
+              -0.1802465,
+              0.9997014,
+              -0.9045552
+            ],
+            "victimPoint": [
+              -0.1789522,
+              0.9978594,
+              -0.9015372
+            ],
+            "pairsByBone": [
+              [
+                "R_Hand",
+                "Spine",
+                9
+              ],
+              [
+                "R_Hand",
+                "Spine1",
+                7
+              ],
+              [
+                "R_Hand",
+                "L_UpperArm",
+                6
+              ],
+              [
+                "R_Finger0",
+                "Spine",
+                2
+              ],
+              [
+                "R_Finger1",
+                "L_UpperArm",
+                1
+              ]
+            ],
+            "corePairs": 18
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "otherRange": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "bindDeviation": 0.0,
+      "endpointDeviation": 4e-07,
+      "minimumSkinHeight": 0.004252,
+      "angularPeak": [
+        77.9999854,
+        10,
+        "Bip01_R_Forearm"
+      ],
+      "adjustment": [
+        0.107,
+        -0.041,
+        [
+          [
+            "R_UpperArm",
+            "R_Hand",
+            -0.199,
+            -0.023,
+            0.046
+          ]
+        ]
+      ],
+      "sha256": "eff6aecde9d601028b719d07923ec0416398338efaeedde5b1105cda58908e62"
+    },
+    "MajimaThug_EvadeStrike2": {
+      "source": "P_MJA_ATK_sway_b",
+      "frame": 7,
+      "region": [
+        "R_Foot",
+        "R_Calf"
+      ],
+      "before": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 2,
+            "gapBound": 0,
+            "limb": "R_Foot",
+            "victim": "R_Calf",
+            "actorPoint": [
+              0.015935,
+              0.1861898,
+              -0.7755702
+            ],
+            "victimPoint": [
+              0.0476765,
+              0.1962513,
+              -0.7614646
+            ],
+            "pairsByBone": [
+              [
+                "R_Foot",
+                "R_Calf",
+                2
+              ]
+            ],
+            "corePairs": 2
+          },
+          "0.9": {
+            "hit": false,
+            "pairs": 0,
+            "gapBound": 0.0262623,
+            "limb": "R_Foot",
+            "victim": "R_Calf",
+            "actorPoint": [
+              0.0002129,
+              0.2074277,
+              -0.8247403
+            ],
+            "victimPoint": [
+              0.0032129,
+              0.2084954,
+              -0.8508088
+            ],
+            "pairsByBone": [],
+            "corePairs": 0
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "otherRange": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "walk": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "after": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 28,
+            "gapBound": 0,
+            "limb": "R_Calf",
+            "victim": "R_Calf",
+            "actorPoint": [
+              0.0229285,
+              0.3353262,
+              -0.7758147
+            ],
+            "victimPoint": [
+              0.026264,
+              0.334527,
+              -0.7744421
+            ],
+            "pairsByBone": [
+              [
+                "R_Calf",
+                "R_Calf",
+                18
+              ],
+              [
+                "R_Calf",
+                "R_Thigh",
+                7
+              ],
+              [
+                "R_Foot",
+                "L_Calf",
+                3
+              ]
+            ],
+            "corePairs": 28
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 30,
+            "gapBound": 0,
+            "limb": "R_Foot",
+            "victim": "R_Calf",
+            "actorPoint": [
+              0.043886,
+              0.280004,
+              -0.9464277
+            ],
+            "victimPoint": [
+              0.0475348,
+              0.2805828,
+              -0.9443087
+            ],
+            "pairsByBone": [
+              [
+                "R_Foot",
+                "R_Calf",
+                25
+              ],
+              [
+                "R_Foot",
+                "R_Thigh",
+                3
+              ],
+              [
+                "R_Calf",
+                "R_Calf",
+                2
+              ]
+            ],
+            "corePairs": 30
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "otherRange": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "bindDeviation": 0.0,
+      "endpointDeviation": 4e-07,
+      "minimumSkinHeight": 0.0052854,
+      "angularPeak": [
+        80.41877,
+        1,
+        "Bip01_L_Thigh"
+      ],
+      "adjustment": [
+        0.104,
+        -0.0,
+        [
+          [
+            "R_Thigh",
+            "R_Foot",
+            0.034,
+            0.056,
+            -0.017
+          ]
+        ]
+      ],
+      "sha256": "4d890e190ebb8e242fb975141e52df001ca0d0f4e1060572586c2b218c6c6f69"
+    },
+    "MajimaThug_EvadeStrike3": {
+      "source": "P_MJA_ATK_sway_l",
+      "frame": 8,
+      "region": [
+        "R_Foot",
+        "R_Calf"
+      ],
+      "before": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 62,
+            "gapBound": 0,
+            "limb": "R_Foot",
+            "victim": "Spine1",
+            "actorPoint": [
+              0.1357803,
+              0.8881,
+              -0.7354286
+            ],
+            "victimPoint": [
+              0.1350934,
+              0.8878242,
+              -0.7361261
+            ],
+            "pairsByBone": [
+              [
+                "R_Foot",
+                "Spine1",
+                19
+              ],
+              [
+                "R_Foot",
+                "R_UpperArm",
+                18
+              ],
+              [
+                "R_Foot",
+                "Spine",
+                15
+              ],
+              [
+                "R_Foot",
+                "R_Forearm",
+                7
+              ],
+              [
+                "R_Calf",
+                "R_UpperArm",
+                2
+              ],
+              [
+                "R_Calf",
+                "Spine1",
+                1
+              ]
+            ],
+            "corePairs": 42
+          },
+          "0.9": {
+            "hit": false,
+            "pairs": 0,
+            "gapBound": 0.0411243,
+            "limb": "R_Foot",
+            "victim": "R_UpperArm",
+            "actorPoint": [
+              0.1348665,
+              1.0000695,
+              -0.7161192
+            ],
+            "victimPoint": [
+              0.1310979,
+              1.011549,
+              -0.7554285
+            ],
+            "pairsByBone": [],
+            "corePairs": 0
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "otherRange": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "walk": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "after": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 63,
+            "gapBound": 0,
+            "limb": "R_Calf",
+            "victim": "Spine1",
+            "actorPoint": [
+              0.0106778,
+              1.0904552,
+              -0.8351256
+            ],
+            "victimPoint": [
+              0.0122092,
+              1.0938587,
+              -0.8390105
+            ],
+            "pairsByBone": [
+              [
+                "R_Calf",
+                "Spine1",
+                22
+              ],
+              [
+                "R_Calf",
+                "Spine",
+                18
+              ],
+              [
+                "R_Foot",
+                "Spine",
+                15
+              ],
+              [
+                "R_Foot",
+                "Spine1",
+                5
+              ],
+              [
+                "R_Calf",
+                "Pelvis",
+                3
+              ]
+            ],
+            "corePairs": 63
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 68,
+            "gapBound": 0,
+            "limb": "R_Foot",
+            "victim": "Spine1",
+            "actorPoint": [
+              -0.0568936,
+              1.035427,
+              -0.7920543
+            ],
+            "victimPoint": [
+              -0.0553774,
+              1.0371342,
+              -0.7968882
+            ],
+            "pairsByBone": [
+              [
+                "R_Foot",
+                "Spine1",
+                33
+              ],
+              [
+                "R_Foot",
+                "R_UpperArm",
+                22
+              ],
+              [
+                "R_Foot",
+                "Spine",
+                7
+              ],
+              [
+                "R_Calf",
+                "Spine1",
+                2
+              ],
+              [
+                "R_Calf",
+                "R_Clavicle",
+                2
+              ],
+              [
+                "R_Foot",
+                "R_Clavicle",
+                1
+              ],
+              [
+                "R_Calf",
+                "R_UpperArm",
+                1
+              ]
+            ],
+            "corePairs": 45
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "otherRange": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "bindDeviation": 0.0,
+      "endpointDeviation": 4e-07,
+      "minimumSkinHeight": 0.0029997,
+      "angularPeak": [
+        77.9999963,
+        8,
+        "Bip01_R_Calf"
+      ],
+      "adjustment": [
+        0.157,
+        0.003,
+        [
+          [
+            "R_Thigh",
+            "R_Foot",
+            -0.004,
+            0.061,
+            0.008
+          ]
+        ]
+      ],
+      "sha256": "f0218feaf74d7c00cb5a2ad428a61c338b64615136c013819947fea7793c941f"
+    },
+    "MajimaThug_EvadeStrike4": {
+      "source": "P_MJA_ATK_sway_r",
+      "frame": 8,
+      "region": [
+        "L_Foot",
+        "L_Calf"
+      ],
+      "before": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 31,
+            "gapBound": 0,
+            "limb": "L_Foot",
+            "victim": "Spine",
+            "actorPoint": [
+              0.0024881,
+              0.9524612,
+              -0.6753637
+            ],
+            "victimPoint": [
+              0.0028527,
+              0.9530275,
+              -0.6763227
+            ],
+            "pairsByBone": [
+              [
+                "L_Foot",
+                "Spine",
+                17
+              ],
+              [
+                "L_Foot",
+                "Spine1",
+                13
+              ],
+              [
+                "L_Calf",
+                "Spine1",
+                1
+              ]
+            ],
+            "corePairs": 31
+          },
+          "0.9": {
+            "hit": false,
+            "pairs": 0,
+            "gapBound": 0.0681696,
+            "limb": "L_Foot",
+            "victim": "R_UpperArm",
+            "actorPoint": [
+              0.0548467,
+              1.042001,
+              -0.6940187
+            ],
+            "victimPoint": [
+              0.096947,
+              1.0722589,
+              -0.7382806
+            ],
+            "pairsByBone": [],
+            "corePairs": 0
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "otherRange": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "walk": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "after": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 78,
+            "gapBound": 0,
+            "limb": "L_Foot",
+            "victim": "Spine",
+            "actorPoint": [
+              0.1276761,
+              0.9575216,
+              -0.7252806
+            ],
+            "victimPoint": [
+              0.1276396,
+              0.9575143,
+              -0.7253191
+            ],
+            "pairsByBone": [
+              [
+                "L_Foot",
+                "Spine",
+                22
+              ],
+              [
+                "L_Calf",
+                "R_UpperArm",
+                21
+              ],
+              [
+                "L_Calf",
+                "Spine",
+                18
+              ],
+              [
+                "L_Foot",
+                "Spine1",
+                5
+              ],
+              [
+                "L_Foot",
+                "R_UpperArm",
+                3
+              ],
+              [
+                "L_Calf",
+                "Pelvis",
+                3
+              ],
+              [
+                "L_Calf",
+                "Spine1",
+                2
+              ],
+              [
+                "L_Calf",
+                "R_Forearm",
+                2
+              ],
+              [
+                "L_Foot",
+                "Pelvis",
+                2
+              ]
+            ],
+            "corePairs": 54
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 53,
+            "gapBound": 0,
+            "limb": "L_Foot",
+            "victim": "R_UpperArm",
+            "actorPoint": [
+              0.0958942,
+              1.0182718,
+              -0.78776
+            ],
+            "victimPoint": [
+              0.096301,
+              1.0185869,
+              -0.7881818
+            ],
+            "pairsByBone": [
+              [
+                "L_Foot",
+                "R_UpperArm",
+                27
+              ],
+              [
+                "L_Foot",
+                "Spine",
+                13
+              ],
+              [
+                "L_Foot",
+                "Spine1",
+                10
+              ],
+              [
+                "L_Calf",
+                "Spine1",
+                2
+              ],
+              [
+                "L_Calf",
+                "R_UpperArm",
+                1
+              ]
+            ],
+            "corePairs": 25
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "otherRange": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "bindDeviation": 0.0,
+      "endpointDeviation": 4e-07,
+      "minimumSkinHeight": 0.003,
+      "angularPeak": [
+        78.000018,
+        8,
+        "Bip01_L_Calf"
+      ],
+      "adjustment": [
+        0.153,
+        0.019,
+        [
+          [
+            "L_Thigh",
+            "L_Foot",
+            0.091,
+            0.003,
+            0.007
+          ]
+        ]
+      ],
+      "sha256": "80f139faf0b2905784aacd4b970a04947407654114b3904c862a31253bfaaba1"
+    },
+    "MajimaThug_Run1": {
+      "source": "P_MJA_ATK_run_kick",
+      "frame": 13,
+      "region": [
+        "L_Foot",
+        "L_Calf"
+      ],
+      "before": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 114,
+            "gapBound": 0,
+            "limb": "L_Calf",
+            "victim": "Head",
+            "actorPoint": [
+              -0.0108314,
+              1.2122037,
+              -0.6261274
+            ],
+            "victimPoint": [
+              -0.008035,
+              1.2131672,
+              -0.6255675
+            ],
+            "pairsByBone": [
+              [
+                "L_Calf",
+                "Head",
+                56
+              ],
+              [
+                "L_Foot",
+                "Spine1",
+                26
+              ],
+              [
+                "L_Foot",
+                "Neck",
+                20
+              ],
+              [
+                "L_Foot",
+                "Head",
+                10
+              ],
+              [
+                "L_Foot",
+                "R_Clavicle",
+                2
+              ]
+            ],
+            "corePairs": 114
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 66,
+            "gapBound": 0,
+            "limb": "L_Foot",
+            "victim": "Head",
+            "actorPoint": [
+              0.0163776,
+              1.1639831,
+              -0.6257499
+            ],
+            "victimPoint": [
+              0.0175104,
+              1.1637661,
+              -0.6255988
+            ],
+            "pairsByBone": [
+              [
+                "L_Foot",
+                "Head",
+                34
+              ],
+              [
+                "L_Calf",
+                "Head",
+                32
+              ]
+            ],
+            "corePairs": 66
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "otherRange": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "after": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 114,
+            "gapBound": 0,
+            "limb": "L_Calf",
+            "victim": "Head",
+            "actorPoint": [
+              -0.0108314,
+              1.2122037,
+              -0.6261274
+            ],
+            "victimPoint": [
+              -0.008035,
+              1.2131672,
+              -0.6255675
+            ],
+            "pairsByBone": [
+              [
+                "L_Calf",
+                "Head",
+                56
+              ],
+              [
+                "L_Foot",
+                "Spine1",
+                26
+              ],
+              [
+                "L_Foot",
+                "Neck",
+                20
+              ],
+              [
+                "L_Foot",
+                "Head",
+                10
+              ],
+              [
+                "L_Foot",
+                "R_Clavicle",
+                2
+              ]
+            ],
+            "corePairs": 114
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 66,
+            "gapBound": 0,
+            "limb": "L_Foot",
+            "victim": "Head",
+            "actorPoint": [
+              0.0163776,
+              1.1639831,
+              -0.6257499
+            ],
+            "victimPoint": [
+              0.0175104,
+              1.1637661,
+              -0.6255988
+            ],
+            "pairsByBone": [
+              [
+                "L_Foot",
+                "Head",
+                34
+              ],
+              [
+                "L_Calf",
+                "Head",
+                32
+              ]
+            ],
+            "corePairs": 66
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "otherRange": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "bindDeviation": 0.0,
+      "endpointDeviation": 0.0,
+      "minimumSkinHeight": 0.0029998,
+      "angularPeak": [
+        78.000018,
+        14,
+        "Bip01_R_Calf"
+      ],
+      "adjustment": null,
+      "sha256": "21979659cf5cc0e4bd2fcf81fb35ad41aa90fbc2405630d656a1ccaad6bb3bc0"
+    },
+    "MajimaThug_Counter": {
+      "source": "P_MJA_ATK_counter",
+      "frame": 5,
+      "region": [
+        "R_Hand",
+        "R_Finger",
+        "R_Forearm"
+      ],
+      "before": {
+        "center": {
+          "0.76": {
+            "hit": false,
+            "pairs": 0,
+            "gapBound": 0.1884071,
+            "limb": "R_Finger1",
+            "victim": "Head",
+            "actorPoint": [
+              -0.1139539,
+              0.951484,
+              -0.377243
+            ],
+            "victimPoint": [
+              -0.0574502,
+              1.1043901,
+              -0.4717115
+            ],
+            "pairsByBone": [],
+            "corePairs": 0
+          },
+          "0.9": {
+            "hit": false,
+            "pairs": 0,
+            "gapBound": 0.271227,
+            "limb": "R_Finger1",
+            "victim": "Head",
+            "actorPoint": [
+              -0.1139539,
+              0.951484,
+              -0.377243
+            ],
+            "victimPoint": [
+              -0.0550662,
+              1.1296065,
+              -0.5731223
+            ],
+            "pairsByBone": [],
+            "corePairs": 0
+          }
+        },
+        "samples": {
+          "idle": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offset": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "otherRange": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "walk": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "after": {
+        "center": {
+          "0.76": {
+            "hit": true,
+            "pairs": 69,
+            "gapBound": 0,
+            "limb": "R_Hand",
+            "victim": "Spine1",
+            "actorPoint": [
+              -0.107161,
+              1.1944796,
+              -0.6219211
+            ],
+            "victimPoint": [
+              -0.1072553,
+              1.1944374,
+              -0.6219672
+            ],
+            "pairsByBone": [
+              [
+                "R_Hand",
+                "Spine1",
+                12
+              ],
+              [
+                "R_Forearm",
+                "L_Clavicle",
+                10
+              ],
+              [
+                "R_Finger0",
+                "Neck",
+                9
+              ],
+              [
+                "R_Finger0",
+                "Head",
+                9
+              ],
+              [
+                "R_Forearm",
+                "Spine1",
+                9
+              ],
+              [
+                "R_Hand",
+                "L_Clavicle",
+                6
+              ],
+              [
+                "R_Forearm",
+                "L_UpperArm",
+                6
+              ],
+              [
+                "R_Finger1",
+                "Spine1",
+                4
+              ],
+              [
+                "R_Hand",
+                "Neck",
+                3
+              ],
+              [
+                "R_Finger1",
+                "Neck",
+                1
+              ]
+            ],
+            "corePairs": 63
+          },
+          "0.9": {
+            "hit": true,
+            "pairs": 29,
+            "gapBound": 0,
+            "limb": "R_Hand",
+            "victim": "Head",
+            "actorPoint": [
+              -0.1129362,
+              1.1419885,
+              -0.6259364
+            ],
+            "victimPoint": [
+              -0.1131854,
+              1.1418488,
+              -0.6259825
+            ],
+            "pairsByBone": [
+              [
+                "R_Hand",
+                "Head",
+                23
+              ],
+              [
+                "R_Finger0",
+                "Head",
+                4
+              ],
+              [
+                "R_Forearm",
+                "Head",
+                2
+              ]
+            ],
+            "corePairs": 29
+          }
+        },
+        "samples": {
+          "idle": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "offset": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "otherRange": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "walk": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quarterFrames": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      "bindDeviation": 0.0,
+      "endpointDeviation": 4e-07,
+      "minimumSkinHeight": 0.006501,
+      "angularPeak": [
+        78.4388106,
+        5,
+        "Bip01_R_Thigh"
+      ],
+      "adjustment": [
+        0.244,
+        0.036,
+        [
+          [
+            "R_UpperArm",
+            "R_Forearm",
+            -0.016,
+            0.004,
+            -0.15
+          ],
+          [
+            "R_Forearm",
+            "R_Hand",
+            -0.061,
+            -0.035,
+            -0.109
+          ],
+          [
+            "Spine1",
+            "R_UpperArm",
+            -0.01,
+            -0.016,
+            -0.029
+          ],
+          [
+            "R_Clavicle",
+            "R_UpperArm",
+            -0.088,
+            0.084,
+            -0.2
+          ]
+        ]
+      ],
+      "sha256": "f0d4a7d0bbb8dee407180266ea86c0b88264faa1d4e873354c5d4fbac532fd85"
+    }
+  },
+  "targets": {
+    "Zombie_Idle": "23682503deff9c8201cf9023a59cbac697a957ad8b5d2cec40591f450d9937f0",
+    "Zombie_Idle_FloorOnBack": "dd6dd31537c50075edf666d5619d11ba367792816b3dc94e4d69c19dd4b8badd",
+    "Zombie_Idle_FloorOnFront": "489742214a52f97993058aec347db192a6ed501c8b67c53fb2d6bd81a6c03a25",
+    "Zombie_Walk": "10aac8b61f2ade6a435463ebcb6638ad0bb25982ea238484aa774631c49ba200"
+  },
+  "summary": {
+    "before": {
+      "idle": [
+        171,
+        252
+      ],
+      "offset": [
+        102,
+        168
+      ],
+      "otherRange": [
+        41,
+        112
+      ],
+      "walk": [
+        69,
+        108
+      ],
+      "front": [
+        3,
+        3
+      ],
+      "0.76": [
+        24,
+        28
+      ],
+      "0.9": [
+        14,
+        28
+      ]
+    },
+    "after": {
+      "idle": [
+        252,
+        252
+      ],
+      "offset": [
+        168,
+        168
+      ],
+      "otherRange": [
+        69,
+        112
+      ],
+      "walk": [
+        108,
+        108
+      ],
+      "front": [
+        3,
+        3
+      ],
+      "0.76": [
+        28,
+        28
+      ],
+      "0.9": [
+        28,
+        28
+      ]
+    }
+  }
+}
