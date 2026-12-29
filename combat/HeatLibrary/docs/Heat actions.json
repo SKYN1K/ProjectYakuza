@@ -1,0 +1,7692 @@
+{
+  "a60380_hact_tachibana": {
+    "name": "Tachibana Team-Up",
+    "category": "team",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon"
+    ],
+    "control": "Fight alongside Tachibana",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "Tachibana",
+    "notes": [],
+    "completionRow": null,
+    "sourceName": null,
+    "titleBasis": "partner",
+    "abilityRow": null,
+    "sourceControl": "",
+    "styleBasis": "story partner",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "a60380_hact_tachibana",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 192.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUNPC0",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      4
+    ]
+  },
+  "a60410_hact_nishiki": {
+    "name": "Nishiki Team-Up",
+    "category": "team",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon"
+    ],
+    "control": "Fight alongside Nishiki",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "Nishiki",
+    "notes": [],
+    "completionRow": null,
+    "sourceName": null,
+    "titleBasis": "partner",
+    "abilityRow": null,
+    "sourceControl": "",
+    "styleBasis": "story partner",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "a60410_hact_nishiki",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 214.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUNPC0",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      4
+    ]
+  },
+  "a60480_hact_oda": {
+    "name": "Oda Team-Up",
+    "category": "team",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon"
+    ],
+    "control": "Fight alongside Oda",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "Oda",
+    "notes": [],
+    "completionRow": null,
+    "sourceName": null,
+    "titleBasis": "partner",
+    "abilityRow": null,
+    "sourceControl": "",
+    "styleBasis": "story partner",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "a60480_hact_oda",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 275.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUNPC0",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      4
+    ]
+  },
+  "h1010_kiryu_gswing": {
+    "name": "Essence of the Beast: Swing",
+    "category": "crowd",
+    "gear": 2,
+    "cost": 300,
+    "styles": [
+      "beast"
+    ],
+    "control": "Grab a fallen enemy by the leg near other foes",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 4,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [
+      "The scene has four hostile role slots. The control explicitly requires grabbing a fallen enemy by the leg."
+    ],
+    "completionRow": 55,
+    "sourceName": "Essence of the Beast: Swing",
+    "titleBasis": "family",
+    "abilityRow": 79,
+    "sourceControl": "<Sign:0> to grab fallen enemy's leg, then <Sign:1>",
+    "styleBasis": "CHP style mask",
+    "styleMask": 4,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_スイングの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h1010_kiryu_gswing",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 82.0,
+        "value": -300,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 300,
+    "enemyTracks": 4,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0",
+      "ZA_HUENEMY1",
+      "ZA_HUENEMY2",
+      "ZA_HUENEMY3"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3,
+      4,
+      4,
+      4
+    ]
+  },
+  "h10111_kobushikudaki": {
+    "name": "Essence of Crushing: Elbow (Bare Hands)",
+    "category": "counter",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "rush"
+    ],
+    "control": "Intercept an unarmed attack",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 48,
+    "sourceName": "Essence of Crushing: Elbow",
+    "titleBasis": "flag",
+    "abilityRow": 72,
+    "sourceControl": "<Sign:1> when enemy attacks",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [
+      "GEAR_DEC_DMG_02"
+    ],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_拳砕きの極み・肘",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h10111_kobushikudaki",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 105.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h10112_kobushikudaki_m": {
+    "name": "Essence of Crushing: Elbow (Knuckles)",
+    "category": "counter",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "rush"
+    ],
+    "control": "Intercept an unarmed attack",
+    "equipment": "brass knuckles",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 48,
+    "sourceName": "Essence of Crushing: Elbow",
+    "titleBasis": "flag",
+    "abilityRow": 72,
+    "sourceControl": "<Sign:1> when enemy attacks",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [
+      "GEAR_DEC_DMG_02"
+    ],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_拳砕きの極み・肘",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h10112_kobushikudaki_m",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 105.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h10200_shinada_tag": {
+    "name": "Team Attack: Flying Punch",
+    "category": "team",
+    "gear": 2,
+    "cost": 150,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon",
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Strike while a partner restrains the enemy",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "partner",
+    "notes": [],
+    "completionRow": null,
+    "sourceName": null,
+    "titleBasis": "partner",
+    "abilityRow": null,
+    "sourceControl": "",
+    "styleBasis": "unrestricted team trigger",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_連携・跳び殴りの極み",
+    "itemIds": [],
+    "syncStates": [
+      "E_SYNC_catch_lp",
+      "E_SYNC1_catch_lp"
+    ],
+    "sourceGear": 2,
+    "costScene": "h10200_shinada_tag",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 142.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0",
+      "ZA_HUNPC0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h1030_2p_catch_highkick": {
+    "name": "Team Attack: Rising Knee",
+    "category": "team",
+    "gear": 2,
+    "cost": 150,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon",
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Strike while a partner restrains the enemy",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "partner",
+    "notes": [],
+    "completionRow": null,
+    "sourceName": null,
+    "titleBasis": "partner",
+    "abilityRow": null,
+    "sourceControl": "",
+    "styleBasis": "unrestricted team trigger",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_連携・落下昇り膝の極み",
+    "itemIds": [],
+    "syncStates": [
+      "E_SYNC_catch_lp",
+      "E_SYNC1_catch_lp"
+    ],
+    "sourceGear": 2,
+    "costScene": "h1030_2p_catch_highkick",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 63.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUENEMY0",
+      "ZA_HUNPC0",
+      "ZA_HUPLAYER"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h1050_buki_jibaku": {
+    "name": "Essence of Self-Destruct (Large Weapon)",
+    "category": "counter",
+    "gear": 2,
+    "cost": 150,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon"
+    ],
+    "control": "Intercept an enemy attacking with a large weapon",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "large weapon",
+    "partner": "",
+    "notes": [],
+    "completionRow": 32,
+    "sourceName": "Essence of Self-Destruct",
+    "titleBasis": "flag",
+    "abilityRow": 58,
+    "sourceControl": "<Sign:1> when enemy with large weapon attacks",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "weapon_path_cond_enemy",
+    "flags": "HACT_COMP_自爆の極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h1050_buki_jibaku",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 84.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h1051_buki_jibaku_t": {
+    "name": "Essence of Self-Destruct (Roadblock)",
+    "category": "counter",
+    "gear": 2,
+    "cost": 150,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon"
+    ],
+    "control": "Intercept an enemy attacking with a large weapon",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "large weapon",
+    "partner": "",
+    "notes": [
+      "This roadblock variant uses the tosenbo scene condition."
+    ],
+    "completionRow": 32,
+    "sourceName": "Essence of Self-Destruct",
+    "titleBasis": "flag",
+    "abilityRow": 58,
+    "sourceControl": "<Sign:1> when enemy with large weapon attacks",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "tosenbo",
+    "flags": "HACT_COMP_自爆の極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h1051_buki_jibaku_t",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 94.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": []
+  },
+  "h1055_buki_jibaku_h": {
+    "name": "Essence of Self-Destruct (Heavy Weapon)",
+    "category": "counter",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon"
+    ],
+    "control": "Intercept an enemy attacking with a large weapon",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "large weapon",
+    "partner": "",
+    "notes": [],
+    "completionRow": 32,
+    "sourceName": "Essence of Self-Destruct",
+    "titleBasis": "flag",
+    "abilityRow": 58,
+    "sourceControl": "<Sign:1> when enemy with large weapon attacks",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "weapon_path_cond_enemy",
+    "flags": "HACT_COMP_自爆の極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h1055_buki_jibaku_h",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 1.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h11060_kyougeki": {
+    "name": "Essence of Door Slamming (Door A)",
+    "category": "prop",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "brawler",
+      "beast",
+      "dragon",
+      "thug"
+    ],
+    "control": "Grab beside a parked car door",
+    "equipment": "",
+    "prop": "car",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 3,
+    "sourceName": "Essence of Door Slamming",
+    "titleBasis": "flag",
+    "abilityRow": 325,
+    "sourceControl": "<Sign:0> to grab enemy then <Sign:1> near certain vehicles",
+    "styleBasis": "CHP style mask",
+    "styleMask": 29,
+    "skills": [],
+    "sceneCondition": "near_car",
+    "flags": "HACT_COMP_挟撃の極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h11060_kyougeki",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 238.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUENEMY0",
+      "ZA_HUPLAYER"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h11065_kyougeki": {
+    "name": "Essence of Door Slamming (Door B)",
+    "category": "prop",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "brawler",
+      "beast",
+      "dragon",
+      "thug"
+    ],
+    "control": "Grab beside a parked car door",
+    "equipment": "",
+    "prop": "car",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 3,
+    "sourceName": "Essence of Door Slamming",
+    "titleBasis": "flag",
+    "abilityRow": 325,
+    "sourceControl": "<Sign:0> to grab enemy then <Sign:1> near certain vehicles",
+    "styleBasis": "CHP style mask",
+    "styleMask": 29,
+    "skills": [],
+    "sceneCondition": "near_car",
+    "flags": "HACT_COMP_挟撃の極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h11065_kyougeki",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 187.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h11145_tuigeki_knife": {
+    "name": "Essence of Dagger Blindside",
+    "category": "weapon",
+    "gear": 2,
+    "cost": 150,
+    "styles": [
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Draw a one-handed knife and immediately use Heat",
+    "equipment": "one-handed knife",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 78,
+    "sourceName": "Essence of Dagger Blindside",
+    "titleBasis": "family",
+    "abilityRow": 353,
+    "sourceControl": "Wield 1-handed knife with <Sign:44> then <Sign:1>",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_ドス斬りの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h11145_tuigeki_knife",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 97.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h11150_tuigeki_katate": {
+    "name": "Essence of Weapon Blindside",
+    "category": "weapon",
+    "gear": 2,
+    "cost": 150,
+    "styles": [
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Draw a one-handed weapon and immediately use Heat",
+    "equipment": "one-handed weapon",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 81,
+    "sourceName": "Essence of Weapon Blindside",
+    "titleBasis": "family",
+    "abilityRow": 352,
+    "sourceControl": "Wield 1-handed weapon with <Sign:44> then <Sign:1>",
+    "styleBasis": "CHP style mask",
+    "styleMask": 240,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_武器の極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h11150_tuigeki_katate",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 91.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h11160_tuigeki_bou": {
+    "name": "Essence of Pole Blindside",
+    "category": "weapon",
+    "gear": 2,
+    "cost": 150,
+    "styles": [
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Draw a pole and immediately use Heat",
+    "equipment": "pole",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 79,
+    "sourceName": "Essence of Pole Blindside",
+    "titleBasis": "family",
+    "abilityRow": 354,
+    "sourceControl": "Wield pole with <Sign:44> then <Sign:1>",
+    "styleBasis": "CHP style mask",
+    "styleMask": 240,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_棒出し追撃の極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h11160_tuigeki_bou",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 63.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h11181_kasamawasi_c": {
+    "name": "Essence of Umbrella Onslaught (Street Umbrella)",
+    "category": "weapon",
+    "gear": 2,
+    "cost": 150,
+    "styles": [
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Approach holding an umbrella",
+    "equipment": "umbrella",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 77,
+    "sourceName": "Essence of Umbrella Onslaught",
+    "titleBasis": "flag",
+    "abilityRow": 351,
+    "sourceControl": "<Sign:1> while holding umbrella near enemy",
+    "styleBasis": "CHP style mask",
+    "styleMask": 240,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_骨刺しの極み",
+    "itemIds": [
+      {
+        "role": "ZA_HUPLAYER",
+        "item": "wemap8110"
+      }
+    ],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h11181_kasamawasi_c",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 377.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h11182_kasamawasi_c_shi": {
+    "name": "Essence of Umbrella Onslaught (Gentleman's Umbrella)",
+    "category": "weapon",
+    "gear": 2,
+    "cost": 150,
+    "styles": [
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Approach holding the Gentleman's Umbrella",
+    "equipment": "Gentleman's Umbrella",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 77,
+    "sourceName": "Essence of Umbrella Onslaught",
+    "titleBasis": "flag",
+    "abilityRow": 351,
+    "sourceControl": "<Sign:1> while holding umbrella near enemy",
+    "styleBasis": "CHP style mask",
+    "styleMask": 240,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_骨刺しの極み",
+    "itemIds": [
+      {
+        "role": "ZA_HUPLAYER",
+        "item": "wecim1100",
+        "name": "Gentleman's Umbrella"
+      }
+    ],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h11182_kasamawasi_c_shi",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 377.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h11183_kasamawasi_c_col": {
+    "name": "Essence of Umbrella Onslaught (Colorful Parasol)",
+    "category": "weapon",
+    "gear": 2,
+    "cost": 150,
+    "styles": [
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Approach holding the Colorful Parasol",
+    "equipment": "Colorful Parasol",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 77,
+    "sourceName": "Essence of Umbrella Onslaught",
+    "titleBasis": "flag",
+    "abilityRow": 351,
+    "sourceControl": "<Sign:1> while holding umbrella near enemy",
+    "styleBasis": "CHP style mask",
+    "styleMask": 240,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_骨刺しの極み",
+    "itemIds": [
+      {
+        "role": "ZA_HUPLAYER",
+        "item": "wecim1120",
+        "name": "Colorful Parasol"
+      }
+    ],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h11183_kasamawasi_c_col",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 377.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h11210_washidukami": {
+    "name": "Essence of the Beast: No Mercy (Front)",
+    "category": "wall",
+    "gear": 3,
+    "cost": 150,
+    "styles": [
+      "beast"
+    ],
+    "control": "Stand near a face-up enemy beside a wall",
+    "equipment": "",
+    "prop": "wall",
+    "wall": true,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 63,
+    "sourceName": "Essence of the Beast: No Mercy (Front)",
+    "titleBasis": "family",
+    "abilityRow": 85,
+    "sourceControl": "<Sign:1> near fallen enemy beside wall (3rd Heat bar)",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_引き起こしの極み表",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 3,
+    "costScene": "h11210_washidukami",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 123.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h11215_washidukami_b": {
+    "name": "Essence of the Beast: No Mercy (Back)",
+    "category": "wall",
+    "gear": 3,
+    "cost": 150,
+    "styles": [
+      "beast"
+    ],
+    "control": "Stand near a face-down enemy beside a wall",
+    "equipment": "",
+    "prop": "wall",
+    "wall": true,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 64,
+    "sourceName": "Essence of the Beast: No Mercy (Back)",
+    "titleBasis": "family",
+    "abilityRow": 85,
+    "sourceControl": "<Sign:1> near fallen enemy beside wall (3rd Heat bar)",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_引き起こしの極み裏",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 3,
+    "costScene": "h11215_washidukami_b",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 76.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h11230_umekomi": {
+    "name": "Essence of the Thug: Wall Slam",
+    "category": "wall",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "thug"
+    ],
+    "control": "Grab from the front near a wall",
+    "equipment": "",
+    "prop": "wall",
+    "wall": true,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 85,
+    "sourceName": "Essence of the Thug: Wall Slam",
+    "titleBasis": "family",
+    "abilityRow": 358,
+    "sourceControl": "<Sign:0> to grab enemy from front, <Sign:1> near wall",
+    "styleBasis": "CHP style mask",
+    "styleMask": 16,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_壁クラッシュ・喧嘩師",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h11230_umekomi",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 145.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h11240_tomoenage": {
+    "name": "Essence of Overhead Throwing",
+    "category": "grab",
+    "gear": 2,
+    "cost": 200,
+    "styles": [
+      "dragon"
+    ],
+    "control": "Grab an enemy",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 74,
+    "sourceName": "Essence of Overhead Throwing",
+    "titleBasis": "flag",
+    "abilityRow": 95,
+    "sourceControl": "<Sign:0> to grab enemy, then <Sign:1>",
+    "styleBasis": "CHP style mask",
+    "styleMask": 8,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_巴巻きの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h11240_tomoenage",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 131.0,
+        "value": -200,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 200,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h11250_monzetsu": {
+    "name": "Essence of the Beast: Knee Slam",
+    "category": "grab",
+    "gear": 3,
+    "cost": 150,
+    "styles": [
+      "beast"
+    ],
+    "control": "Grab the enemy from behind",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 54,
+    "sourceName": "Essence of the Beast: Knee Slam",
+    "titleBasis": "family",
+    "abilityRow": 78,
+    "sourceControl": "<Sign:0> to grab enemy from behind, then <Sign:1>",
+    "styleBasis": "CHP style mask",
+    "styleMask": 4,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_悶絶の極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 3,
+    "costScene": "h11250_monzetsu",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 86.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h11260_kaiten_ranbu": {
+    "name": "Essence of Pole Pandemonium",
+    "category": "weapon",
+    "gear": 2,
+    "cost": 150,
+    "styles": [
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Approach with a pole after learning the pole skill",
+    "equipment": "pole",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 102,
+    "sourceName": "Essence of Pole Pandemonium",
+    "titleBasis": "flag",
+    "abilityRow": 375,
+    "sourceControl": "<Sign:1> near enemy when carrying pole weapon",
+    "styleBasis": "CHP style mask",
+    "styleMask": 240,
+    "skills": [
+      "WEPLEARN_POLE"
+    ],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_棒乱舞の極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h11260_kaiten_ranbu",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 247.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h11285_doryu_min": {
+    "name": "Essence of the Beast: Entangle",
+    "category": "crowd",
+    "gear": 2,
+    "cost": 300,
+    "styles": [
+      "beast"
+    ],
+    "control": "Grab an enemy in a group of three or more",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 3,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 60,
+    "sourceName": "Essence of the Beast: Entangle",
+    "titleBasis": "family",
+    "abilityRow": 83,
+    "sourceControl": "<Sign:0> to grab enemy, <Sign:1> near 3+ enemies",
+    "styleBasis": "CHP style mask",
+    "styleMask": 4,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_巻き込みの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h11285_doryu_min",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 147.0,
+        "value": -300,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 300,
+    "enemyTracks": 3,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0",
+      "ZA_HUENEMY1",
+      "ZA_HUENEMY2"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3,
+      4,
+      4
+    ]
+  },
+  "h11290_tetsui": {
+    "name": "Essence of the Beast: Iron Bash",
+    "category": "weapon",
+    "gear": 2,
+    "cost": 150,
+    "styles": [
+      "beast"
+    ],
+    "control": "Approach while holding a hammer",
+    "equipment": "hammer",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 68,
+    "sourceName": "Essence of the Beast: Iron Bash",
+    "titleBasis": "family",
+    "abilityRow": 89,
+    "sourceControl": "<Sign:1> near enemy while holding hammer",
+    "styleBasis": "CHP style mask",
+    "styleMask": 4,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_鉄槌の極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h11290_tetsui",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 84.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h11295_tetsui_denki": {
+    "name": "Essence of the Beast: Bone Crush",
+    "category": "prop",
+    "gear": 3,
+    "cost": 300,
+    "styles": [
+      "beast"
+    ],
+    "control": "Approach carrying an extremely heavy object",
+    "equipment": "oversized object",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 67,
+    "sourceName": "Essence of the Beast: Bone Crush",
+    "titleBasis": "family",
+    "abilityRow": 88,
+    "sourceControl": "<Sign:1> when carrying heavy weapon",
+    "styleBasis": "CHP style mask",
+    "styleMask": 4,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_鉄塊潰しの極み",
+    "itemIds": [
+      {
+        "role": "ZA_HUPLAYER",
+        "item": "wemap4000"
+      }
+    ],
+    "syncStates": [],
+    "sourceGear": 3,
+    "costScene": "h11295_tetsui_denki",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 233.0,
+        "value": -300,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 300,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h11330_mouko_noukudaki": {
+    "name": "Essence of the Beast: Pile Drive",
+    "category": "grab",
+    "gear": 2,
+    "cost": 200,
+    "styles": [
+      "beast"
+    ],
+    "control": "Grab the enemy from the front",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 53,
+    "sourceName": "Essence of the Beast: Pile Drive",
+    "titleBasis": "family",
+    "abilityRow": 77,
+    "sourceControl": "<Sign:0> to grab enemy from front, then <Sign:1>",
+    "styleBasis": "CHP style mask",
+    "styleMask": 4,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_杭打ち込みの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h11330_mouko_noukudaki",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 211.0,
+        "value": -200,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 200,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h11340_final_drive": {
+    "name": "Essence of Aerial Whirl",
+    "category": "counter",
+    "gear": 2,
+    "cost": 200,
+    "styles": [
+      "breaker"
+    ],
+    "control": "Strike while a bounced enemy is airborne",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [
+      "The source scene animates 3 enemies. Only 1 primary target is specified by the trigger."
+    ],
+    "completionRow": 96,
+    "sourceName": "Essence of Aerial Whirl",
+    "titleBasis": "family",
+    "abilityRow": 369,
+    "sourceControl": "<Sign:1> while bounced enemy is in the air",
+    "styleBasis": "EXP skill",
+    "styleMask": null,
+    "skills": [
+      "H11340_final_drive"
+    ],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_舞闘の極み・オーバーヘッド",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h11340_final_drive",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 128.0,
+        "value": -200,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 200,
+    "enemyTracks": 3,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0",
+      "ZA_HUENEMY1",
+      "ZA_HUENEMY2"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h11361_kyukyoku_c": {
+    "name": "Essence of the Flying Fist",
+    "category": "crowd",
+    "gear": 3,
+    "cost": 300,
+    "styles": [
+      "rush"
+    ],
+    "control": "Face a stunned enemy with empty hands",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [
+      "The source scene animates 3 enemies. Only 1 primary target is specified by the trigger."
+    ],
+    "completionRow": 47,
+    "sourceName": "Essence of the Flying Fist",
+    "titleBasis": "flag",
+    "abilityRow": 71,
+    "sourceControl": "<Sign:1> in front of stunned enemy (3rd Heat bar)",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_殴り飛ばしの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 3,
+    "costScene": "h11361_kyukyoku_c",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 410.0,
+        "value": -300,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 300,
+    "enemyTracks": 3,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0",
+      "ZA_HUENEMY1",
+      "ZA_HUENEMY2"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3,
+      5,
+      5
+    ]
+  },
+  "h11370_mouko_topa": {
+    "name": "Essence of the Beast: Overrun",
+    "category": "crowd",
+    "gear": 3,
+    "cost": 200,
+    "styles": [
+      "beast"
+    ],
+    "control": "Use three Rush attacks and a finisher near four or more enemies",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 4,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 71,
+    "sourceName": "Essence of the Beast: Overrun",
+    "titleBasis": "family",
+    "abilityRow": 92,
+    "sourceControl": "<Sign:2><Sign:2><Sign:2><Sign:1>, then <Sign:1> near 4+ enemies (3rd Heat bar)",
+    "styleBasis": "EXP skill",
+    "styleMask": null,
+    "skills": [
+      "H11370_MOUKO_TOPA"
+    ],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_突破の極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 3,
+    "costScene": "h11370_mouko_topa",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 414.0,
+        "value": -200,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 200,
+    "enemyTracks": 4,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY3",
+      "ZA_HUENEMY2",
+      "ZA_HUENEMY1",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3,
+      4,
+      4,
+      4
+    ]
+  },
+  "h1200_hodoki_tackle": {
+    "name": "Essence of Escape (Tackle)",
+    "category": "counter",
+    "gear": 2,
+    "cost": 200,
+    "styles": [
+      "dragon"
+    ],
+    "control": "Break free while an enemy holds you",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 73,
+    "sourceName": "Essence of Escape",
+    "titleBasis": "flag",
+    "abilityRow": 94,
+    "sourceControl": "<Sign:1> when held by enemy",
+    "styleBasis": "CHP style mask",
+    "styleMask": 8,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_縛解の極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h1200_hodoki_tackle",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 176.0,
+        "value": -200,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 200,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      2
+    ]
+  },
+  "h1210_hodoki_hagai": {
+    "name": "Essence of Escape (Full Nelson)",
+    "category": "counter",
+    "gear": 2,
+    "cost": 200,
+    "styles": [
+      "dragon"
+    ],
+    "control": "Break free while an enemy holds you",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 73,
+    "sourceName": "Essence of Escape",
+    "titleBasis": "flag",
+    "abilityRow": 94,
+    "sourceControl": "<Sign:1> when held by enemy",
+    "styleBasis": "CHP style mask",
+    "styleMask": 8,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_縛解の極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h1210_hodoki_hagai",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 157.0,
+        "value": -200,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 200,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      2
+    ]
+  },
+  "h1230_hodoki_lapel": {
+    "name": "Essence of Escape (Lapel)",
+    "category": "counter",
+    "gear": 2,
+    "cost": 200,
+    "styles": [
+      "dragon"
+    ],
+    "control": "Break free while an enemy holds you",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 73,
+    "sourceName": "Essence of Escape",
+    "titleBasis": "flag",
+    "abilityRow": 94,
+    "sourceControl": "<Sign:1> when held by enemy",
+    "styleBasis": "CHP style mask",
+    "styleMask": 8,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_縛解の極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h1230_hodoki_lapel",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 95.0,
+        "value": -200,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 200,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      2
+    ]
+  },
+  "h1400_aki_guardbreak": {
+    "name": "Essence of the Last Stand",
+    "category": "counter",
+    "gear": 2,
+    "cost": 200,
+    "styles": [
+      "breaker"
+    ],
+    "control": "Respond while your guard is broken",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 95,
+    "sourceName": "Essence of the Last Stand",
+    "titleBasis": "family",
+    "abilityRow": 368,
+    "sourceControl": "<Sign:1> while your guard is broken",
+    "styleBasis": "EXP skill",
+    "styleMask": null,
+    "skills": [
+      "H1400_AKI_guardbreak"
+    ],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_舞闘の極み・ガードブレイク",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h1400_aki_guardbreak",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 90.0,
+        "value": -200,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 200,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h1480_snatch_weapon": {
+    "name": "Essence of the Thug: Weapon Grab",
+    "category": "counter",
+    "gear": 2,
+    "cost": 150,
+    "styles": [
+      "thug"
+    ],
+    "control": "Approach an enemy carrying a light weapon",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "light weapon",
+    "partner": "",
+    "notes": [],
+    "completionRow": 91,
+    "sourceName": "Essence of the Thug: Weapon Grab",
+    "titleBasis": "family",
+    "abilityRow": 364,
+    "sourceControl": "<Sign:1> near enemy with light weapon (dagger/bat)",
+    "styleBasis": "EXP skill",
+    "styleMask": null,
+    "skills": [
+      "H1480_SNACH_WEAPON"
+    ],
+    "sceneCondition": "rob_weapon",
+    "flags": "HACT_COMP_強奪の極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h1480_snatch_weapon",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 167.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h1495_2p_tougi": {
+    "name": "Team Attack: Rising Drop",
+    "category": "team",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon",
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Join a partner holding the enemy by the lapel",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "partner",
+    "notes": [
+      "The partner spends Heat separately. Only the player debit is included."
+    ],
+    "completionRow": null,
+    "sourceName": null,
+    "titleBasis": "partner",
+    "abilityRow": null,
+    "sourceControl": "",
+    "styleBasis": "unrestricted team trigger",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_連携・昇り落としの極み",
+    "itemIds": [],
+    "syncStates": [
+      "E_KMK_SYNC_lapel_lp",
+      "E_KMK_SYNC1_lapel_lp"
+    ],
+    "sourceGear": 2,
+    "costScene": "h1495_2p_tougi",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 164.0,
+        "value": -150,
+        "role": "ZA_HUNPC0"
+      },
+      {
+        "frame": 164.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUNPC0",
+      "ZA_HUENEMY0",
+      "ZA_HUPLAYER"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h1500_oi_trample_ao": {
+    "name": "Essence of Stomp Finish",
+    "category": "floor",
+    "gear": 2,
+    "cost": 200,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon",
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Stand over a fallen enemy in the stomp state",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 6,
+    "sourceName": "Essence of Stomp Finish",
+    "titleBasis": "flag",
+    "abilityRow": 328,
+    "sourceControl": "<Sign:1> near fallen enemy when in a certain state",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_踏み追討ちの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h1500_oi_trample_ao",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 44.0,
+        "value": -200,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 200,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h1510_oi_kickover_utu": {
+    "name": "Essence of Weapon Finish (Low Kick)",
+    "category": "floor",
+    "gear": 2,
+    "cost": 50,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon",
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Stand beside a fallen enemy with a one-handed weapon",
+    "equipment": "one-handed weapon",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 5,
+    "sourceName": "Essence of Weapon Finish",
+    "titleBasis": "flag",
+    "abilityRow": 327,
+    "sourceControl": "<Sign:1> near fallen enemy when holding certain weapon",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_武器持ち追討ちの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h1510_oi_kickover_utu",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 1.0,
+        "value": -50,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 50,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h1511_oi_kickover_utu_c": {
+    "name": "Essence of Weapon Finish (Heavy Kick)",
+    "category": "floor",
+    "gear": 2,
+    "cost": 150,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon",
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Stand beside a fallen enemy with a one-handed weapon",
+    "equipment": "one-handed weapon",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 5,
+    "sourceName": "Essence of Weapon Finish",
+    "titleBasis": "flag",
+    "abilityRow": 327,
+    "sourceControl": "<Sign:1> near fallen enemy when holding certain weapon",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_武器持ち追討ちの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h1511_oi_kickover_utu_c",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 73.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h1520_oiuchi_head_punch_ao": {
+    "name": "Essence of No Mercy",
+    "category": "floor",
+    "gear": 2,
+    "cost": 200,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon",
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Approach a fallen enemy with knuckles equipped",
+    "equipment": "brass knuckles",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 4,
+    "sourceName": "Essence of No Mercy",
+    "titleBasis": "flag",
+    "abilityRow": 326,
+    "sourceControl": "<Sign:1> near fallen enemy with certain weapon equipped",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_拳追討ちの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h1520_oiuchi_head_punch_ao",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 41.0,
+        "value": -200,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 200,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h1530_nage_oiuchi_lapel": {
+    "name": "Essence of the Beast: Lob Crush (Front)",
+    "category": "crowd",
+    "gear": 2,
+    "cost": 150,
+    "styles": [
+      "beast",
+      "dragon"
+    ],
+    "control": "Grab from the front near a second fallen enemy",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 2,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 58,
+    "sourceName": "Essence of the Beast: Lob Crush (Front)",
+    "titleBasis": "family",
+    "abilityRow": 82,
+    "sourceControl": "<Sign:0> to grab, then <Sign:1> near fallen enemy",
+    "styleBasis": "CHP style mask",
+    "styleMask": 12,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_投げ潰しの極み・表",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h1530_nage_oiuchi_lapel",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 73.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 2,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0",
+      "ZA_HUENEMY1"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3,
+      4
+    ]
+  },
+  "h1540_nage_oiuchi_neck": {
+    "name": "Essence of the Beast: Lob Crush (Back)",
+    "category": "crowd",
+    "gear": 2,
+    "cost": 150,
+    "styles": [
+      "beast",
+      "dragon"
+    ],
+    "control": "Grab from behind near a second fallen enemy",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 2,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 59,
+    "sourceName": "Essence of the Beast: Lob Crush (Back)",
+    "titleBasis": "family",
+    "abilityRow": 82,
+    "sourceControl": "<Sign:0> to grab, then <Sign:1> near fallen enemy",
+    "styleBasis": "CHP style mask",
+    "styleMask": 12,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_投げ潰しの極み・裏",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h1540_nage_oiuchi_neck",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 99.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 2,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0",
+      "ZA_HUENEMY1"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3,
+      4
+    ]
+  },
+  "h1620_mount": {
+    "name": "Essence of Wreckage (Bare Hands)",
+    "category": "floor",
+    "gear": 2,
+    "cost": 50,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon"
+    ],
+    "control": "Stand near a fallen enemy while health flashes red",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 37,
+    "sourceName": "Essence of Wreckage",
+    "titleBasis": "flag",
+    "abilityRow": 62,
+    "sourceControl": "<Sign:1> near fallen enemy when health flashing red",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_追い込みの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h1620_mount",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 62.0,
+        "value": -50,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 50,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h1621_mount_c": {
+    "name": "Essence of the Thug: Subdue",
+    "category": "floor",
+    "gear": 2,
+    "cost": 50,
+    "styles": [
+      "thug"
+    ],
+    "control": "Approach a fallen enemy while health flashes red",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 89,
+    "sourceName": "Essence of the Thug: Subdue",
+    "titleBasis": "family",
+    "abilityRow": 362,
+    "sourceControl": "<Sign:1> near fallen enemy when health flashing red",
+    "styleBasis": "EXP skill",
+    "styleMask": null,
+    "skills": [
+      "H1621_MOUNT_C"
+    ],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_追い込みの極み・吾朗ＳＰ",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h1621_mount_c",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 211.0,
+        "value": -50,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 50,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h1623_mount_m": {
+    "name": "Essence of Wreckage (Knuckles)",
+    "category": "floor",
+    "gear": 2,
+    "cost": 50,
+    "styles": [
+      "brawler",
+      "dragon"
+    ],
+    "control": "Stand near a fallen enemy while health flashes red",
+    "equipment": "brass knuckles",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 37,
+    "sourceName": "Essence of Wreckage",
+    "titleBasis": "flag",
+    "abilityRow": 62,
+    "sourceControl": "<Sign:1> near fallen enemy when health flashing red",
+    "styleBasis": "CHP style mask",
+    "styleMask": 9,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_追い込みの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h1623_mount_m",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 62.0,
+        "value": -50,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 50,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h20010": {
+    "name": "Essence of the Thug: Pursuit",
+    "category": "counter",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "thug"
+    ],
+    "control": "Strike as the enemy tries to escape your grab",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 94,
+    "sourceName": "Essence of the Thug: Pursuit",
+    "titleBasis": "family",
+    "abilityRow": 367,
+    "sourceControl": "<Sign:0> to grab, <Sign:1> when enemy attempts escape",
+    "styleBasis": "EXP skill",
+    "styleMask": 16,
+    "skills": [
+      "SP_KENKA_3"
+    ],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_掴み解かれ返しの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h20010",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 116.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h20021_gougeki_c": {
+    "name": "Essence of Brawling",
+    "category": "grab",
+    "gear": 3,
+    "cost": 150,
+    "styles": [
+      "brawler"
+    ],
+    "control": "Grab an enemy",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 41,
+    "sourceName": "Essence of Brawling",
+    "titleBasis": "flag",
+    "abilityRow": 65,
+    "sourceControl": "<Sign:0> to grab enemy then <Sign:1> (3rd Heat bar)",
+    "styleBasis": "CHP style mask",
+    "styleMask": 1,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_チンピラの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 3,
+    "costScene": "h20021_gougeki_c",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 81.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h2010_wall_knock_neck": {
+    "name": "Back Crush (Dragon)",
+    "category": "wall",
+    "gear": 2,
+    "cost": 50,
+    "styles": [
+      "dragon"
+    ],
+    "control": "Grab from behind near a wall",
+    "equipment": "",
+    "prop": "wall",
+    "wall": true,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [
+      "Cost covers the initial debit. The source timeline contains additional Heat events."
+    ],
+    "completionRow": 31,
+    "sourceName": "Back Crush",
+    "titleBasis": "flag",
+    "abilityRow": 57,
+    "sourceControl": "<Sign:0> to grab enemy from behind, <Sign:1> near wall",
+    "styleBasis": "CHP style mask",
+    "styleMask": 8,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_バッククラッシュ",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h2010_wall_knock_neck",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 67.0,
+        "value": -50,
+        "role": "ZA_HUPLAYER"
+      },
+      {
+        "frame": 103.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      },
+      {
+        "frame": 231.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      },
+      {
+        "frame": 374.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      },
+      {
+        "frame": 501.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 450,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h2011_wall_knock_neck_c": {
+    "name": "Back Crush (Short)",
+    "category": "wall",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast"
+    ],
+    "control": "Grab from behind near a wall",
+    "equipment": "",
+    "prop": "wall",
+    "wall": true,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 31,
+    "sourceName": "Back Crush",
+    "titleBasis": "flag",
+    "abilityRow": 57,
+    "sourceControl": "<Sign:0> to grab enemy from behind, <Sign:1> near wall",
+    "styleBasis": "CHP style mask",
+    "styleMask": 7,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_バッククラッシュ",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h2011_wall_knock_neck_c",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 190.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h20180_gun_bunnage": {
+    "name": "Essence of the Beast: Knockout (Front)",
+    "category": "crowd",
+    "gear": 2,
+    "cost": 200,
+    "styles": [
+      "beast"
+    ],
+    "control": "Face a stunned enemy",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [
+      "The source scene animates 3 enemies. Only 1 primary target is specified by the trigger."
+    ],
+    "completionRow": 61,
+    "sourceName": "Essence of the Beast: Knockout (Front)",
+    "titleBasis": "family",
+    "abilityRow": 84,
+    "sourceControl": "<Sign:1> near stunned enemy",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_ぶん投げの極み・表",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h20180_gun_bunnage",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 92.0,
+        "value": -200,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 200,
+    "enemyTracks": 3,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY1",
+      "ZA_HUENEMY0",
+      "ZA_HUENEMY2"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3,
+      5,
+      5
+    ]
+  },
+  "h2020_table90_lapel": {
+    "name": "Head Crush: Front (Low Table)",
+    "category": "prop",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon",
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Grab from the front beside a flat surface",
+    "equipment": "",
+    "prop": "table",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [
+      "Cost covers the initial debit. The source timeline contains additional Heat events."
+    ],
+    "completionRow": 0,
+    "sourceName": "Head Crush: Front",
+    "titleBasis": "flag",
+    "abilityRow": 323,
+    "sourceControl": "<Sign:0> to grab enemy then <Sign:1> near flat surface",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_ヘッドクラッシュ・表",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h2020_table90_lapel",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 144.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      },
+      {
+        "frame": 302.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      },
+      {
+        "frame": 483.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 300,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h2030_table90_neck": {
+    "name": "Head Crush: Back (Low Table)",
+    "category": "prop",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon",
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Grab from behind beside a flat surface",
+    "equipment": "",
+    "prop": "table",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [
+      "Cost covers the initial debit. The source timeline contains additional Heat events."
+    ],
+    "completionRow": 1,
+    "sourceName": "Head Crush: Back",
+    "titleBasis": "flag",
+    "abilityRow": 323,
+    "sourceControl": "<Sign:0> to grab enemy then <Sign:1> near flat surface",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_ヘッドクラッシュ・裏",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h2030_table90_neck",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 144.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      },
+      {
+        "frame": 264.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      },
+      {
+        "frame": 365.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 300,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h20310_onetsu": {
+    "name": "Essence of Scalding",
+    "category": "prop",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon",
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Carry a pot of boiling water to the enemy",
+    "equipment": "pot of boiling water",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 16,
+    "sourceName": "Essence of Scalding",
+    "titleBasis": "flag",
+    "abilityRow": 337,
+    "sourceControl": "<Sign:1> near enemy when holding certain weapon",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_熱湯の極み",
+    "itemIds": [
+      {
+        "role": "ZA_HUPLAYER",
+        "item": "wecim5030"
+      }
+    ],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h20310_onetsu",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 269.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h20331_gabyou": {
+    "name": "Essence of Cramming: Nails",
+    "category": "prop",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon",
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Approach the enemy holding nails",
+    "equipment": "nails",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 14,
+    "sourceName": "Essence of Cramming: Nails",
+    "titleBasis": "flag",
+    "abilityRow": 336,
+    "sourceControl": "<Sign:1> near enemy when holding certain weapon",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_噛みしめの極み・釘",
+    "itemIds": [
+      {
+        "role": "ZA_HUPLAYER",
+        "item": "westg9120"
+      }
+    ],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h20331_gabyou",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 268.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h20332_bakuchiku": {
+    "name": "Essence of Cramming: Firecrackers",
+    "category": "prop",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon",
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Approach the enemy holding firecrackers",
+    "equipment": "firecrackers",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 15,
+    "sourceName": "Essence of Cramming: Firecrackers",
+    "titleBasis": "flag",
+    "abilityRow": 336,
+    "sourceControl": "<Sign:1> near enemy when holding certain weapon",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_噛みしめの極み・爆",
+    "itemIds": [
+      {
+        "role": "ZA_HUPLAYER",
+        "item": "wecim2600",
+        "name": "Firecracker"
+      }
+    ],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h20332_bakuchiku",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 263.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h20351_mikan": {
+    "name": "Essence of Force Feeding",
+    "category": "prop",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon",
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Have a mandarin orange in inventory",
+    "equipment": "mandarin orange",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 23,
+    "sourceName": "Essence of Force Feeding",
+    "titleBasis": "flag",
+    "abilityRow": 344,
+    "sourceControl": "<Sign:1> near enemy when you have Mandarin Orange",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "mikan_special",
+    "flags": "HACT_COMP_味わいの極み",
+    "itemIds": [
+      {
+        "role": "ZA_HUPLAYER",
+        "item": "mikan",
+        "name": "Mandarin Orange"
+      }
+    ],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h20351_mikan",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 151.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h2040_pole_knock_lapel": {
+    "name": "Essence of the Beast: Post Slam",
+    "category": "prop",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "beast"
+    ],
+    "control": "Grab an enemy beside a post",
+    "equipment": "",
+    "prop": "post",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 57,
+    "sourceName": "Essence of the Beast: Post Slam",
+    "titleBasis": "family",
+    "abilityRow": 81,
+    "sourceControl": "<Sign:0> to grab enemy, then <Sign:1> near post",
+    "styleBasis": "CHP style mask",
+    "styleMask": 4,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_柱撃の極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h2040_pole_knock_lapel",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 150.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h20430_backdrop": {
+    "name": "Essence of the Beast: Knockout (Back)",
+    "category": "grab",
+    "gear": 2,
+    "cost": 200,
+    "styles": [
+      "beast"
+    ],
+    "control": "Stand behind a stunned enemy",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 62,
+    "sourceName": "Essence of the Beast: Knockout (Back)",
+    "titleBasis": "family",
+    "abilityRow": 84,
+    "sourceControl": "<Sign:1> near stunned enemy",
+    "styleBasis": "CHP style mask",
+    "styleMask": 4,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_ぶん投げの極み・裏",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h20430_backdrop",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 109.0,
+        "value": -200,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 200,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h20441_daiboku_c": {
+    "name": "Essence of Sumo Slapping",
+    "category": "grab",
+    "gear": 2,
+    "cost": 150,
+    "styles": [
+      "dragon"
+    ],
+    "control": "Take a fighting stance a short distance from an enemy",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 72,
+    "sourceName": "Essence of Sumo Slapping",
+    "titleBasis": "flag",
+    "abilityRow": 93,
+    "sourceControl": "<Sign:4>, then <Sign:1> at enemy a set distance away",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_張り手尽しの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h20441_daiboku_c",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 140.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h2120_knock_togetoge": {
+    "name": "Essence of Styx",
+    "category": "prop",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "brawler",
+      "beast",
+      "dragon",
+      "thug"
+    ],
+    "control": "Grab from behind by the arena rail",
+    "equipment": "",
+    "prop": "arena fence",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [
+      "Arena rail match inferred from location and grab. The Japanese trigger mentions a wire fence."
+    ],
+    "completionRow": 2,
+    "sourceName": "Essence of Styx",
+    "titleBasis": "family",
+    "abilityRow": 324,
+    "sourceControl": "<Sign:0> to grab enemy from behind then <Sign:1> near rail",
+    "styleBasis": "CHP style mask",
+    "styleMask": 29,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_金網おろしの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h2120_knock_togetoge",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 79.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h2130_sit_needle_holder": {
+    "name": "Essence of Ass Crushing",
+    "category": "prop",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "brawler",
+      "beast",
+      "dragon"
+    ],
+    "control": "Grab an enemy beside a fence",
+    "equipment": "",
+    "prop": "fence",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 34,
+    "sourceName": "Essence of Ass Crushing",
+    "titleBasis": "flag",
+    "abilityRow": 60,
+    "sourceControl": "<Sign:0> to grab enemy, then <Sign:1> beside fence",
+    "styleBasis": "CHP style mask",
+    "styleMask": 13,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_尻砕きの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h2130_sit_needle_holder",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 117.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h2140_brainbuster_bench": {
+    "name": "Essence of Back Breaking",
+    "category": "prop",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon"
+    ],
+    "control": "Grab an enemy beside a guardrail",
+    "equipment": "",
+    "prop": "guardrail",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 33,
+    "sourceName": "Essence of Back Breaking",
+    "titleBasis": "flag",
+    "abilityRow": 59,
+    "sourceControl": "<Sign:0> to grab enemy, then <Sign:1> near rail, etc.",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_背骨砕きの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h2140_brainbuster_bench",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 79.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h22020_gs_zetsugi_sude": {
+    "name": "Essence of Twin Sticks: 2nd Bar (Unarmed Target)",
+    "category": "weapon",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "slugger"
+    ],
+    "control": "Approach an unarmed enemy with kali sticks at the second bar",
+    "equipment": "kali sticks",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [
+      "No exact CMN archive. Cost inferred from h3320_kari_soul."
+    ],
+    "completionRow": 103,
+    "sourceName": "Essence of Twin Sticks: 2nd Bar",
+    "titleBasis": "family",
+    "abilityRow": 376,
+    "sourceControl": "<Sign:1> near enemy when carrying kali sticks",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_双棒の極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h3320_kari_soul",
+    "costInferred": true,
+    "heatEvents": [],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h23000_kabe_airon": {
+    "name": "Wall Crush",
+    "category": "wall",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon"
+    ],
+    "control": "Grab from the front near a wall",
+    "equipment": "",
+    "prop": "wall",
+    "wall": true,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 30,
+    "sourceName": "Wall Crush",
+    "titleBasis": "flag",
+    "abilityRow": 56,
+    "sourceControl": "<Sign:0> to grab enemy from front, <Sign:1> near wall",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_壁クラッシュ",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h23000_kabe_airon",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 194.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUENEMY0",
+      "ZA_HUPLAYER"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h2300_throw_window": {
+    "name": "Essence of Throwing (Drop)",
+    "category": "prop",
+    "gear": 2,
+    "cost": 250,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon"
+    ],
+    "control": "Grab an enemy beside a drop",
+    "equipment": "",
+    "prop": "ledge",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 40,
+    "sourceName": "Essence of Throwing",
+    "titleBasis": "flag",
+    "abilityRow": 29,
+    "sourceControl": "<Sign:0> to grab enemy then <Sign:1> near drop",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_投げ落としの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h2300_throw_window",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 119.0,
+        "value": -250,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 250,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h2300_throw_window_w": {
+    "name": "Essence of Throwing (Alternate Drop)",
+    "category": "prop",
+    "gear": 2,
+    "cost": 250,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon"
+    ],
+    "control": "Grab an enemy beside a drop",
+    "equipment": "",
+    "prop": "ledge",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [
+      "No exact CMN archive. Cost inferred from h2300_throw_window."
+    ],
+    "completionRow": 40,
+    "sourceName": "Essence of Throwing",
+    "titleBasis": "flag",
+    "abilityRow": 29,
+    "sourceControl": "<Sign:0> to grab enemy then <Sign:1> near drop",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_投げ落としの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h2300_throw_window",
+    "costInferred": true,
+    "heatEvents": [],
+    "playerTimelineCost": 250,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h23010_oi_kick": {
+    "name": "Essence of Finishing: Back",
+    "category": "floor",
+    "gear": 2,
+    "cost": 200,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon"
+    ],
+    "control": "Stand beside a face-down enemy",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 36,
+    "sourceName": "Essence of Finishing: Back",
+    "titleBasis": "flag",
+    "abilityRow": 61,
+    "sourceControl": "<Sign:1> near fallen enemy",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_追討ちの極み・裏",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h23010_oi_kick",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 76.0,
+        "value": -200,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 200,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h2301_throw_window_w": {
+    "name": "Essence of Throwing (High Drop)",
+    "category": "prop",
+    "gear": 2,
+    "cost": 250,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon"
+    ],
+    "control": "Grab an enemy beside a drop",
+    "equipment": "",
+    "prop": "ledge",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 40,
+    "sourceName": "Essence of Throwing",
+    "titleBasis": "flag",
+    "abilityRow": 29,
+    "sourceControl": "<Sign:0> to grab enemy then <Sign:1> near drop",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_投げ落としの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h2301_throw_window_w",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 79.0,
+        "value": -250,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 250,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h23020_oi_upper": {
+    "name": "Essence of Finishing: Front",
+    "category": "floor",
+    "gear": 2,
+    "cost": 200,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon"
+    ],
+    "control": "Stand beside a face-up enemy",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 35,
+    "sourceName": "Essence of Finishing: Front",
+    "titleBasis": "flag",
+    "abilityRow": 61,
+    "sourceControl": "<Sign:1> near fallen enemy",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_追討ちの極み・表",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h23020_oi_upper",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 92.0,
+        "value": -200,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 200,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h23030_majima_bat": {
+    "name": "Essence of the Slugger",
+    "category": "weapon",
+    "gear": 3,
+    "cost": 150,
+    "styles": [
+      "slugger"
+    ],
+    "control": "Break the enemy's guard with the bat and follow with Heat",
+    "equipment": "baseball bat",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 100,
+    "sourceName": "Essence of the Slugger",
+    "titleBasis": "flag",
+    "abilityRow": 373,
+    "sourceControl": "<Sign:1> after <Sign:0> Break Guard on enemy (3rd Heat bar)",
+    "styleBasis": "EXP skill",
+    "styleMask": null,
+    "skills": [
+      "H23030_MAJIMA_BAT"
+    ],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_スラッガーの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 3,
+    "costScene": "h23030_majima_bat",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 234.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h23040_mjm_keritobashi": {
+    "name": "Essence of the Thug: Kick Down (Drop)",
+    "category": "prop",
+    "gear": 2,
+    "cost": 250,
+    "styles": [
+      "thug"
+    ],
+    "control": "Grab beside a bridge or high drop",
+    "equipment": "",
+    "prop": "ledge",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 88,
+    "sourceName": "Essence of the Thug: Kick Down",
+    "titleBasis": "family",
+    "abilityRow": 361,
+    "sourceControl": "<Sign:0> to grab enemy, <Sign:1> near drop",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_蹴り落としの極み・喧嘩師",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h23040_mjm_keritobashi",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 203.0,
+        "value": -250,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 250,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h23041_mjm_keritobashi_w": {
+    "name": "Essence of the Thug: Kick Down (High Drop)",
+    "category": "prop",
+    "gear": 2,
+    "cost": 200,
+    "styles": [
+      "thug"
+    ],
+    "control": "Grab beside a bridge or high drop",
+    "equipment": "",
+    "prop": "ledge",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 88,
+    "sourceName": "Essence of the Thug: Kick Down",
+    "titleBasis": "family",
+    "abilityRow": 361,
+    "sourceControl": "<Sign:0> to grab enemy, <Sign:1> near drop",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_蹴り落としの極み・喧嘩師",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h23041_mjm_keritobashi_w",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 159.0,
+        "value": -200,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 200,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h23050_dosuori": {
+    "name": "Essence of Disarming",
+    "category": "counter",
+    "gear": 2,
+    "cost": 200,
+    "styles": [
+      "brawler"
+    ],
+    "control": "Intercept a one-handed blade attack",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "one-handed blade",
+    "partner": "",
+    "notes": [],
+    "completionRow": 44,
+    "sourceName": "Essence of Disarming",
+    "titleBasis": "flag",
+    "abilityRow": 68,
+    "sourceControl": "<Sign:1> when enemy holding 1-handed blade attacks",
+    "styleBasis": "EXP skill",
+    "styleMask": null,
+    "skills": [
+      "H23050_DOSUORI"
+    ],
+    "sceneCondition": "drop_weapon",
+    "flags": "HACT_COMP_ドス腕折りの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h23050_dosuori",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 128.0,
+        "value": -200,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 200,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h23060_haiheki_punch": {
+    "name": "Essence of Crushing: Wall",
+    "category": "wall",
+    "gear": 2,
+    "cost": 200,
+    "styles": [
+      "rush"
+    ],
+    "control": "Dodge an incoming punch with your back to a wall",
+    "equipment": "",
+    "prop": "wall",
+    "wall": true,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 49,
+    "sourceName": "Essence of Crushing: Wall",
+    "titleBasis": "flag",
+    "abilityRow": 73,
+    "sourceControl": "<Sign:1> with wall behind you when enemy attacks",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [
+      "GEAR_DEC_DMG_01"
+    ],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_拳砕きの極み・壁",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h23060_haiheki_punch",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 241.0,
+        "value": -200,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 200,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h2306_throw_window_g_c": {
+    "name": "Essence of Throwing (Window)",
+    "category": "prop",
+    "gear": 2,
+    "cost": 250,
+    "styles": [
+      "brawler",
+      "beast",
+      "dragon",
+      "thug"
+    ],
+    "control": "Grab beside a breakable window",
+    "equipment": "",
+    "prop": "window",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 40,
+    "sourceName": "Essence of Throwing",
+    "titleBasis": "flag",
+    "abilityRow": 29,
+    "sourceControl": "<Sign:0> to grab enemy then <Sign:1> near drop",
+    "styleBasis": "CHP style mask",
+    "styleMask": 29,
+    "skills": [],
+    "sceneCondition": "near_window",
+    "flags": "HACT_COMP_投げ落としの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h2306_throw_window_g_c",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 118.0,
+        "value": -250,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 250,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h23070_haiheki_kick": {
+    "name": "Essence of Wall Smashing",
+    "category": "wall",
+    "gear": 3,
+    "cost": 150,
+    "styles": [
+      "brawler"
+    ],
+    "control": "Wait for an attack with your back to the wall",
+    "equipment": "",
+    "prop": "wall",
+    "wall": true,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 45,
+    "sourceName": "Essence of Wall Smashing",
+    "titleBasis": "flag",
+    "abilityRow": 69,
+    "sourceControl": "<Sign:1> with wall behind you (3rd Heat bar)",
+    "styleBasis": "EXP skill",
+    "styleMask": null,
+    "skills": [
+      "H23070_HAIHEKI_KICK"
+    ],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_背壁の極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 3,
+    "costScene": "h23070_haiheki_kick",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 136.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h23080_senkai_houka": {
+    "name": "Essence of Relentless Barrage (Bare Hands)",
+    "category": "grab",
+    "gear": 3,
+    "cost": 200,
+    "styles": [
+      "rush"
+    ],
+    "control": "Approach a frightened enemy",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 52,
+    "sourceName": "Essence of Relentless Barrage",
+    "titleBasis": "family",
+    "abilityRow": 76,
+    "sourceControl": "<Sign:1> toward frightened enemy (3rd Heat bar)",
+    "styleBasis": "EXP skill",
+    "styleMask": null,
+    "skills": [
+      "H23080_SENKAI_HOUKA"
+    ],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_ラッシュの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 3,
+    "costScene": "h23080_senkai_houka",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 195.0,
+        "value": -200,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 200,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h23081_senkai_houka_m": {
+    "name": "Essence of Relentless Barrage (Knuckles)",
+    "category": "grab",
+    "gear": 3,
+    "cost": 100,
+    "styles": [
+      "rush"
+    ],
+    "control": "Approach a frightened enemy",
+    "equipment": "brass knuckles",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 52,
+    "sourceName": "Essence of Relentless Barrage",
+    "titleBasis": "family",
+    "abilityRow": 76,
+    "sourceControl": "<Sign:1> toward frightened enemy (3rd Heat bar)",
+    "styleBasis": "EXP skill",
+    "styleMask": null,
+    "skills": [
+      "H23080_SENKAI_HOUKA"
+    ],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_ラッシュの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 3,
+    "costScene": "h23081_senkai_houka_m",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 198.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h23090_katana_kudaki": {
+    "name": "Essence of Sword Shattering (Sword)",
+    "category": "counter",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "rush"
+    ],
+    "control": "Intercept a sword attack with knuckles equipped",
+    "equipment": "brass knuckles",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "sword",
+    "partner": "",
+    "notes": [],
+    "completionRow": 50,
+    "sourceName": "Essence of Sword Shattering",
+    "titleBasis": "flag",
+    "abilityRow": 74,
+    "sourceControl": "<Sign:1> with knuckles upon enemy sword attack",
+    "styleBasis": "EXP skill",
+    "styleMask": null,
+    "skills": [
+      "H23090_KATANA_KUDAKI"
+    ],
+    "sceneCondition": "break_equip_weapon",
+    "flags": "HACT_COMP_刀砕きの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h23090_katana_kudaki",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 278.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h23091_katana_kudaki_b": {
+    "name": "Essence of Sword Shattering (Special Sword)",
+    "category": "counter",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "rush"
+    ],
+    "control": "Intercept a sword attack with knuckles equipped",
+    "equipment": "brass knuckles",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "sword",
+    "partner": "",
+    "notes": [],
+    "completionRow": 50,
+    "sourceName": "Essence of Sword Shattering",
+    "titleBasis": "flag",
+    "abilityRow": 74,
+    "sourceControl": "<Sign:1> with knuckles upon enemy sword attack",
+    "styleBasis": "EXP skill",
+    "styleMask": null,
+    "skills": [
+      "H23090_KATANA_KUDAKI"
+    ],
+    "sceneCondition": "break_equip_weapon",
+    "flags": "HACT_COMP_刀砕きの極み",
+    "itemIds": [
+      {
+        "role": "ZA_HUENEMY0",
+        "item": "wecim8190"
+      }
+    ],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h23091_katana_kudaki_b",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 278.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h23100_soubousashi": {
+    "name": "Essence of the Beast: Dual Stab",
+    "category": "weapon",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "beast"
+    ],
+    "control": "Pick up a pole from the street and approach",
+    "equipment": "street pole",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 69,
+    "sourceName": "Essence of the Beast: Dual Stab",
+    "titleBasis": "family",
+    "abilityRow": 90,
+    "sourceControl": "<Sign:0> to pick up pole, <Sign:1> near enemy",
+    "styleBasis": "EXP skill",
+    "styleMask": 4,
+    "skills": [
+      "H23100_SOUBOUSASHI"
+    ],
+    "sceneCondition": "soubousashi",
+    "flags": "HACT_COMP_双棒刺しの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h23100_soubousashi",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 208.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h23120_kyukyoku": {
+    "name": "Ultimate Essence '88",
+    "category": "grab",
+    "gear": 3,
+    "cost": 300,
+    "styles": [
+      "dragon"
+    ],
+    "control": "Approach an enemy in Dragon style",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 76,
+    "sourceName": "Ultimate Essence '88",
+    "titleBasis": "family",
+    "abilityRow": 97,
+    "sourceControl": "<Sign:1> near enemy (3rd Heat bar)",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_究極の極み88",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 3,
+    "costScene": "h23120_kyukyoku",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 260.0,
+        "value": -300,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 300,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h23130_gaman_genkai": {
+    "name": "Essence of the Beast: Torment",
+    "category": "counter",
+    "gear": 3,
+    "cost": 300,
+    "styles": [
+      "beast"
+    ],
+    "control": "Guard and press stance plus Heat when struck",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 66,
+    "sourceName": "Essence of the Beast: Torment",
+    "titleBasis": "family",
+    "abilityRow": 87,
+    "sourceControl": "Guard with <Sign:6> then <Sign:4>+<Sign:1> when hit (3rd Heat bar)",
+    "styleBasis": "EXP skill",
+    "styleMask": null,
+    "skills": [
+      "H23130_GAMAN_GENKAI"
+    ],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_我慢限界の極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 3,
+    "costScene": "h23130_gaman_genkai",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 188.0,
+        "value": -300,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 300,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h23140_makoto_guard": {
+    "name": "Protect Makoto (Majima)",
+    "category": "team",
+    "gear": 2,
+    "cost": 150,
+    "styles": [
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Interrupt an enemy grabbing Makoto",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "Makoto",
+    "notes": [],
+    "completionRow": null,
+    "sourceName": null,
+    "titleBasis": "partner",
+    "abilityRow": null,
+    "sourceControl": "",
+    "styleBasis": "CHP style mask",
+    "styleMask": 240,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_エスコートの極み",
+    "itemIds": [],
+    "syncStates": [
+      "E_MAK_SYNC_lapel_yarare_lp"
+    ],
+    "sourceGear": 2,
+    "costScene": "h23140_makoto_guard",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 339.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "makoto",
+      "ZA_HUENEMY0",
+      "ZA_HUNPC0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h23141_makoto_guard_k": {
+    "name": "Protect Makoto (Kiryu)",
+    "category": "team",
+    "gear": 2,
+    "cost": 150,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon"
+    ],
+    "control": "Interrupt an enemy grabbing Makoto",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "Makoto",
+    "notes": [],
+    "completionRow": null,
+    "sourceName": null,
+    "titleBasis": "partner",
+    "abilityRow": null,
+    "sourceControl": "",
+    "styleBasis": "CHP style mask",
+    "styleMask": 15,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_エスコートの極み",
+    "itemIds": [],
+    "syncStates": [
+      "E_MAK_SYNC_lapel_yarare_lp"
+    ],
+    "sourceGear": 2,
+    "costScene": "h23141_makoto_guard_k",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 339.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "makoto",
+      "ZA_HUENEMY0",
+      "ZA_HUNPC0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h23150_dosu_gorou": {
+    "name": "Essence of the Thug: Blade Flash",
+    "category": "weapon",
+    "gear": 2,
+    "cost": 150,
+    "styles": [
+      "thug"
+    ],
+    "control": "Approach with a one-handed knife",
+    "equipment": "one-handed knife",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 90,
+    "sourceName": "Essence of the Thug: Blade Flash",
+    "titleBasis": "family",
+    "abilityRow": 363,
+    "sourceControl": "<Sign:1> near enemy while holding 1-handed knife",
+    "styleBasis": "CHP style mask",
+    "styleMask": 16,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_ドスの極み・喧嘩師",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h23150_dosu_gorou",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 214.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h23160_bukinusumi_dosu": {
+    "name": "Essence of the Thug: Blade Steal (Standard)",
+    "category": "counter",
+    "gear": 2,
+    "cost": 200,
+    "styles": [
+      "thug"
+    ],
+    "control": "Stand behind an enemy carrying a concealed blade",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "concealed blade",
+    "partner": "",
+    "notes": [],
+    "completionRow": 92,
+    "sourceName": "Essence of the Thug: Blade Steal",
+    "titleBasis": "family",
+    "abilityRow": 365,
+    "sourceControl": "<Sign:1> behind enemy with concealed dagger/knife",
+    "styleBasis": "EXP skill",
+    "styleMask": null,
+    "skills": [
+      "H23160_BUKINUSUMI_DOSU"
+    ],
+    "sceneCondition": "steal_weapon",
+    "flags": "HACT_COMP_武器盗みの極み・刃",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h23160_bukinusumi_dosu",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 256.0,
+        "value": -200,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 200,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h23161_bukinusumi_dosu_01": {
+    "name": "Essence of the Thug: Blade Steal (Alternate)",
+    "category": "counter",
+    "gear": 2,
+    "cost": 200,
+    "styles": [
+      "thug"
+    ],
+    "control": "Stand behind an enemy carrying a concealed blade",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "concealed blade",
+    "partner": "",
+    "notes": [],
+    "completionRow": 92,
+    "sourceName": "Essence of the Thug: Blade Steal",
+    "titleBasis": "family",
+    "abilityRow": 365,
+    "sourceControl": "<Sign:1> behind enemy with concealed dagger/knife",
+    "styleBasis": "EXP skill",
+    "styleMask": null,
+    "skills": [
+      "H23160_BUKINUSUMI_DOSU"
+    ],
+    "sceneCondition": "steal_weapon",
+    "flags": "HACT_COMP_武器盗みの極み・刃",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h23161_bukinusumi_dosu_01",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 256.0,
+        "value": -200,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 200,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h23170_bukinusumi_gun": {
+    "name": "Essence of the Thug: Gun Grab",
+    "category": "counter",
+    "gear": 2,
+    "cost": 150,
+    "styles": [
+      "thug"
+    ],
+    "control": "Face an enemy holding a gun",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "gun",
+    "partner": "",
+    "notes": [],
+    "completionRow": 93,
+    "sourceName": "Essence of the Thug: Gun Grab",
+    "titleBasis": "family",
+    "abilityRow": 366,
+    "sourceControl": "<Sign:1> in front of enemy holding gun",
+    "styleBasis": "EXP skill",
+    "styleMask": null,
+    "skills": [
+      "H23170_BUKINUSUMI_GUN"
+    ],
+    "sceneCondition": "rob_weapon",
+    "flags": "HACT_COMP_武器盗みの極み・銃",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h23170_bukinusumi_gun",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 187.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h23180_dosubat": {
+    "name": "Essence of the Slugger: Hack Hit",
+    "category": "weapon",
+    "gear": 3,
+    "cost": 300,
+    "styles": [
+      "slugger"
+    ],
+    "control": "Use the bat and blade while health flashes red",
+    "equipment": "bat and blade",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 101,
+    "sourceName": "Essence of the Slugger: Hack Hit",
+    "titleBasis": "flag",
+    "abilityRow": 374,
+    "sourceControl": "<Sign:1> when health flashes red (3rd Heat bar)",
+    "styleBasis": "EXP skill",
+    "styleMask": null,
+    "skills": [
+      "H23180_DOSUBAT"
+    ],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_スラッガーの極み・斬打",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 3,
+    "costScene": "h23180_dosubat",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 233.0,
+        "value": -300,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 300,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h23190_shiraha": {
+    "name": "Essence of Blade Biting (Sword)",
+    "category": "counter",
+    "gear": 2,
+    "cost": 200,
+    "styles": [
+      "breaker"
+    ],
+    "control": "Face an enemy holding a sword",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "sword",
+    "partner": "",
+    "notes": [],
+    "completionRow": 99,
+    "sourceName": "Essence of Blade Biting",
+    "titleBasis": "flag",
+    "abilityRow": 372,
+    "sourceControl": "<Sign:1> in front of enemy with sword",
+    "styleBasis": "EXP skill",
+    "styleMask": null,
+    "skills": [
+      "H23190_SHIRAHA"
+    ],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_白歯取りの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h23190_shiraha",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 165.0,
+        "value": -200,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 200,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h23191_shiraha_b": {
+    "name": "Essence of Blade Biting (Special Sword)",
+    "category": "counter",
+    "gear": 2,
+    "cost": 200,
+    "styles": [
+      "breaker"
+    ],
+    "control": "Face an enemy holding a sword",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "sword",
+    "partner": "",
+    "notes": [],
+    "completionRow": 99,
+    "sourceName": "Essence of Blade Biting",
+    "titleBasis": "flag",
+    "abilityRow": 372,
+    "sourceControl": "<Sign:1> in front of enemy with sword",
+    "styleBasis": "EXP skill",
+    "styleMask": null,
+    "skills": [
+      "H23190_SHIRAHA"
+    ],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_白歯取りの極み",
+    "itemIds": [
+      {
+        "role": "ZA_HUENEMY0",
+        "item": "wecim8190"
+      }
+    ],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h23191_shiraha_b",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 165.0,
+        "value": -200,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 200,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h23200_doushiuchi": {
+    "name": "Essence of Friendly Fire",
+    "category": "crowd",
+    "gear": 2,
+    "cost": 150,
+    "styles": [
+      "breaker"
+    ],
+    "control": "Stand between two nearby enemies",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 2,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 97,
+    "sourceName": "Essence of Friendly Fire",
+    "titleBasis": "flag",
+    "abilityRow": 370,
+    "sourceControl": "<Sign:1> when flanked by two nearby enemies",
+    "styleBasis": "EXP skill",
+    "styleMask": null,
+    "skills": [
+      "H23200_DOUSHIUCHI"
+    ],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_同士討ちの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h23200_doushiuchi",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 286.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 2,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY1",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      4,
+      4
+    ]
+  },
+  "h23210_karameuchi": {
+    "name": "Essence of Coiling Strike",
+    "category": "crowd",
+    "gear": 3,
+    "cost": 250,
+    "styles": [
+      "breaker"
+    ],
+    "control": "Run toward three nearby enemies",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 3,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 98,
+    "sourceName": "Essence of Coiling Strike",
+    "titleBasis": "flag",
+    "abilityRow": 371,
+    "sourceControl": "Run up to 3 enemies, press <Sign:1> (3rd Heat bar)",
+    "styleBasis": "EXP skill",
+    "styleMask": 32,
+    "skills": [
+      "H23210_KARAMEUCHI"
+    ],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_絡め討ちの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 3,
+    "costScene": "h23210_karameuchi",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 144.0,
+        "value": -250,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 250,
+    "enemyTracks": 3,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0",
+      "ZA_HUENEMY2",
+      "ZA_HUENEMY1"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3,
+      4,
+      4
+    ]
+  },
+  "h23220_shimeotoshi": {
+    "name": "Essence of the Thug: Choke Out (Rear)",
+    "category": "grab",
+    "gear": 3,
+    "cost": 200,
+    "styles": [
+      "thug"
+    ],
+    "control": "Approach an enemy from behind",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 83,
+    "sourceName": "Essence of the Thug: Choke Out",
+    "titleBasis": "family",
+    "abilityRow": 356,
+    "sourceControl": "<Sign:1> behind enemy or when they attack (3rd bar)",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_絞め落としの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 3,
+    "costScene": "h23220_shimeotoshi",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 133.0,
+        "value": -200,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 200,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h23221_shimeotoshi_omote": {
+    "name": "Essence of the Thug: Choke Out (Counter)",
+    "category": "grab",
+    "gear": 3,
+    "cost": 100,
+    "styles": [
+      "thug"
+    ],
+    "control": "Counter a frontal unarmed attack",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 83,
+    "sourceName": "Essence of the Thug: Choke Out",
+    "titleBasis": "family",
+    "abilityRow": 356,
+    "sourceControl": "<Sign:1> behind enemy or when they attack (3rd bar)",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_絞め落としの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 3,
+    "costScene": "h23221_shimeotoshi_omote",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 249.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h23230_kubiuchi": {
+    "name": "Essence of the Thug: Finisher",
+    "category": "floor",
+    "gear": 2,
+    "cost": 150,
+    "styles": [
+      "thug"
+    ],
+    "control": "Approach a fallen enemy",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 84,
+    "sourceName": "Essence of the Thug: Finisher",
+    "titleBasis": "family",
+    "abilityRow": 357,
+    "sourceControl": "<Sign:1> near fallen enemy",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_追討ちの極み・喧嘩師",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h23230_kubiuchi",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 38.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h23240_dosunagashi": {
+    "name": "Essence of the Mad Dog: Maul",
+    "category": "crowd",
+    "gear": 3,
+    "cost": 300,
+    "styles": [
+      "mad_dog"
+    ],
+    "control": "Approach three or more enemies with the Mad Dog blade",
+    "equipment": "dagger",
+    "prop": "",
+    "wall": false,
+    "enemies": 3,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [
+      "The English control or completion text requires gear 3. The shared player gate is gear 2."
+    ],
+    "completionRow": 109,
+    "sourceName": "Essence of the Mad Dog: Maul",
+    "titleBasis": "family",
+    "abilityRow": 379,
+    "sourceControl": "<Sign:1> near 3+ enemies (3rd Heat bar)",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_ドス流しの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h23240_dosunagashi",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 410.0,
+        "value": -300,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 300,
+    "enemyTracks": 3,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0",
+      "ZA_HUENEMY2",
+      "ZA_HUENEMY1"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3,
+      4,
+      4
+    ]
+  },
+  "h23300_kaonejiri": {
+    "name": "Essence of Face Twisting",
+    "category": "grab",
+    "gear": 3,
+    "cost": 150,
+    "styles": [
+      "brawler"
+    ],
+    "control": "Stand in front of a guarding enemy",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 43,
+    "sourceName": "Essence of Face Twisting",
+    "titleBasis": "flag",
+    "abilityRow": 67,
+    "sourceControl": "<Sign:1> in front of guarding enemy (3rd Heat bar)",
+    "styleBasis": "EXP skill",
+    "styleMask": null,
+    "skills": [
+      "H23300_KAONEJIRI"
+    ],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_顔ねじりの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 3,
+    "costScene": "h23300_kaonejiri",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 148.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h23310_hangeki": {
+    "name": "Essence of Steadfast Counter",
+    "category": "counter",
+    "gear": 2,
+    "cost": 200,
+    "styles": [
+      "brawler"
+    ],
+    "control": "Counter while getting up from the ground",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 42,
+    "sourceName": "Essence of Steadfast Counter",
+    "titleBasis": "flag",
+    "abilityRow": 66,
+    "sourceControl": "<Sign:1> when Kiryu gets up from the ground",
+    "styleBasis": "EXP skill",
+    "styleMask": 1,
+    "skills": [
+      "H23310_HANGEKI"
+    ],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_意地反撃の極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h23310_hangeki",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 119.0,
+        "value": -200,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 200,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h23320_finishblow": {
+    "name": "Essence of Finishing Blows",
+    "category": "grab",
+    "gear": 3,
+    "cost": 150,
+    "styles": [
+      "brawler"
+    ],
+    "control": "Follow three Rush attacks and a backhand finisher with Heat",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 46,
+    "sourceName": "Essence of Finishing Blows",
+    "titleBasis": "flag",
+    "abilityRow": 70,
+    "sourceControl": "<Sign:2><Sign:2><Sign:2><Sign:1>, then <Sign:1> (3rd Heat bar)",
+    "styleBasis": "EXP skill",
+    "styleMask": null,
+    "skills": [
+      "H23320_FINISHBLOW"
+    ],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_フィニッシュブロウの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 3,
+    "costScene": "h23320_finishblow",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 88.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h23340_backcrush_mjm": {
+    "name": "Essence of the Thug: Wall Kick",
+    "category": "wall",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "thug"
+    ],
+    "control": "Grab from behind near a wall",
+    "equipment": "",
+    "prop": "wall",
+    "wall": true,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 86,
+    "sourceName": "Essence of the Thug: Wall Kick",
+    "titleBasis": "family",
+    "abilityRow": 359,
+    "sourceControl": "<Sign:0> to grab enemy from behind, <Sign:1> near wall",
+    "styleBasis": "CHP style mask",
+    "styleMask": 16,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_バッククラッシュ・喧嘩師",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h23340_backcrush_mjm",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 138.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h23350_dosu_hajiki": {
+    "name": "Essence of Dagger Deflection",
+    "category": "counter",
+    "gear": 2,
+    "cost": 50,
+    "styles": [
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Intercept a one-handed knife attack",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "one-handed knife",
+    "partner": "",
+    "notes": [],
+    "completionRow": 82,
+    "sourceName": "Essence of Dagger Deflection",
+    "titleBasis": "flag",
+    "abilityRow": 380,
+    "sourceControl": "<Sign:1> when enemy attacks with 1-handed knife",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_ドス弾きの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h23350_dosu_hajiki",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 126.0,
+        "value": -50,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 50,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h2520_stick_knife_wall": {
+    "name": "Essence of Stabbing: Wall",
+    "category": "wall",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon",
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Hold a dagger beside an enemy at a wall",
+    "equipment": "dagger",
+    "prop": "wall",
+    "wall": true,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 28,
+    "sourceName": "Essence of Stabbing: Wall",
+    "titleBasis": "flag",
+    "abilityRow": 349,
+    "sourceControl": "<Sign:1> with certain weapon when enemy near wall",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_ドス刺しの極み・壁",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h2520_stick_knife_wall",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 90.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h2530_stick_knife_table": {
+    "name": "Essence of Stabbing: Table",
+    "category": "prop",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon",
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Hold a dagger beside an enemy at a table",
+    "equipment": "dagger",
+    "prop": "table",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 29,
+    "sourceName": "Essence of Stabbing: Table",
+    "titleBasis": "flag",
+    "abilityRow": 350,
+    "sourceControl": "<Sign:1> with certain weapon when enemy near table",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_ドス刺しの極み・台",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h2530_stick_knife_table",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 78.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h2620_gswing_pole": {
+    "name": "Essence of the Beast: Head Smash",
+    "category": "prop",
+    "gear": 2,
+    "cost": 50,
+    "styles": [
+      "beast"
+    ],
+    "control": "Grab a fallen enemy by the legs beside a post",
+    "equipment": "",
+    "prop": "post",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [
+      "Cost covers the initial debit. The source timeline contains additional Heat events."
+    ],
+    "completionRow": 56,
+    "sourceName": "Essence of the Beast: Head Smash",
+    "titleBasis": "family",
+    "abilityRow": 80,
+    "sourceControl": "<Sign:0> to grab fallen enemy, <Sign:1> near post",
+    "styleBasis": "CHP style mask",
+    "styleMask": 4,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_スイングの極み・柱",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h2620_gswing_pole",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 77.0,
+        "value": -50,
+        "role": "ZA_HUPLAYER"
+      },
+      {
+        "frame": 138.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      },
+      {
+        "frame": 198.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 250,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h2650_grail_knock": {
+    "name": "Essence of the Thug: Rail Crush",
+    "category": "prop",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "thug"
+    ],
+    "control": "Grab from the front near a guardrail",
+    "equipment": "",
+    "prop": "guardrail",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 87,
+    "sourceName": "Essence of the Thug: Rail Crush",
+    "titleBasis": "family",
+    "abilityRow": 360,
+    "sourceControl": "<Sign:0> to grab enemy from front, <Sign:1> near rail",
+    "styleBasis": "CHP style mask",
+    "styleMask": 16,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_ガードレールクラッシュ",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h2650_grail_knock",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 298.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h3000_beercase": {
+    "name": "Essence of Crate Chop",
+    "category": "prop",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "thug"
+    ],
+    "control": "Approach holding a beer crate",
+    "equipment": "beer crate",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 80,
+    "sourceName": "Essence of Crate Chop",
+    "titleBasis": "flag",
+    "abilityRow": 355,
+    "sourceControl": "<Sign:1> near enemy while holding beer crate",
+    "styleBasis": "CHP style mask",
+    "styleMask": 16,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_被せ手刀の極み",
+    "itemIds": [
+      {
+        "role": "ZA_HUPLAYER",
+        "item": "wemap0024"
+      }
+    ],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h3000_beercase",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 565.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h3020_2katana_10combo": {
+    "name": "Essence of Twin Sticks: 3rd Bar",
+    "category": "weapon",
+    "gear": 3,
+    "cost": 25,
+    "styles": [
+      "slugger"
+    ],
+    "control": "Approach with kali sticks at the third bar",
+    "equipment": "kali sticks",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [
+      "Cost covers the initial debit. The source timeline contains additional Heat events."
+    ],
+    "completionRow": 104,
+    "sourceName": "Essence of Twin Sticks: 3rd Bar",
+    "titleBasis": "family",
+    "abilityRow": 376,
+    "sourceControl": "<Sign:1> near enemy when carrying kali sticks",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_双棒の極み・吾朗ＳＰ",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 3,
+    "costScene": "h3020_2katana_10combo",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 71.0,
+        "value": -25,
+        "role": "ZA_HUPLAYER"
+      },
+      {
+        "frame": 165.0,
+        "value": -50,
+        "role": "ZA_HUPLAYER"
+      },
+      {
+        "frame": 355.0,
+        "value": -25,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h3060_drink": {
+    "name": "Essence of Forced Drinking",
+    "category": "prop",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon",
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Approach with a drink bottle",
+    "equipment": "bottle",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 22,
+    "sourceName": "Essence of Forced Drinking",
+    "titleBasis": "flag",
+    "abilityRow": 343,
+    "sourceControl": "<Sign:1> near enemy when holding certain weapon",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_暴飲の極み",
+    "itemIds": [
+      {
+        "role": "ZA_HUPLAYER",
+        "item": "weori3028"
+      }
+    ],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h3060_drink",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 109.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h3070_combo_weapontonfa": {
+    "name": "Essence of Tonfa: 2nd Bar",
+    "category": "weapon",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "slugger"
+    ],
+    "control": "Approach with tonfa at the second bar",
+    "equipment": "tonfa",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 107,
+    "sourceName": "Essence of Tonfa: 2nd Bar",
+    "titleBasis": "family",
+    "abilityRow": 378,
+    "sourceControl": "<Sign:1> near enemy when carrying tonfa",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_トンファーの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h3070_combo_weapontonfa",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 150.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h3081_kanban_88": {
+    "name": "Essence of Shop Signs",
+    "category": "prop",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "brawler",
+      "beast",
+      "dragon",
+      "thug"
+    ],
+    "control": "Pick up a shop sign and approach the enemy",
+    "equipment": "shop sign",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 12,
+    "sourceName": "Essence of Shop Signs",
+    "titleBasis": "flag",
+    "abilityRow": 334,
+    "sourceControl": "<Sign:1> when holding certain signs",
+    "styleBasis": "CHP style mask",
+    "styleMask": 29,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_看板の極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h3081_kanban_88",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 45.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h3090_pullout_tooth": {
+    "name": "Essence of Pliers: Teeth",
+    "category": "prop",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon",
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Approach with pliers",
+    "equipment": "pliers",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 21,
+    "sourceName": "Essence of Pliers: Teeth",
+    "titleBasis": "flag",
+    "abilityRow": 342,
+    "sourceControl": "<Sign:1> near enemy when holding certain weapon",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_ペンチの極み・歯",
+    "itemIds": [
+      {
+        "role": "ZA_HUPLAYER",
+        "item": "wemap0036"
+      }
+    ],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h3090_pullout_tooth",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 92.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h3095_nail_strip": {
+    "name": "Essence of Pliers: Nails",
+    "category": "counter",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon",
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Use pliers as the enemy attacks",
+    "equipment": "pliers",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 20,
+    "sourceName": "Essence of Pliers: Nails",
+    "titleBasis": "flag",
+    "abilityRow": 341,
+    "sourceControl": "<Sign:1> at enemy attack when holding certain weapon",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_ペンチの極み・爪",
+    "itemIds": [
+      {
+        "role": "ZA_HUPLAYER",
+        "item": "wemap0036"
+      }
+    ],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h3095_nail_strip",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 81.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h3101_drop_obj": {
+    "name": "Essence of Weapon Stomp Finish",
+    "category": "floor",
+    "gear": 2,
+    "cost": 150,
+    "styles": [
+      "brawler",
+      "beast",
+      "dragon",
+      "thug"
+    ],
+    "control": "Approach a fallen enemy while carrying a weapon",
+    "equipment": "carried weapon",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 7,
+    "sourceName": "Essence of Weapon Stomp Finish",
+    "titleBasis": "flag",
+    "abilityRow": 329,
+    "sourceControl": "<Sign:1> near fallen enemy when holding certain weapon",
+    "styleBasis": "CHP style mask",
+    "styleMask": 29,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_武器踏み追討ちの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h3101_drop_obj",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 126.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h3110_umbrella_kick": {
+    "name": "Essence of the Umbrella",
+    "category": "weapon",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon"
+    ],
+    "control": "Approach with an umbrella",
+    "equipment": "umbrella",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 38,
+    "sourceName": "Essence of the Umbrella",
+    "titleBasis": "flag",
+    "abilityRow": 63,
+    "sourceControl": "<Sign:1> near enemy when holding umbrella",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_傘の極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h3110_umbrella_kick",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 81.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h3120_stick_knife_body": {
+    "name": "Essence of Stabbing",
+    "category": "weapon",
+    "gear": 2,
+    "cost": 150,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon"
+    ],
+    "control": "Approach with a one-handed blade",
+    "equipment": "one-handed blade",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 39,
+    "sourceName": "Essence of Stabbing",
+    "titleBasis": "flag",
+    "abilityRow": 64,
+    "sourceControl": "<Sign:1> near enemy when holding 1-handed blade",
+    "styleBasis": "CHP style mask",
+    "styleMask": 15,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_ドス刺しの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h3120_stick_knife_body",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 114.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h3130_bowling": {
+    "name": "Essence of Bowling",
+    "category": "prop",
+    "gear": 2,
+    "cost": 150,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon",
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Carry a bowling ball near an enemy",
+    "equipment": "bowling ball",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 26,
+    "sourceName": "Essence of Bowling",
+    "titleBasis": "flag",
+    "abilityRow": 347,
+    "sourceControl": "<Sign:1> near enemy when holding certain weapon",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_ボウルの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h3130_bowling",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 79.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h3140_sprinkle_solt": {
+    "name": "Essence of Eye Salting",
+    "category": "prop",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon",
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Hold salt near the enemy",
+    "equipment": "salt",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 18,
+    "sourceName": "Essence of Eye Salting",
+    "titleBasis": "flag",
+    "abilityRow": 339,
+    "sourceControl": "<Sign:1> near enemy when holding certain weapon",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_塩の極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h3140_sprinkle_solt",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 77.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h3150_inject_amibou": {
+    "name": "Essence of Injection",
+    "category": "prop",
+    "gear": 2,
+    "cost": 50,
+    "styles": [
+      "brawler",
+      "beast",
+      "dragon",
+      "thug"
+    ],
+    "control": "Approach with a syringe",
+    "equipment": "syringe",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 19,
+    "sourceName": "Essence of Injection",
+    "titleBasis": "flag",
+    "abilityRow": 340,
+    "sourceControl": "<Sign:1> near enemy when holding certain weapon",
+    "styleBasis": "CHP style mask",
+    "styleMask": 29,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_注射針の極み",
+    "itemIds": [
+      {
+        "role": "ZA_HUPLAYER",
+        "item": "weori3030"
+      }
+    ],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h3150_inject_amibou",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 71.0,
+        "value": -50,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 50,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h3161_drop_trample_88": {
+    "name": "Essence of Pressure Finish '88",
+    "category": "floor",
+    "gear": 2,
+    "cost": 150,
+    "styles": [
+      "brawler",
+      "beast",
+      "dragon",
+      "thug"
+    ],
+    "control": "Approach a fallen enemy with a large weapon",
+    "equipment": "large weapon",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 8,
+    "sourceName": "Essence of Pressure Finish '88",
+    "titleBasis": "flag",
+    "abilityRow": 330,
+    "sourceControl": "<Sign:1> near fallen enemy when holding certain weapon",
+    "styleBasis": "CHP style mask",
+    "styleMask": 29,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_圧縮追討ちの極み'88",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h3161_drop_trample_88",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 179.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h3180_golfswing": {
+    "name": "Essence of Golf",
+    "category": "weapon",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon",
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Approach with a golf club",
+    "equipment": "golf club",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 25,
+    "sourceName": "Essence of Golf",
+    "titleBasis": "flag",
+    "abilityRow": 346,
+    "sourceControl": "<Sign:1> near enemy when holding certain weapon",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_ゴルフの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h3180_golfswing",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 106.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h3190_ministove_burn": {
+    "name": "Essence of the Stove",
+    "category": "prop",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon",
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Hold a tabletop stove near the enemy",
+    "equipment": "tabletop stove",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 17,
+    "sourceName": "Essence of the Stove",
+    "titleBasis": "flag",
+    "abilityRow": 338,
+    "sourceControl": "<Sign:1> near enemy when holding certain weapon",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_コンロの極み",
+    "itemIds": [
+      {
+        "role": "ZA_HUPLAYER",
+        "item": "wemap0027"
+      }
+    ],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h3190_ministove_burn",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 75.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h3220_bat": {
+    "name": "Essence of Batting",
+    "category": "weapon",
+    "gear": 2,
+    "cost": 250,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon",
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Approach with a baseball bat",
+    "equipment": "baseball bat",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 24,
+    "sourceName": "Essence of Batting",
+    "titleBasis": "flag",
+    "abilityRow": 345,
+    "sourceControl": "<Sign:1> near enemy when holding certain weapon",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_バットの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h3220_bat",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 201.0,
+        "value": -250,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 250,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h3230_stungun": {
+    "name": "Essence of the Stun Gun",
+    "category": "weapon",
+    "gear": 2,
+    "cost": 200,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon",
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Approach with a stun gun",
+    "equipment": "stun gun",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 27,
+    "sourceName": "Essence of the Stun Gun",
+    "titleBasis": "flag",
+    "abilityRow": 348,
+    "sourceControl": "<Sign:1> near enemy when holding certain weapon",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_スタンガンの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h3230_stungun",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 100.0,
+        "value": -200,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 200,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h3250_wpn_katate": {
+    "name": "Essence of Pummeling",
+    "category": "weapon",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon",
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Close in with a one-handed weapon",
+    "equipment": "one-handed weapon",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 9,
+    "sourceName": "Essence of Pummeling",
+    "titleBasis": "flag",
+    "abilityRow": 331,
+    "sourceControl": "<Sign:1> near enemy when holding 1-handed weapon",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_連僕の極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h3250_wpn_katate",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 116.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h3260_doramukan": {
+    "name": "Essence of Heaviness",
+    "category": "weapon",
+    "gear": 2,
+    "cost": 150,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon",
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Carry a heavy two-handed weapon within reach",
+    "equipment": "heavy two-handed weapon",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 13,
+    "sourceName": "Essence of Heaviness",
+    "titleBasis": "flag",
+    "abilityRow": 335,
+    "sourceControl": "<Sign:1> when holding 2-handed weapon",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "weapon_path_cond",
+    "flags": "HACT_COMP_重撃の極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h3260_doramukan",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 115.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h3261_doramukan_88": {
+    "name": "Essence of the Beast: Wall Pin",
+    "category": "wall",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "beast"
+    ],
+    "control": "Carry a large object lighter than a motorcycle toward a foe at a wall",
+    "equipment": "large weapon",
+    "prop": "wall",
+    "wall": true,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 70,
+    "sourceName": "Essence of the Beast: Wall Pin",
+    "titleBasis": "family",
+    "abilityRow": 91,
+    "sourceControl": "<Sign:1> holding large weapon near enemy beside wall",
+    "styleBasis": "EXP skill",
+    "styleMask": 29,
+    "skills": [
+      "H3261_DORAMUKANN_88"
+    ],
+    "sceneCondition": "weapon_path_cond",
+    "flags": "HACT_COMP_壁プレスの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h3261_doramukan_88",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 171.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h3270_kaburikasa": {
+    "name": "Essence of Obliteration",
+    "category": "weapon",
+    "gear": 2,
+    "cost": 50,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon",
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Approach with a light two-handed weapon",
+    "equipment": "light two-handed weapon",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 10,
+    "sourceName": "Essence of Obliteration",
+    "titleBasis": "flag",
+    "abilityRow": 332,
+    "sourceControl": "<Sign:1> when holding light 2-handed weapon",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_砕き殴りの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h3270_kaburikasa",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 56.0,
+        "value": -50,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 50,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h3271_kaburikasa_c": {
+    "name": "Essence of Uppercut Crushing (Light Weapon)",
+    "category": "weapon",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon",
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Approach with a light two-handed weapon",
+    "equipment": "light two-handed weapon",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 11,
+    "sourceName": "Essence of Uppercut Crushing",
+    "titleBasis": "flag",
+    "abilityRow": 333,
+    "sourceControl": "<Sign:1> when holding light 2-handed weapon",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_アッパー砕きの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h3271_kaburikasa_c",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 179.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h3272_kaburikasa_beer": {
+    "name": "Essence of Uppercut Crushing (Beer Crate)",
+    "category": "weapon",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon",
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Carry a beer crate near the enemy",
+    "equipment": "beer crate",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 11,
+    "sourceName": "Essence of Uppercut Crushing",
+    "titleBasis": "flag",
+    "abilityRow": 333,
+    "sourceControl": "<Sign:1> when holding light 2-handed weapon",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_アッパー砕きの極み",
+    "itemIds": [
+      {
+        "role": "ZA_HUPLAYER",
+        "item": "wemap0024"
+      }
+    ],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h3272_kaburikasa_beer",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 172.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h3310_nuntyaku": {
+    "name": "Essence of Nunchaku: 2nd Bar",
+    "category": "weapon",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "slugger"
+    ],
+    "control": "Approach with nunchaku at the second bar",
+    "equipment": "nunchaku",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 105,
+    "sourceName": "Essence of Nunchaku: 2nd Bar",
+    "titleBasis": "family",
+    "abilityRow": 377,
+    "sourceControl": "<Sign:1> near enemy when carrying nunchaku",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_ヌンチャクの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h3310_nuntyaku",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 275.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h3311_nuntyaku_mjm": {
+    "name": "Essence of Nunchaku: 3rd Bar",
+    "category": "weapon",
+    "gear": 3,
+    "cost": 150,
+    "styles": [
+      "slugger"
+    ],
+    "control": "Approach with nunchaku at the third bar",
+    "equipment": "nunchaku",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 106,
+    "sourceName": "Essence of Nunchaku: 3rd Bar",
+    "titleBasis": "family",
+    "abilityRow": 377,
+    "sourceControl": "<Sign:1> near enemy when carrying nunchaku",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_ヌンチャクの極み・吾朗ＳＰ",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 3,
+    "costScene": "h3311_nuntyaku_mjm",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 296.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h3320_kari_soul": {
+    "name": "Essence of Twin Sticks: 2nd Bar (Standard)",
+    "category": "weapon",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "slugger"
+    ],
+    "control": "Approach with kali sticks at the second bar",
+    "equipment": "kali sticks",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 103,
+    "sourceName": "Essence of Twin Sticks: 2nd Bar",
+    "titleBasis": "family",
+    "abilityRow": 376,
+    "sourceControl": "<Sign:1> near enemy when carrying kali sticks",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_双棒の極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h3320_kari_soul",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 254.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h3330_knuckle_soul": {
+    "name": "Essence of the Iron Fist",
+    "category": "weapon",
+    "gear": 2,
+    "cost": 200,
+    "styles": [
+      "rush"
+    ],
+    "control": "Take a fighting stance with knuckles equipped",
+    "equipment": "brass knuckles",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 51,
+    "sourceName": "Essence of the Iron Fist",
+    "titleBasis": "flag",
+    "abilityRow": 75,
+    "sourceControl": "<Sign:4> stance then <Sign:1> with knuckles equipped",
+    "styleBasis": "EXP skill",
+    "styleMask": 2,
+    "skills": [
+      "H3330_KNUCKLE_SOUL"
+    ],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_鉄拳翔の極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h3330_knuckle_soul",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 113.0,
+        "value": -200,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 200,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h3340_bukif_nage": {
+    "name": "Essence of the Beast: Heavy Hit (Type F)",
+    "category": "weapon",
+    "gear": 3,
+    "cost": 200,
+    "styles": [
+      "beast"
+    ],
+    "control": "Approach while carrying a very heavy weapon",
+    "equipment": "heavy weapon",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 65,
+    "sourceName": "Essence of the Beast: Heavy Hit",
+    "titleBasis": "family",
+    "abilityRow": 86,
+    "sourceControl": "<Sign:1> when carrying heavy weapon",
+    "styleBasis": "CHP style mask",
+    "styleMask": 4,
+    "skills": [],
+    "sceneCondition": "weapon_path_cond",
+    "flags": "HACT_COMP_超重量武器の極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 3,
+    "costScene": "h3340_bukif_nage",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 151.0,
+        "value": -200,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 200,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h3341_bukic_nage": {
+    "name": "Essence of the Beast: Heavy Hit (Type C)",
+    "category": "weapon",
+    "gear": 2,
+    "cost": 200,
+    "styles": [
+      "beast"
+    ],
+    "control": "Approach while carrying a very heavy weapon",
+    "equipment": "heavy weapon",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 65,
+    "sourceName": "Essence of the Beast: Heavy Hit",
+    "titleBasis": "family",
+    "abilityRow": 86,
+    "sourceControl": "<Sign:1> when carrying heavy weapon",
+    "styleBasis": "CHP style mask",
+    "styleMask": 4,
+    "skills": [],
+    "sceneCondition": "weapon_path_cond",
+    "flags": "HACT_COMP_超重量武器の極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h3341_bukic_nage",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 149.0,
+        "value": -200,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 200,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h3350_tonfa_soul": {
+    "name": "Essence of Tonfa: 3rd Bar",
+    "category": "weapon",
+    "gear": 3,
+    "cost": 150,
+    "styles": [
+      "slugger"
+    ],
+    "control": "Approach with tonfa at the third bar",
+    "equipment": "tonfa",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 108,
+    "sourceName": "Essence of Tonfa: 3rd Bar",
+    "titleBasis": "family",
+    "abilityRow": 378,
+    "sourceControl": "<Sign:1> near enemy when carrying tonfa",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_トンファーの極み・吾朗ＳＰ",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 3,
+    "costScene": "h3350_tonfa_soul",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 207.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h3360_boujutsu_soul": {
+    "name": "Essence of Bo Coiling",
+    "category": "weapon",
+    "gear": 2,
+    "cost": 150,
+    "styles": [
+      "dragon"
+    ],
+    "control": "Approach with a long pole",
+    "equipment": "pole",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 75,
+    "sourceName": "Essence of Bo Coiling",
+    "titleBasis": "flag",
+    "abilityRow": 96,
+    "sourceControl": "<Sign:1> near enemy while holding pole weapon",
+    "styleBasis": "CHP style mask",
+    "styleMask": 8,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_棒絡めの極み",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h3360_boujutsu_soul",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 189.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": true,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h5090_mia_throw_powerbomb": {
+    "name": "Team Attack: Powerbomb",
+    "category": "team",
+    "gear": 2,
+    "cost": 150,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon",
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Join a partner tackling the enemy",
+    "equipment": "",
+    "prop": "",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "partner",
+    "notes": [],
+    "completionRow": null,
+    "sourceName": null,
+    "titleBasis": "partner",
+    "abilityRow": null,
+    "sourceControl": "",
+    "styleBasis": "unrestricted team trigger",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_連携・落としの極み",
+    "itemIds": [],
+    "syncStates": [
+      "E_SYNC_tackle_lp",
+      "E_SYNC1_tackle_lp"
+    ],
+    "sourceGear": 2,
+    "costScene": "h5090_mia_throw_powerbomb",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 151.0,
+        "value": -150,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 150,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUNPC0",
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h5430_knock_table110": {
+    "name": "Head Crush: Front (High Table)",
+    "category": "prop",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon",
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Grab from the front beside a flat surface",
+    "equipment": "",
+    "prop": "table",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 0,
+    "sourceName": "Head Crush: Front",
+    "titleBasis": "flag",
+    "abilityRow": 323,
+    "sourceControl": "<Sign:0> to grab enemy then <Sign:1> near flat surface",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_ヘッドクラッシュ・表",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h5430_knock_table110",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 33.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  },
+  "h5460_knock_table110_back": {
+    "name": "Head Crush: Back (High Table)",
+    "category": "prop",
+    "gear": 2,
+    "cost": 100,
+    "styles": [
+      "brawler",
+      "rush",
+      "beast",
+      "dragon",
+      "thug",
+      "breaker",
+      "slugger",
+      "mad_dog"
+    ],
+    "control": "Grab from behind beside a flat surface",
+    "equipment": "",
+    "prop": "table",
+    "wall": false,
+    "enemies": 1,
+    "enemyEquipment": "",
+    "partner": "",
+    "notes": [],
+    "completionRow": 1,
+    "sourceName": "Head Crush: Back",
+    "titleBasis": "flag",
+    "abilityRow": 323,
+    "sourceControl": "<Sign:0> to grab enemy then <Sign:1> near flat surface",
+    "styleBasis": "completion category",
+    "styleMask": null,
+    "skills": [],
+    "sceneCondition": "",
+    "flags": "HACT_COMP_ヘッドクラッシュ・裏",
+    "itemIds": [],
+    "syncStates": [],
+    "sourceGear": 2,
+    "costScene": "h5460_knock_table110_back",
+    "costInferred": false,
+    "heatEvents": [
+      {
+        "frame": 74.0,
+        "value": -100,
+        "role": "ZA_HUPLAYER"
+      }
+    ],
+    "playerTimelineCost": 100,
+    "enemyTracks": 1,
+    "characterTracks": [
+      "ZA_HUPLAYER",
+      "ZA_HUENEMY0"
+    ],
+    "weaponAttribute": false,
+    "targetTypes": [
+      3
+    ]
+  }
+}

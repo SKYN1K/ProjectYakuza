@@ -1,0 +1,77 @@
+{
+  "complete": true,
+  "passed": true,
+  "issues": {
+    "records": {},
+    "source": {},
+    "native": {},
+    "serialized": {}
+  },
+  "pending": {
+    "records": [],
+    "selectors": [],
+    "runtimeData": [],
+    "orphanSelectors": []
+  },
+  "counts": {
+    "assigned": 136,
+    "records": 136,
+    "measured": 136,
+    "clips": 302,
+    "byLane": {
+      "thug": {
+        "records": 46,
+        "clips": 103,
+        "contacts": 113
+      },
+      "slugger": {
+        "records": 45,
+        "clips": 100,
+        "contacts": 119
+      },
+      "breaker": {
+        "records": 45,
+        "clips": 99,
+        "contacts": 136
+      }
+    },
+    "frames": 70211,
+    "contacts": 368,
+    "intersectingBodyMeshes": {
+      "count": 192,
+      "total": 368
+    },
+    "limbToCoreAtDamage": {
+      "count": 151,
+      "total": 368
+    },
+    "limbToCoreWithinTwoFrames": {
+      "count": 168,
+      "total": 368
+    },
+    "otherParticipantOnly": {
+      "count": 21,
+      "total": 368
+    },
+    "anchors": 368,
+    "anchorsWithinPointZeroTwoTiles": 368,
+    "maxAnchorToVictimTiles": 1.0154678875551326e-06,
+    "minPhysicalFloorTiles": 0.0001505785196035496,
+    "clipsBelowFloor": 0,
+    "clipsBelowFloorIncludingAuxiliaryMesh": 0,
+    "headStepsOverPointEightTiles": 0,
+    "separationsOverPointSixTiles": 36,
+    "largestRecordedBodyGapTiles": 3.190603733062744
+  },
+  "aliases": {
+    "h22020_gs_zetsugi_sude": "h3320_kari_soul",
+    "h2300_throw_window_w": "h2300_throw_window"
+  },
+  "importedClips": 302,
+  "isolatedSelectors": 1298,
+  "matchingRuntimeTables": 136,
+  "kahluaCompiledModules": 140,
+  "maxRuntimePathDifferenceTiles": 0,
+  "referenceBodySha256": "a0a7cbb3f8fb55827f4039edd04f9af28299d76ae9160484069084faca2aff01",
+  "scope": "Offline B42 Jassimp and AnimationTrack import, isolated AnimNode gates, source CMN comparison, serialized client path and hit data, bare MaleBody skin at whole 30 Hz frames. No live, network, garment, stage object, weapon mesh, or hosted-world checks. A structural pass is independent of geometry review flags."
+}
