@@ -1,0 +1,5 @@
+name=Project Yakuza - Karaoke
+id=ProjectYakuzaKaraoke
+require=ProjectYakuza
+version=0.3.0
+description=Single-player karaoke for Project Yakuza. Enter PYKaraoke.spawn() in the Lua console and right-click the stage. Play with S D J L. Press V in the song list to preview a scene. Enable Project Yakuza Karaoke Camera in Viewpoint for cinematic shots.

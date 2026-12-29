@@ -1,0 +1,201 @@
+module ProjectYakuza
+{
+    sound PYK_SFX_hand01
+    {
+        category = ProjectYakuza_Interface,
+        is3D = false,
+        loop = false,
+        clip
+        {
+            file = media/sound/PYKaraokeSFX/hand01.wav,
+            volume = 0.8,
+        }
+    }
+    sound PYK_SFX_hand02
+    {
+        category = ProjectYakuza_Interface,
+        is3D = false,
+        loop = false,
+        clip
+        {
+            file = media/sound/PYKaraokeSFX/hand02.wav,
+            volume = 0.8,
+        }
+    }
+    sound PYK_SFX_hand_long
+    {
+        category = ProjectYakuza_Interface,
+        is3D = false,
+        loop = true,
+        clip
+        {
+            file = media/sound/PYKaraokeSFX/hand_long.wav,
+            volume = 0.8,
+        }
+    }
+    sound PYK_SFX_mar_single01
+    {
+        category = ProjectYakuza_Interface,
+        is3D = false,
+        loop = false,
+        clip
+        {
+            file = media/sound/PYKaraokeSFX/mar_single01.wav,
+            volume = 0.8,
+        }
+    }
+    sound PYK_SFX_mar_single02
+    {
+        category = ProjectYakuza_Interface,
+        is3D = false,
+        loop = false,
+        clip
+        {
+            file = media/sound/PYKaraokeSFX/mar_single02.wav,
+            volume = 0.8,
+        }
+    }
+    sound PYK_SFX_mar_long01
+    {
+        category = ProjectYakuza_Interface,
+        is3D = false,
+        loop = true,
+        clip
+        {
+            file = media/sound/PYKaraokeSFX/mar_long01.wav,
+            volume = 0.8,
+        }
+    }
+    sound PYK_SFX_tamb_long01
+    {
+        category = ProjectYakuza_Interface,
+        is3D = false,
+        loop = true,
+        clip
+        {
+            file = media/sound/PYKaraokeSFX/tamb_long01.wav,
+            volume = 0.8,
+        }
+    }
+    sound PYK_SFX_tamb_long02
+    {
+        category = ProjectYakuza_Interface,
+        is3D = false,
+        loop = true,
+        clip
+        {
+            file = media/sound/PYKaraokeSFX/tamb_long02.wav,
+            volume = 0.8,
+        }
+    }
+    sound PYK_SFX_tamb_single01
+    {
+        category = ProjectYakuza_Interface,
+        is3D = false,
+        loop = false,
+        clip
+        {
+            file = media/sound/PYKaraokeSFX/tamb_single01.wav,
+            volume = 0.8,
+        }
+    }
+    sound PYK_SFX_tamb_single02
+    {
+        category = ProjectYakuza_Interface,
+        is3D = false,
+        loop = false,
+        clip
+        {
+            file = media/sound/PYKaraokeSFX/tamb_single02.wav,
+            volume = 0.8,
+        }
+    }
+    sound PYK_SFX_snea_long
+    {
+        category = ProjectYakuza_Interface,
+        is3D = false,
+        loop = true,
+        clip
+        {
+            file = media/sound/PYKaraokeSFX/snea_long.wav,
+            volume = 0.8,
+        }
+    }
+    sound PYK_SFX_snea_single01
+    {
+        category = ProjectYakuza_Interface,
+        is3D = false,
+        loop = false,
+        clip
+        {
+            file = media/sound/PYKaraokeSFX/snea_single01.wav,
+            volume = 0.8,
+        }
+    }
+    sound PYK_SFX_menu_cancel
+    {
+        category = ProjectYakuza_Interface,
+        is3D = false,
+        loop = false,
+        clip
+        {
+            file = media/sound/PYKaraokeSFX/menu_cancel.wav,
+            volume = 0.8,
+        }
+    }
+    sound PYK_SFX_menu_select
+    {
+        category = ProjectYakuza_Interface,
+        is3D = false,
+        loop = false,
+        clip
+        {
+            file = media/sound/PYKaraokeSFX/menu_select.wav,
+            volume = 0.8,
+        }
+    }
+    sound PYK_SFX_menu_decide
+    {
+        category = ProjectYakuza_Interface,
+        is3D = false,
+        loop = false,
+        clip
+        {
+            file = media/sound/PYKaraokeSFX/menu_decide.wav,
+            volume = 0.8,
+        }
+    }
+    sound PYK_SFX_karaoke_ui_jacket_in
+    {
+        category = ProjectYakuza_Interface,
+        is3D = false,
+        loop = false,
+        clip
+        {
+            file = media/sound/PYKaraokeSFX/karaoke_ui_jacket_in.wav,
+            volume = 0.8,
+        }
+    }
+    sound PYK_SFX_karaoke_ui_ld_out
+    {
+        category = ProjectYakuza_Interface,
+        is3D = false,
+        loop = false,
+        clip
+        {
+            file = media/sound/PYKaraokeSFX/karaoke_ui_ld_out.wav,
+            volume = 0.8,
+        }
+    }
+    sound PYK_SFX_karaoke_ui_result_stamp
+    {
+        category = ProjectYakuza_Interface,
+        is3D = false,
+        loop = false,
+        clip
+        {
+            file = media/sound/PYKaraokeSFX/karaoke_ui_result_stamp.wav,
+            volume = 0.8,
+        }
+    }
+}
