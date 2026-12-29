@@ -1,0 +1,15 @@
+module Base
+{
+    sound ProjectYakuza_Nishikiyama_Battle
+    {
+        category = ProjectYakuza_Music,
+        master = Music,
+        is3D = false,
+        loop = true,
+        clip
+        {
+            file = media/sound/ProjectYakuzaNishikiyama/NishikiyamaBattle.wav,
+            volume = 0.80,
+        }
+    }
+}
