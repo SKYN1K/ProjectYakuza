@@ -8,6 +8,19 @@ A Lua combat framework for **Project Zomboid Build 42**, designed for independen
 
 The B42 install bundle includes separate `ProjectYakuza` and `ProjectYakuzaAkiyama` mod folders. Enable the core for Dragon (DE); enable Akiyama too for the Yakuza 5 style. The release also provides an Akiyama-only ZIP for existing core installations. Akiyama requires the matching core version on each client and the server. Player packages contain runtime files only.
 
+## Development add-ons
+
+These Build 42 add-ons are available in the source tree. The published release bundle is unchanged. For testing, copy each selected folder’s `42` and `common` directories into `Zomboid/mods/<folder>`. Enable the core first.
+
+| Folder and guide | Requires | How to start |
+| --- | --- | --- |
+| [ProjectYakuzaMajima](combat/ProjectYakuzaMajima/docs/Controls%20and%20timing.txt) | ProjectYakuza | Hold Z and tap Shift to select Thug, Slugger, Breaker or Mad Dog of Shimano. |
+| [ProjectYakuzaNishikiyama](combat/ProjectYakuzaNishikiyama/docs/README.md) | ProjectYakuza | Assign Nishikiyama Fighting in the style wheel settings. |
+| [HeatLibrary](combat/HeatLibrary/docs/Play%20guide.md) | ProjectYakuzaMajima | Enable `PYHeatLibrary` in single player. Right-click the ground and choose **Heat Actions**. |
+| [ProjectYakuzaKaraoke](combat/ProjectYakuzaKaraoke/README.md) | ProjectYakuza and local media | Follow the local setup guide, then run `PYKaraoke.spawn()` in the single-player Lua console. |
+
+If upgrading, move the old `Majima` and `Nishikiyama` folders out of the mods directory. Re-enable Majima under its new ID, `ProjectYakuzaMajima`, on existing saves. The four Majima style IDs are unchanged. The two fighting add-ons include optional music integration. Recordings are supplied locally.
+
 ## Create a style
 
 1. Install the framework's named **B42 install ZIP** from the release page. Enable Project Yakuza in PZ. Install the same framework and add-on versions on the server and every client.
