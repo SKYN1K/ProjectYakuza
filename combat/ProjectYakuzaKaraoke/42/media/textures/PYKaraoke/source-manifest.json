@@ -1,0 +1,373 @@
+{
+  "source": "media/data/2dpar/ui_e.par",
+  "sha256": "1b6c1061c190a191738468b9f51fc1786dc4c5cf22b4a36bd63e44f9af2c2ba9",
+  "textures": [
+    {
+      "archive_member": "pjcm_mg_karaoke.par",
+      "texture": "2d_jm_karaoke_01.dds",
+      "output": "2d_jm_karaoke_01.png",
+      "width": 1024,
+      "height": 512,
+      "dds_sha256": "2d05c8286592fbce0c7ea6b8824b68b4530be42e608c56d72f4996416df1399b",
+      "png_sha256": "91bc5b06a6da454c93a384e568747d9465c5cbdfb13a2110297ea9da258c8e48"
+    },
+    {
+      "archive_member": "pjcm_mg_karaoke.par",
+      "texture": "2d_jm_karaoke_chara02.dds",
+      "output": "2d_jm_karaoke_chara02.png",
+      "width": 512,
+      "height": 512,
+      "dds_sha256": "74f9ae28a4f76aed6aec3f8cab1aabedf46b48183f3b78e705fa5b3b27976cdb",
+      "png_sha256": "faa6865b7118a1bf699fe07a9f1cdf57e4cd14953f9f90e49dbbb63bafc38732"
+    },
+    {
+      "archive_member": "pjcm_mg_karaoke.par",
+      "texture": "2d_jm_karaoke_samurai.dds",
+      "output": "2d_jm_karaoke_samurai.png",
+      "width": 512,
+      "height": 512,
+      "dds_sha256": "e7c61bd4fd489649997572e253eb5c6fa2652063b890b9c41e5223ad2a057a6e",
+      "png_sha256": "7c3e5c411f1e52b7c74b8776503638c43470d5fb465b647be48becccbdf3d69f"
+    },
+    {
+      "archive_member": "pjcm_mg_karaoke.par",
+      "texture": "2d_jm_mg_karaoke.dds",
+      "output": "2d_jm_mg_karaoke.png",
+      "width": 1024,
+      "height": 512,
+      "dds_sha256": "d179fa58968de058998a989c6d831d421e139d5248a50838fda876c35f456b3e",
+      "png_sha256": "1b6b6241fa15147d96d59e250db389178763bd7ef4dd9c1157a6367d5a819bf9"
+    },
+    {
+      "archive_member": "pjcm_mg_karaoke.par",
+      "texture": "2d_jm_mg_karaoke_arrow.dds",
+      "output": "2d_jm_mg_karaoke_arrow.png",
+      "width": 128,
+      "height": 64,
+      "dds_sha256": "663e4e9af52e2db87b6166f4cddd12f2f7e8681a3b6d4fc95836bc8339f0ba10",
+      "png_sha256": "64a7436e7390da1bcdd730561757b794c95363f5daa84a4d739a57cc5e0ced16"
+    },
+    {
+      "archive_member": "pjcm_mg_karaoke_menu.par",
+      "texture": "2d_k2_karaoke_disc01.dds",
+      "output": "2d_k2_karaoke_disc01.png",
+      "width": 1024,
+      "height": 1024,
+      "dds_sha256": "d777eddb1c862ae0466683db68a4399923ef72236379e1247cb2e1f68739b4ff",
+      "png_sha256": "00d93e1afeeeab676c93336587f410759e2378bf0162b508a1cd57cce28394d7"
+    },
+    {
+      "archive_member": "pjcm_mg_karaoke_menu.par",
+      "texture": "2d_k2_karaoke_disc02.dds",
+      "output": "2d_k2_karaoke_disc02.png",
+      "width": 512,
+      "height": 1024,
+      "dds_sha256": "cc815efbffe8ade04b4a6ab73dbe574aac5637f045e645fcf7c59f882cb99d71",
+      "png_sha256": "1a4e1c8ec6468d6a3cc25a6df9f17338ae4c88393897858f93127f805e62e6d3"
+    },
+    {
+      "archive_member": "pjcm_mg_karaoke_menu.par",
+      "texture": "2d_k2_karaoke_label.dds",
+      "output": "2d_k2_karaoke_label.png",
+      "width": 512,
+      "height": 512,
+      "dds_sha256": "e118d98fd3f54dc9303059e3e9f5d986c4589fcb93bcc28669da8d5fb340184d",
+      "png_sha256": "1c35bcb932821aac09d3372689d557c389b9ce499aeec591a9414b79e407329a"
+    },
+    {
+      "archive_member": "pjcm_mg_karaoke_menu.par",
+      "texture": "2d_k2_karaoke_menu01.dds",
+      "output": "2d_k2_karaoke_menu01.png",
+      "width": 1024,
+      "height": 256,
+      "dds_sha256": "a633e524fe88b3b826266169281f703255056eee3098262b005dd0bbeec7898f",
+      "png_sha256": "6196f829912102137f113f2ae668f87e388130cb8c871b5ef0b568829018cb7c"
+    },
+    {
+      "archive_member": "pjcm_mg_karaoke_result.par",
+      "texture": "2d_k2_karaoke_disc01.dds",
+      "output": "2d_k2_karaoke_disc01.png",
+      "width": 1024,
+      "height": 1024,
+      "dds_sha256": "d777eddb1c862ae0466683db68a4399923ef72236379e1247cb2e1f68739b4ff",
+      "png_sha256": "00d93e1afeeeab676c93336587f410759e2378bf0162b508a1cd57cce28394d7"
+    },
+    {
+      "archive_member": "pjcm_mg_karaoke_result.par",
+      "texture": "2d_k2_karaoke_menu01.dds",
+      "output": "2d_k2_karaoke_menu01.png",
+      "width": 1024,
+      "height": 256,
+      "dds_sha256": "a633e524fe88b3b826266169281f703255056eee3098262b005dd0bbeec7898f",
+      "png_sha256": "6196f829912102137f113f2ae668f87e388130cb8c871b5ef0b568829018cb7c"
+    },
+    {
+      "archive_member": "pjcm_mg_karaoke_result.par",
+      "texture": "2d_karaoke_result02.dds",
+      "output": "2d_karaoke_result02.png",
+      "width": 512,
+      "height": 512,
+      "dds_sha256": "a1ce2f92b70674f40d96da11ab7ae3e41427de19a0a70e9c100a41d996ed0b8b",
+      "png_sha256": "6643363eecf0e2b7e3ba775a91c4617ac824ed9724456046259f24b356f2ab06"
+    },
+    {
+      "archive_member": "pjcm_mg_karaoke_saiten.par",
+      "texture": "2d_karaoke_kappa.dds",
+      "output": "2d_karaoke_kappa.png",
+      "width": 1024,
+      "height": 512,
+      "dds_sha256": "76324ad7eaac1c68374aea541e0f3dc27d4051a26bd532ada73b5bebc08c3163",
+      "png_sha256": "137d249613c5d87519545669dc8d271658ad09095e5f54d89b6a61f0f4f444c8"
+    },
+    {
+      "archive_member": "pjcm_mg_karaoke_saiten.par",
+      "texture": "2d_karaoke_kappa1.dds",
+      "output": "2d_karaoke_kappa1.png",
+      "width": 1024,
+      "height": 1024,
+      "dds_sha256": "6a5ecc89058150109e30217d552d9fb0af7a7e693870741baab61f44967df35d",
+      "png_sha256": "043c3006bf37b18eff0b925860f0c86cf0f89cfade0762856d8094dc27a89211"
+    },
+    {
+      "archive_member": "pjcm_mg_karaoke_saiten.par",
+      "texture": "2d_karaoke_saiten01.dds",
+      "output": "2d_karaoke_saiten01.png",
+      "width": 512,
+      "height": 512,
+      "dds_sha256": "e36177758cad34ea9fcbb7983554fb9d09151a4f9cf0ccec7cc620d520907983",
+      "png_sha256": "4e1501f171f0228a2eb2dc015e8c3b19d9ae09b5965c451171522dd688e6272b"
+    },
+    {
+      "archive_member": "pjcm_mg_karaoke_saiten.par",
+      "texture": "2d_karaoke_saiten02.dds",
+      "output": "2d_karaoke_saiten02.png",
+      "width": 512,
+      "height": 512,
+      "dds_sha256": "4e2c12cc37ff8ac06edb497c8f720c93e263a08997740c56ca63c60a8b32427f",
+      "png_sha256": "5946c218ecd7b19e14c0b9ea5b9017f4227c534a0f043a7ec4d4b8c8c67b7e68"
+    },
+    {
+      "archive_member": "pjcm_mg_karaoke_window.par",
+      "texture": "2d_jm_karaoke_chara.dds",
+      "output": "2d_jm_karaoke_chara.png",
+      "width": 512,
+      "height": 512,
+      "dds_sha256": "da366974e175daa9b5c2da8c8acf6d45d264f553290db2b8d76d514f76c8b803",
+      "png_sha256": "35ce2d08122dca85a1cb3a452f83591de14ec5ceaa0fb9a3b4088046a57c6d85"
+    },
+    {
+      "archive_member": "pjcm_mg_karaoke_window.par",
+      "texture": "2d_jm_mg_karaoke_kekka.dds",
+      "output": "2d_jm_mg_karaoke_kekka.png",
+      "width": 1024,
+      "height": 512,
+      "dds_sha256": "251edd2ef55335c801cf4947603b81277262f7a9ba1412f2c2025100f968a005",
+      "png_sha256": "7055da37e4741ce716f2a8d6de29b7868ce85882a23442d29922c3fb2e0870c2"
+    },
+    {
+      "archive_member": "pjcm_mg_karaoke_window.par",
+      "texture": "2d_jm_mg_karaoke_menu1.dds",
+      "output": "2d_jm_mg_karaoke_menu1.png",
+      "width": 512,
+      "height": 512,
+      "dds_sha256": "e65eee040ae5ecc140b75c5aad7147b27fd2d45967807cfa2956af55640ef89f",
+      "png_sha256": "e315aa01cbc9f3ab84aa03090f743aceab6867d179de9ce3a75875d415dd0716"
+    },
+    {
+      "archive_member": "pjcm_mg_karaoke_window.par",
+      "texture": "2d_jm_mg_karaoke_select.dds",
+      "output": "2d_jm_mg_karaoke_select.png",
+      "width": 512,
+      "height": 512,
+      "dds_sha256": "c958635a2bf13abffd7fdb6f58416bf79761f291f0d07756fe23d722c511efd8",
+      "png_sha256": "640a8d4a6a2daba279b4a8a8180d6bb5a3ad01b3940ec39dcd3957deab4e7ffb"
+    },
+    {
+      "archive_member": "karaoke_e.par",
+      "texture": "2d_k2_art_3shine.dds",
+      "output": "2d_k2_art_3shine.png",
+      "width": 2048,
+      "height": 1024,
+      "dds_sha256": "33c9bb7ceae585c3dcd267097a324115e01d5ad57b876ac38d52756ba09d134b",
+      "png_sha256": "b46251ee562303fb6dca0945993e79c819314b5b44c218cf172cd259d3a96004"
+    },
+    {
+      "archive_member": "karaoke_e.par",
+      "texture": "2d_k2_art_bakamitai.dds",
+      "output": "2d_k2_art_bakamitai.png",
+      "width": 2048,
+      "height": 1024,
+      "dds_sha256": "2a56b3b16ab9393184ff2497c09bca2ab437e23c933dbd644b773b98b321a209",
+      "png_sha256": "597563acb039aa6f5b8d24fbbb0205577a3ede141abd89732c46e63db11b4403"
+    },
+    {
+      "archive_member": "karaoke_e.par",
+      "texture": "2d_k2_art_cinderella.dds",
+      "output": "2d_k2_art_cinderella.png",
+      "width": 2048,
+      "height": 1024,
+      "dds_sha256": "e4aae8c6b9cb4de998ba8e621359ddaf2f4f02fdd33f8399492c419701a9bb5f",
+      "png_sha256": "3084e804a6be6ac045f39713fc325d1de04d1bd747a5984f4a852fd4dd2a6281"
+    },
+    {
+      "archive_member": "karaoke_e.par",
+      "texture": "2d_k2_art_judgement.dds",
+      "output": "2d_k2_art_judgement.png",
+      "width": 2048,
+      "height": 1024,
+      "dds_sha256": "b4ce3791f1660230559309343282a0616fdc57b0ca93b26a5853cf1c25c1aa33",
+      "png_sha256": "fae61f14726143367fe1809012fcc4fb98a4cdbf2aaf75fc85dd4404dc5b8907"
+    },
+    {
+      "archive_member": "karaoke_e.par",
+      "texture": "2d_k2_art_mermaid.dds",
+      "output": "2d_k2_art_mermaid.png",
+      "width": 2048,
+      "height": 1024,
+      "dds_sha256": "038721eb3df079d40350cd71e5412ab177398623e7c89c8ed1f9a63396bbef1c",
+      "png_sha256": "426db4861fa42ba9d222b71f494267b5f0b4fe8efece856333ed2758decc6208"
+    },
+    {
+      "archive_member": "karaoke_e.par",
+      "texture": "2d_k2_art_rouge_of_love.dds",
+      "output": "2d_k2_art_rouge_of_love.png",
+      "width": 2048,
+      "height": 1024,
+      "dds_sha256": "7e96f159b9fec470b7cc825e4b5aa53267d68fa35864e4f63e55a2191aa666e8",
+      "png_sha256": "4db723ff8f999977c7b31689d83b7041da1c7478e94231564e98f499cbe5f097"
+    },
+    {
+      "archive_member": "sprite_c.par",
+      "texture": "2d_cf_icon_button_ps4.dds",
+      "output": "2d_cf_icon_button_ps4.png",
+      "width": 256,
+      "height": 256,
+      "dds_sha256": "37d56ffffed4fe737248d84219f3861ef7cc146a37ef398ae8e9e46973843a24",
+      "png_sha256": "9f15ad664781c7cd3631635af4dd905bfbedef58663b80e1f254805709e43c44"
+    },
+    {
+      "archive_member": "sprite_c.par",
+      "texture": "2d_cf_icon_button_xbox.dds",
+      "output": "2d_cf_icon_button_xbox.png",
+      "width": 256,
+      "height": 256,
+      "dds_sha256": "f2a2473f1b26bc5423212c7c007bc2f5bdbdac108bf87917027ecbd0ba212a58",
+      "png_sha256": "19482f1ab108a672c9685f4b45761cc5d2679d691a69e1c9d88cfcc9091bcbea"
+    }
+  ],
+  "native_pngs": [
+    {
+      "archive_member": "sprite_c.par",
+      "texture": "2d_cf_keyfont64.png",
+      "output": "2d_cf_keyfont64.png",
+      "width": 512,
+      "height": 1024,
+      "png_sha256": "b8ca26a08a9ab723d5e2e4c2793d2dd7a382f34f71e80a4959cf7997d1d54e0a"
+    },
+    {
+      "archive_member": "sprite_c.par",
+      "texture": "2d_cf_keyglyphs64.png",
+      "output": "2d_cf_keyglyphs64.png",
+      "width": 512,
+      "height": 512,
+      "png_sha256": "6ee36ea09113e99d108ceddb423c3f847122b16f71fb721c05a5047f9da106c3"
+    }
+  ],
+  "crops": [
+    {
+      "output": "mic_complete.png",
+      "atlas": "2d_jm_karaoke_01.png",
+      "rect_ltrb": [
+        578,
+        4,
+        635,
+        129
+      ],
+      "width": 57,
+      "height": 125,
+      "png_sha256": "752f009c3e62b07b7f151fc4320749cac8f208805aef9f960a8598fd165f53f8"
+    },
+    {
+      "output": "maraca_complete.png",
+      "atlas": "2d_jm_karaoke_01.png",
+      "rect_ltrb": [
+        204,
+        106,
+        257,
+        228
+      ],
+      "width": 53,
+      "height": 122,
+      "png_sha256": "9a6ffebf2804adf72b0763b261cc00c93fe8a7bec545a7cf20f231333526dedf"
+    },
+    {
+      "output": "rank_dragon.png",
+      "atlas": "2d_karaoke_result02.png",
+      "rect_ltrb": [
+        3,
+        2,
+        385,
+        88
+      ],
+      "width": 382,
+      "height": 86,
+      "png_sha256": "3e9f11bdb88a72654d4a723105a494e941247cc97f35c4b7415c6152313ca3bd"
+    },
+    {
+      "output": "rank_king.png",
+      "atlas": "2d_karaoke_result02.png",
+      "rect_ltrb": [
+        3,
+        90,
+        385,
+        176
+      ],
+      "width": 382,
+      "height": 86,
+      "png_sha256": "1aba139ef52c80953f38cee37b12a1a05a3bad879775885d3952d18425822f8e"
+    },
+    {
+      "output": "rank_pro.png",
+      "atlas": "2d_karaoke_result02.png",
+      "rect_ltrb": [
+        3,
+        178,
+        385,
+        264
+      ],
+      "width": 382,
+      "height": 86,
+      "png_sha256": "ef6ef169598d476e923b023b5438440a191e60a477019285ad26a57222145d3f"
+    },
+    {
+      "output": "rank_bozo.png",
+      "atlas": "2d_karaoke_result02.png",
+      "rect_ltrb": [
+        3,
+        265,
+        385,
+        351
+      ],
+      "width": 382,
+      "height": 86,
+      "png_sha256": "9fc4f09fd9f6747f255748d2d6e2e316980d62bdd34ea2e55157ed93cd67d969"
+    },
+    {
+      "output": "rank_tone_deaf.png",
+      "atlas": "2d_karaoke_result02.png",
+      "rect_ltrb": [
+        3,
+        352,
+        385,
+        438
+      ],
+      "width": 382,
+      "height": 86,
+      "png_sha256": "2d41a973e0b0b8da32b465347ba2fa82c20bfa60e7a4ab7a87fc80f4433ffc81"
+    }
+  ],
+  "art_source": "media/data/minigame/karaoke_e.par",
+  "art_sha256": "7868f5e775e6a3bd01cc4ca107403cee62357b51b708a05ec07ca0f5649328e9",
+  "pc_source": "media/data/2dpar/sprite_c.par",
+  "pc_sha256": "678730e109897faf7b0758fe5212ba1527a5aed0d9358bdb4bde2310940a711c"
+}

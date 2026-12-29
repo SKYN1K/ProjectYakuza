@@ -1,0 +1,139 @@
+module Base
+{
+    sound ProjectYakuza_Majima_OneEyedAssassin
+    {
+        category = ProjectYakuza_Music,
+        master = Music,
+        is3D = false,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/OneEyedAssassin.wav,
+            volume = 0.80,
+        }
+    }
+
+    sound ProjectYakuza_Majima_OneEyedDancer
+    {
+        category = ProjectYakuza_Music,
+        master = Music,
+        is3D = false,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/OneEyedDancer.wav,
+            volume = 0.80,
+        }
+    }
+
+    sound ProjectYakuza_Majima_OneEyedSlugger
+    {
+        category = ProjectYakuza_Music,
+        master = Music,
+        is3D = false,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/OneEyedSlugger.wav,
+            volume = 0.80,
+        }
+    }
+
+    sound ProjectYakuza_Majima_ReceiveYouTheSubtype
+    {
+        category = ProjectYakuza_Music,
+        master = Music,
+        is3D = false,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/ReceiveYouTheSubtype.wav,
+            volume = 0.80,
+        }
+    }
+
+    sound PY_MajimaMusic_ReceiveYouTheMadtype
+    {
+        category = ProjectYakuza_Music,
+        master = Music,
+        is3D = false,
+        loop = false,
+        clip
+        {
+            file = media/sound/MajimaCombatMusic/ReceiveYouTheMadtype.mp3,
+            volume = 0.80,
+        }
+    }
+    sound PY_MajimaMusic_ReceiveAndSlashYou
+    {
+        category = ProjectYakuza_Music,
+        master = Music,
+        is3D = false,
+        loop = false,
+        clip
+        {
+            file = media/sound/MajimaCombatMusic/ReceiveAndSlashYou.mp3,
+            volume = 0.80,
+        }
+    }
+    sound PY_MajimaMusic_ReceiveYouTheArchetype
+    {
+        category = ProjectYakuza_Music,
+        master = Music,
+        is3D = false,
+        loop = false,
+        clip
+        {
+            file = media/sound/MajimaCombatMusic/ReceiveYouTheArchetype.mp3,
+            volume = 0.80,
+        }
+    }
+    sound PY_MajimaMusic_ReceiveYouTheHyperactive
+    {
+        category = ProjectYakuza_Music,
+        master = Music,
+        is3D = false,
+        loop = false,
+        clip
+        {
+            file = media/sound/MajimaCombatMusic/ReceiveYouTheHyperactive.mp3,
+            volume = 0.80,
+        }
+    }
+    sound PY_MajimaMusic_ReceiveAndBiteYou
+    {
+        category = ProjectYakuza_Music,
+        master = Music,
+        is3D = false,
+        loop = false,
+        clip
+        {
+            file = media/sound/MajimaCombatMusic/ReceiveAndBiteYou.mp3,
+            volume = 0.80,
+        }
+    }
+    sound PY_MajimaMusic_ReceiveAndStabYou
+    {
+        category = ProjectYakuza_Music,
+        master = Music,
+        is3D = false,
+        loop = false,
+        clip
+        {
+            file = media/sound/MajimaCombatMusic/ReceiveAndStabYou.mp3,
+            volume = 0.80,
+        }
+    }
+    sound PY_MajimaMusic_ReceiveYouTheArousal
+    {
+        category = ProjectYakuza_Music,
+        master = Music,
+        is3D = false,
+        loop = false,
+        clip
+        {
+            file = media/sound/MajimaCombatMusic/ReceiveYouTheArousal.mp3,
+            volume = 0.80,
+        }
+    }
+}

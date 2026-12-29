@@ -1,0 +1,423 @@
+{
+  "note": "Review thresholds in tiles. Separations can be source throws, off-camera actions, scenery, props or delayed damage. Body contact does not prove a specific limb landed.",
+  "bodySeparationOverPointSixTiles": [
+    {
+      "scene": "h11361_kyukyoku_c",
+      "frame": 123,
+      "victim": 2,
+      "damage": 100,
+      "gapTiles": 3.190603733062744,
+      "regions": "R_Hand/L_Foot",
+      "nearestOther": {
+        "index": 1,
+        "role": "enemy",
+        "gapTiles": 0.0,
+        "trianglePairs": 13,
+        "regions": "L_Forearm/R_Foot"
+      }
+    },
+    {
+      "scene": "h1495_2p_tougi",
+      "frame": 19,
+      "victim": 1,
+      "damage": 250,
+      "gapTiles": 2.7952167987823486,
+      "regions": "L_Hand/R_Hand",
+      "nearestOther": {
+        "index": 2,
+        "role": "ally",
+        "gapTiles": 0.0,
+        "trianglePairs": 69,
+        "regions": "R_Forearm/Head"
+      }
+    },
+    {
+      "scene": "h11361_kyukyoku_c",
+      "frame": 123,
+      "victim": 1,
+      "damage": 100,
+      "gapTiles": 2.595193386077881,
+      "regions": "R_Hand/R_Foot",
+      "nearestOther": {
+        "index": 2,
+        "role": "enemy",
+        "gapTiles": 0.0,
+        "trianglePairs": 13,
+        "regions": "R_Foot/L_Forearm"
+      }
+    },
+    {
+      "scene": "h11361_kyukyoku_c",
+      "frame": 123,
+      "victim": 3,
+      "damage": 100,
+      "gapTiles": 2.5613009929656982,
+      "regions": "R_Hand/R_Foot",
+      "nearestOther": {
+        "index": 1,
+        "role": "enemy",
+        "gapTiles": 0.01943289116024971,
+        "trianglePairs": 0,
+        "regions": "Pelvis/L_Hand"
+      }
+    },
+    {
+      "scene": "h2306_throw_window_g_c",
+      "frame": 48,
+      "victim": 1,
+      "damage": 100,
+      "gapTiles": 2.342226982116699,
+      "regions": "R_Foot/R_Finger1",
+      "nearestOther": null
+    },
+    {
+      "scene": "h2300_throw_window_w",
+      "frame": 48,
+      "victim": 1,
+      "damage": 100,
+      "gapTiles": 2.158496141433716,
+      "regions": "R_Foot/L_Finger1",
+      "nearestOther": null
+    },
+    {
+      "scene": "h2300_throw_window",
+      "frame": 48,
+      "victim": 1,
+      "damage": 100,
+      "gapTiles": 2.1532061100006104,
+      "regions": "R_Foot/L_Finger1",
+      "nearestOther": null
+    },
+    {
+      "scene": "h2301_throw_window_w",
+      "frame": 48,
+      "victim": 1,
+      "damage": 100,
+      "gapTiles": 2.1532061100006104,
+      "regions": "R_Foot/L_Finger1",
+      "nearestOther": null
+    },
+    {
+      "scene": "h20332_bakuchiku",
+      "frame": 200,
+      "victim": 1,
+      "damage": 100,
+      "gapTiles": 1.9707494974136353,
+      "regions": "R_Foot/L_Foot",
+      "nearestOther": null
+    },
+    {
+      "scene": "h20331_gabyou",
+      "frame": 200,
+      "victim": 1,
+      "damage": 100,
+      "gapTiles": 1.963043451309204,
+      "regions": "R_Foot/L_Thigh",
+      "nearestOther": null
+    },
+    {
+      "scene": "h23240_dosunagashi",
+      "frame": 224,
+      "victim": 3,
+      "damage": 300,
+      "gapTiles": 1.8831939697265625,
+      "regions": "L_Hand/DressFront02",
+      "nearestOther": {
+        "index": 1,
+        "role": "enemy",
+        "gapTiles": 0.1842254400253296,
+        "trianglePairs": 0,
+        "regions": "L_Thigh/L_Foot"
+      }
+    },
+    {
+      "scene": "h2650_grail_knock",
+      "frame": 45,
+      "victim": 1,
+      "damage": 100,
+      "gapTiles": 1.8449546098709106,
+      "regions": "L_Foot/L_Calf",
+      "nearestOther": null
+    },
+    {
+      "scene": "h23041_mjm_keritobashi_w",
+      "frame": 146,
+      "victim": 1,
+      "damage": 100,
+      "gapTiles": 1.632428765296936,
+      "regions": "L_Calf/Head",
+      "nearestOther": null
+    },
+    {
+      "scene": "h23040_mjm_keritobashi",
+      "frame": 146,
+      "victim": 1,
+      "damage": 100,
+      "gapTiles": 1.5450036525726318,
+      "regions": "R_Calf/Head",
+      "nearestOther": null
+    },
+    {
+      "scene": "h3060_drink",
+      "frame": 112,
+      "victim": 1,
+      "damage": 100,
+      "gapTiles": 1.4671812057495117,
+      "regions": "L_Foot/R_Foot",
+      "nearestOther": null
+    },
+    {
+      "scene": "h20180_gun_bunnage",
+      "frame": 74,
+      "victim": 1,
+      "damage": 500,
+      "gapTiles": 1.2901190519332886,
+      "regions": "L_Hand/R_Thigh",
+      "nearestOther": {
+        "index": 2,
+        "role": "enemy",
+        "gapTiles": 0.0,
+        "trianglePairs": 8,
+        "regions": "Head/R_Thigh"
+      }
+    },
+    {
+      "scene": "h23100_soubousashi",
+      "frame": 198,
+      "victim": 1,
+      "damage": 350,
+      "gapTiles": 1.280281662940979,
+      "regions": "R_Foot/R_Finger1",
+      "nearestOther": null
+    },
+    {
+      "scene": "h23190_shiraha",
+      "frame": 141,
+      "victim": 1,
+      "damage": 700,
+      "gapTiles": 1.1083781719207764,
+      "regions": "R_Hand/R_Finger1",
+      "nearestOther": null
+    },
+    {
+      "scene": "h1010_kiryu_gswing",
+      "frame": 71,
+      "victim": 1,
+      "damage": 500,
+      "gapTiles": 1.090367317199707,
+      "regions": "L_Foot/R_Foot",
+      "nearestOther": {
+        "index": 2,
+        "role": "enemy",
+        "gapTiles": 0.0,
+        "trianglePairs": 49,
+        "regions": "R_Thigh/L_Foot"
+      }
+    },
+    {
+      "scene": "h23191_shiraha_b",
+      "frame": 141,
+      "victim": 1,
+      "damage": 700,
+      "gapTiles": 1.073054552078247,
+      "regions": "R_Hand/R_Finger1",
+      "nearestOther": null
+    },
+    {
+      "scene": "h11370_mouko_topa",
+      "frame": 181,
+      "victim": 2,
+      "damage": 500,
+      "gapTiles": 0.9810738563537598,
+      "regions": "Pelvis/Head",
+      "nearestOther": {
+        "index": 4,
+        "role": "enemy",
+        "gapTiles": 0.7430383563041687,
+        "trianglePairs": 0,
+        "regions": "L_Thigh/Head"
+      }
+    },
+    {
+      "scene": "h11340_final_drive",
+      "frame": 80,
+      "victim": 3,
+      "damage": 300,
+      "gapTiles": 0.8791921138763428,
+      "regions": "R_Calf/R_Foot",
+      "nearestOther": {
+        "index": 2,
+        "role": "enemy",
+        "gapTiles": 0.1038244292140007,
+        "trianglePairs": 0,
+        "regions": "L_Foot/R_Foot"
+      }
+    },
+    {
+      "scene": "h11160_tuigeki_bou",
+      "frame": 5,
+      "victim": 1,
+      "damage": 200,
+      "gapTiles": 0.8575543165206909,
+      "regions": "R_Hand/L_Thigh",
+      "nearestOther": null
+    },
+    {
+      "scene": "h20180_gun_bunnage",
+      "frame": 64,
+      "victim": 3,
+      "damage": 100,
+      "gapTiles": 0.8566705584526062,
+      "regions": "L_Hand/L_Foot",
+      "nearestOther": {
+        "index": 1,
+        "role": "enemy",
+        "gapTiles": 0.0,
+        "trianglePairs": 101,
+        "regions": "Pelvis/Head"
+      }
+    },
+    {
+      "scene": "h20180_gun_bunnage",
+      "frame": 64,
+      "victim": 3,
+      "damage": 100,
+      "gapTiles": 0.8566705584526062,
+      "regions": "L_Hand/L_Foot",
+      "nearestOther": {
+        "index": 1,
+        "role": "enemy",
+        "gapTiles": 0.0,
+        "trianglePairs": 101,
+        "regions": "Pelvis/Head"
+      }
+    },
+    {
+      "scene": "h11285_doryu_min",
+      "frame": 113,
+      "victim": 1,
+      "damage": 300,
+      "gapTiles": 0.7884023189544678,
+      "regions": "L_Foot/L_Finger1",
+      "nearestOther": {
+        "index": 2,
+        "role": "enemy",
+        "gapTiles": 0.034976109862327576,
+        "trianglePairs": 0,
+        "regions": "Spine1/L_Thigh"
+      }
+    },
+    {
+      "scene": "h11160_tuigeki_bou",
+      "frame": 24,
+      "victim": 1,
+      "damage": 300,
+      "gapTiles": 0.7816591262817383,
+      "regions": "R_Hand/L_Finger1",
+      "nearestOther": null
+    },
+    {
+      "scene": "h2010_wall_knock_neck",
+      "frame": 27,
+      "victim": 1,
+      "damage": 100,
+      "gapTiles": 0.760995090007782,
+      "regions": "L_Calf/L_Thigh",
+      "nearestOther": null
+    },
+    {
+      "scene": "h3180_golfswing",
+      "frame": 36,
+      "victim": 1,
+      "damage": 600,
+      "gapTiles": 0.7545546889305115,
+      "regions": "L_Finger1/R_Hand",
+      "nearestOther": null
+    },
+    {
+      "scene": "h11285_doryu_min",
+      "frame": 79,
+      "victim": 2,
+      "damage": 300,
+      "gapTiles": 0.7128514051437378,
+      "regions": "L_Foot/L_Foot",
+      "nearestOther": {
+        "index": 1,
+        "role": "enemy",
+        "gapTiles": 0.06269539147615433,
+        "trianglePairs": 0,
+        "regions": "R_Foot/R_Hand"
+      }
+    },
+    {
+      "scene": "h23350_dosu_hajiki",
+      "frame": 104,
+      "victim": 1,
+      "damage": 30,
+      "gapTiles": 0.6867309212684631,
+      "regions": "L_Foot/L_Foot",
+      "nearestOther": null
+    },
+    {
+      "scene": "h23130_gaman_genkai",
+      "frame": 173,
+      "victim": 1,
+      "damage": 400,
+      "gapTiles": 0.6859659552574158,
+      "regions": "R_Hand/Head",
+      "nearestOther": null
+    },
+    {
+      "scene": "h11295_tetsui_denki",
+      "frame": 231,
+      "victim": 1,
+      "damage": 250,
+      "gapTiles": 0.6618547439575195,
+      "regions": "L_Calf/DressBack02",
+      "nearestOther": null
+    },
+    {
+      "scene": "h5090_mia_throw_powerbomb",
+      "frame": 46,
+      "victim": 1,
+      "damage": 250,
+      "gapTiles": 0.6598578691482544,
+      "regions": "L_Hand/R_Hand",
+      "nearestOther": {
+        "index": 2,
+        "role": "ally",
+        "gapTiles": 0.0,
+        "trianglePairs": 163,
+        "regions": "Head/R_Thigh"
+      }
+    },
+    {
+      "scene": "h3130_bowling",
+      "frame": 15,
+      "victim": 1,
+      "damage": 600,
+      "gapTiles": 0.6407700777053833,
+      "regions": "R_Hand/R_Hand",
+      "nearestOther": null
+    },
+    {
+      "scene": "h1530_nage_oiuchi_lapel",
+      "frame": 36,
+      "victim": 1,
+      "damage": 500,
+      "gapTiles": 0.6369428634643555,
+      "regions": "L_Foot/R_Forearm",
+      "nearestOther": {
+        "index": 2,
+        "role": "enemy",
+        "gapTiles": 0.0,
+        "trianglePairs": 124,
+        "regions": "Pelvis/Pelvis"
+      }
+    }
+  ],
+  "headStepsOverPointEightTiles": [],
+  "bodyBelowFloor": [],
+  "allMeshBelowFloor": [],
+  "anchorsOverPointZeroTwoTiles": []
+}

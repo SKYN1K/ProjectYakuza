@@ -1,0 +1,1495 @@
+{
+  "sourceMesh": {
+    "name": "c_cm_majima.gmd",
+    "offset": 135168,
+    "size": 654766,
+    "plain": 1015808,
+    "flags": 2147483648,
+    "packedSha256": "ed520a6cae3c0fd588d257dde20857440531f869d1392922eaf6f98bdfe6e815",
+    "sha256": "386893743d46dba29222d2fb1f8d4733650fbc69b7b62a7b1e0681d9415fcc05"
+  },
+  "actorSha": "74d772903b0bec46426921a1644c03f848cb321c4dcb417c5965e010aa8dd9fc",
+  "weaponSha": "5c5c5aab42ca8d41b54db74e708e5f52134a7c7c9412b39ab2d284c64ea5df8a",
+  "shoeVertexCount": 654,
+  "shoeFaceCount": 764,
+  "B42Scale": 0.4430859758,
+  "rows": [
+    {
+      "frame": 138.0,
+      "sourceFull": {
+        "gap": 1.15049434,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 1.15049434,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.89845634,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.9590351,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        -0.4750278,
+        0.6257785,
+        -0.9346982
+      ],
+      "sourceProp": [
+        -0.080281,
+        1.1782826,
+        0.1398365
+      ],
+      "supportFootClearance": 0.014999806880950928
+    },
+    {
+      "frame": 138.125,
+      "sourceFull": {
+        "gap": 1.11092985,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 1.11092985,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.88490838,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.92974442,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        -0.4853537,
+        0.6323627,
+        -0.895905
+      ],
+      "sourceProp": [
+        -0.0779354,
+        1.1659895,
+        0.138206
+      ],
+      "supportFootClearance": 0.014968345407396555
+    },
+    {
+      "frame": 138.25,
+      "sourceFull": {
+        "gap": 1.07089889,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 1.07089889,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.87163937,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.90048718,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        -0.4940205,
+        0.6400381,
+        -0.856575
+      ],
+      "sourceProp": [
+        -0.0755897,
+        1.1536965,
+        0.1365755
+      ],
+      "supportFootClearance": 0.014946327544748783
+    },
+    {
+      "frame": 138.375,
+      "sourceFull": {
+        "gap": 1.03044689,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 1.03044689,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.85786664,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.87036663,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        -0.5009906,
+        0.6488138,
+        -0.816821
+      ],
+      "sourceProp": [
+        -0.0732441,
+        1.1414034,
+        0.1349451
+      ],
+      "supportFootClearance": 0.014933235011994839
+    },
+    {
+      "frame": 138.5,
+      "sourceFull": {
+        "gap": 0.98949921,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.98949921,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.84020466,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.84020466,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        -0.5062317,
+        0.6586962,
+        -0.7767579
+      ],
+      "sourceProp": [
+        -0.0708985,
+        1.1291103,
+        0.1333146
+      ],
+      "supportFootClearance": 0.014929201919585466
+    },
+    {
+      "frame": 138.625,
+      "sourceFull": {
+        "gap": 0.94804615,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.94804615,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.80905384,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.80905384,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        -0.5097176,
+        0.669687,
+        -0.7365029
+      ],
+      "sourceProp": [
+        -0.0685529,
+        1.1168172,
+        0.1316842
+      ],
+      "supportFootClearance": 0.014933353755623102
+    },
+    {
+      "frame": 138.75,
+      "sourceFull": {
+        "gap": 0.90619832,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.90619832,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.77293932,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.77293932,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        -0.5114279,
+        0.6817849,
+        -0.6961741
+      ],
+      "sourceProp": [
+        -0.0662072,
+        1.1045243,
+        0.1300537
+      ],
+      "supportFootClearance": 0.014946767594665289
+    },
+    {
+      "frame": 138.875,
+      "sourceFull": {
+        "gap": 0.86398602,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.86398602,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.73395067,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.73395067,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        -0.5113491,
+        0.6949843,
+        -0.6558923
+      ],
+      "sourceProp": [
+        -0.0638616,
+        1.0922313,
+        0.1284232
+      ],
+      "supportFootClearance": 0.01496871281415224
+    },
+    {
+      "frame": 139.0,
+      "sourceFull": {
+        "gap": 0.82065618,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.82065618,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.69516587,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.69516587,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        -0.5094733,
+        0.7092761,
+        -0.6157778
+      ],
+      "sourceProp": [
+        -0.061516,
+        1.0799382,
+        0.1267928
+      ],
+      "supportFootClearance": 0.01499996893107891
+    },
+    {
+      "frame": 139.125,
+      "sourceFull": {
+        "gap": 0.76026082,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.76026082,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.65292758,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.65292758,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        -0.4982275,
+        0.7160991,
+        -0.5587821
+      ],
+      "sourceProp": [
+        -0.0596439,
+        1.0684096,
+        0.1271755
+      ],
+      "supportFootClearance": 0.014991835691034794
+    },
+    {
+      "frame": 139.25,
+      "sourceFull": {
+        "gap": 0.69839942,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.69839942,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.6103996,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.6103996,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        -0.4840452,
+        0.7247501,
+        -0.5026788
+      ],
+      "sourceProp": [
+        -0.0577718,
+        1.056881,
+        0.1275582
+      ],
+      "supportFootClearance": 0.01498732902109623
+    },
+    {
+      "frame": 139.375,
+      "sourceFull": {
+        "gap": 0.63628387,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.63628387,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.56697047,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.56697047,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        -0.4669938,
+        0.7352204,
+        -0.4476858
+      ],
+      "sourceProp": [
+        -0.0558996,
+        1.0453523,
+        0.1279409
+      ],
+      "supportFootClearance": 0.014985940419137478
+    },
+    {
+      "frame": 139.5,
+      "sourceFull": {
+        "gap": 0.57334912,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.57334912,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.5234952,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.5234952,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        -0.4471519,
+        0.747494,
+        -0.3940152
+      ],
+      "sourceProp": [
+        -0.0540275,
+        1.0338238,
+        0.1283236
+      ],
+      "supportFootClearance": 0.014986250549554825
+    },
+    {
+      "frame": 139.625,
+      "sourceFull": {
+        "gap": 0.50956261,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.50956261,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.47918725,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.47918725,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        -0.4246096,
+        0.7615471,
+        -0.3418752
+      ],
+      "sourceProp": [
+        -0.0521554,
+        1.0222952,
+        0.1287064
+      ],
+      "supportFootClearance": 0.014988875482231379
+    },
+    {
+      "frame": 139.75,
+      "sourceFull": {
+        "gap": 0.44576198,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.44576198,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.4342342,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.4342342,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        -0.3994673,
+        0.7773486,
+        -0.2914673
+      ],
+      "sourceProp": [
+        -0.0502833,
+        1.0107666,
+        0.1290891
+      ],
+      "supportFootClearance": 0.014991982374340296
+    },
+    {
+      "frame": 139.875,
+      "sourceFull": {
+        "gap": 0.38211817,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.38211817,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.38832563,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.38832563,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        -0.3718363,
+        0.7948595,
+        -0.2429864
+      ],
+      "sourceProp": [
+        -0.0484112,
+        0.999238,
+        0.1294718
+      ],
+      "supportFootClearance": 0.014996152371168137
+    },
+    {
+      "frame": 140.0,
+      "sourceFull": {
+        "gap": 0.31895992,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.31895992,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.34259698,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.34259698,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        -0.3418373,
+        0.8140335,
+        -0.19662
+      ],
+      "sourceProp": [
+        -0.0465391,
+        0.9877095,
+        0.1298545
+      ],
+      "supportFootClearance": 0.015000136569142342
+    },
+    {
+      "frame": 140.125,
+      "sourceFull": {
+        "gap": 0.27699447,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.27699447,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.29505467,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.29505467,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        -0.2918518,
+        0.8206427,
+        -0.1429006
+      ],
+      "sourceProp": [
+        -0.0075619,
+        0.9877054,
+        0.1401881
+      ],
+      "supportFootClearance": 0.014965389389544725
+    },
+    {
+      "frame": 140.25,
+      "sourceFull": {
+        "gap": 0.2362874,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.2362874,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.24713975,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.24713975,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        -0.2385183,
+        0.8298244,
+        -0.0931798
+      ],
+      "sourceProp": [
+        0.0314153,
+        0.9877014,
+        0.1505216
+      ],
+      "supportFootClearance": 0.014943740330636501
+    },
+    {
+      "frame": 140.375,
+      "sourceFull": {
+        "gap": 0.19657095,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.19657095,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.19833331,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.19833331,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        -0.1821951,
+        0.8415326,
+        -0.0477579
+      ],
+      "sourceProp": [
+        0.0703925,
+        0.9876973,
+        0.1608552
+      ],
+      "supportFootClearance": 0.014934143051505089
+    },
+    {
+      "frame": 140.5,
+      "sourceFull": {
+        "gap": 0.15771601,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.15771601,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.14916112,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.14916112,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        -0.1232603,
+        0.8557036,
+        -0.0069062
+      ],
+      "sourceProp": [
+        0.1093697,
+        0.9876933,
+        0.1711887
+      ],
+      "supportFootClearance": 0.014934131875634193
+    },
+    {
+      "frame": 140.625,
+      "sourceFull": {
+        "gap": 0.11961613,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.11961613,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.09941427,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.09941427,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        -0.0621084,
+        0.8722578,
+        0.0291331
+      ],
+      "sourceProp": [
+        0.1483469,
+        0.9876893,
+        0.1815223
+      ],
+      "supportFootClearance": 0.01494227210059762
+    },
+    {
+      "frame": 140.75,
+      "sourceFull": {
+        "gap": 0.08225395,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.08225395,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.04982149,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.04982149,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        0.0008519,
+        0.8910998,
+        0.0601505
+      ],
+      "sourceProp": [
+        0.1873241,
+        0.9876852,
+        0.1918558
+      ],
+      "supportFootClearance": 0.014956979546695948
+    },
+    {
+      "frame": 140.875,
+      "sourceFull": {
+        "gap": 0.04644526,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.04644526,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.0001157,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.0001157,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        0.0652007,
+        0.9121181,
+        0.0859684
+      ],
+      "sourceProp": [
+        0.2263013,
+        0.9876812,
+        0.2021894
+      ],
+      "supportFootClearance": 0.014976903330534697
+    },
+    {
+      "frame": 141.0,
+      "sourceFull": {
+        "gap": 0.01256865,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.01256865,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.0,
+        "trianglePairs": 42
+      },
+      "b42Hilt": {
+        "gap": 0.0,
+        "trianglePairs": 42
+      },
+      "shoeOrigin": [
+        0.1305096,
+        0.9351866,
+        0.1064442
+      ],
+      "sourceProp": [
+        0.2652785,
+        0.9876771,
+        0.2125229
+      ],
+      "supportFootClearance": 0.014999974519014359
+    },
+    {
+      "frame": 141.125,
+      "sourceFull": {
+        "gap": 0.00996222,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.00996222,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.0,
+        "trianglePairs": 44
+      },
+      "b42Hilt": {
+        "gap": 0.0,
+        "trianglePairs": 44
+      },
+      "shoeOrigin": [
+        0.1449127,
+        0.9443105,
+        0.1134399
+      ],
+      "sourceProp": [
+        0.2819968,
+        0.992031,
+        0.2211562
+      ],
+      "supportFootClearance": 0.014989376999437809
+    },
+    {
+      "frame": 141.25,
+      "sourceFull": {
+        "gap": 0.00557137,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.00557137,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.0,
+        "trianglePairs": 52
+      },
+      "b42Hilt": {
+        "gap": 0.0,
+        "trianglePairs": 52
+      },
+      "shoeOrigin": [
+        0.1593439,
+        0.953543,
+        0.1200642
+      ],
+      "sourceProp": [
+        0.2987151,
+        0.996385,
+        0.2297896
+      ],
+      "supportFootClearance": 0.014987106900662184
+    },
+    {
+      "frame": 141.375,
+      "sourceFull": {
+        "gap": 0.00023189,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.00023189,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.0,
+        "trianglePairs": 50
+      },
+      "b42Hilt": {
+        "gap": 0.0,
+        "trianglePairs": 50
+      },
+      "shoeOrigin": [
+        0.1737944,
+        0.9628816,
+        0.1263165
+      ],
+      "sourceProp": [
+        0.3154333,
+        1.000739,
+        0.2384228
+      ],
+      "supportFootClearance": 0.014990371651947498
+    },
+    {
+      "frame": 141.5,
+      "sourceFull": {
+        "gap": 0.0,
+        "trianglePairs": 25
+      },
+      "sourceHilt": {
+        "gap": 0.0,
+        "trianglePairs": 25
+      },
+      "b42Full": {
+        "gap": 0.0,
+        "trianglePairs": 65
+      },
+      "b42Hilt": {
+        "gap": 0.0,
+        "trianglePairs": 65
+      },
+      "shoeOrigin": [
+        0.1882556,
+        0.9723234,
+        0.1321958
+      ],
+      "sourceProp": [
+        0.3321516,
+        1.0050929,
+        0.2470562
+      ],
+      "supportFootClearance": 0.014996491838246584
+    },
+    {
+      "frame": 141.625,
+      "sourceFull": {
+        "gap": 0.0,
+        "trianglePairs": 32
+      },
+      "sourceHilt": {
+        "gap": 0.0,
+        "trianglePairs": 32
+      },
+      "b42Full": {
+        "gap": 0.0,
+        "trianglePairs": 58
+      },
+      "b42Hilt": {
+        "gap": 0.0,
+        "trianglePairs": 58
+      },
+      "shoeOrigin": [
+        0.2027187,
+        0.9818661,
+        0.1377019
+      ],
+      "sourceProp": [
+        0.3488699,
+        1.0094469,
+        0.2556894
+      ],
+      "supportFootClearance": 0.015002732165157795
+    },
+    {
+      "frame": 141.75,
+      "sourceFull": {
+        "gap": 0.0,
+        "trianglePairs": 41
+      },
+      "sourceHilt": {
+        "gap": 0.0,
+        "trianglePairs": 41
+      },
+      "b42Full": {
+        "gap": 0.0,
+        "trianglePairs": 24
+      },
+      "b42Hilt": {
+        "gap": 0.0,
+        "trianglePairs": 24
+      },
+      "shoeOrigin": [
+        0.2171751,
+        0.9915062,
+        0.1428346
+      ],
+      "sourceProp": [
+        0.3655882,
+        1.0138009,
+        0.2643228
+      ],
+      "supportFootClearance": 0.01500706560909748
+    },
+    {
+      "frame": 141.875,
+      "sourceFull": {
+        "gap": 0.00063064,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.00063064,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.00718155,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.00718155,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        0.2316158,
+        1.0012416,
+        0.147594
+      ],
+      "sourceProp": [
+        0.3823065,
+        1.0181549,
+        0.272956
+      ],
+      "supportFootClearance": 0.015006931498646736
+    },
+    {
+      "frame": 142.0,
+      "sourceFull": {
+        "gap": 0.00856128,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.00856128,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.01680119,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.01680119,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        0.2460326,
+        1.0110688,
+        0.1519802
+      ],
+      "sourceProp": [
+        0.3990248,
+        1.0225087,
+        0.2815894
+      ],
+      "supportFootClearance": 0.015000052750110626
+    },
+    {
+      "frame": 142.125,
+      "sourceFull": {
+        "gap": 0.01019127,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.01019127,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.02113498,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.02113498,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        0.2487507,
+        1.0115426,
+        0.1538161
+      ],
+      "sourceProp": [
+        0.3995545,
+        1.023622,
+        0.2825041
+      ],
+      "supportFootClearance": 0.015073902904987335
+    },
+    {
+      "frame": 142.25,
+      "sourceFull": {
+        "gap": 0.01095666,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.01095666,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.02547715,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.02547715,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        0.2514697,
+        1.0120221,
+        0.1556309
+      ],
+      "sourceProp": [
+        0.4000843,
+        1.0247353,
+        0.2834187
+      ],
+      "supportFootClearance": 0.015089873224496841
+    },
+    {
+      "frame": 142.375,
+      "sourceFull": {
+        "gap": 0.01086658,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.01086658,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.02909167,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.02909167,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        0.2541899,
+        1.0125072,
+        0.1574237
+      ],
+      "sourceProp": [
+        0.400614,
+        1.0258486,
+        0.2843335
+      ],
+      "supportFootClearance": 0.015095959883183241
+    },
+    {
+      "frame": 142.5,
+      "sourceFull": {
+        "gap": 0.0099855,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.0099855,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.03268765,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.03268765,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        0.256911,
+        1.0129979,
+        0.1591953
+      ],
+      "sourceProp": [
+        0.4011437,
+        1.0269618,
+        0.2852482
+      ],
+      "supportFootClearance": 0.01510641211643815
+    },
+    {
+      "frame": 142.625,
+      "sourceFull": {
+        "gap": 0.00834094,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.00834094,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.03502419,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.03502419,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        0.2596329,
+        1.013494,
+        0.1609453
+      ],
+      "sourceProp": [
+        0.4016735,
+        1.0280752,
+        0.2861629
+      ],
+      "supportFootClearance": 0.015121181029826403
+    },
+    {
+      "frame": 142.75,
+      "sourceFull": {
+        "gap": 0.00596383,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.00596383,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.03735039,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.03735039,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        0.2623553,
+        1.013996,
+        0.1626738
+      ],
+      "sourceProp": [
+        0.4022032,
+        1.0291884,
+        0.2870776
+      ],
+      "supportFootClearance": 0.01514009339734912
+    },
+    {
+      "frame": 142.875,
+      "sourceFull": {
+        "gap": 0.00728781,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.00728781,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.03803803,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.03803803,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        0.2650784,
+        1.014503,
+        0.1643806
+      ],
+      "sourceProp": [
+        0.402733,
+        1.0303017,
+        0.2879922
+      ],
+      "supportFootClearance": 0.015161942224949598
+    },
+    {
+      "frame": 143.0,
+      "sourceFull": {
+        "gap": 0.00952627,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.00952627,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.03874275,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.03874275,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        0.2678018,
+        1.0150157,
+        0.1660659
+      ],
+      "sourceProp": [
+        0.4032627,
+        1.031415,
+        0.288907
+      ],
+      "supportFootClearance": 0.014999862760305405
+    },
+    {
+      "frame": 143.125,
+      "sourceFull": {
+        "gap": 0.01148041,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.01148041,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.03570003,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.03570003,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        0.2665218,
+        1.0112177,
+        0.1614332
+      ],
+      "sourceProp": [
+        0.4044184,
+        1.0330803,
+        0.2897378
+      ],
+      "supportFootClearance": 0.014957921113818884
+    },
+    {
+      "frame": 143.25,
+      "sourceFull": {
+        "gap": 0.01411717,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.01411717,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.03265684,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.03265684,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        0.2653859,
+        1.0074012,
+        0.1542557
+      ],
+      "sourceProp": [
+        0.4055741,
+        1.0347457,
+        0.2905687
+      ],
+      "supportFootClearance": 0.014928117860108614
+    },
+    {
+      "frame": 143.375,
+      "sourceFull": {
+        "gap": 0.01595207,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.01595207,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.02972829,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.02972829,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        0.2643872,
+        1.0036259,
+        0.1445595
+      ],
+      "sourceProp": [
+        0.4067299,
+        1.0364112,
+        0.2913996
+      ],
+      "supportFootClearance": 0.014910191763192415
+    },
+    {
+      "frame": 143.5,
+      "sourceFull": {
+        "gap": 0.01722741,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.01722741,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.02701206,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.02701206,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        0.2635178,
+        0.9999588,
+        0.1323781
+      ],
+      "sourceProp": [
+        0.4078856,
+        1.0380765,
+        0.2922305
+      ],
+      "supportFootClearance": 0.014904323033988476
+    },
+    {
+      "frame": 143.625,
+      "sourceFull": {
+        "gap": 0.01974946,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.01974946,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.02455347,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.02455347,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        0.2627687,
+        0.9964734,
+        0.1177534
+      ],
+      "sourceProp": [
+        0.4090413,
+        1.0397419,
+        0.2930614
+      ],
+      "supportFootClearance": 0.014910466969013214
+    },
+    {
+      "frame": 143.75,
+      "sourceFull": {
+        "gap": 0.021544,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.021544,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.02217047,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.02217047,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        0.2621307,
+        0.993248,
+        0.1007364
+      ],
+      "sourceProp": [
+        0.4101971,
+        1.0414073,
+        0.2938922
+      ],
+      "supportFootClearance": 0.014928592834621668
+    },
+    {
+      "frame": 143.875,
+      "sourceFull": {
+        "gap": 0.02482902,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.02482902,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.02004485,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.02004485,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        0.2615933,
+        0.9903658,
+        0.0813872
+      ],
+      "sourceProp": [
+        0.4113528,
+        1.0430727,
+        0.2947232
+      ],
+      "supportFootClearance": 0.014958352781832218
+    },
+    {
+      "frame": 144.0,
+      "sourceFull": {
+        "gap": 0.0270194,
+        "trianglePairs": 0
+      },
+      "sourceHilt": {
+        "gap": 0.0270194,
+        "trianglePairs": 0
+      },
+      "b42Full": {
+        "gap": 0.01909772,
+        "trianglePairs": 0
+      },
+      "b42Hilt": {
+        "gap": 0.01909772,
+        "trianglePairs": 0
+      },
+      "shoeOrigin": [
+        0.261147,
+        0.9879124,
+        0.0597728
+      ],
+      "sourceProp": [
+        0.4125085,
+        1.0447381,
+        0.295554
+      ],
+      "supportFootClearance": 0.015000061132013798
+    }
+  ],
+  "sourceUnits": "Y0 model units",
+  "b42Units": "native model units, multiply by 1.5 for tiles",
+  "supportFootUnits": "tiles",
+  "b42ActorSha": "1c70e47670c0e4b7935fe2ad8fd19be523894ebbd1e2010230de5c5f17b9f0a8",
+  "b42BladeSha": "bc03199b1ccc624270c27520630d126f6c61ac6bf30dc5c39c3c47d07599f19c",
+  "sourceBladeSha": "44da13f69db93502e898b59b3a19c2886104298548d5c3d0ad6927cf7650ec56",
+  "method": "Skinned LOD0 c_cm_majima left leather shoe or bare B42 MaleBody left foot against Demonfire triangles. BVH overlap, nearest vertices to opposite mesh, and interior edge pairs. 30 Hz source pose keys and 240 Hz interpolated samples."
+}

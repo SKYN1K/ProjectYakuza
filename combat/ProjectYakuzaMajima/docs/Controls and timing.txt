@@ -1,0 +1,182 @@
+GORO MAJIMA   /   FOUR STYLES   /   2.4.1
+Project Zomboid Build 42 • Project Yakuza API 3
+
+Getting started
+
+Close the game. Install ProjectYakuza and ProjectYakuzaMajima under Zomboid/mods.
+If upgrading, move the old Majima folder outside mods and enable Project Yakuza
+and Project Yakuza - Goro Majima again for each existing save. The new mod ID
+is ProjectYakuzaMajima. Update server mod lists and use the same versions on
+the server and each client. The four fighting style IDs are unchanged.
+
+Hold Z to open the style wheel, then tap Shift. Use the mouse or an arrow key
+and release Z to equip. Up selects Thug, right Slugger, left Breaker and down
+Mad Dog. Escape cancels. Tap Shift again to return to the ordinary wheel.
+The two original slots remain available. The selector follows your key binding.
+
+Controls
+
+Hold right mouse to aim. Left mouse is Light. Middle mouse is Heavy and the
+default Heat Action binding. A valid Heat prompt takes priority. Tap Heavy in
+a rush to finish, or hold and release from neutral for a charged attack.
+Space quicksteps, X guards, G grabs or uses a style move, and Q taunts.
+Use your Project Yakuza settings if you changed these bindings.
+
+Combat audio
+
+Battle music is optional. The recordings are separate from this source tree.
+To use the music integration, supply your own local tracks at the paths in
+optional-music/42/media/scripts/ProjectYakuza_Majima_Music.txt and merge
+optional-music/42 into the installed add-on's 42 folder. Combat effects and
+voices work independently.
+
+With the music installed, Thug plays One-Eyed Assassin, Slugger plays
+One-Eyed Slugger and Breaker plays One-Eyed Dancer. Mad Dog keeps its
+playlist. Combat hits and Heat contacts can start a track. The Project Yakuza
+options have separate volume controls for music, voices and hits. A manual
+music stop still takes priority.
+
+Heat sounds follow the animation clock. The timing comes from the source
+cmn.bin files. Where a scene recording was unavailable, the mod uses
+Majima's combat recordings, Project Yakuza impacts or a Zomboid prop sound.
+Zombies keep their own voices. Heat Library uses the same scene audio.
+
+Single-player Heat Actions
+
+Right-click a carried item and choose Ready for Heat, or equip it in your
+secondary hand. Leave that hand free for paired props. Clear Heat item
+restores automatic equipment detection. See Heat actions.md for the moves,
+their gear requirements and the controls for each style.
+
+THUG • unarmed
+
+Chain eight Lights. Continuing the rush permits a total of 12, 16 or 20 strikes
+in gears 1, 2 and 3. Turn back into Heavy on the first four steps for reverse
+finishers. Turning back into Light kicks behind you. Press G to grab. While
+holding a zombie, Light strikes and G throws. Press Heat during the hold.
+The action depends on the target, available space and your gear.
+
+A grabbed zombie with a usable knife takes priority. Blade Steal moves that
+same knife into your inventory and keeps its condition. For a wall move,
+keep right mouse held and bring the zombie close to an unbroken wall.
+Doors and windows do not count. A front grab gives Wall Slam in Gear 2.
+In Gear 3, a wide enough wall gives Wall Smashing. A shorter wall can
+still allow Wall Slam. Grab from behind for Wall Kick in Gear 2 or 3.
+On the older 1.2.22 framework, approach from behind before pressing G.
+The single-player selector remembers the side before the target turns.
+Neck Kick needs a face-up target that has finished falling.
+
+SLUGGER • bat
+
+Selecting Slugger draws a metal bat. Its Heat aura and flashes are gold.
+Each of the five Lights has a Heavy branch. Follow-throughs play automatically,
+including the spin on branch three.
+G thrusts the bat. In third gear, block a hit, release guard and press G within
+1.1 seconds to counter. Aim at a standing target in open space for Batting
+in Gear 2 or the original Slugger bat move in Gear 3.
+
+BREAKER • dance
+
+Use up to four Lights. Heavy starts the spin for that step. Press Heavy again
+during the spin or freeze to extend it. A freeze can build Heat. Letting it
+expire returns to stance. Third gear changes the rush, stance and quicksteps.
+Grab a standing zombie in open space and press Heat for Guard Break.
+Run toward three zombies in Gear 3 and press Heat for Coiling Strike.
+After a double finisher launches a zombie, press Heat before it lands
+with two more standing zombies nearby for Aerial Whirl.
+
+MAD DOG OF SHIMANO • Demonfire Dagger
+
+Four Lights alternate kicks and slashes. Each Heavy finisher ends with a blade
+strike. Tap Heavy again after a successful blade strike for up to five extra
+alternating slashes. Each one spends 2,000 raw Heat on commitment, including
+a miss. A hit returns 300 raw Heat. Missing ends the chain. Back away and tap
+Heavy for a retreating kick. G sweeps in first and second gear and starts
+Frenzy in third. Frenzy spends Heat during the spin.
+
+Aim from neutral and press Heat (middle mouse by default). In single player,
+without an item or ground prompt, the dagger uses the order below. You only
+need Majima and the framework. If you picked a library override, right-click
+the ground and choose Heat Actions > Use style defaults to restore this.
+
+1. Dagger Deflection counters an incoming attack from a zombie holding a
+   usable knife in its primary hand. A blade lodged in a zombie doesn't count.
+2. Maul requires Gear 3, a target in front and two more standing zombies
+   within four tiles. Leave space behind you for the second attacker.
+   The knife leaves the hand for the kick and follows the third target
+   until Majima takes it back. Each hit or fall sounds at the zombie's position.
+3. Stabbing (Wall) requires a standing zombie against a solid wall.
+4. Stabbing (Table) needs a zombie beside an accessible table.
+5. Dagger Blindside opens for 1.5 seconds after the dagger draw finishes.
+   Starting another attack closes the window.
+6. Blade Flash remains the standard standing attack, including in multiplayer.
+
+Heat and gears
+
+The three blue rows share 21,000 raw Heat units on a 100-point HUD. Gear 2
+starts at 7,000 and gear 3 at 14,000. A filled third row is the maximum.
+The gear required to start a scene and its cost are separate. A qualifying
+scene spends up to the amount available. Gear 3 gives +10% scene damage.
+Paired actions pause idle loss. After six idle seconds the unfinished row
+loses 1,800 raw units per second. Full rows survive idle and damage loss.
+Heat Actions, repeated dagger strikes and Frenzy can spend those rows.
+
+Rushes and their finishers play 20% faster than in 2.1.2. Thug and Slugger
+open at 1.20× and Mad Dog at 1.56×. Breaker rush speed is 0.96×, 1.08× or
+1.20× by gear. His finishers play at 1.20×, 1.32× or 1.44×. Quicksteps,
+neutral charged attacks and the 30 fps Heat scenes keep their own timing.
+
+Style      Action          Target                 Min gear    Cost     Hits
+Thug       Blade Steal     Grabbed, usable knife      2      14,000      2
+Thug       Wall Slam       Grabbed, wall in front     2       7,000      5
+Thug       Wall Smashing   Grabbed, wall in front     3      10,500      2
+Thug       Wall Kick       Rear grab near wall        2       7,000      2
+Thug       Neck Kick       Face-up zombie             2      10,500      1
+Slugger    Bat Heat        Standing, bat drawn        3      10,500      3
+Breaker    Guard Break     Grabbed zombie             2      14,000      1
+Mad Dog    Deflection      Incoming knife attack      2       3,500      1
+Mad Dog    Maul            Three standing enemies     3      21,000      4
+Mad Dog    Stabbing Wall   Standing beside wall       2       7,000      2
+Mad Dog    Stabbing Table  Standing beside table      2       7,000      2
+Mad Dog    Blindside       Just drew the dagger       2      10,500      3
+Mad Dog    Blade Flash     Standing, dagger drawn     2      10,500      7
+
+Leave enough clear floor for both fighters. For a standing or grounded scene,
+finish the current combo first and face your target. A wall, furniture, an
+active fall or a get-up animation can prevent the prompt.
+
+What carries over
+
+The Heat Actions use the source contact timeline. Slugger's three
+visible strikes start on frames 82, 146 and 201. Damage settles separately on
+85, 155 and 205. The original bat hand change, release and catch are adapted
+to the Zomboid bat and skeleton. Mad Dog's throwing arc stays intact.
+
+The add-on treats the available moves as unlocked. Zomboid supplies reach,
+health, collision, injury classes and grab states. Some overlapping source
+hit windows share one native collision. Long chains use the framework's
+eight-stage limit. Slugger accepts a neutral standing target at third gear.
+Gear-based cancel timing and injury tiers are approximations. The tables
+also document source actions and skills outside this playable move set.
+
+Version 2.1.1 corrects hovering after landings, during the kneeling bat
+sequence and as victims fall. The jumps and throws still leave the ground.
+In the dagger sequence Majima's left foot drives the hilt at frame 141.
+The sixth damage event occurs at frame 143, two frames after the kick.
+The original shoe and hilt touch between whole frames 141 and 142.
+See majima-knife-spacing.json and majima-grounding.json for measurements.
+
+Version 2.1.2 gives the dagger room to travel between Majima and the victim.
+The left foot still hits the hilt. At frame 143 the foot clears the torso by
+16.58 cm in source model units, compared with 16.57 cm on a representative
+Yakuza 0 outfit. The previous gap was 2.61 cm. Only the victim's lateral
+path and the sixth impact point and bone changed. The actor, dagger arc,
+damage, inputs and timing are unchanged. See majima-kick-spacing.json.
+
+The 175 ordinary routes and eight gear and HUD cases retain their 2.1.1
+test records. The original logs and runtime files were checked again.
+The 2.1.2 Heat results are recorded separately against the finished ZIP.
+
+The pose measurements use the standard unarmored MaleBody skeleton and skin.
+Clothes, body shape, target movement and network delay can change apparent
+contact. The live checks use scripted inputs in local single player.

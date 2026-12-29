@@ -1,0 +1,1869 @@
+module Base
+{
+    sound ProjectYakuza_Majima_KnifeImpact
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/KnifeImpact1.wav,
+            volume = 0.85,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/KnifeImpact2.wav,
+            volume = 0.85,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/KnifeImpact3.wav,
+            volume = 0.85,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/KnifeImpact4.wav,
+            volume = 0.85,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/KnifeImpact5.wav,
+            volume = 0.85,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/KnifeImpact6.wav,
+            volume = 0.85,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/KnifeImpact7.wav,
+            volume = 0.85,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/KnifeImpact8.wav,
+            volume = 0.85,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_KickImpact
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/KickImpact1.wav,
+            volume = 0.85,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/KickImpact2.wav,
+            volume = 0.85,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/KickImpact3.wav,
+            volume = 0.85,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/KickImpact4.wav,
+            volume = 0.85,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Special
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/Special1.wav,
+            volume = 0.9,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/Special2.wav,
+            volume = 0.9,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_KnifeSwing
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/KnifeSwing1.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/KnifeSwing2.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_KnifeHeavySwing
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/KnifeHeavySwing1.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/KnifeHeavySwing2.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/KnifeHeavySwing3.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/KnifeHeavySwing4.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Grab
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/Grab1.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/Grab2.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/Grab3.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Throw
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/Throw1.wav,
+            volume = 0.85,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/Throw2.wav,
+            volume = 0.85,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/Throw3.wav,
+            volume = 0.85,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/Throw4.wav,
+            volume = 0.85,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_HeatMadDog0
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/HeatMadDog0.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_HeatMadDog1
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/HeatMadDog1.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_HeatMadDog2
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/HeatMadDog2.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_HeatMadDog3
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/HeatMadDog3.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_HeatMadDog4
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/HeatMadDog4.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_HeatMadDog5
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/HeatMadDog5.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_HeatMadDog6
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/HeatMadDog6.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_HeatMadDog7
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/HeatMadDog7.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_HeatMadDog8
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/HeatMadDog8.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_HeatWeapon4
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/KnifeSwing1.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/KnifeSwing2.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_HeatWeapon5
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/KnifeHeavySwing3.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/KnifeHeavySwing4.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_HeatWeapon6
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/KnifeHeavySwing1.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/KnifeHeavySwing2.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_HeatWeapon9
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/HeatWeapon9_1.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_HeatWeapon10
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/HeatWeapon10_1.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_HeatWeapon11
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/Special1.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/Special2.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_HeatVictim7
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/HeatVictim7_1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/HeatVictim7_2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_HeatVictim8
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/HeatVictim8_1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_HeatVictim9
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/HeatVictim9_1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Voice_CombatLightAttack
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort4.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound VoiceMajimaGoroCVF_13_ProjectYakuza_CombatLightAttack
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort4.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Voice_CombatHeavyAttack
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge4.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound VoiceMajimaGoroCVF_13_ProjectYakuza_CombatHeavyAttack
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge4.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Voice_CombatSpecialMove
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceMadDog1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceMadDog2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceMadDog3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound VoiceMajimaGoroCVF_13_ProjectYakuza_CombatSpecialMove
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceMadDog1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceMadDog2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceMadDog3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Voice_CombatTaunt
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceTaunt1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceTaunt2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound VoiceMajimaGoroCVF_13_ProjectYakuza_CombatTaunt
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceTaunt1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceTaunt2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Voice_CombatGettingHit
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceHit1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceHit2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceHit3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceHit4.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound VoiceMajimaGoroCVF_13_ProjectYakuza_CombatGettingHit
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceHit1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceHit2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceHit3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceHit4.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Voice_CombatGettingStunned
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceStunned1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound VoiceMajimaGoroCVF_13_ProjectYakuza_CombatGettingStunned
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceStunned1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Voice_CombatFinisher
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge4.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound VoiceMajimaGoroCVF_13_ProjectYakuza_CombatFinisher
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge4.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Voice_CombatDoubleFinisher
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceMadDog1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceMadDog2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceMadDog3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound VoiceMajimaGoroCVF_13_ProjectYakuza_CombatDoubleFinisher
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceMadDog1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceMadDog2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceMadDog3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Voice_CombatTripleFinisher
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceExtraLarge1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceExtraLarge2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceExtraLarge3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound VoiceMajimaGoroCVF_13_ProjectYakuza_CombatTripleFinisher
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceExtraLarge1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceExtraLarge2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceExtraLarge3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Voice_CombatFinisherFollowup
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceExtraLarge1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceExtraLarge2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceExtraLarge3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound VoiceMajimaGoroCVF_13_ProjectYakuza_CombatFinisherFollowup
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceExtraLarge1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceExtraLarge2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceExtraLarge3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Voice_CombatLaunchAttack
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceMadDog1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceMadDog2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceMadDog3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound VoiceMajimaGoroCVF_13_ProjectYakuza_CombatLaunchAttack
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceMadDog1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceMadDog2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceMadDog3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Voice_CombatAerialAttack
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort4.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound VoiceMajimaGoroCVF_13_ProjectYakuza_CombatAerialAttack
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort4.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Voice_CombatAerialFinisher
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge4.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound VoiceMajimaGoroCVF_13_ProjectYakuza_CombatAerialFinisher
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge4.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Voice_CombatStunAttack
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge4.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound VoiceMajimaGoroCVF_13_ProjectYakuza_CombatStunAttack
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge4.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Voice_CombatGroundAttack
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge4.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound VoiceMajimaGoroCVF_13_ProjectYakuza_CombatGroundAttack
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge4.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Voice_CombatRunningAttack
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceMadDog1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceMadDog2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceMadDog3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound VoiceMajimaGoroCVF_13_ProjectYakuza_CombatRunningAttack
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceMadDog1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceMadDog2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceMadDog3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Voice_CombatQuickstep
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceQuickstep1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceQuickstep2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound VoiceMajimaGoroCVF_13_ProjectYakuza_CombatQuickstep
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceQuickstep1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceQuickstep2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Voice_CombatQuickstepAttack
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceMadDog1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceMadDog2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceMadDog3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound VoiceMajimaGoroCVF_13_ProjectYakuza_CombatQuickstepAttack
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceMadDog1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceMadDog2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceMadDog3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Voice_CombatGuardBreak
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceGuardBreak1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceGuardBreak2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceGuardBreak3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceGuardBreak4.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound VoiceMajimaGoroCVF_13_ProjectYakuza_CombatGuardBreak
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceGuardBreak1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceGuardBreak2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceGuardBreak3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceGuardBreak4.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Voice_CombatGrab
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort4.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound VoiceMajimaGoroCVF_13_ProjectYakuza_CombatGrab
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort4.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Voice_CombatGrabAttack
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort4.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound VoiceMajimaGoroCVF_13_ProjectYakuza_CombatGrabAttack
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort4.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Voice_CombatThrow
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceThrowVoice1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound VoiceMajimaGoroCVF_13_ProjectYakuza_CombatThrow
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceThrowVoice1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Voice_CombatCounterAttack
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceMadDog1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceMadDog2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceMadDog3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound VoiceMajimaGoroCVF_13_ProjectYakuza_CombatCounterAttack
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceMadDog1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceMadDog2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceMadDog3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Voice_CombatChargedAttack
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceExtraLarge1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceExtraLarge2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceExtraLarge3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound VoiceMajimaGoroCVF_13_ProjectYakuza_CombatChargedAttack
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceExtraLarge1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceExtraLarge2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceExtraLarge3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+}

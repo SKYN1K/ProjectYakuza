@@ -1,0 +1,5 @@
+name=Project Yakuza - Akira Nishikiyama
+id=ProjectYakuzaNishikiyama
+require=ProjectYakuza
+version=1.0.1
+description=Equip Nishikiyama Fighting from the Project Yakuza wheel. Chain finishers, evade and counter, or grab an opponent for a Heat Action. Requires Project Yakuza on Build 42.

@@ -1,0 +1,163 @@
+-- Exact B42 vehicle script names grouped by the KI5 mod that defines them.
+-- A numeric prefix, replacement skin or shared vehicle library is insufficient.
+local cars={}
+local function add(id,models)
+    for _,model in ipairs(models) do cars["Base."..model]=id end
+end
+add("04dodgeRam",{"04dodgeRam1500QCL","04dodgeRam1500QCS","04dodgeRam1500RCL","04dodgeRam1500RCS","04dodgeRam2500QCL",
+    "04dodgeRam2500QCS","04dodgeRam2500RCL","04dodgeRam2500RCS","04dodgeRam3500QCD","04dodgeRam3500QCL",
+    "04dodgeRam3500QCS","04dodgeRam3500RCD","04dodgeRam3500RCL","04dodgeRam3500RCS","05dodgePowerWagonQC",
+    "05dodgePowerWagonRC"})
+add("04vwTouran",{"04vwTouran"})
+add("49ford8N",{"49ford8N"})
+add("49powerWagon",{"49powerWagon","49powerWagonMP","49powerWagonPA","49powerWagonPD"})
+add("59meteor",{"59ambulance","59meteor","ECTO1"})
+add("62daimlerFerret",{"62daimlerFerretMk2","62daimlerFerretMk3"})
+add("63Type2Van",{"63Type2Van","63Type2VanApocalypse","63Type2VanHippie","63Type2VanMilitary"})
+add("63beetle",{"63beetle","63beetleBuggy","63beetleHP"})
+add("65banshee",{"65banshee400","65bansheeSprint","65bansheeXP"})
+add("66pontiacLeMans",{"66pontiacGTO","66pontiacGTOconv","66pontiacLeMans","66pontiacLeMansConv"})
+add("67chevyImpala",{"67chevyImpalaBaby","67chevyImpalaSedanS"})
+add("67commando",{"67commando","67commandoPolice","67commandoT50"})
+add("67gt500",{"67gt500","67gt500e"})
+add("68firebird",{"68firebird350","68firebird400","68firebirdRamAir","68firebirdRamAirCustom"})
+add("69camaro",{"69camaroRS","69camaroSS","69camaroSSnomad"})
+add("69charger",{"69charger440","69charger500","69chargerDaytona","69chargerDemon","69chargerRT"})
+add("69fordMustang",{"69fordMustangBoss302","69fordMustangBoss429","69fordMustangEV6","69fordMustangMach1",
+    "69fordMustangTBC","69fordMustangUBC"})
+add("69mini",{"69mini","69miniIJ","69miniMrB","69miniPS","69miniUnionJack"})
+add("70barracuda",{"70barracuda","70barracudaAAR","70cuda"})
+add("70buickGS455",{"70buickGS455","70buickGSX455","71buickGSX455"})
+add("70chevelle",{"70chevelleCoupe","70chevelleCoupeSS","70chevelleCoupeSSL6","70chevelleSedan","70chevelleWagon",
+    "70chevelleWagonSS","70chevelleWagonSSnomad","70elCamino","70elCaminoSS"})
+add("70dodge",{"70dodgeBG","70dodgeOP","70dodgePD","70dodgeRT","70dodgeTA"})
+add("70fordEscort",{"70fordEscortCoupe","70fordEscortRS","70fordEscortSedan","70fordEscortWagon"})
+add("70roadRunner",{"70roadRunner"})
+add("73fordFalcon",{"73fordFalconPS","73fordFalconPSlhd","73fordFalconXBGT","73fordFalconXBGTlhd"})
+add("73nissanGTR",{"73nissanGTR","73nissanGTRlhd"})
+add("74amgeneralM151A2",{"74amgeneralM151A2","74amgeneralM151A2MP"})
+add("75grandPrix",{"75grandPrixHurst","75grandPrixLJ","75grandPrixSJ"})
+add("76chevyKseries",{"76chevyBlazer","76chevyC30CCwrecker","76chevyC30SCwrecker","76chevyK10","76chevyK10fd",
+    "76chevyK10spirit","76chevyK20","76chevyK20BigRed","76chevyK20fd","76chevyK20utility","76chevyK30CC",
+    "76chevyK30CCdually","76chevyK30CCduallyS","76chevyK30CCfd","76chevyK30CCutility","76chevyK30CCwrecker",
+    "76chevyK30SCdually","76chevyK30SCwrecker","76chevySuburban","76chevySuburban2"})
+add("76chevyKseriesExpanded",{"76chevyK10mccoy","76chevyK20brickingIt","76chevyK20callowayLandscaping",
+    "76chevyK20fossoil","76chevyK20helton","76chevyK20kimblesCon","76chevyK20kyLumber","76chevyK20marchRidgeCon",
+    "76chevyK20weldingCamille","76chevyK20yingsWood"})
+add("76chryslerNewYorker",{"76chryslerNewYorker","76chryslerNewYorkerTPB"})
+add("77firebird",{"77firebird","77firebirdES","77firebirdFR","77firebirdTA"})
+add("78amgeneralM35A2",{"78amgeneralM35A2","78amgeneralM49A2C","78amgeneralM50A3","78amgeneralM62"})
+add("78lamboCountach",{"78lamboCountachLP400","78lamboCountachLP400S","78lamboCountachLP400Scb"})
+add("79camaro",{"79camaro","79camaroAP","79camaroCloud","79camaroGhost","79camaroRS","79camaroZ28"})
+add("80manKat1",{"80manKat1"})
+add("81deloreanDMC12",{"81deloreanDMC12","81deloreanDMC12BTTF"})
+add("82firebird",{"82firebird","82firebirdKARR","82firebirdKITT","82firebirdSE","82firebirdTA"})
+add("82jeepJ10",{"82jeepJ10","82jeepJ10pd","82jeepJ10ranger","82jeepJ10t"})
+add("82oshkoshM911",{"82oshkoshM911","82oshkoshM911B"})
+add("82porsche911",{"82porsche911rwb","82porsche911sc","82porsche911targa","82porsche911turbo"})
+add("83amgeneralM923",{"83amgeneralM923"})
+add("83gmcGseriesVans",{"83gmcG1500aTeam","83gmcG1500lwb"})
+add("84buickElectra",{"84buickElectraCoupe","84buickElectraSedan"})
+add("84cadillacDeVille",{"84cadillacDeVilleCoupe","84cadillacDeVilleSedan"})
+add("84corvette",{"84corvetteC4","93corvetteC4"})
+add("84gageV300",{"84gageV300apc","84gageV300fsv"})
+add("84jeepXJ",{"84jeepXJ2","84jeepXJ4","84jeepXJksp","84jeepXJpd","84jeepXJranger"})
+add("84merc",{"84mercLWB2","84mercLWB4","84mercLWB4M","84mercSWB"})
+add("85buickLeSabre",{"85buickLeSabreCoupe","85buickLeSabreSedan","85buickLeSabreWagon","85buickLeSabreWagon2"})
+add("85chevyCaprice",{"85chevyCapriceCoupe","85chevyCapriceSedan","85chevyCapriceWagon","85chevyCapriceWagon2",
+    "85chevyImpalaSedanAirport","85chevyImpalaSedanBCS","85chevyImpalaSedanCLPD","85chevyImpalaSedanFD",
+    "85chevyImpalaSedanKSP","85chevyImpalaSedanLCPD","85chevyImpalaSedanMCS","85chevyImpalaSedanMPD",
+    "85chevyImpalaSedanPD","85chevyImpalaSedanPDu","85chevyImpalaSedanPrison","85chevyImpalaSedanRanger",
+    "85chevyImpalaSedanTaxi","85chevyImpalaSedanWPPD"})
+add("85chevyStepVan",{"85chevyStepVan","85chevyStepVanSWAT"})
+add("85chevyStepVanexpanded",{"85chevyStepVanBlacksmith","85chevyStepVanButchers","85chevyStepVanCitrusWave",
+    "85chevyStepVanDelirosPlonkies","85chevyStepVanFlorist","85chevyStepVanGenuine","85chevyStepVanHerald",
+    "85chevyStepVanJorgensen","85chevyStepVanLibrary","85chevyStepVanLvAirportCatering","85chevyStepVanLvMotorshop",
+    "85chevyStepVanMarineBites","85chevyStepVanMasonry","85chevyStepVanMrHuangsLaundry","85chevyStepVanPostal",
+    "85chevyStepVanPropane","85chevyStepVanRandys","85chevyStepVanScarletOak","85chevyStepVanSeHospitality",
+    "85chevyStepVanSePaintingServices","85chevyStepVanSmartCut","85chevyStepVanSunBallz","85chevyStepVanTheCompleteRepair",
+    "85chevyStepVanTimelessGlass","85chevyStepVanUsLogistics","85chevyStepVanZippeeMarket"})
+add("85oldsmobileDelta88",{"85oldsmobileDelta88Coupe","85oldsmobileDelta88Sedan","85oldsmobileDelta88Wagon",
+    "85oldsmobileDelta88Wagon2"})
+add("85pontiacParisienne",{"85pontiacParisienneSedan","85pontiacParisienneWagon","85pontiacParisienneWagon2"})
+add("86chevyCUCV",{"86chevyK5blazer","86chevyK5ksp","86chevyK5pd","86chevyM1008","86chevyM1009","86chevyM1009mp",
+    "86chevyM1010","86chevyM1028","86chevyM1031"})
+add("86fordE150",{"86fordE150","86fordE150dnd","86fordE150ksp","86fordE150long","86fordE150longW","86fordE150mccoy",
+    "86fordE150med","86fordE150mm","86fordE150pd","86fordE150slide","86fordE150slideSpiffo","86fordE150so"})
+add("86fordE150expanded",{"86fordE150LBMWradio","86fordE150LVairportShuttle","86fordE150McCoyWoodworking",
+    "86fordE150beckmansBuilding","86fordE150blacksmith","86fordE150brewster","86fordE150brushAndClay",
+    "86fordE150bugWipers","86fordE150ccconstruction","86fordE150creatureCruiser","86fordE150deerValley",
+    "86fordE150fossoil","86fordE150greenes","86fordE150heritageTailors","86fordE150jones","86fordE150kerrHomes",
+    "86fordE150knobCreek","86fordE150knoxDistilery","86fordE150knoxTelecom","86fordE150korshunovs",
+    "86fordE150kyTransit","86fordE150leatherwork","86fordE150lectromax","86fordE150locksmith","86fordE150lvLandscaping",
+    "86fordE150massGenfac","86fordE150meltingPointMetal","86fordE150mesmerWagon","86fordE150metalheads",
+    "86fordE150michelesWoodshop","86fordE150mobileMechanics","86fordE150mooresMechanics","86fordE150oVoFarms",
+    "86fordE150oldMillWaterCompany","86fordE150pennSham","86fordE150perfick","86fordE150plattAutoRepair",
+    "86fordE150pluggedInElectrics","86fordE150postal","86fordE150quantumVessel","86fordE150riversideFab",
+    "86fordE150rosewoodWorking","86fordE150schwab","86fordE150stoneworksMasonry","86fordE150tasteTheBrew",
+    "86fordE150theGardenGods","86fordE150theLadyDelighter","86fordE150treyBaines","86fordE150uncloggers",
+    "86fordE150valkyriesSpear","86fordE150voltMojo","86fordE150wpCarpentry","86fordE150zenith"})
+add("86oshkoshP19A",{"86oshkoshFRTR55","86oshkoshKYFD","86oshkoshUSMC"})
+add("87buickRegal",{"87buickRegalGNX","87buickRegalTurboT","87buickRegalTurboTfbi"})
+add("87chevySuburban",{"87chevySuburban","87chevySuburbanCUCV","87chevySuburbanDually","87chevySuburbanOP"})
+add("87fordB700",{"87fordB700military","87fordB700prison","87fordB700school","87fordF700bank","87fordF700box",
+    "87fordF700swat"})
+add("87toyotaCorolla",{"87toyotaCorollaAE92levin","87toyotaCorollaAE92levinLhd","87toyotaCorollaAE92trueno",
+    "87toyotaCorollaAE92truenoLhd"})
+add("87toyotaMR2",{"87toyotaMR2","87toyotaMR2c"})
+add("88chevyS10",{"88chevyS10"})
+add("88toyotaHilux",{"88toyotaHiluxSC","88toyotaHiluxXC","88toyotaHiluxXCS"})
+add("89defender",{"89defender110","89defender110utility","89defender130","89defender90","89defender90utility",
+    "89defenderWolf"})
+add("89dodgeCaravan",{"89dodgeCaravan","89dodgeCaravanLE","89dodgeCaravanNomad"})
+add("89fordBronco",{"89fordBronco","89fordBroncoPD","89fordBroncoRanger"})
+add("89trooper",{"89trooper","89trooperOP","89trooperRS"})
+add("89volvo200",{"89volvo242turbo","89volvo244sedan","89volvo245wagon"})
+add("90bmwE30",{"90bmwE30cabrio","90bmwE30m3","90bmwE30sedan2","90bmwE30sedan4","90bmwE30touring"})
+add("90fordF350ambulance",{"90fordF350SWAT","90fordF350ambulance"})
+add("90pierceArrow",{"90pierceArrow","90pierceArrowQuint"})
+add("91fordLTD",{"91fordLTD","91fordLTDksp","91fordLTDksp2","91fordLTDpd","91fordLTDranger","91fordLTDtaxi",
+    "91fordLTDunmarked","91fordLTDwagon"})
+add("91fordRanger",{"91fordRangerPD","91fordRangerRanger","91fordRangerSC","91fordRangerSClong","91fordRangerXC",
+    "91fordRangerXClong"})
+add("91geoMetro",{"91geoMetro"})
+add("91lexusLS400",{"91lexusLS400"})
+add("91nissan240sx",{"91nissan240sx","91nissan240sx2"})
+add("91range",{"91range","91range2"})
+add("92amgeneralM998",{"92amgeneralM998"})
+add("92fordCVPI",{"92fordCV","92fordCVPI","92fordCVPI2","92fordCVPI2ksp","92fordCVPI2kspst","92fordCVPI2so",
+    "92fordCVPI2sup","92fordCVPIfd","92fordCVPIpdu","92fordCVPItaxi","92fordCVPIunmarked"})
+add("92jeepYJ",{"92jeepYJjp","92jeepYJranger","92jeepYJs","92jeepYJse"})
+add("92nissanGTR",{"92nissanGTR","92nissanGTRlhd"})
+add("92vwGolfMk2",{"87vwGolfGTIMk2d2","87vwGolfMk2d2","87vwGolfMk2d4","91vwGolfMk2country","92vwGolfGTIMk2d2",
+    "92vwGolfMk2d2","92vwGolfMk2d4"})
+add("93chevySuburban",{"93chevySilveradoCC","93chevySilveradoCCdually","93chevySilveradoCClong","93chevySilveradoCClongfd",
+    "93chevySilveradoK3500flatbed","93chevySilveradoK3500wrecker","93chevySilveradoPW","93chevySilveradoSC",
+    "93chevySilveradoSCdually","93chevySilveradoSClong","93chevySilveradoSClongFossoil","93chevySilveradoXC",
+    "93chevySilveradoXCdually","93chevySilveradoXClong","93chevySilveradoXClongMcCoy","93chevySilveradoXClongRanger",
+    "93chevySuburban","93chevySuburbanDually","93chevySuburbanfbi","93chevySuburbanfd","93chevySuburbanksp",
+    "93chevySuburbanpd","93chevySuburbanpdu"})
+add("93chevySuburbanExpanded",{"93chevySilveradoAirport","93chevySilveradoK3500lvLandscaping","93chevySilveradoK3500mechanic",
+    "93chevySilveradoMcCoyWoodworking","93chevySilveradoPennSham","93chevySilveradoPoliceBCS","93chevySilveradoPoliceMCS",
+    "93chevySilveradoRiversideFab","93chevySilveradoStoneworksMasonry","93chevySilveradoUncloggers",
+    "93chevySilveradoVoltMojo","93chevySilveradoWpCarpentry","93chevySuburbanAirportSec","93chevySuburbanPoliceBCS",
+    "93chevySuburbanPoliceCLPD","93chevySuburbanPoliceLCPD","93chevySuburbanPoliceMCS","93chevySuburbanPoliceMPD",
+    "93chevySuburbanPoliceWPPD","93chevySuburbanPrison"})
+add("93fordElgin",{"93fordElgin","93fordElginSpec"})
+add("93fordF350",{"93fordF150","93fordF150S","93fordF250","93fordF350","93fordF350CCflatBed","93fordF350SCflatBed",
+    "93fordF350dually","93fordF350fd","93fordF350pd","93fordF350so","93fordF350utility","93fordF350utilityDpw",
+    "93fordF350utilityFd","93fordF450CCwrecker","93fordF450SCwrecker","93fordF450ambulance","93fordF450box",
+    "93fordF450dump"})
+add("93fordTaurus",{"93fordTaurus","93fordTaurusSHO","93fordTaurusWagon"})
+add("93mustangSSP",{"93mustangGT","93mustangSSP","93mustangSSPksp","93mustangSSPksp2","93mustangSSPkspCol",
+    "93mustangSSPpd","93mustangSSPpd2","93mustangSSPunmarked","93mustangSVTcobraR"})
+add("93townCar",{"93townCar","93townCarLimo"})
+add("95impreza",{"95impreza","95imprezalhd"})
+add("96lancerEVO",{"96lancerEVO","96lancerEVOlhd"})
+add("96saturnSseries",{"96saturnSL2"})
+add("97bushmaster",{"97bushAmbulance","97bushmaster"})
+add("98stagea",{"98stagea260RS","98stagea260RSlhd"})
+add("99fordCVPI",{"99fordCVPI","99fordCVPIunmarked"})
+add("cobbM540",{"cobbM540"})
+add("lockMartM577",{"lockMartM577"})
+return cars

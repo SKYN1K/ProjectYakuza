@@ -1,0 +1,1962 @@
+{
+  "method": {
+    "bind": "MaleBody.x",
+    "bindSha256": "a0a7cbb3f8fb55827f4039edd04f9af28299d76ae9160484069084faca2aff01",
+    "coordinates": "Common B42 right, up, back axes in tiles, with 1.5 tiles per model unit. Both actor and victim use full native skin weights, paired root paths and 30 fps clocks.",
+    "gap": "Signed maximum separating-axis distance for convex skin patches, in tiles. Negative means overlap. Positive is a lower bound on Euclidean separation. Patches use the dominant skin weights. The right knee is limited to 0.178 tile from its joint.",
+    "mesh": "BVH intersections of actual triangles with at least two patch vertices, plus the nearest vertex-to-opposing-triangle measurement in either direction. A mesh intersection means zero surface distance. Intersections do not measure penetration depth.",
+    "samples": "Both participants evaluated at 1/8 frame steps across CMN minus two through CMN plus two, using local quaternion interpolation and linear paired path samples. Mesh measurements and world points at the integer frames.",
+    "limits": "MaleBody only, without clothes, shoe attachments, runtime blend layers, network timing, or a live world. The bare model uses the same standard bind on both sides."
+  },
+  "actions": {
+    "BackCrush": {
+      "clips": [
+        {
+          "name": "MajimaThug_BackCrush",
+          "sha256": "549ba8660738eef7d58771bf1af710014eaf6a10f87e27f57265a3d6e67dd8d5",
+          "frames": 185,
+          "bindLengthErrorMax": 0.0,
+          "floorLowHalfFrames": 0.0033645,
+          "peakRootStep": 0.0786196
+        },
+        {
+          "name": "MajimaThug_BackCrushVictim",
+          "sha256": "979aab310353667f3a394ece587049eaa20771b21ebe46e29fc12f06dc9e1599",
+          "frames": 185,
+          "bindLengthErrorMax": 0.0,
+          "floorLowHalfFrames": 0.0070959,
+          "peakRootStep": 0.0788719
+        }
+      ],
+      "contacts": [
+        {
+          "cmnFrame": 43,
+          "joints": [
+            "R_Hand",
+            "Head"
+          ],
+          "actorSkin": [
+            "R_Hand",
+            "R_Finger"
+          ],
+          "victimSkin": [
+            "Head"
+          ],
+          "before": {
+            "cmnSignedGap": -0.0155424,
+            "maxOverlapInWindow": 0.0993569,
+            "curve": [
+              [
+                41.0,
+                -0.0832955
+              ],
+              [
+                41.125,
+                -0.0853481
+              ],
+              [
+                41.25,
+                -0.0878314
+              ],
+              [
+                41.375,
+                -0.0903361
+              ],
+              [
+                41.5,
+                -0.0927777
+              ],
+              [
+                41.625,
+                -0.095253
+              ],
+              [
+                41.75,
+                -0.0978696
+              ],
+              [
+                41.875,
+                -0.0993569
+              ],
+              [
+                42.0,
+                -0.0970819
+              ],
+              [
+                42.125,
+                -0.0876694
+              ],
+              [
+                42.25,
+                -0.0781041
+              ],
+              [
+                42.375,
+                -0.0683948
+              ],
+              [
+                42.5,
+                -0.0585505
+              ],
+              [
+                42.625,
+                -0.0485801
+              ],
+              [
+                42.75,
+                -0.0379493
+              ],
+              [
+                42.875,
+                -0.0268914
+              ],
+              [
+                43.0,
+                -0.0155424
+              ],
+              [
+                43.125,
+                -0.0031415
+              ],
+              [
+                43.25,
+                0.0096473
+              ],
+              [
+                43.375,
+                0.0246347
+              ],
+              [
+                43.5,
+                0.0402374
+              ],
+              [
+                43.625,
+                0.055781
+              ],
+              [
+                43.75,
+                0.071375
+              ],
+              [
+                43.875,
+                0.086884
+              ],
+              [
+                44.0,
+                0.1022082
+              ],
+              [
+                44.125,
+                0.1179307
+              ],
+              [
+                44.25,
+                0.1346688
+              ],
+              [
+                44.375,
+                0.151521
+              ],
+              [
+                44.5,
+                0.1678578
+              ],
+              [
+                44.625,
+                0.183095
+              ],
+              [
+                44.75,
+                0.1989402
+              ],
+              [
+                44.875,
+                0.2148923
+              ],
+              [
+                45.0,
+                0.2296207
+              ]
+            ],
+            "world": [
+              {
+                "frame": 41,
+                "actorJoint": [
+                  -0.348745,
+                  1.1002578,
+                  -0.2896909
+                ],
+                "victimJoint": [
+                  -0.4225811,
+                  1.0859495,
+                  -0.313597
+                ],
+                "jointDistance": 0.0789177,
+                "actorSurface": [
+                  -0.3677571,
+                  1.1776434,
+                  -0.3738657
+                ],
+                "victimSurface": [
+                  -0.3670939,
+                  1.1774544,
+                  -0.3731606
+                ],
+                "intersectingTrianglePairs": 37,
+                "nearestVertexToTriangle": 0.0009863,
+                "skinErrorUpperBound": 0,
+                "bodyIntersections": [
+                  {
+                    "actor": "R_Forearm",
+                    "victim": "Head",
+                    "pairs": 40
+                  },
+                  {
+                    "actor": "R_Hand",
+                    "victim": "Head",
+                    "pairs": 32
+                  },
+                  {
+                    "actor": "R_Finger1",
+                    "victim": "Head",
+                    "pairs": 5
+                  }
+                ]
+              },
+              {
+                "frame": 42,
+                "actorJoint": [
+                  -0.3600668,
+                  1.1016296,
+                  -0.2853377
+                ],
+                "victimJoint": [
+                  -0.5186853,
+                  1.0966305,
+                  -0.3513597
+                ],
+                "jointDistance": 0.1718828,
+                "actorSurface": [
+                  -0.3379373,
+                  1.119202,
+                  -0.2762943
+                ],
+                "victimSurface": [
+                  -0.3377883,
+                  1.1192992,
+                  -0.2762305
+                ],
+                "intersectingTrianglePairs": 41,
+                "nearestVertexToTriangle": 0.000189,
+                "skinErrorUpperBound": 0,
+                "bodyIntersections": [
+                  {
+                    "actor": "R_Hand",
+                    "victim": "Head",
+                    "pairs": 31
+                  },
+                  {
+                    "actor": "R_Forearm",
+                    "victim": "Head",
+                    "pairs": 14
+                  },
+                  {
+                    "actor": "R_Finger1",
+                    "victim": "Head",
+                    "pairs": 10
+                  }
+                ]
+              },
+              {
+                "frame": 43,
+                "actorJoint": [
+                  -0.3623196,
+                  1.1026462,
+                  -0.2859443
+                ],
+                "victimJoint": [
+                  -0.6137099,
+                  1.1014228,
+                  -0.3825792
+                ],
+                "jointDistance": 0.2693267,
+                "actorSurface": [
+                  -0.4152577,
+                  1.1659099,
+                  -0.3071391
+                ],
+                "victimSurface": [
+                  -0.413451,
+                  1.165949,
+                  -0.3072821
+                ],
+                "intersectingTrianglePairs": 22,
+                "nearestVertexToTriangle": 0.0018127,
+                "skinErrorUpperBound": 0,
+                "bodyIntersections": [
+                  {
+                    "actor": "R_Hand",
+                    "victim": "Head",
+                    "pairs": 12
+                  },
+                  {
+                    "actor": "R_Finger0",
+                    "victim": "Head",
+                    "pairs": 10
+                  }
+                ]
+              },
+              {
+                "frame": 44,
+                "actorJoint": [
+                  -0.3646895,
+                  1.1025302,
+                  -0.2868834
+                ],
+                "victimJoint": [
+                  -0.7029015,
+                  1.1103225,
+                  -0.4107315
+                ],
+                "jointDistance": 0.3602588,
+                "actorSurface": [
+                  -0.4306981,
+                  1.1604147,
+                  -0.3391516
+                ],
+                "victimSurface": [
+                  -0.5303469,
+                  1.177853,
+                  -0.3540496
+                ],
+                "intersectingTrianglePairs": 0,
+                "nearestVertexToTriangle": 0.1022543,
+                "skinErrorUpperBound": 0.1022543,
+                "bodyIntersections": []
+              },
+              {
+                "frame": 45,
+                "actorJoint": [
+                  -0.3658293,
+                  1.1018775,
+                  -0.2839845
+                ],
+                "victimJoint": [
+                  -0.7809603,
+                  1.1262097,
+                  -0.4367287
+                ],
+                "jointDistance": 0.4430085,
+                "actorSurface": [
+                  -0.4382033,
+                  1.1613187,
+                  -0.3248317
+                ],
+                "victimSurface": [
+                  -0.6631216,
+                  1.170682,
+                  -0.3732018
+                ],
+                "intersectingTrianglePairs": 0,
+                "nearestVertexToTriangle": 0.2302511,
+                "skinErrorUpperBound": 0.2302511,
+                "bodyIntersections": []
+              }
+            ]
+          },
+          "after": {
+            "cmnSignedGap": -0.0024804,
+            "maxOverlapInWindow": 0.0024804,
+            "curve": [
+              [
+                41.0,
+                0.1962353
+              ],
+              [
+                41.125,
+                0.1816313
+              ],
+              [
+                41.25,
+                0.1659559
+              ],
+              [
+                41.375,
+                0.1498761
+              ],
+              [
+                41.5,
+                0.1340494
+              ],
+              [
+                41.625,
+                0.1179531
+              ],
+              [
+                41.75,
+                0.1012882
+              ],
+              [
+                41.875,
+                0.0843187
+              ],
+              [
+                42.0,
+                0.0672787
+              ],
+              [
+                42.125,
+                0.0600292
+              ],
+              [
+                42.25,
+                0.0500806
+              ],
+              [
+                42.375,
+                0.0398386
+              ],
+              [
+                42.5,
+                0.0301209
+              ],
+              [
+                42.625,
+                0.0211466
+              ],
+              [
+                42.75,
+                0.013098
+              ],
+              [
+                42.875,
+                0.0060428
+              ],
+              [
+                43.0,
+                -0.0024804
+              ],
+              [
+                43.125,
+                0.0018468
+              ],
+              [
+                43.25,
+                0.006794
+              ],
+              [
+                43.375,
+                0.0107648
+              ],
+              [
+                43.5,
+                0.0155528
+              ],
+              [
+                43.625,
+                0.0210724
+              ],
+              [
+                43.75,
+                0.027343
+              ],
+              [
+                43.875,
+                0.0343809
+              ],
+              [
+                44.0,
+                0.042423
+              ],
+              [
+                44.125,
+                0.0547783
+              ],
+              [
+                44.25,
+                0.0672051
+              ],
+              [
+                44.375,
+                0.0797238
+              ],
+              [
+                44.5,
+                0.0922834
+              ],
+              [
+                44.625,
+                0.1048866
+              ],
+              [
+                44.75,
+                0.1174869
+              ],
+              [
+                44.875,
+                0.1302369
+              ],
+              [
+                45.0,
+                0.1432229
+              ]
+            ],
+            "world": [
+              {
+                "frame": 41,
+                "actorJoint": [
+                  -0.0638049,
+                  1.0584768,
+                  -0.307175
+                ],
+                "victimJoint": [
+                  -0.3766883,
+                  1.0351063,
+                  -0.2784255
+                ],
+                "jointDistance": 0.3150695,
+                "actorSurface": [
+                  -0.1019875,
+                  1.1027994,
+                  -0.3134742
+                ],
+                "victimSurface": [
+                  -0.2887702,
+                  1.068733,
+                  -0.2638755
+                ],
+                "intersectingTrianglePairs": 0,
+                "nearestVertexToTriangle": 0.1962353,
+                "skinErrorUpperBound": 0.1962353,
+                "bodyIntersections": []
+              },
+              {
+                "frame": 42,
+                "actorJoint": [
+                  -0.2072821,
+                  1.0804751,
+                  -0.3124201
+                ],
+                "victimJoint": [
+                  -0.4090627,
+                  1.0456808,
+                  -0.3005989
+                ],
+                "jointDistance": 0.2050994,
+                "actorSurface": [
+                  -0.252789,
+                  1.1163416,
+                  -0.3226475
+                ],
+                "victimSurface": [
+                  -0.3216223,
+                  1.1156346,
+                  -0.3092893
+                ],
+                "intersectingTrianglePairs": 0,
+                "nearestVertexToTriangle": 0.0701211,
+                "skinErrorUpperBound": 0.0701211,
+                "bodyIntersections": []
+              },
+              {
+                "frame": 43,
+                "actorJoint": [
+                  -0.2806688,
+                  1.0754111,
+                  -0.302152
+                ],
+                "victimJoint": [
+                  -0.4791104,
+                  1.0590783,
+                  -0.3317204
+                ],
+                "jointDistance": 0.2012961,
+                "actorSurface": [
+                  -0.3181038,
+                  1.1650659,
+                  -0.3196449
+                ],
+                "victimSurface": [
+                  -0.3179648,
+                  1.1650348,
+                  -0.3201351
+                ],
+                "intersectingTrianglePairs": 11,
+                "nearestVertexToTriangle": 0.0005105,
+                "skinErrorUpperBound": 0,
+                "bodyIntersections": [
+                  {
+                    "actor": "R_Finger0",
+                    "victim": "Head",
+                    "pairs": 11
+                  }
+                ]
+              },
+              {
+                "frame": 44,
+                "actorJoint": [
+                  -0.28775,
+                  1.0779009,
+                  -0.2993392
+                ],
+                "victimJoint": [
+                  -0.5783038,
+                  1.0685744,
+                  -0.3677144
+                ],
+                "jointDistance": 0.2986363,
+                "actorSurface": [
+                  -0.3327166,
+                  1.119159,
+                  -0.32928
+                ],
+                "victimSurface": [
+                  -0.375116,
+                  1.1194408,
+                  -0.3306675
+                ],
+                "intersectingTrianglePairs": 0,
+                "nearestVertexToTriangle": 0.042423,
+                "skinErrorUpperBound": 0.042423,
+                "bodyIntersections": []
+              },
+              {
+                "frame": 45,
+                "actorJoint": [
+                  -0.2940087,
+                  1.0772665,
+                  -0.2980177
+                ],
+                "victimJoint": [
+                  -0.6782535,
+                  1.0739176,
+                  -0.3999312
+                ],
+                "jointDistance": 0.3975446,
+                "actorSurface": [
+                  -0.3420976,
+                  1.1403871,
+                  -0.3623831
+                ],
+                "victimSurface": [
+                  -0.4847646,
+                  1.1537639,
+                  -0.3620931
+                ],
+                "intersectingTrianglePairs": 0,
+                "nearestVertexToTriangle": 0.1432931,
+                "skinErrorUpperBound": 0.1432931,
+                "bodyIntersections": []
+              }
+            ]
+          }
+        },
+        {
+          "cmnFrame": 104,
+          "joints": [
+            "L_Foot",
+            "Head"
+          ],
+          "actorSkin": [
+            "L_Foot"
+          ],
+          "victimSkin": [
+            "Head"
+          ],
+          "before": {
+            "cmnSignedGap": 0.0048794,
+            "maxOverlapInWindow": 0.0932194,
+            "curve": [
+              [
+                102.0,
+                0.3254433
+              ],
+              [
+                102.125,
+                0.2790933
+              ],
+              [
+                102.25,
+                0.2309986
+              ],
+              [
+                102.375,
+                0.1822598
+              ],
+              [
+                102.5,
+                0.1348993
+              ],
+              [
+                102.625,
+                0.0904515
+              ],
+              [
+                102.75,
+                0.0479676
+              ],
+              [
+                102.875,
+                0.0100152
+              ],
+              [
+                103.0,
+                -0.0250017
+              ],
+              [
+                103.125,
+                -0.0436136
+              ],
+              [
+                103.25,
+                -0.0601988
+              ],
+              [
+                103.375,
+                -0.0748096
+              ],
+              [
+                103.5,
+                -0.0875189
+              ],
+              [
+                103.625,
+                -0.0932194
+              ],
+              [
+                103.75,
+                -0.0666596
+              ],
+              [
+                103.875,
+                -0.0315589
+              ],
+              [
+                104.0,
+                0.0048794
+              ],
+              [
+                104.125,
+                0.0346185
+              ],
+              [
+                104.25,
+                0.065001
+              ],
+              [
+                104.375,
+                0.0958578
+              ],
+              [
+                104.5,
+                0.1304995
+              ],
+              [
+                104.625,
+                0.1663021
+              ],
+              [
+                104.75,
+                0.2022673
+              ],
+              [
+                104.875,
+                0.2383412
+              ],
+              [
+                105.0,
+                0.2747873
+              ],
+              [
+                105.125,
+                0.3078249
+              ],
+              [
+                105.25,
+                0.3420956
+              ],
+              [
+                105.375,
+                0.3766415
+              ],
+              [
+                105.5,
+                0.4114203
+              ],
+              [
+                105.625,
+                0.4473562
+              ],
+              [
+                105.75,
+                0.4831014
+              ],
+              [
+                105.875,
+                0.5197508
+              ],
+              [
+                106.0,
+                0.5566499
+              ]
+            ],
+            "world": [
+              {
+                "frame": 102,
+                "actorJoint": [
+                  -0.030956,
+                  1.3403299,
+                  -0.4030071
+                ],
+                "victimJoint": [
+                  0.3954921,
+                  1.0350455,
+                  -0.3464091
+                ],
+                "jointDistance": 0.5275035,
+                "actorSurface": [
+                  0.0769835,
+                  1.290273,
+                  -0.4289999
+                ],
+                "victimSurface": [
+                  0.3659132,
+                  1.1727691,
+                  -0.3347674
+                ],
+                "intersectingTrianglePairs": 0,
+                "nearestVertexToTriangle": 0.3258332,
+                "skinErrorUpperBound": 0.3258332,
+                "bodyIntersections": []
+              },
+              {
+                "frame": 103,
+                "actorJoint": [
+                  0.2980548,
+                  1.0995014,
+                  -0.3107585
+                ],
+                "victimJoint": [
+                  0.4308398,
+                  1.0261064,
+                  -0.3616584
+                ],
+                "jointDistance": 0.1600296,
+                "actorSurface": [
+                  0.3893909,
+                  1.0462513,
+                  -0.2873869
+                ],
+                "victimSurface": [
+                  0.3891706,
+                  1.0462865,
+                  -0.2872463
+                ],
+                "intersectingTrianglePairs": 32,
+                "nearestVertexToTriangle": 0.0002637,
+                "skinErrorUpperBound": 0,
+                "bodyIntersections": [
+                  {
+                    "actor": "L_Foot",
+                    "victim": "Head",
+                    "pairs": 32
+                  },
+                  {
+                    "actor": "L_Foot",
+                    "victim": "Spine1",
+                    "pairs": 16
+                  },
+                  {
+                    "actor": "L_Foot",
+                    "victim": "Neck",
+                    "pairs": 6
+                  },
+                  {
+                    "actor": "L_Foot",
+                    "victim": "L_Clavicle",
+                    "pairs": 4
+                  }
+                ]
+              },
+              {
+                "frame": 104,
+                "actorJoint": [
+                  0.4569954,
+                  1.0205817,
+                  -0.1497265
+                ],
+                "victimJoint": [
+                  0.4886102,
+                  1.0009009,
+                  -0.3849621
+                ],
+                "jointDistance": 0.2381651,
+                "actorSurface": [
+                  0.5686055,
+                  1.0390604,
+                  -0.2844538
+                ],
+                "victimSurface": [
+                  0.5676433,
+                  1.0383534,
+                  -0.2929541
+                ],
+                "intersectingTrianglePairs": 0,
+                "nearestVertexToTriangle": 0.0085838,
+                "skinErrorUpperBound": 0.0085838,
+                "bodyIntersections": []
+              },
+              {
+                "frame": 105,
+                "actorJoint": [
+                  0.5962693,
+                  0.9251778,
+                  0.0320646
+                ],
+                "victimJoint": [
+                  0.5174803,
+                  0.9986334,
+                  -0.4048647
+                ],
+                "jointDistance": 0.4500119,
+                "actorSurface": [
+                  0.7376282,
+                  0.9731145,
+                  -0.0530061
+                ],
+                "victimSurface": [
+                  0.6377931,
+                  1.0431752,
+                  -0.2994224
+                ],
+                "intersectingTrianglePairs": 0,
+                "nearestVertexToTriangle": 0.2749483,
+                "skinErrorUpperBound": 0.2749483,
+                "bodyIntersections": []
+              },
+              {
+                "frame": 106,
+                "actorJoint": [
+                  0.6867092,
+                  0.838159,
+                  0.2047862
+                ],
+                "victimJoint": [
+                  0.5341498,
+                  1.0046796,
+                  -0.4252721
+                ],
+                "jointDistance": 0.6693108,
+                "actorSurface": [
+                  0.7670659,
+                  0.840062,
+                  0.1716651
+                ],
+                "victimSurface": [
+                  0.6682664,
+                  1.0369942,
+                  -0.3320144
+                ],
+                "intersectingTrianglePairs": 0,
+                "nearestVertexToTriangle": 0.5497606,
+                "skinErrorUpperBound": 0.5497606,
+                "bodyIntersections": []
+              }
+            ]
+          },
+          "after": {
+            "cmnSignedGap": -0.0015297,
+            "maxOverlapInWindow": 0.0015297,
+            "curve": [
+              [
+                102.0,
+                0.7357336
+              ],
+              [
+                102.125,
+                0.6728795
+              ],
+              [
+                102.25,
+                0.6086694
+              ],
+              [
+                102.375,
+                0.5474383
+              ],
+              [
+                102.5,
+                0.4879514
+              ],
+              [
+                102.625,
+                0.4332707
+              ],
+              [
+                102.75,
+                0.3852473
+              ],
+              [
+                102.875,
+                0.3438686
+              ],
+              [
+                103.0,
+                0.3075961
+              ],
+              [
+                103.125,
+                0.2697278
+              ],
+              [
+                103.25,
+                0.2307175
+              ],
+              [
+                103.375,
+                0.1906632
+              ],
+              [
+                103.5,
+                0.1479938
+              ],
+              [
+                103.625,
+                0.1035691
+              ],
+              [
+                103.75,
+                0.058093
+              ],
+              [
+                103.875,
+                0.016795
+              ],
+              [
+                104.0,
+                -0.0015297
+              ],
+              [
+                104.125,
+                0.0187954
+              ],
+              [
+                104.25,
+                0.0479355
+              ],
+              [
+                104.375,
+                0.0787653
+              ],
+              [
+                104.5,
+                0.11327
+              ],
+              [
+                104.625,
+                0.1504752
+              ],
+              [
+                104.75,
+                0.1881917
+              ],
+              [
+                104.875,
+                0.2254391
+              ],
+              [
+                105.0,
+                0.2618926
+              ],
+              [
+                105.125,
+                0.2926785
+              ],
+              [
+                105.25,
+                0.3238912
+              ],
+              [
+                105.375,
+                0.3558979
+              ],
+              [
+                105.5,
+                0.3886301
+              ],
+              [
+                105.625,
+                0.42101
+              ],
+              [
+                105.75,
+                0.454644
+              ],
+              [
+                105.875,
+                0.48817
+              ],
+              [
+                106.0,
+                0.5220056
+              ]
+            ],
+            "world": [
+              {
+                "frame": 102,
+                "actorJoint": [
+                  -0.1369354,
+                  1.8042438,
+                  -0.2540522
+                ],
+                "victimJoint": [
+                  0.3954921,
+                  1.073216,
+                  -0.3464093
+                ],
+                "jointDistance": 0.9090713,
+                "actorSurface": [
+                  -0.0043555,
+                  1.8722564,
+                  -0.3132341
+                ],
+                "victimSurface": [
+                  0.4303547,
+                  1.278767,
+                  -0.3235033
+                ],
+                "intersectingTrianglePairs": 0,
+                "nearestVertexToTriangle": 0.7357364,
+                "skinErrorUpperBound": 0.7357364,
+                "bodyIntersections": []
+              },
+              {
+                "frame": 103,
+                "actorJoint": [
+                  0.0759716,
+                  1.4707742,
+                  -0.3602871
+                ],
+                "victimJoint": [
+                  0.4308398,
+                  1.0662137,
+                  -0.3616587
+                ],
+                "jointDistance": 0.5381473,
+                "actorSurface": [
+                  0.1930276,
+                  1.4354353,
+                  -0.4180781
+                ],
+                "victimSurface": [
+                  0.4086704,
+                  1.2240462,
+                  -0.354164
+                ],
+                "intersectingTrianglePairs": 0,
+                "nearestVertexToTriangle": 0.3086619,
+                "skinErrorUpperBound": 0.3086619,
+                "bodyIntersections": []
+              },
+              {
+                "frame": 104,
+                "actorJoint": [
+                  0.4257863,
+                  1.2250749,
+                  -0.2181256
+                ],
+                "victimJoint": [
+                  0.4886102,
+                  1.0401365,
+                  -0.3849624
+                ],
+                "jointDistance": 0.2568728,
+                "actorSurface": [
+                  0.5770397,
+                  1.2063714,
+                  -0.3330363
+                ],
+                "victimSurface": [
+                  0.5769221,
+                  1.2065098,
+                  -0.3328636
+                ],
+                "intersectingTrianglePairs": 5,
+                "nearestVertexToTriangle": 0.0002506,
+                "skinErrorUpperBound": 0,
+                "bodyIntersections": [
+                  {
+                    "actor": "L_Foot",
+                    "victim": "Head",
+                    "pairs": 5
+                  }
+                ]
+              },
+              {
+                "frame": 105,
+                "actorJoint": [
+                  0.5707512,
+                  1.1273844,
+                  0.0205124
+                ],
+                "victimJoint": [
+                  0.5174801,
+                  1.0357636,
+                  -0.4048648
+                ],
+                "jointDistance": 0.4383811,
+                "actorSurface": [
+                  0.7085556,
+                  1.1840901,
+                  -0.0578624
+                ],
+                "victimSurface": [
+                  0.654268,
+                  1.1454902,
+                  -0.3111447
+                ],
+                "intersectingTrianglePairs": 0,
+                "nearestVertexToTriangle": 0.2618951,
+                "skinErrorUpperBound": 0.2618951,
+                "bodyIntersections": []
+              },
+              {
+                "frame": 106,
+                "actorJoint": [
+                  0.6475434,
+                  0.9760752,
+                  0.2084988
+                ],
+                "victimJoint": [
+                  0.5341498,
+                  1.0384836,
+                  -0.4252723
+                ],
+                "jointDistance": 0.6468529,
+                "actorSurface": [
+                  0.7311264,
+                  1.0170629,
+                  0.1778143
+                ],
+                "victimSurface": [
+                  0.6682663,
+                  1.0707983,
+                  -0.3320147
+                ],
+                "intersectingTrianglePairs": 0,
+                "nearestVertexToTriangle": 0.5164925,
+                "skinErrorUpperBound": 0.5164925,
+                "bodyIntersections": []
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "NeckKick": {
+      "clips": [
+        {
+          "name": "MajimaThug_NeckKick",
+          "sha256": "0aedd81ca132e7ac4205bf543342a9dd2014d4b8f4c3be22910d2bd6de62bbad",
+          "frames": 93,
+          "bindLengthErrorMax": 0.0,
+          "floorLowHalfFrames": 0.0056813,
+          "peakRootStep": 0.1105055
+        },
+        {
+          "name": "MajimaThug_NeckKickVictim",
+          "sha256": "d407a442395bfae5906e33bdcfcf98e772c27cc8358962052deca4fe746b8e91",
+          "frames": 93,
+          "bindLengthErrorMax": 0.0,
+          "floorLowHalfFrames": 0.0146839,
+          "peakRootStep": 0.0135542
+        }
+      ],
+      "contacts": [
+        {
+          "cmnFrame": 29,
+          "joints": [
+            "R_Calf",
+            "Spine1"
+          ],
+          "actorSkin": [
+            "R_Calf",
+            "R_Thigh"
+          ],
+          "victimSkin": [
+            "Spine",
+            "Spine1",
+            "Neck"
+          ],
+          "before": {
+            "cmnSignedGap": -0.0853215,
+            "maxOverlapInWindow": 0.0853215,
+            "curve": [
+              [
+                27.0,
+                0.3742519
+              ],
+              [
+                27.125,
+                0.3285409
+              ],
+              [
+                27.25,
+                0.2840923
+              ],
+              [
+                27.375,
+                0.2404106
+              ],
+              [
+                27.5,
+                0.1808487
+              ],
+              [
+                27.625,
+                0.1158714
+              ],
+              [
+                27.75,
+                0.0588489
+              ],
+              [
+                27.875,
+                0.0096027
+              ],
+              [
+                28.0,
+                -0.0204221
+              ],
+              [
+                28.125,
+                -0.0339553
+              ],
+              [
+                28.25,
+                -0.0476678
+              ],
+              [
+                28.375,
+                -0.0615441
+              ],
+              [
+                28.5,
+                -0.0755681
+              ],
+              [
+                28.625,
+                -0.0833438
+              ],
+              [
+                28.75,
+                -0.0840356
+              ],
+              [
+                28.875,
+                -0.084709
+              ],
+              [
+                29.0,
+                -0.0853215
+              ],
+              [
+                29.125,
+                -0.0841093
+              ],
+              [
+                29.25,
+                -0.0827362
+              ],
+              [
+                29.375,
+                -0.0812002
+              ],
+              [
+                29.5,
+                -0.0796858
+              ],
+              [
+                29.625,
+                -0.077999
+              ],
+              [
+                29.75,
+                -0.0761276
+              ],
+              [
+                29.875,
+                -0.07407
+              ],
+              [
+                30.0,
+                -0.071825
+              ],
+              [
+                30.125,
+                -0.0717135
+              ],
+              [
+                30.25,
+                -0.0714957
+              ],
+              [
+                30.375,
+                -0.0714879
+              ],
+              [
+                30.5,
+                -0.0714227
+              ],
+              [
+                30.625,
+                -0.0712408
+              ],
+              [
+                30.75,
+                -0.0709386
+              ],
+              [
+                30.875,
+                -0.0705117
+              ],
+              [
+                31.0,
+                -0.0699565
+              ]
+            ],
+            "world": [
+              {
+                "frame": 27,
+                "actorJoint": [
+                  -0.0707371,
+                  0.8080084,
+                  -1.2251052
+                ],
+                "victimJoint": [
+                  0.1697656,
+                  0.3115438,
+                  -1.0716196
+                ],
+                "jointDistance": 0.572605,
+                "actorSurface": [
+                  -0.0100484,
+                  0.7221342,
+                  -0.9425269
+                ],
+                "victimSurface": [
+                  0.1496013,
+                  0.3988222,
+                  -0.9923313
+                ],
+                "intersectingTrianglePairs": 0,
+                "nearestVertexToTriangle": 0.3640043,
+                "skinErrorUpperBound": 0.3640043,
+                "bodyIntersections": []
+              },
+              {
+                "frame": 28,
+                "actorJoint": [
+                  0.1152956,
+                  0.3646835,
+                  -1.0299668
+                ],
+                "victimJoint": [
+                  0.1656474,
+                  0.2905367,
+                  -1.0686839
+                ],
+                "jointDistance": 0.0976323,
+                "actorSurface": [
+                  0.0755852,
+                  0.3561004,
+                  -1.0213381
+                ],
+                "victimSurface": [
+                  0.079435,
+                  0.3476222,
+                  -1.0223628
+                ],
+                "intersectingTrianglePairs": 22,
+                "nearestVertexToTriangle": 0.0093675,
+                "skinErrorUpperBound": 0,
+                "bodyIntersections": [
+                  {
+                    "actor": "R_Thigh",
+                    "victim": "Spine",
+                    "pairs": 17
+                  },
+                  {
+                    "actor": "R_Calf",
+                    "victim": "Spine",
+                    "pairs": 5
+                  }
+                ]
+              },
+              {
+                "frame": 29,
+                "actorJoint": [
+                  0.1215419,
+                  0.2215982,
+                  -1.0597579
+                ],
+                "victimJoint": [
+                  0.1660097,
+                  0.2524611,
+                  -1.0671887
+                ],
+                "jointDistance": 0.0546362,
+                "actorSurface": [
+                  0.0868425,
+                  0.332428,
+                  -1.0731021
+                ],
+                "victimSurface": [
+                  0.0870451,
+                  0.3323826,
+                  -1.0730944
+                ],
+                "intersectingTrianglePairs": 43,
+                "nearestVertexToTriangle": 0.0002078,
+                "skinErrorUpperBound": 0,
+                "bodyIntersections": [
+                  {
+                    "actor": "R_Thigh",
+                    "victim": "Spine",
+                    "pairs": 27
+                  },
+                  {
+                    "actor": "R_Calf",
+                    "victim": "Spine",
+                    "pairs": 26
+                  },
+                  {
+                    "actor": "R_Thigh",
+                    "victim": "Pelvis",
+                    "pairs": 14
+                  },
+                  {
+                    "actor": "R_Calf",
+                    "victim": "Pelvis",
+                    "pairs": 11
+                  },
+                  {
+                    "actor": "DressFront02",
+                    "victim": "Spine",
+                    "pairs": 1
+                  }
+                ]
+              },
+              {
+                "frame": 30,
+                "actorJoint": [
+                  0.1060513,
+                  0.1725753,
+                  -1.0468876
+                ],
+                "victimJoint": [
+                  0.1663811,
+                  0.2053526,
+                  -1.0673132
+                ],
+                "jointDistance": 0.0716327,
+                "actorSurface": [
+                  0.1089347,
+                  0.2851719,
+                  -1.1497985
+                ],
+                "victimSurface": [
+                  0.1090726,
+                  0.2851906,
+                  -1.1497773
+                ],
+                "intersectingTrianglePairs": 42,
+                "nearestVertexToTriangle": 0.0001408,
+                "skinErrorUpperBound": 0,
+                "bodyIntersections": [
+                  {
+                    "actor": "R_Calf",
+                    "victim": "Spine",
+                    "pairs": 28
+                  },
+                  {
+                    "actor": "R_Thigh",
+                    "victim": "Spine",
+                    "pairs": 26
+                  },
+                  {
+                    "actor": "R_Thigh",
+                    "victim": "Pelvis",
+                    "pairs": 16
+                  },
+                  {
+                    "actor": "R_Calf",
+                    "victim": "Pelvis",
+                    "pairs": 11
+                  },
+                  {
+                    "actor": "DressFront02",
+                    "victim": "Spine",
+                    "pairs": 1
+                  }
+                ]
+              },
+              {
+                "frame": 31,
+                "actorJoint": [
+                  0.1028255,
+                  0.1680327,
+                  -1.0262479
+                ],
+                "victimJoint": [
+                  0.1687299,
+                  0.1921079,
+                  -1.0655594
+                ],
+                "jointDistance": 0.0804264,
+                "actorSurface": [
+                  0.1112091,
+                  0.2705094,
+                  -1.1482122
+                ],
+                "victimSurface": [
+                  0.1107477,
+                  0.2704557,
+                  -1.1482812
+                ],
+                "intersectingTrianglePairs": 47,
+                "nearestVertexToTriangle": 0.0004696,
+                "skinErrorUpperBound": 0,
+                "bodyIntersections": [
+                  {
+                    "actor": "R_Calf",
+                    "victim": "Spine",
+                    "pairs": 30
+                  },
+                  {
+                    "actor": "R_Thigh",
+                    "victim": "Spine",
+                    "pairs": 29
+                  },
+                  {
+                    "actor": "R_Thigh",
+                    "victim": "Pelvis",
+                    "pairs": 12
+                  },
+                  {
+                    "actor": "R_Calf",
+                    "victim": "Pelvis",
+                    "pairs": 10
+                  },
+                  {
+                    "actor": "DressFront02",
+                    "victim": "Spine",
+                    "pairs": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "after": {
+            "cmnSignedGap": -0.000908,
+            "maxOverlapInWindow": 0.000908,
+            "curve": [
+              [
+                27.0,
+                0.4220041
+              ],
+              [
+                27.125,
+                0.3792654
+              ],
+              [
+                27.25,
+                0.3379116
+              ],
+              [
+                27.375,
+                0.2841862
+              ],
+              [
+                27.5,
+                0.2225263
+              ],
+              [
+                27.625,
+                0.1671065
+              ],
+              [
+                27.75,
+                0.1205974
+              ],
+              [
+                27.875,
+                0.09129
+              ],
+              [
+                28.0,
+                0.07695
+              ],
+              [
+                28.125,
+                0.0681225
+              ],
+              [
+                28.25,
+                0.0591785
+              ],
+              [
+                28.375,
+                0.0501323
+              ],
+              [
+                28.5,
+                0.0405424
+              ],
+              [
+                28.625,
+                0.0300582
+              ],
+              [
+                28.75,
+                0.0196526
+              ],
+              [
+                28.875,
+                0.0093292
+              ],
+              [
+                29.0,
+                -0.000908
+              ],
+              [
+                29.125,
+                -5.93e-05
+              ],
+              [
+                29.25,
+                0.0008547
+              ],
+              [
+                29.375,
+                0.0018267
+              ],
+              [
+                29.5,
+                0.0025411
+              ],
+              [
+                29.625,
+                0.0031476
+              ],
+              [
+                29.75,
+                0.0036968
+              ],
+              [
+                29.875,
+                0.0041778
+              ],
+              [
+                30.0,
+                0.0045787
+              ],
+              [
+                30.125,
+                0.0034532
+              ],
+              [
+                30.25,
+                0.0024892
+              ],
+              [
+                30.375,
+                0.0016901
+              ],
+              [
+                30.5,
+                0.0010589
+              ],
+              [
+                30.625,
+                0.0005871
+              ],
+              [
+                30.75,
+                -0.000156
+              ],
+              [
+                30.875,
+                -0.0007571
+              ],
+              [
+                31.0,
+                -0.0002746
+              ]
+            ],
+            "world": [
+              {
+                "frame": 27,
+                "actorJoint": [
+                  0.0507732,
+                  0.8116449,
+                  -1.2288642
+                ],
+                "victimJoint": [
+                  0.1697656,
+                  0.2306599,
+                  -1.0716196
+                ],
+                "jointDistance": 0.6135377,
+                "actorSurface": [
+                  0.0896798,
+                  0.7485512,
+                  -1.0608321
+                ],
+                "victimSurface": [
+                  0.1900895,
+                  0.3397648,
+                  -1.0755348
+                ],
+                "intersectingTrianglePairs": 0,
+                "nearestVertexToTriangle": 0.4211943,
+                "skinErrorUpperBound": 0.4211943,
+                "bodyIntersections": []
+              },
+              {
+                "frame": 28,
+                "actorJoint": [
+                  0.2426929,
+                  0.4084512,
+                  -1.0022811
+                ],
+                "victimJoint": [
+                  0.1656475,
+                  0.2126967,
+                  -1.068684
+                ],
+                "jointDistance": 0.2206018,
+                "actorSurface": [
+                  0.2521967,
+                  0.3886687,
+                  -0.9909499
+                ],
+                "victimSurface": [
+                  0.2448301,
+                  0.3099081,
+                  -1.0063146
+                ],
+                "intersectingTrianglePairs": 0,
+                "nearestVertexToTriangle": 0.0805826,
+                "skinErrorUpperBound": 0.0805826,
+                "bodyIntersections": []
+              },
+              {
+                "frame": 29,
+                "actorJoint": [
+                  0.2489127,
+                  0.2812742,
+                  -1.0326047
+                ],
+                "victimJoint": [
+                  0.1660097,
+                  0.1779827,
+                  -1.0671887
+                ],
+                "jointDistance": 0.1368872,
+                "actorSurface": [
+                  0.2103805,
+                  0.2687276,
+                  -1.0244142
+                ],
+                "victimSurface": [
+                  0.2103968,
+                  0.2689055,
+                  -1.0244013
+                ],
+                "intersectingTrianglePairs": 7,
+                "nearestVertexToTriangle": 0.0001791,
+                "skinErrorUpperBound": 0,
+                "bodyIntersections": [
+                  {
+                    "actor": "R_Thigh",
+                    "victim": "Spine1",
+                    "pairs": 7
+                  }
+                ]
+              },
+              {
+                "frame": 30,
+                "actorJoint": [
+                  0.2336771,
+                  0.2598241,
+                  -1.0205679
+                ],
+                "victimJoint": [
+                  0.166381,
+                  0.1565977,
+                  -1.0673133
+                ],
+                "jointDistance": 0.1317937,
+                "actorSurface": [
+                  0.1941793,
+                  0.2515862,
+                  -1.0115631
+                ],
+                "victimSurface": [
+                  0.1930325,
+                  0.247161,
+                  -1.0118219
+                ],
+                "intersectingTrianglePairs": 0,
+                "nearestVertexToTriangle": 0.0045787,
+                "skinErrorUpperBound": 0.0045787,
+                "bodyIntersections": []
+              },
+              {
+                "frame": 31,
+                "actorJoint": [
+                  0.2306685,
+                  0.2874812,
+                  -1.0002506
+                ],
+                "victimJoint": [
+                  0.1687299,
+                  0.1921079,
+                  -1.0655594
+                ],
+                "jointDistance": 0.1311401,
+                "actorSurface": [
+                  0.2360291,
+                  0.2726305,
+                  -0.9857657
+                ],
+                "victimSurface": [
+                  0.2359518,
+                  0.2724892,
+                  -0.9858091
+                ],
+                "intersectingTrianglePairs": 8,
+                "nearestVertexToTriangle": 0.0001669,
+                "skinErrorUpperBound": 0,
+                "bodyIntersections": [
+                  {
+                    "actor": "R_Thigh",
+                    "victim": "Spine1",
+                    "pairs": 6
+                  },
+                  {
+                    "actor": "R_Thigh",
+                    "victim": "Spine",
+                    "pairs": 2
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

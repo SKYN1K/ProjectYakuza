@@ -1,0 +1,5 @@
+name=Project Yakuza - Heat Action Library
+id=PYHeatLibrary
+require=ProjectYakuzaMajima
+version=1.4.0
+description=Single player. Requires Project Yakuza - Goro Majima 2.4.1. Right-click the ground and open Heat Actions. Browse Majima, Kiryu or Shared moves. [U] means manual selection only. Hover for setup details. Give test items supplies missing equipment and labels substitutes. Ignore Heat skips costs for manual tests. Use style defaults restores automatic prompts.

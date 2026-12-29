@@ -1,0 +1,889 @@
+{
+  "scene": "h1400_aki_guardbreak",
+  "fps": 30,
+  "cmnFrame": 51,
+  "fxStartFrame": 50,
+  "before": {
+    "contacts": [
+      {
+        "frame": 47,
+        "forward": null,
+        "skinDistance": 0.6085550573290046,
+        "toeToChestCenter": 0.8985107769851501
+      },
+      {
+        "frame": 48,
+        "forward": null,
+        "skinDistance": 0.4583718851546425,
+        "toeToChestCenter": 0.7167304625362428
+      },
+      {
+        "frame": 49,
+        "forward": null,
+        "skinDistance": 0.36819097417008634,
+        "toeToChestCenter": 0.5385157057978757
+      },
+      {
+        "frame": 50,
+        "forward": {
+          "gap": -0.08249694090282761,
+          "foot": [
+            -0.2639330259090799,
+            0.8826366108678754,
+            0.3558447971171151
+          ],
+          "chest": [
+            -0.2639330259090799,
+            0.8826366108678754,
+            0.2733478562142875
+          ],
+          "overlapArea": 0.01154375
+        },
+        "skinDistance": 0.0013666171911669825,
+        "toeToChestCenter": 0.12403940550323837
+      },
+      {
+        "frame": 51,
+        "forward": {
+          "gap": -0.055475499111304005,
+          "foot": [
+            -0.21652106812998134,
+            0.9434726697348521,
+            0.3990034907389229
+          ],
+          "chest": [
+            -0.21652106812998134,
+            0.9434726697348521,
+            0.3435279916276189
+          ],
+          "overlapArea": 0.00610625
+        },
+        "skinDistance": 0.0007797798457588685,
+        "toeToChestCenter": 0.1586381030430087
+      },
+      {
+        "frame": 52,
+        "forward": {
+          "gap": 0.13301843471296787,
+          "foot": [
+            -0.20723749618872225,
+            0.9706540423966433,
+            0.3971657347784208
+          ],
+          "chest": [
+            -0.20723749618872225,
+            0.9706540423966433,
+            0.5301841694913887
+          ],
+          "overlapArea": 0.0
+        },
+        "skinDistance": 0.12359476169818916,
+        "toeToChestCenter": 0.28232520525347277
+      },
+      {
+        "frame": 53,
+        "forward": {
+          "gap": 0.31479410815666636,
+          "foot": [
+            -0.15263644798567857,
+            0.9346767270106222,
+            0.37055909700275097
+          ],
+          "chest": [
+            -0.15263644798567857,
+            0.9346767270106222,
+            0.6853532051594173
+          ],
+          "overlapArea": 0.0
+        },
+        "skinDistance": 0.3090782448308366,
+        "toeToChestCenter": 0.42629938414290547
+      },
+      {
+        "frame": 54,
+        "forward": {
+          "gap": 0.3874560416561078,
+          "foot": [
+            -0.14884680854378468,
+            0.9684193173877664,
+            0.3749841455829954
+          ],
+          "chest": [
+            -0.14884680854378468,
+            0.9684193173877664,
+            0.7624401872391032
+          ],
+          "overlapArea": 0.0
+        },
+        "skinDistance": 0.38497415191503054,
+        "toeToChestCenter": 0.5032924328921856
+      },
+      {
+        "frame": 55,
+        "forward": {
+          "gap": 0.45106217338409815,
+          "foot": [
+            -0.13712843555494325,
+            0.9663152775614868,
+            0.38663963439814475
+          ],
+          "chest": [
+            -0.13712843555494325,
+            0.9663152775614868,
+            0.8377018077822429
+          ],
+          "overlapArea": 0.0
+        },
+        "skinDistance": 0.44107192997142775,
+        "toeToChestCenter": 0.5671200167864469
+      }
+    ],
+    "motion": {
+      "actor": {
+        "Head": {
+          "peakStep": 0.1743423269018837,
+          "frame": 50,
+          "impactWindowPeakStep": 0.1743423269018837
+        },
+        "L_Hand": {
+          "peakStep": 0.23861128747428698,
+          "frame": 50,
+          "impactWindowPeakStep": 0.23861128747428698
+        },
+        "R_Hand": {
+          "peakStep": 0.2656543522927309,
+          "frame": 50,
+          "impactWindowPeakStep": 0.2656543522927309
+        },
+        "L_Toe0": {
+          "peakStep": 0.5500891588495023,
+          "frame": 50,
+          "impactWindowPeakStep": 0.5500891588495023
+        },
+        "R_Toe0": {
+          "peakStep": 0.04559178020765167,
+          "frame": 33,
+          "impactWindowPeakStep": 0.03020772034769209
+        },
+        "L_Calf": {
+          "peakStep": 0.40094079303000246,
+          "frame": 50,
+          "impactWindowPeakStep": 0.40094079303000246
+        },
+        "Pelvis": {
+          "peakStep": 0.10088136522685566,
+          "frame": 50,
+          "impactWindowPeakStep": 0.10088136522685566
+        },
+        "rootPeakStep": 0.09943990828614746,
+        "skinFloor": 0.005999938316752912
+      },
+      "victim": {
+        "Head": {
+          "peakStep": 0.21568151396541493,
+          "frame": 52,
+          "impactWindowPeakStep": 0.21568151396541493
+        },
+        "L_Hand": {
+          "peakStep": 0.3304184349571454,
+          "frame": 53,
+          "impactWindowPeakStep": 0.3304184349571454
+        },
+        "R_Hand": {
+          "peakStep": 0.4466426864886578,
+          "frame": 16,
+          "impactWindowPeakStep": 0.40323311365013964
+        },
+        "L_Toe0": {
+          "peakStep": 0.2490292019096457,
+          "frame": 60,
+          "impactWindowPeakStep": 0.1315119239811584
+        },
+        "R_Toe0": {
+          "peakStep": 0.12679223144837395,
+          "frame": 64,
+          "impactWindowPeakStep": 0.11878070070815136
+        },
+        "L_Calf": {
+          "peakStep": 0.1444818679659759,
+          "frame": 64,
+          "impactWindowPeakStep": 0.11460313779407617
+        },
+        "Pelvis": {
+          "peakStep": 0.11617773641116683,
+          "frame": 64,
+          "impactWindowPeakStep": 0.11095104043334457
+        },
+        "rootPeakStep": 0.09744625487825015,
+        "skinFloor": 0.005999972878125925
+      }
+    }
+  },
+  "actor": {
+    "source": "asi4_l_n(\u30d2\u30c3\u30c8)",
+    "bone": "Bip01_L_Toe0",
+    "surface": "Left forefoot and toes skinned to Bip01_L_Foot"
+  },
+  "victim": {
+    "source": "mune_c_n(\u30d2\u30c3\u30c8)",
+    "bone": "Bip01_Spine1",
+    "surface": "Upper chest, clavicle and neck junction"
+  },
+  "mesh": {
+    "name": "MaleBody.x",
+    "vertices": 617,
+    "triangles": 916,
+    "sha256": "a0a7cbb3f8fb55827f4039edd04f9af28299d76ae9160484069084faca2aff01"
+  },
+  "method": "Right/up/forward in tile lengths at scale 1.5. Signed forward gap from posed triangles sampled on a 0.0025-tile grid. Negative means overlap. Skin distance is the minimum vertex-to-triangle distance in either direction and cannot detect interpenetration alone.",
+  "handoffs": {
+    "facing": {
+      "forward": -0.9992011189460754,
+      "right": -0.03996299207210541
+    },
+    "blends": [
+      {
+        "role": "actor",
+        "frame": 0,
+        "recipient": "ProjectYakuza_DD_GrabHold.x",
+        "yaw": 0.14986002773656598,
+        "frames": 10,
+        "before": {
+          "maxTileError": 0.5444285376489328,
+          "worstJoint": "Bip01_R_Hand"
+        },
+        "after": {
+          "maxTileError": 0.00017671287219365398,
+          "worstJoint": "Bip01_Pelvis"
+        },
+        "maxAdditionalRootLift": 0.014960334779467645
+      },
+      {
+        "role": "actor",
+        "frame": 142,
+        "recipient": "MajimaBreaker_Idle.x",
+        "yaw": 0,
+        "frames": 26,
+        "before": {
+          "maxTileError": 0.3550481218967532,
+          "worstJoint": "Bip01_L_Hand"
+        },
+        "after": {
+          "maxTileError": 1.9493807340985994e-07,
+          "worstJoint": "Bip01_Head"
+        },
+        "maxAdditionalRootLift": 0.0
+      },
+      {
+        "role": "victim",
+        "frame": 0,
+        "recipient": "ProjectYakuza_DD_GrabVictimHoldNative.x",
+        "yaw": 3.291452681326359,
+        "frames": 10,
+        "before": {
+          "maxTileError": 0.24548320572265542,
+          "worstJoint": "Bip01_R_Hand"
+        },
+        "after": {
+          "maxTileError": 1.4800778660283253e-07,
+          "worstJoint": "Bip01_L_Toe0"
+        },
+        "maxAdditionalRootLift": 4.9302921710514536e-09
+      },
+      {
+        "role": "victim",
+        "frame": 142,
+        "recipient": "Zombie_Idle_FloorOnBack.x",
+        "yaw": 3.1016190151151464,
+        "frames": 26,
+        "before": {
+          "maxTileError": 0.4106592898142014,
+          "worstJoint": "Bip01_R_Hand"
+        },
+        "after": {
+          "maxTileError": 3.688037395477295e-07,
+          "worstJoint": "Bip01_R_Toe0"
+        },
+        "maxAdditionalRootLift": 0.00753100660261263
+      }
+    ]
+  },
+  "maxLocalBoneLengthError": {
+    "actor": 8.83344123125962e-08,
+    "victim": 8.83344123125962e-08
+  },
+  "ankleForwardAdjustmentsTiles": {
+    "50": -0.04420704820007204,
+    "51": -0.05429603683948109
+  },
+  "after": {
+    "contacts": [
+      {
+        "frame": 47,
+        "forward": null,
+        "skinDistance": 0.6022700667910773,
+        "toeToChestCenter": 0.8921105027688481
+      },
+      {
+        "frame": 48,
+        "forward": null,
+        "skinDistance": 0.4146198833219344,
+        "toeToChestCenter": 0.6718614378525352
+      },
+      {
+        "frame": 49,
+        "forward": null,
+        "skinDistance": 0.22979671838815816,
+        "toeToChestCenter": 0.39986315609564027
+      },
+      {
+        "frame": 50,
+        "forward": {
+          "gap": -0.0009999819792261277,
+          "foot": [
+            -0.2544433203043298,
+            0.7830310126350902,
+            0.2996765042095326
+          ],
+          "chest": [
+            -0.2544433203043298,
+            0.7830310126350902,
+            0.2986765222303065
+          ],
+          "overlapArea": 1.875e-05
+        },
+        "skinDistance": 0.0010138218244264688,
+        "toeToChestCenter": 0.14434182589554118
+      },
+      {
+        "frame": 51,
+        "forward": {
+          "gap": -0.002000174221225337,
+          "foot": [
+            -0.2165211299164984,
+            0.9101609926702798,
+            0.34470779683744585
+          ],
+          "chest": [
+            -0.2165211299164984,
+            0.9101609926702798,
+            0.3427076226162205
+          ],
+          "overlapArea": 1.875e-05
+        },
+        "skinDistance": 1.3169420707365038e-05,
+        "toeToChestCenter": 0.20512997392698637
+      },
+      {
+        "frame": 52,
+        "forward": {
+          "gap": 0.17317204528293761,
+          "foot": [
+            -0.20723733873146888,
+            0.9584369042179455,
+            0.3602445003283372
+          ],
+          "chest": [
+            -0.20723733873146888,
+            0.9584369042179455,
+            0.5334165456112748
+          ],
+          "overlapArea": 0.0
+        },
+        "skinDistance": 0.15696008533277978,
+        "toeToChestCenter": 0.31814381449694373
+      },
+      {
+        "frame": 53,
+        "forward": {
+          "gap": 0.3103096441413754,
+          "foot": [
+            -0.15763645133570997,
+            0.9223629879552687,
+            0.3524230154547988
+          ],
+          "chest": [
+            -0.15763645133570997,
+            0.9223629879552687,
+            0.6627326595961742
+          ],
+          "overlapArea": 0.0
+        },
+        "skinDistance": 0.3047562726862159,
+        "toeToChestCenter": 0.42442150620330704
+      },
+      {
+        "frame": 54,
+        "forward": {
+          "gap": 0.3930386494754552,
+          "foot": [
+            -0.14884693406908966,
+            0.960919339054326,
+            0.36915596286286523
+          ],
+          "chest": [
+            -0.14884693406908966,
+            0.960919339054326,
+            0.7621946123383204
+          ],
+          "overlapArea": 0.0
+        },
+        "skinDistance": 0.39050437681981665,
+        "toeToChestCenter": 0.5103248316061328
+      },
+      {
+        "frame": 55,
+        "forward": {
+          "gap": 0.4510619568378328,
+          "foot": [
+            -0.13712843167334432,
+            0.9663151683935998,
+            0.38663992129562685
+          ],
+          "chest": [
+            -0.13712843167334432,
+            0.9663151683935998,
+            0.8377018781334596
+          ],
+          "overlapArea": 0.0
+        },
+        "skinDistance": 0.4410717715179326,
+        "toeToChestCenter": 0.5671198350341583
+      }
+    ],
+    "motion": {
+      "actor": {
+        "Head": {
+          "peakStep": 0.12442780960145051,
+          "frame": 51,
+          "impactWindowPeakStep": 0.12442780960145051
+        },
+        "L_Hand": {
+          "peakStep": 0.18572636743499019,
+          "frame": 43,
+          "impactWindowPeakStep": 0.16594211201558315
+        },
+        "R_Hand": {
+          "peakStep": 0.20743720732333243,
+          "frame": 49,
+          "impactWindowPeakStep": 0.20743720732333243
+        },
+        "L_Toe0": {
+          "peakStep": 0.28628564177577265,
+          "frame": 49,
+          "impactWindowPeakStep": 0.28628564177577265
+        },
+        "R_Toe0": {
+          "peakStep": 0.045626109090986126,
+          "frame": 33,
+          "impactWindowPeakStep": 0.03532064450316229
+        },
+        "L_Calf": {
+          "peakStep": 0.21927382499085957,
+          "frame": 50,
+          "impactWindowPeakStep": 0.21927382499085957
+        },
+        "Pelvis": {
+          "peakStep": 0.06893600837032511,
+          "frame": 17,
+          "impactWindowPeakStep": 0.06860815716043281
+        },
+        "rootPeakStep": 0.06893589351165944,
+        "skinFloor": 0.005999837142779962
+      },
+      "victim": {
+        "Head": {
+          "peakStep": 0.21992774848095636,
+          "frame": 52,
+          "impactWindowPeakStep": 0.21992774848095636
+        },
+        "L_Hand": {
+          "peakStep": 0.27724489639978794,
+          "frame": 53,
+          "impactWindowPeakStep": 0.27724489639978794
+        },
+        "R_Hand": {
+          "peakStep": 0.33733325665395736,
+          "frame": 53,
+          "impactWindowPeakStep": 0.33733325665395736
+        },
+        "L_Toe0": {
+          "peakStep": 0.2490291172587998,
+          "frame": 60,
+          "impactWindowPeakStep": 0.1315117014929541
+        },
+        "R_Toe0": {
+          "peakStep": 0.12377985217284564,
+          "frame": 84,
+          "impactWindowPeakStep": 0.10707589861701991
+        },
+        "L_Calf": {
+          "peakStep": 0.1346197560460646,
+          "frame": 64,
+          "impactWindowPeakStep": 0.1081037420866837
+        },
+        "Pelvis": {
+          "peakStep": 0.10432779564495394,
+          "frame": 53,
+          "impactWindowPeakStep": 0.10432779564495394
+        },
+        "rootPeakStep": 0.09744625487825015,
+        "skinFloor": 0.0059997618985201395
+      }
+    },
+    "subframes": [
+      {
+        "frame": 50.0,
+        "forward": {
+          "gap": -0.0009999819792261277,
+          "foot": [
+            -0.2544433203043298,
+            0.7830310126350902,
+            0.2996765042095326
+          ],
+          "chest": [
+            -0.2544433203043298,
+            0.7830310126350902,
+            0.2986765222303065
+          ],
+          "overlapArea": 1.875e-05
+        },
+        "skinDistance": 0.0010138218244264688,
+        "toeToChestCenter": 0.14434182589554118
+      },
+      {
+        "frame": 50.0625,
+        "forward": {
+          "gap": -0.002593871827422267,
+          "foot": [
+            -0.25378026363591005,
+            0.7888096595064384,
+            0.3035892853572205
+          ],
+          "chest": [
+            -0.25378026363591005,
+            0.7888096595064384,
+            0.30099541352979825
+          ],
+          "overlapArea": 3.125e-05
+        },
+        "skinDistance": 0.002472710977203306,
+        "toeToChestCenter": 0.14498441358709172
+      },
+      {
+        "frame": 50.125,
+        "forward": {
+          "gap": -0.0019998979105396164,
+          "foot": [
+            -0.2506816304903371,
+            0.7945873950294557,
+            0.30621267634800015
+          ],
+          "chest": [
+            -0.2506816304903371,
+            0.7945873950294557,
+            0.30421277843746053
+          ],
+          "overlapArea": 3.125e-05
+        },
+        "skinDistance": 0.0023299036298065345,
+        "toeToChestCenter": 0.1461867145504829
+      },
+      {
+        "frame": 50.1875,
+        "forward": {
+          "gap": -0.0020734886585564993,
+          "foot": [
+            -0.24991936774354445,
+            0.7978640382124234,
+            0.31042431973964263
+          ],
+          "chest": [
+            -0.24991936774354445,
+            0.7978640382124234,
+            0.30835083108108613
+          ],
+          "overlapArea": 5.625e-05
+        },
+        "skinDistance": 0.0027375503575650727,
+        "toeToChestCenter": 0.14683151434270528
+      },
+      {
+        "frame": 50.25,
+        "forward": {
+          "gap": -0.0020000312121173924,
+          "foot": [
+            -0.24669783688860725,
+            0.8051204337318862,
+            0.31326277622767335
+          ],
+          "chest": [
+            -0.24669783688860725,
+            0.8051204337318862,
+            0.31126274501555595
+          ],
+          "overlapArea": 6.25e-05
+        },
+        "skinDistance": 0.0027144101061627813,
+        "toeToChestCenter": 0.14819182773624517
+      },
+      {
+        "frame": 50.3125,
+        "forward": {
+          "gap": -0.0018115722456943373,
+          "foot": [
+            -0.24335529925040794,
+            0.8126029151341506,
+            0.3160637422887877
+          ],
+          "chest": [
+            -0.24335529925040794,
+            0.8126029151341506,
+            0.31425217004309336
+          ],
+          "overlapArea": 6.25e-05
+        },
+        "skinDistance": 0.002729811769688196,
+        "toeToChestCenter": 0.14985507147862454
+      },
+      {
+        "frame": 50.375,
+        "forward": {
+          "gap": -0.0019999776757768095,
+          "foot": [
+            -0.24004620354317674,
+            0.8229120051914046,
+            0.31849442446744664
+          ],
+          "chest": [
+            -0.24004620354317674,
+            0.8229120051914046,
+            0.3164944467916698
+          ],
+          "overlapArea": 4.3750000000000006e-05
+        },
+        "skinDistance": 0.0022394490325405945,
+        "toeToChestCenter": 0.15240775127025513
+      },
+      {
+        "frame": 50.4375,
+        "forward": {
+          "gap": -0.0015380001291959156,
+          "foot": [
+            -0.23664941327793404,
+            0.8312410397111898,
+            0.3206886107709507
+          ],
+          "chest": [
+            -0.23664941327793404,
+            0.8312410397111898,
+            0.31915061064175476
+          ],
+          "overlapArea": 3.125e-05
+        },
+        "skinDistance": 0.001997331373164602,
+        "toeToChestCenter": 0.1555221418792079
+      },
+      {
+        "frame": 50.5,
+        "forward": {
+          "gap": -0.001999647180942643,
+          "foot": [
+            -0.23328300350217468,
+            0.8398864967949826,
+            0.32234099926606435
+          ],
+          "chest": [
+            -0.23328300350217468,
+            0.8398864967949826,
+            0.3203413520851217
+          ],
+          "overlapArea": 3.75e-05
+        },
+        "skinDistance": 0.0025458082064399334,
+        "toeToChestCenter": 0.15966062589494176
+      },
+      {
+        "frame": 50.5625,
+        "forward": {
+          "gap": -0.002651399972327606,
+          "foot": [
+            -0.22986152243541408,
+            0.8489511150467624,
+            0.32403834114873253
+          ],
+          "chest": [
+            -0.22986152243541408,
+            0.8489511150467624,
+            0.32138694117640493
+          ],
+          "overlapArea": 4.3750000000000006e-05
+        },
+        "skinDistance": 0.003261662909248207,
+        "toeToChestCenter": 0.16425977655252097
+      },
+      {
+        "frame": 50.625,
+        "forward": {
+          "gap": -0.0020003657739505742,
+          "foot": [
+            -0.22896564531860353,
+            0.8583264933599599,
+            0.32605956234317884
+          ],
+          "chest": [
+            -0.22896564531860353,
+            0.8583264933599599,
+            0.32405919656922827
+          ],
+          "overlapArea": 2.5e-05
+        },
+        "skinDistance": 0.002054436228223744,
+        "toeToChestCenter": 0.1699645849669289
+      },
+      {
+        "frame": 50.6875,
+        "forward": {
+          "gap": -0.0024910366131573602,
+          "foot": [
+            -0.22807552987638297,
+            0.8629529204816693,
+            0.3308419843951077
+          ],
+          "chest": [
+            -0.22807552987638297,
+            0.8629529204816693,
+            0.32835094778195034
+          ],
+          "overlapArea": 5.625e-05
+        },
+        "skinDistance": 0.0015547672616743667,
+        "toeToChestCenter": 0.17302701581392613
+      },
+      {
+        "frame": 50.75,
+        "forward": {
+          "gap": -0.0020001232017254345,
+          "foot": [
+            -0.22715190642362737,
+            0.8680066425208322,
+            0.3346967794218109
+          ],
+          "chest": [
+            -0.22715190642362737,
+            0.8680066425208322,
+            0.3326966562200855
+          ],
+          "overlapArea": 5e-05
+        },
+        "skinDistance": 0.0001869217490889388,
+        "toeToChestCenter": 0.177464663160957
+      },
+      {
+        "frame": 50.8125,
+        "forward": {
+          "gap": -0.0024482948910468094,
+          "foot": [
+            -0.22879124402650108,
+            0.8656664127511764,
+            0.33877088583587506
+          ],
+          "chest": [
+            -0.22879124402650108,
+            0.8656664127511764,
+            0.33632259094482825
+          ],
+          "overlapArea": 5.625e-05
+        },
+        "skinDistance": 0.0016591454242255459,
+        "toeToChestCenter": 0.1820388449456054
+      },
+      {
+        "frame": 50.875,
+        "forward": {
+          "gap": -0.0019996863571415946,
+          "foot": [
+            -0.21790209358483237,
+            0.8961960135572018,
+            0.34184606077321844
+          ],
+          "chest": [
+            -0.21790209358483237,
+            0.8961960135572018,
+            0.33984637441607685
+          ],
+          "overlapArea": 5.625e-05
+        },
+        "skinDistance": 0.0030885094664142455,
+        "toeToChestCenter": 0.18805702796867638
+      },
+      {
+        "frame": 50.9375,
+        "forward": {
+          "gap": -0.0027546733267668766,
+          "foot": [
+            -0.21715153275597213,
+            0.9043027072458054,
+            0.3439292090672009
+          ],
+          "chest": [
+            -0.21715153275597213,
+            0.9043027072458054,
+            0.34117453574043405
+          ],
+          "overlapArea": 3.75e-05
+        },
+        "skinDistance": 0.0025809337912268003,
+        "toeToChestCenter": 0.1959775697889078
+      },
+      {
+        "frame": 51.0,
+        "forward": {
+          "gap": -0.002000174221225337,
+          "foot": [
+            -0.2165211299164984,
+            0.9101609926702798,
+            0.34470779683744585
+          ],
+          "chest": [
+            -0.2165211299164984,
+            0.9101609926702798,
+            0.3427076226162205
+          ],
+          "overlapArea": 1.875e-05
+        },
+        "skinDistance": 1.3169420707365038e-05,
+        "toeToChestCenter": 0.20512997392698637
+      }
+    ]
+  },
+  "clips": [
+    {
+      "name": "MajimaBreaker_GuardBreak",
+      "frames": 143,
+      "file": "42/media/anims_X/Bob/MajimaBreaker_GuardBreak.x",
+      "sha256": "0462a9904a885888ad61465700640ad5f9707283e237cee5806296b69d27ee29",
+      "maxLift": 2.869502446420369e-08,
+      "minimumAfterLift": 0.003999891428519975,
+      "extraKeyTicks": [
+        8020,
+        8040,
+        8060,
+        8080,
+        8100,
+        8120,
+        8140
+      ],
+      "beforeGroundingSha256": "719fda6e862ca5f58ed4ab19d81474ada17bf7e12caae75c4fe88dda802c6f8d"
+    },
+    {
+      "name": "MajimaBreaker_GuardBreakVictim",
+      "frames": 143,
+      "file": "42/media/anims_X/Bob/MajimaBreaker_GuardBreakVictim.x",
+      "sha256": "5ae19385decc085c625fece6af1598a328bb26b73418be988412bfe51a25ff8e",
+      "maxLift": 1.1640631122217249e-08,
+      "minimumAfterLift": 0.003999841265680093,
+      "beforeGroundingSha256": "acefff039964107a3e6dfab2d040224b3f9f6df468410acb4f7e25fd720e2366"
+    }
+  ]
+}

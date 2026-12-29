@@ -1,0 +1,2825 @@
+{
+  "rig": {
+    "body": "MaleBody.x",
+    "sha256": "a0a7cbb3f8fb55827f4039edd04f9af28299d76ae9160484069084faca2aff01",
+    "vertices": 617,
+    "faces": 916,
+    "bladeFaces": 97,
+    "knifeScale": 0.4430859758
+  },
+  "sourceGMT": {
+    "h23150_000_4.gmt": "74d772903b0bec46426921a1644c03f848cb321c4dcb417c5965e010aa8dd9fc",
+    "h23150_000_6.gmt": "1193056b960190046d2f3097a4d8d41fe558b00f6d5fce051b4a8b1a28c6715f",
+    "h23150_000_7.gmt": "5c5c5aab42ca8d41b54db74e708e5f52134a7c7c9412b39ab2d284c64ea5df8a"
+  },
+  "sourceSamples": {
+    "12": [
+      {
+        "frame": 10,
+        "effector": "knife",
+        "nearestSourceBone": "face_c_n",
+        "scaledDistance": 0.615452,
+        "others": [
+          [
+            0.621888,
+            "kubi_c_n"
+          ],
+          [
+            0.626788,
+            "mune_c_n"
+          ],
+          [
+            0.63912,
+            "ketu_c_n"
+          ],
+          [
+            0.63912,
+            "kosi_c_n"
+          ]
+        ]
+      },
+      {
+        "frame": 11,
+        "effector": "knife",
+        "nearestSourceBone": "mune_c_n",
+        "scaledDistance": 0.413759,
+        "others": [
+          [
+            0.420902,
+            "ketu_c_n"
+          ],
+          [
+            0.420902,
+            "kosi_c_n"
+          ],
+          [
+            0.427699,
+            "face_c_n"
+          ],
+          [
+            0.428789,
+            "kubi_c_n"
+          ]
+        ]
+      },
+      {
+        "frame": 12,
+        "effector": "knife",
+        "nearestSourceBone": "mune_c_n",
+        "scaledDistance": 0.135909,
+        "others": [
+          [
+            0.169439,
+            "ketu_c_n"
+          ],
+          [
+            0.169439,
+            "kosi_c_n"
+          ],
+          [
+            0.171123,
+            "kubi_c_n"
+          ],
+          [
+            0.17351,
+            "face_c_n"
+          ]
+        ]
+      },
+      {
+        "frame": 13,
+        "effector": "knife",
+        "nearestSourceBone": "face_c_n",
+        "scaledDistance": 0.286267,
+        "others": [
+          [
+            0.297907,
+            "kubi_c_n"
+          ],
+          [
+            0.300973,
+            "mune_c_n"
+          ],
+          [
+            0.333941,
+            "ketu_c_n"
+          ],
+          [
+            0.333941,
+            "kosi_c_n"
+          ]
+        ]
+      },
+      {
+        "frame": 14,
+        "effector": "knife",
+        "nearestSourceBone": "face_c_n",
+        "scaledDistance": 0.552021,
+        "others": [
+          [
+            0.563666,
+            "mune_c_n"
+          ],
+          [
+            0.567819,
+            "kubi_c_n"
+          ],
+          [
+            0.580293,
+            "ketu_c_n"
+          ],
+          [
+            0.580293,
+            "kosi_c_n"
+          ]
+        ]
+      }
+    ],
+    "22": [
+      {
+        "frame": 20,
+        "effector": "knife",
+        "nearestSourceBone": "face_c_n",
+        "scaledDistance": 0.435171,
+        "others": [
+          [
+            0.447931,
+            "kubi_c_n"
+          ],
+          [
+            0.450202,
+            "mune_c_n"
+          ],
+          [
+            0.476335,
+            "ketu_c_n"
+          ],
+          [
+            0.476335,
+            "kosi_c_n"
+          ]
+        ]
+      },
+      {
+        "frame": 21,
+        "effector": "knife",
+        "nearestSourceBone": "face_c_n",
+        "scaledDistance": 0.102087,
+        "others": [
+          [
+            0.118719,
+            "kubi_c_n"
+          ],
+          [
+            0.188391,
+            "mune_c_n"
+          ],
+          [
+            0.258191,
+            "ketu_c_n"
+          ],
+          [
+            0.258191,
+            "kosi_c_n"
+          ]
+        ]
+      },
+      {
+        "frame": 22,
+        "effector": "knife",
+        "nearestSourceBone": "kubi_c_n",
+        "scaledDistance": 0.28241,
+        "others": [
+          [
+            0.285492,
+            "face_c_n"
+          ],
+          [
+            0.293148,
+            "mune_c_n"
+          ],
+          [
+            0.322849,
+            "ketu_c_n"
+          ],
+          [
+            0.322849,
+            "kosi_c_n"
+          ]
+        ]
+      },
+      {
+        "frame": 23,
+        "effector": "knife",
+        "nearestSourceBone": "mune_c_n",
+        "scaledDistance": 0.47938,
+        "others": [
+          [
+            0.487116,
+            "face_c_n"
+          ],
+          [
+            0.487226,
+            "ketu_c_n"
+          ],
+          [
+            0.487226,
+            "kosi_c_n"
+          ],
+          [
+            0.487471,
+            "kubi_c_n"
+          ]
+        ]
+      },
+      {
+        "frame": 24,
+        "effector": "knife",
+        "nearestSourceBone": "ketu_c_n",
+        "scaledDistance": 0.579908,
+        "others": [
+          [
+            0.579908,
+            "kosi_c_n"
+          ],
+          [
+            0.581041,
+            "mune_c_n"
+          ],
+          [
+            0.596831,
+            "face_c_n"
+          ],
+          [
+            0.59909,
+            "kubi_c_n"
+          ]
+        ]
+      }
+    ],
+    "100": [
+      {
+        "frame": 98,
+        "effector": "ude3_r_n",
+        "nearestSourceBone": "mune_c_n",
+        "scaledDistance": 0.275087,
+        "others": [
+          [
+            0.290738,
+            "ketu_c_n"
+          ],
+          [
+            0.290738,
+            "kosi_c_n"
+          ],
+          [
+            0.305579,
+            "face_c_n"
+          ],
+          [
+            0.310694,
+            "kubi_c_n"
+          ]
+        ]
+      },
+      {
+        "frame": 99,
+        "effector": "ude3_r_n",
+        "nearestSourceBone": "mune_c_n",
+        "scaledDistance": 0.174828,
+        "others": [
+          [
+            0.197223,
+            "ketu_c_n"
+          ],
+          [
+            0.197223,
+            "kosi_c_n"
+          ],
+          [
+            0.223746,
+            "kubi_c_n"
+          ],
+          [
+            0.225761,
+            "face_c_n"
+          ]
+        ]
+      },
+      {
+        "frame": 100,
+        "effector": "ude3_r_n",
+        "nearestSourceBone": "mune_c_n",
+        "scaledDistance": 0.11999,
+        "others": [
+          [
+            0.149047,
+            "ketu_c_n"
+          ],
+          [
+            0.149047,
+            "kosi_c_n"
+          ],
+          [
+            0.179943,
+            "kubi_c_n"
+          ],
+          [
+            0.188597,
+            "face_c_n"
+          ]
+        ]
+      },
+      {
+        "frame": 101,
+        "effector": "ude3_r_n",
+        "nearestSourceBone": "mune_c_n",
+        "scaledDistance": 0.172005,
+        "others": [
+          [
+            0.192968,
+            "ketu_c_n"
+          ],
+          [
+            0.192968,
+            "kosi_c_n"
+          ],
+          [
+            0.216359,
+            "face_c_n"
+          ],
+          [
+            0.216729,
+            "kubi_c_n"
+          ]
+        ]
+      },
+      {
+        "frame": 102,
+        "effector": "ude3_r_n",
+        "nearestSourceBone": "mune_c_n",
+        "scaledDistance": 0.252142,
+        "others": [
+          [
+            0.263616,
+            "ketu_c_n"
+          ],
+          [
+            0.263616,
+            "kosi_c_n"
+          ],
+          [
+            0.278691,
+            "face_c_n"
+          ],
+          [
+            0.287707,
+            "kubi_c_n"
+          ]
+        ]
+      }
+    ],
+    "104": [
+      {
+        "frame": 102,
+        "effector": "ude3_l_n",
+        "nearestSourceBone": "mune_c_n",
+        "scaledDistance": 0.170928,
+        "others": [
+          [
+            0.184383,
+            "ketu_c_n"
+          ],
+          [
+            0.184383,
+            "kosi_c_n"
+          ],
+          [
+            0.215484,
+            "face_c_n"
+          ],
+          [
+            0.221509,
+            "kubi_c_n"
+          ]
+        ]
+      },
+      {
+        "frame": 103,
+        "effector": "ude3_l_n",
+        "nearestSourceBone": "mune_c_n",
+        "scaledDistance": 0.121322,
+        "others": [
+          [
+            0.132074,
+            "ketu_c_n"
+          ],
+          [
+            0.132074,
+            "kosi_c_n"
+          ],
+          [
+            0.194965,
+            "face_c_n"
+          ],
+          [
+            0.197702,
+            "kubi_c_n"
+          ]
+        ]
+      },
+      {
+        "frame": 104,
+        "effector": "ude3_l_n",
+        "nearestSourceBone": "ketu_c_n",
+        "scaledDistance": 0.118884,
+        "others": [
+          [
+            0.118884,
+            "kosi_c_n"
+          ],
+          [
+            0.131082,
+            "mune_c_n"
+          ],
+          [
+            0.223778,
+            "kubi_c_n"
+          ],
+          [
+            0.224104,
+            "face_c_n"
+          ]
+        ]
+      },
+      {
+        "frame": 105,
+        "effector": "ude3_l_n",
+        "nearestSourceBone": "ketu_c_n",
+        "scaledDistance": 0.154657,
+        "others": [
+          [
+            0.154657,
+            "kosi_c_n"
+          ],
+          [
+            0.182413,
+            "mune_c_n"
+          ],
+          [
+            0.27543,
+            "kubi_c_n"
+          ],
+          [
+            0.276199,
+            "face_c_n"
+          ]
+        ]
+      },
+      {
+        "frame": 106,
+        "effector": "ude3_l_n",
+        "nearestSourceBone": "ketu_c_n",
+        "scaledDistance": 0.234105,
+        "others": [
+          [
+            0.234105,
+            "kosi_c_n"
+          ],
+          [
+            0.261374,
+            "mune_c_n"
+          ],
+          [
+            0.34569,
+            "kubi_c_n"
+          ],
+          [
+            0.3463,
+            "face_c_n"
+          ]
+        ]
+      }
+    ],
+    "114": [
+      {
+        "frame": 112,
+        "effector": "ude3_r_n",
+        "nearestSourceBone": "face_c_n",
+        "scaledDistance": 0.149843,
+        "others": [
+          [
+            0.170105,
+            "kubi_c_n"
+          ],
+          [
+            0.263854,
+            "mune_c_n"
+          ],
+          [
+            0.328141,
+            "ketu_c_n"
+          ],
+          [
+            0.328141,
+            "kosi_c_n"
+          ]
+        ]
+      },
+      {
+        "frame": 113,
+        "effector": "ude3_r_n",
+        "nearestSourceBone": "face_c_n",
+        "scaledDistance": 0.098455,
+        "others": [
+          [
+            0.124091,
+            "kubi_c_n"
+          ],
+          [
+            0.234561,
+            "mune_c_n"
+          ],
+          [
+            0.306998,
+            "ketu_c_n"
+          ],
+          [
+            0.306998,
+            "kosi_c_n"
+          ]
+        ]
+      },
+      {
+        "frame": 114,
+        "effector": "ude3_r_n",
+        "nearestSourceBone": "face_c_n",
+        "scaledDistance": 0.111799,
+        "others": [
+          [
+            0.135981,
+            "kubi_c_n"
+          ],
+          [
+            0.235927,
+            "mune_c_n"
+          ],
+          [
+            0.307493,
+            "ketu_c_n"
+          ],
+          [
+            0.307493,
+            "kosi_c_n"
+          ]
+        ]
+      },
+      {
+        "frame": 115,
+        "effector": "ude3_r_n",
+        "nearestSourceBone": "face_c_n",
+        "scaledDistance": 0.191216,
+        "others": [
+          [
+            0.207795,
+            "kubi_c_n"
+          ],
+          [
+            0.282842,
+            "mune_c_n"
+          ],
+          [
+            0.347382,
+            "ketu_c_n"
+          ],
+          [
+            0.347382,
+            "kosi_c_n"
+          ]
+        ]
+      },
+      {
+        "frame": 116,
+        "effector": "ude3_r_n",
+        "nearestSourceBone": "face_c_n",
+        "scaledDistance": 0.372063,
+        "others": [
+          [
+            0.381762,
+            "kubi_c_n"
+          ],
+          [
+            0.425449,
+            "mune_c_n"
+          ],
+          [
+            0.473185,
+            "ketu_c_n"
+          ],
+          [
+            0.473185,
+            "kosi_c_n"
+          ]
+        ]
+      }
+    ],
+    "143": [
+      {
+        "frame": 141,
+        "effector": "knife",
+        "nearestSourceBone": "ketu_c_n",
+        "scaledDistance": 0.018205,
+        "others": [
+          [
+            0.018205,
+            "kosi_c_n"
+          ],
+          [
+            0.06849,
+            "mune_c_n"
+          ],
+          [
+            0.198321,
+            "kubi_c_n"
+          ],
+          [
+            0.215998,
+            "face_c_n"
+          ]
+        ]
+      },
+      {
+        "frame": 142,
+        "effector": "knife",
+        "nearestSourceBone": "ketu_c_n",
+        "scaledDistance": 0.060657,
+        "others": [
+          [
+            0.060657,
+            "kosi_c_n"
+          ],
+          [
+            0.104334,
+            "mune_c_n"
+          ],
+          [
+            0.223338,
+            "kubi_c_n"
+          ],
+          [
+            0.246856,
+            "face_c_n"
+          ]
+        ]
+      },
+      {
+        "frame": 143,
+        "effector": "knife",
+        "nearestSourceBone": "ketu_c_n",
+        "scaledDistance": 0.062847,
+        "others": [
+          [
+            0.062847,
+            "kosi_c_n"
+          ],
+          [
+            0.10494,
+            "mune_c_n"
+          ],
+          [
+            0.223526,
+            "kubi_c_n"
+          ],
+          [
+            0.247061,
+            "face_c_n"
+          ]
+        ]
+      },
+      {
+        "frame": 144,
+        "effector": "knife",
+        "nearestSourceBone": "ketu_c_n",
+        "scaledDistance": 0.066629,
+        "others": [
+          [
+            0.066629,
+            "kosi_c_n"
+          ],
+          [
+            0.105843,
+            "mune_c_n"
+          ],
+          [
+            0.22261,
+            "kubi_c_n"
+          ],
+          [
+            0.246014,
+            "face_c_n"
+          ]
+        ]
+      },
+      {
+        "frame": 145,
+        "effector": "knife",
+        "nearestSourceBone": "ketu_c_n",
+        "scaledDistance": 0.071629,
+        "others": [
+          [
+            0.071629,
+            "kosi_c_n"
+          ],
+          [
+            0.106348,
+            "mune_c_n"
+          ],
+          [
+            0.220191,
+            "kubi_c_n"
+          ],
+          [
+            0.24227,
+            "face_c_n"
+          ]
+        ]
+      }
+    ],
+    "178": [
+      {
+        "frame": 176,
+        "effector": "knife",
+        "nearestSourceBone": "ketu_c_n",
+        "scaledDistance": 0.046378,
+        "others": [
+          [
+            0.046378,
+            "kosi_c_n"
+          ],
+          [
+            0.070594,
+            "mune_c_n"
+          ],
+          [
+            0.192932,
+            "kubi_c_n"
+          ],
+          [
+            0.204647,
+            "face_c_n"
+          ]
+        ]
+      },
+      {
+        "frame": 177,
+        "effector": "knife",
+        "nearestSourceBone": "ketu_c_n",
+        "scaledDistance": 0.046462,
+        "others": [
+          [
+            0.046462,
+            "kosi_c_n"
+          ],
+          [
+            0.063116,
+            "mune_c_n"
+          ],
+          [
+            0.183959,
+            "kubi_c_n"
+          ],
+          [
+            0.189666,
+            "face_c_n"
+          ]
+        ]
+      },
+      {
+        "frame": 178,
+        "effector": "knife",
+        "nearestSourceBone": "ketu_c_n",
+        "scaledDistance": 0.153158,
+        "others": [
+          [
+            0.153158,
+            "kosi_c_n"
+          ],
+          [
+            0.202088,
+            "mune_c_n"
+          ],
+          [
+            0.308841,
+            "kubi_c_n"
+          ],
+          [
+            0.311553,
+            "face_c_n"
+          ]
+        ]
+      },
+      {
+        "frame": 179,
+        "effector": "knife",
+        "nearestSourceBone": "ketu_c_n",
+        "scaledDistance": 0.496935,
+        "others": [
+          [
+            0.496935,
+            "kosi_c_n"
+          ],
+          [
+            0.541879,
+            "mune_c_n"
+          ],
+          [
+            0.627332,
+            "face_c_n"
+          ],
+          [
+            0.627835,
+            "kubi_c_n"
+          ]
+        ]
+      },
+      {
+        "frame": 180,
+        "effector": "knife",
+        "nearestSourceBone": "ketu_c_n",
+        "scaledDistance": 0.719048,
+        "others": [
+          [
+            0.719048,
+            "kosi_c_n"
+          ],
+          [
+            0.75007,
+            "mune_c_n"
+          ],
+          [
+            0.80188,
+            "face_c_n"
+          ],
+          [
+            0.810902,
+            "kubi_c_n"
+          ]
+        ]
+      }
+    ]
+  },
+  "leftFootToHilt": [
+    {
+      "frame": 140,
+      "gap": 0.34259697794914246,
+      "trianglePairs": 0
+    },
+    {
+      "frame": 141,
+      "gap": 0.0,
+      "trianglePairs": 42
+    },
+    {
+      "frame": 142,
+      "gap": 0.017293421551585197,
+      "trianglePairs": 0
+    },
+    {
+      "frame": 143,
+      "gap": 0.038976170122623444,
+      "trianglePairs": 0
+    }
+  ],
+  "grip": {
+    "samples120Hz": 654,
+    "flightSamples": 509,
+    "maxAirbornePositionError": 9.54147136441983e-07,
+    "maxHeldError": 0.00034287052669527333,
+    "maxCorrectedError": 9.732637281899412e-07
+  },
+  "contacts": [
+    {
+      "frame": 12,
+      "effector": "knife",
+      "before": {
+        "samples": [
+          {
+            "frame": 10.0,
+            "gap": 0.41816074,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 10.25,
+            "gap": 0.38827902,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 10.5,
+            "gap": 0.35938743,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 10.75,
+            "gap": 0.32847252,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 11.0,
+            "gap": 0.28787476,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 11.25,
+            "gap": 0.23128109,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 11.5,
+            "gap": 0.1748812,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 11.75,
+            "gap": 0.12591234,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 12.0,
+            "gap": 0.09400144,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 12.25,
+            "gap": 0.08689994,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 12.5,
+            "gap": 0.11784164,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 12.75,
+            "gap": 0.17543788,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 13.0,
+            "gap": 0.2408426,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 13.25,
+            "gap": 0.29932222,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 13.5,
+            "gap": 0.36202523,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 13.75,
+            "gap": 0.41668433,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 14.0,
+            "gap": 0.46217424,
+            "trianglePairs": 0
+          }
+        ],
+        "surfacePoint": [
+          -0.0626152,
+          0.6801581,
+          0.0626546
+        ],
+        "strikePoint": [
+          -0.1087238,
+          0.6978492,
+          0.1426377
+        ],
+        "bone": "Bip01_Spine1",
+        "gap": 0.09400144,
+        "trianglePairs": 0
+      },
+      "after": {
+        "samples": [
+          {
+            "frame": 10.0,
+            "gap": 0.32065526,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 10.25,
+            "gap": 0.28636661,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 10.5,
+            "gap": 0.25238371,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 10.75,
+            "gap": 0.21884578,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 11.0,
+            "gap": 0.18581888,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 11.25,
+            "gap": 0.13828136,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 11.5,
+            "gap": 0.08232611,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 11.75,
+            "gap": 0.04170468,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 12.0,
+            "gap": 0.0,
+            "trianglePairs": 35
+          },
+          {
+            "frame": 12.25,
+            "gap": 0.03222782,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 12.5,
+            "gap": 0.08897886,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 12.75,
+            "gap": 0.15073907,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 13.0,
+            "gap": 0.21079782,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 13.25,
+            "gap": 0.26681864,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 13.5,
+            "gap": 0.32091126,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 13.75,
+            "gap": 0.37214753,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 14.0,
+            "gap": 0.41927642,
+            "trianglePairs": 0
+          }
+        ],
+        "surfacePoint": [
+          -0.0514217,
+          0.7314451,
+          0.130693
+        ],
+        "strikePoint": [
+          -0.0514217,
+          0.7314451,
+          0.130693
+        ],
+        "bone": "Bip01_Head",
+        "gap": 0.0,
+        "trianglePairs": 35
+      },
+      "effectPoint": [
+        -0.0514216,
+        0.7314450666666666,
+        0.1306929
+      ]
+    },
+    {
+      "frame": 22,
+      "effector": "knife",
+      "before": {
+        "samples": [
+          {
+            "frame": 20.0,
+            "gap": 0.23255946,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 20.25,
+            "gap": 0.18638511,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 20.5,
+            "gap": 0.14983936,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 20.75,
+            "gap": 0.0875034,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 21.0,
+            "gap": 0.03189833,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 21.25,
+            "gap": 0.06033225,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 21.5,
+            "gap": 0.08635398,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 21.75,
+            "gap": 0.15321214,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 22.0,
+            "gap": 0.23476204,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 22.25,
+            "gap": 0.28305987,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 22.5,
+            "gap": 0.31957513,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 22.75,
+            "gap": 0.34445179,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 23.0,
+            "gap": 0.37098342,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 23.25,
+            "gap": 0.39729309,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 23.5,
+            "gap": 0.4238525,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 23.75,
+            "gap": 0.4502984,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 24.0,
+            "gap": 0.47635609,
+            "trianglePairs": 0
+          }
+        ],
+        "surfacePoint": [
+          -0.0377125,
+          0.6940781,
+          -0.0852145
+        ],
+        "strikePoint": [
+          -0.267746,
+          0.7163108,
+          -0.043941
+        ],
+        "bone": "Bip01_Spine1",
+        "gap": 0.23476204,
+        "trianglePairs": 0
+      },
+      "after": {
+        "samples": [
+          {
+            "frame": 20.0,
+            "gap": 0.30929732,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 20.25,
+            "gap": 0.26427305,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 20.5,
+            "gap": 0.21922232,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 20.75,
+            "gap": 0.17614734,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 21.0,
+            "gap": 0.13936499,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 21.25,
+            "gap": 0.07866704,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 21.5,
+            "gap": 0.0280915,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 21.75,
+            "gap": 0.00431297,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 22.0,
+            "gap": 0.0,
+            "trianglePairs": 20
+          },
+          {
+            "frame": 22.25,
+            "gap": 0.04468962,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 22.5,
+            "gap": 0.0912751,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 22.75,
+            "gap": 0.13575582,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 23.0,
+            "gap": 0.18524992,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 23.25,
+            "gap": 0.2281294,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 23.5,
+            "gap": 0.27107924,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 23.75,
+            "gap": 0.31343481,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 24.0,
+            "gap": 0.35127118,
+            "trianglePairs": 0
+          }
+        ],
+        "surfacePoint": [
+          -0.0465286,
+          0.662977,
+          -0.0530759
+        ],
+        "strikePoint": [
+          -0.0465286,
+          0.662977,
+          -0.0530759
+        ],
+        "bone": "Bip01_Spine1",
+        "gap": 0.0,
+        "trianglePairs": 20
+      },
+      "effectPoint": [
+        -0.0465287,
+        0.6629769999999999,
+        -0.0530759
+      ]
+    },
+    {
+      "frame": 100,
+      "effector": "R_Hand",
+      "before": {
+        "samples": [
+          {
+            "frame": 98.0,
+            "gap": 0.18011367,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 98.25,
+            "gap": 0.15366672,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 98.5,
+            "gap": 0.12617099,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 98.75,
+            "gap": 0.09381378,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 99.0,
+            "gap": 0.05909237,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 99.25,
+            "gap": 0.02131495,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 99.5,
+            "gap": 0.0,
+            "trianglePairs": 15
+          },
+          {
+            "frame": 99.75,
+            "gap": 0.0,
+            "trianglePairs": 22
+          },
+          {
+            "frame": 100.0,
+            "gap": 0.0,
+            "trianglePairs": 30
+          },
+          {
+            "frame": 100.25,
+            "gap": 0.0,
+            "trianglePairs": 37
+          },
+          {
+            "frame": 100.5,
+            "gap": 0.0,
+            "trianglePairs": 13
+          },
+          {
+            "frame": 100.75,
+            "gap": 0.01059474,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 101.0,
+            "gap": 0.03049629,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 101.25,
+            "gap": 0.04656087,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 101.5,
+            "gap": 0.06615828,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 101.75,
+            "gap": 0.08800784,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 102.0,
+            "gap": 0.11163753,
+            "trianglePairs": 0
+          }
+        ],
+        "surfacePoint": [
+          -0.0745608,
+          0.6356027,
+          0.0652495
+        ],
+        "strikePoint": [
+          -0.0745608,
+          0.6356027,
+          0.0652495
+        ],
+        "bone": "Bip01_Spine1",
+        "gap": 0.0,
+        "trianglePairs": 30
+      },
+      "after": {
+        "samples": [
+          {
+            "frame": 98.0,
+            "gap": 0.18011369,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 98.25,
+            "gap": 0.15366672,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 98.5,
+            "gap": 0.12617098,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 98.75,
+            "gap": 0.09381376,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 99.0,
+            "gap": 0.0590924,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 99.25,
+            "gap": 0.02131501,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 99.5,
+            "gap": 0.0,
+            "trianglePairs": 15
+          },
+          {
+            "frame": 99.75,
+            "gap": 0.0,
+            "trianglePairs": 22
+          },
+          {
+            "frame": 100.0,
+            "gap": 0.0,
+            "trianglePairs": 30
+          },
+          {
+            "frame": 100.25,
+            "gap": 0.0,
+            "trianglePairs": 37
+          },
+          {
+            "frame": 100.5,
+            "gap": 0.0,
+            "trianglePairs": 13
+          },
+          {
+            "frame": 100.75,
+            "gap": 0.01059476,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 101.0,
+            "gap": 0.03049631,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 101.25,
+            "gap": 0.04656086,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 101.5,
+            "gap": 0.06615829,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 101.75,
+            "gap": 0.08800787,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 102.0,
+            "gap": 0.11163753,
+            "trianglePairs": 0
+          }
+        ],
+        "surfacePoint": [
+          -0.0745608,
+          0.5881585,
+          0.0652496
+        ],
+        "strikePoint": [
+          -0.0745608,
+          0.5881585,
+          0.0652496
+        ],
+        "bone": "Bip01_Spine1",
+        "gap": 0.0,
+        "trianglePairs": 30
+      },
+      "effectPoint": [
+        -0.0745608,
+        0.5881585333333332,
+        0.0652495
+      ]
+    },
+    {
+      "frame": 104,
+      "effector": "L_Hand",
+      "before": {
+        "samples": [
+          {
+            "frame": 102.0,
+            "gap": 0.00438216,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 102.25,
+            "gap": 0.0,
+            "trianglePairs": 18
+          },
+          {
+            "frame": 102.5,
+            "gap": 0.0,
+            "trianglePairs": 19
+          },
+          {
+            "frame": 102.75,
+            "gap": 0.0,
+            "trianglePairs": 30
+          },
+          {
+            "frame": 103.0,
+            "gap": 0.0,
+            "trianglePairs": 34
+          },
+          {
+            "frame": 103.25,
+            "gap": 0.0,
+            "trianglePairs": 28
+          },
+          {
+            "frame": 103.5,
+            "gap": 0.0,
+            "trianglePairs": 23
+          },
+          {
+            "frame": 103.75,
+            "gap": 0.0,
+            "trianglePairs": 20
+          },
+          {
+            "frame": 104.0,
+            "gap": 0.0,
+            "trianglePairs": 21
+          },
+          {
+            "frame": 104.25,
+            "gap": 0.0,
+            "trianglePairs": 20
+          },
+          {
+            "frame": 104.5,
+            "gap": 0.0,
+            "trianglePairs": 20
+          },
+          {
+            "frame": 104.75,
+            "gap": 0.0,
+            "trianglePairs": 2
+          },
+          {
+            "frame": 105.0,
+            "gap": 0.0,
+            "trianglePairs": 1
+          },
+          {
+            "frame": 105.25,
+            "gap": 0.01436759,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 105.5,
+            "gap": 0.02884084,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 105.75,
+            "gap": 0.0422149,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 106.0,
+            "gap": 0.05855626,
+            "trianglePairs": 0
+          }
+        ],
+        "surfacePoint": [
+          -0.0201832,
+          0.5136706,
+          0.0432358
+        ],
+        "strikePoint": [
+          -0.0201832,
+          0.5136706,
+          0.0432358
+        ],
+        "bone": "Bip01_Pelvis",
+        "gap": 0.0,
+        "trianglePairs": 21
+      },
+      "after": {
+        "samples": [
+          {
+            "frame": 102.0,
+            "gap": 0.00438216,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 102.25,
+            "gap": 0.0,
+            "trianglePairs": 18
+          },
+          {
+            "frame": 102.5,
+            "gap": 0.0,
+            "trianglePairs": 19
+          },
+          {
+            "frame": 102.75,
+            "gap": 0.0,
+            "trianglePairs": 30
+          },
+          {
+            "frame": 103.0,
+            "gap": 0.0,
+            "trianglePairs": 34
+          },
+          {
+            "frame": 103.25,
+            "gap": 0.0,
+            "trianglePairs": 28
+          },
+          {
+            "frame": 103.5,
+            "gap": 0.0,
+            "trianglePairs": 23
+          },
+          {
+            "frame": 103.75,
+            "gap": 0.0,
+            "trianglePairs": 20
+          },
+          {
+            "frame": 104.0,
+            "gap": 0.0,
+            "trianglePairs": 21
+          },
+          {
+            "frame": 104.25,
+            "gap": 0.0,
+            "trianglePairs": 20
+          },
+          {
+            "frame": 104.5,
+            "gap": 0.0,
+            "trianglePairs": 20
+          },
+          {
+            "frame": 104.75,
+            "gap": 0.0,
+            "trianglePairs": 4
+          },
+          {
+            "frame": 105.0,
+            "gap": 0.0,
+            "trianglePairs": 1
+          },
+          {
+            "frame": 105.25,
+            "gap": 0.0139387,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 105.5,
+            "gap": 0.0283001,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 105.75,
+            "gap": 0.04128498,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 106.0,
+            "gap": 0.05730312,
+            "trianglePairs": 0
+          }
+        ],
+        "surfacePoint": [
+          -0.0201832,
+          0.4566766,
+          0.0432358
+        ],
+        "strikePoint": [
+          -0.0201832,
+          0.4566766,
+          0.0432358
+        ],
+        "bone": "Bip01_Pelvis",
+        "gap": 0.0,
+        "trianglePairs": 21
+      },
+      "effectPoint": [
+        -0.0201832,
+        0.4566766,
+        0.0432358
+      ]
+    },
+    {
+      "frame": 114,
+      "effector": "R_Hand",
+      "before": {
+        "samples": [
+          {
+            "frame": 112.0,
+            "gap": 0.05521156,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 112.25,
+            "gap": 0.03746764,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 112.5,
+            "gap": 0.01804155,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 112.75,
+            "gap": 0.00155671,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 113.0,
+            "gap": 0.0,
+            "trianglePairs": 24
+          },
+          {
+            "frame": 113.25,
+            "gap": 0.0,
+            "trianglePairs": 16
+          },
+          {
+            "frame": 113.5,
+            "gap": 0.00266366,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 113.75,
+            "gap": 0.00618015,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 114.0,
+            "gap": 0.00578269,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 114.25,
+            "gap": 0.02067456,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 114.5,
+            "gap": 0.03847316,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 114.75,
+            "gap": 0.05857994,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 115.0,
+            "gap": 0.0798316,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 115.25,
+            "gap": 0.13855843,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 115.5,
+            "gap": 0.19333367,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 115.75,
+            "gap": 0.24053821,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 116.0,
+            "gap": 0.27759787,
+            "trianglePairs": 0
+          }
+        ],
+        "surfacePoint": [
+          -0.0556638,
+          0.7932529,
+          0.1923974
+        ],
+        "strikePoint": [
+          -0.0520227,
+          0.7928479,
+          0.1968715
+        ],
+        "bone": "Bip01_Head",
+        "gap": 0.00578269,
+        "trianglePairs": 0
+      },
+      "after": {
+        "samples": [
+          {
+            "frame": 112.0,
+            "gap": 0.04908952,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 112.25,
+            "gap": 0.02959059,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 112.5,
+            "gap": 0.00893925,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 112.75,
+            "gap": 0.0,
+            "trianglePairs": 2
+          },
+          {
+            "frame": 113.0,
+            "gap": 0.0,
+            "trianglePairs": 27
+          },
+          {
+            "frame": 113.25,
+            "gap": 0.0,
+            "trianglePairs": 23
+          },
+          {
+            "frame": 113.5,
+            "gap": 0.0,
+            "trianglePairs": 22
+          },
+          {
+            "frame": 113.75,
+            "gap": 0.0,
+            "trianglePairs": 10
+          },
+          {
+            "frame": 114.0,
+            "gap": 0.0,
+            "trianglePairs": 6
+          },
+          {
+            "frame": 114.25,
+            "gap": 0.01235013,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 114.5,
+            "gap": 0.02961319,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 114.75,
+            "gap": 0.04947054,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 115.0,
+            "gap": 0.07023276,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 115.25,
+            "gap": 0.12977044,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 115.5,
+            "gap": 0.18604073,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 115.75,
+            "gap": 0.23490557,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 116.0,
+            "gap": 0.27372414,
+            "trianglePairs": 0
+          }
+        ],
+        "surfacePoint": [
+          -0.0448343,
+          0.7747511,
+          0.1843184
+        ],
+        "strikePoint": [
+          -0.0448343,
+          0.7747511,
+          0.1843184
+        ],
+        "bone": "Bip01_Head",
+        "gap": 0.0,
+        "trianglePairs": 6
+      },
+      "effectPoint": [
+        -0.0448343,
+        0.7747510666666666,
+        0.1843184
+      ]
+    },
+    {
+      "frame": 143,
+      "effector": "knife",
+      "before": {
+        "samples": [
+          {
+            "frame": 141.0,
+            "gap": 0.0,
+            "trianglePairs": 20
+          },
+          {
+            "frame": 141.25,
+            "gap": 0.0,
+            "trianglePairs": 20
+          },
+          {
+            "frame": 141.5,
+            "gap": 0.0,
+            "trianglePairs": 20
+          },
+          {
+            "frame": 141.75,
+            "gap": 0.0,
+            "trianglePairs": 20
+          },
+          {
+            "frame": 142.0,
+            "gap": 0.0,
+            "trianglePairs": 20
+          },
+          {
+            "frame": 142.25,
+            "gap": 0.0,
+            "trianglePairs": 18
+          },
+          {
+            "frame": 142.5,
+            "gap": 0.0,
+            "trianglePairs": 18
+          },
+          {
+            "frame": 142.75,
+            "gap": 0.00286693,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 143.0,
+            "gap": 0.0,
+            "trianglePairs": 17
+          },
+          {
+            "frame": 143.25,
+            "gap": 0.0,
+            "trianglePairs": 17
+          },
+          {
+            "frame": 143.5,
+            "gap": 0.0,
+            "trianglePairs": 15
+          },
+          {
+            "frame": 143.75,
+            "gap": 9.585e-05,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 144.0,
+            "gap": 0.00032059,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 144.25,
+            "gap": 0.00031309,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 144.5,
+            "gap": 0.00030587,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 144.75,
+            "gap": 0.00029889,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 145.0,
+            "gap": 0.00029212,
+            "trianglePairs": 0
+          }
+        ],
+        "surfacePoint": [
+          0.0651817,
+          0.5406675,
+          -0.0135443
+        ],
+        "strikePoint": [
+          0.0651817,
+          0.5406675,
+          -0.0135443
+        ],
+        "bone": "Bip01_Pelvis",
+        "gap": 0.0,
+        "trianglePairs": 17
+      },
+      "after": {
+        "samples": [
+          {
+            "frame": 141.0,
+            "gap": 0.00241731,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 141.25,
+            "gap": 0.0,
+            "trianglePairs": 15
+          },
+          {
+            "frame": 141.5,
+            "gap": 0.0,
+            "trianglePairs": 23
+          },
+          {
+            "frame": 141.75,
+            "gap": 0.0,
+            "trianglePairs": 19
+          },
+          {
+            "frame": 142.0,
+            "gap": 0.0,
+            "trianglePairs": 20
+          },
+          {
+            "frame": 142.25,
+            "gap": 0.0,
+            "trianglePairs": 22
+          },
+          {
+            "frame": 142.5,
+            "gap": 0.0,
+            "trianglePairs": 22
+          },
+          {
+            "frame": 142.75,
+            "gap": 0.0,
+            "trianglePairs": 20
+          },
+          {
+            "frame": 143.0,
+            "gap": 0.0,
+            "trianglePairs": 20
+          },
+          {
+            "frame": 143.25,
+            "gap": 0.0,
+            "trianglePairs": 20
+          },
+          {
+            "frame": 143.5,
+            "gap": 0.0,
+            "trianglePairs": 20
+          },
+          {
+            "frame": 143.75,
+            "gap": 0.0,
+            "trianglePairs": 20
+          },
+          {
+            "frame": 144.0,
+            "gap": 0.0,
+            "trianglePairs": 20
+          },
+          {
+            "frame": 144.25,
+            "gap": 0.0,
+            "trianglePairs": 20
+          },
+          {
+            "frame": 144.5,
+            "gap": 0.0,
+            "trianglePairs": 26
+          },
+          {
+            "frame": 144.75,
+            "gap": 0.0,
+            "trianglePairs": 22
+          },
+          {
+            "frame": 145.0,
+            "gap": 0.0,
+            "trianglePairs": 22
+          }
+        ],
+        "surfacePoint": [
+          -0.0791605,
+          0.5363965,
+          -0.0093635
+        ],
+        "strikePoint": [
+          -0.0791605,
+          0.5363965,
+          -0.0093635
+        ],
+        "bone": "Bip01_Spine",
+        "gap": 0.0,
+        "trianglePairs": 20
+      },
+      "effectPoint": [
+        -0.0791605,
+        0.5363965,
+        -0.0093635
+      ]
+    },
+    {
+      "frame": 178,
+      "effector": "knife",
+      "before": {
+        "samples": [
+          {
+            "frame": 176.0,
+            "gap": 0.0,
+            "trianglePairs": 18
+          },
+          {
+            "frame": 176.25,
+            "gap": 0.0,
+            "trianglePairs": 18
+          },
+          {
+            "frame": 176.5,
+            "gap": 0.0,
+            "trianglePairs": 20
+          },
+          {
+            "frame": 176.75,
+            "gap": 0.0,
+            "trianglePairs": 18
+          },
+          {
+            "frame": 177.0,
+            "gap": 0.0,
+            "trianglePairs": 18
+          },
+          {
+            "frame": 177.25,
+            "gap": 0.0,
+            "trianglePairs": 15
+          },
+          {
+            "frame": 177.5,
+            "gap": 0.0300081,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 177.75,
+            "gap": 0.06055103,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 178.0,
+            "gap": 0.08765521,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 178.25,
+            "gap": 0.13371216,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 178.5,
+            "gap": 0.20705469,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 178.75,
+            "gap": 0.29010299,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 179.0,
+            "gap": 0.36952236,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 179.25,
+            "gap": 0.42659912,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 179.5,
+            "gap": 0.47338781,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 179.75,
+            "gap": 0.5182274,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 180.0,
+            "gap": 0.56039089,
+            "trianglePairs": 0
+          }
+        ],
+        "surfacePoint": [
+          -0.0908347,
+          0.5256597,
+          -0.0224111
+        ],
+        "strikePoint": [
+          -0.1740661,
+          0.5498876,
+          -0.0094118
+        ],
+        "bone": "Bip01_Pelvis",
+        "gap": 0.08765521,
+        "trianglePairs": 0
+      },
+      "after": {
+        "samples": [
+          {
+            "frame": 176.0,
+            "gap": 0.0,
+            "trianglePairs": 18
+          },
+          {
+            "frame": 176.25,
+            "gap": 0.0,
+            "trianglePairs": 20
+          },
+          {
+            "frame": 176.5,
+            "gap": 0.0,
+            "trianglePairs": 20
+          },
+          {
+            "frame": 176.75,
+            "gap": 0.0,
+            "trianglePairs": 18
+          },
+          {
+            "frame": 177.0,
+            "gap": 0.0,
+            "trianglePairs": 18
+          },
+          {
+            "frame": 177.25,
+            "gap": 0.0,
+            "trianglePairs": 20
+          },
+          {
+            "frame": 177.5,
+            "gap": 0.0,
+            "trianglePairs": 18
+          },
+          {
+            "frame": 177.75,
+            "gap": 0.0,
+            "trianglePairs": 18
+          },
+          {
+            "frame": 178.0,
+            "gap": 0.0,
+            "trianglePairs": 19
+          },
+          {
+            "frame": 178.25,
+            "gap": 0.05694738,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 178.5,
+            "gap": 0.14181642,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 178.75,
+            "gap": 0.2286088,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 179.0,
+            "gap": 0.30122975,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 179.25,
+            "gap": 0.35664231,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 179.5,
+            "gap": 0.41046798,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 179.75,
+            "gap": 0.46193203,
+            "trianglePairs": 0
+          },
+          {
+            "frame": 180.0,
+            "gap": 0.51032764,
+            "trianglePairs": 0
+          }
+        ],
+        "surfacePoint": [
+          -0.0910788,
+          0.4937287,
+          -0.021847
+        ],
+        "strikePoint": [
+          -0.0910788,
+          0.4937287,
+          -0.021847
+        ],
+        "bone": "Bip01_Pelvis",
+        "gap": 0.0,
+        "trianglePairs": 19
+      },
+      "effectPoint": [
+        -0.0910788,
+        0.4937287333333333,
+        -0.021847
+      ]
+    }
+  ],
+  "cmnSha256": "879e220da3552c52ab763dc12a1b06a930124aad2d17c829c9e796dfbf0152fd",
+  "checksums": {
+    "Majima_MadDog_HeatDosuGorou.x": {
+      "before": "80582ebdf1f5375831b88c3c373b0878b8b7b20d59f96038ef15fc25633af79b",
+      "after": "1c70e47670c0e4b7935fe2ad8fd19be523894ebbd1e2010230de5c5f17b9f0a8",
+      "beforeGrounding": "5aa70fc58ad683c0efb341ba8f28fdcc1f5fbaf1e8239459d0a7abd7f9702175"
+    },
+    "Majima_MadDog_HeatDosuGorouVictim.x": {
+      "before": "2259015d0c623c01d49c5a893d0339b61451e473d257744fa273c2a0dd24049e",
+      "after": "412c9409c1ead91c62269a2b5569cfd047bebde76da2bc5b74d7152920870ab8",
+      "beforeGrounding": "6c1399b7c02af678b1cd22ad98607d86de12fbfaf42dbbc191083c642fceaf3e"
+    },
+    "MajimaMadDogHeatEffects.lua": {
+      "before": "3daa38e5b7393ad881637261218de21cba5ad3a6e25b2fdcb4eb716a3e32390a",
+      "after": "395a4de34e8613498c76ce64202942ca470a44a9a3e5eddcfe969c8e31989f65",
+      "beforeGrounding": "c12669957fc2d7d4f8b1a11726571306a1621bd873344ee085258057e45a54d4",
+      "beforeSpacing": "6af173c99031a5afdbac28abc3a7f5f81d387910bbcbbeba340f35511a919b90"
+    }
+  },
+  "correctionWindows": {
+    "12": [
+      5,
+      17
+    ],
+    "22": [
+      17,
+      29
+    ],
+    "114": [
+      110,
+      118
+    ],
+    "178": [
+      174,
+      185
+    ]
+  },
+  "note": "Offline B42 skinning at the scheduled paths. Triangle intersections are exact; a nonzero separation is the minimum tested vertex-to-opposing-triangle distance in native model units. Mesh labels use dominant summed skin weight. Damage on frame 143 is measured with the kicked dagger. Source control distances compare the original GMT end effector to the nearest source trunk joint, not to a surface. The initial arm and torso fit is retained as a separate baseline. The grounding pass kept both paths. Version 2.1.2 adjusts the victim lateral path on frames 121-171 and the sixth feedback point. See majima-kick-spacing.json for foot to torso measurements and majima-knife-spacing.json for hilt contact.",
+  "passed": true,
+  "motionPathSha256": {
+    "before": "44f4d8645a03fac4a8748831d1e7f43ffbacaa34dc24473902160428e257a27f",
+    "after": "fa1c068183ea3181009370642d51beab594e2e264d01c73a7f03905b720c0383"
+  },
+  "initialFitMotion": [
+    {
+      "changedBones": [
+        "Bip01_Spine1",
+        "Bip01_Neck",
+        "Bip01_R_Clavicle",
+        "Bip01_R_UpperArm",
+        "Bip01_R_Forearm",
+        "Bip01_R_Hand",
+        "Bip01_Prop1"
+      ],
+      "maxLocalRotationDegrees": {
+        "Bip01_Spine1": 18.1729767491735,
+        "Bip01_Neck": 6.006575077814994,
+        "Bip01_R_Clavicle": 9.308084470697704,
+        "Bip01_R_UpperArm": 18.21863485622774,
+        "Bip01_R_Forearm": 16.08708649552309,
+        "Bip01_R_Hand": 15.152684173666785,
+        "Bip01_Prop1": 27.254080373373338
+      },
+      "maxAdjacentCorrectionDegrees": {
+        "Bip01_Spine1": 6.635299967330192,
+        "Bip01_Neck": 2.192930630445324,
+        "Bip01_R_Clavicle": 3.6905074491351533,
+        "Bip01_R_UpperArm": 7.089284285327545,
+        "Bip01_R_Forearm": 6.378227868670191,
+        "Bip01_R_Hand": 6.007878363285998,
+        "Bip01_Prop1": 10.093109701632182
+      },
+      "outsideWindowsUnchanged": true,
+      "rootAndLegTracksUnchanged": true,
+      "skeletonRestAndScalePreserved": true
+    },
+    {
+      "changedBones": [
+        "Bip01_Spine1"
+      ],
+      "maxLocalRotationDegrees": {
+        "Bip01_Spine1": 18.057003552161266
+      },
+      "maxAdjacentCorrectionDegrees": {
+        "Bip01_Spine1": 6.592912240227916
+      },
+      "outsideWindowsUnchanged": true,
+      "rootAndLegTracksUnchanged": true,
+      "skeletonRestAndScalePreserved": true
+    }
+  ],
+  "initialFitMovement": [
+    {
+      "nativeFloorFrames": 291,
+      "lowestPoint": -0.004734674468636513,
+      "unchangedExitFrames": 106,
+      "identicalWorldLegMatrices": 2328,
+      "peakDisplacementPerFrame": {
+        "12": {
+          "Bip01_Head": {
+            "before": 0.037854226247644396,
+            "after": 0.030689014537121875,
+            "maxAddedStep": 0.014327514364809254
+          },
+          "Bip01_Spine1": {
+            "before": 0.03436622646940562,
+            "after": 0.03436622646940562,
+            "maxAddedStep": 0.0
+          },
+          "Bip01_R_Hand": {
+            "before": 0.13221231686439425,
+            "after": 0.13693390169091707,
+            "maxAddedStep": 0.02294132516681571
+          },
+          "bladeTip": {
+            "before": 0.283929828461573,
+            "after": 0.2869042597258788,
+            "maxAddedStep": 0.03814789524154825
+          }
+        },
+        "22": {
+          "Bip01_Head": {
+            "before": 0.036142613215063533,
+            "after": 0.036142613215063533,
+            "maxAddedStep": 0.006321446248322115
+          },
+          "Bip01_Spine1": {
+            "before": 0.0288587498278626,
+            "after": 0.0288587498278626,
+            "maxAddedStep": 0.0
+          },
+          "Bip01_R_Hand": {
+            "before": 0.1471573477722476,
+            "after": 0.14508957710998693,
+            "maxAddedStep": 0.06112959945860824
+          },
+          "bladeTip": {
+            "before": 0.3349343324619555,
+            "after": 0.3335815550614453,
+            "maxAddedStep": 0.14504836338507848
+          }
+        },
+        "114": {
+          "Bip01_Head": {
+            "before": 0.02085472840867782,
+            "after": 0.02085472840867782,
+            "maxAddedStep": 0.0
+          },
+          "Bip01_Spine1": {
+            "before": 0.0185863523159041,
+            "after": 0.0185863523159041,
+            "maxAddedStep": 0.0
+          },
+          "Bip01_R_Hand": {
+            "before": 0.1844217633593101,
+            "after": 0.1886998463612599,
+            "maxAddedStep": 0.008947057533963937
+          }
+        },
+        "178": {
+          "Bip01_Head": {
+            "before": 0.0362124228536122,
+            "after": 0.0362124228536122,
+            "maxAddedStep": 0.0
+          },
+          "Bip01_Spine1": {
+            "before": 0.02775920130130844,
+            "after": 0.02775920130130844,
+            "maxAddedStep": 0.0
+          },
+          "Bip01_R_Hand": {
+            "before": 0.13893474153469074,
+            "after": 0.14847357907126116,
+            "maxAddedStep": 0.04428762587547886
+          },
+          "bladeTip": {
+            "before": 0.33125746439955994,
+            "after": 0.35969487174303255,
+            "maxAddedStep": 0.040815020476343264
+          }
+        }
+      }
+    },
+    {
+      "nativeFloorFrames": 291,
+      "lowestPoint": -0.02549942024052143,
+      "unchangedExitFrames": 106,
+      "identicalWorldLegMatrices": 2328,
+      "peakDisplacementPerFrame": {
+        "12": {
+          "Bip01_Head": {
+            "before": 0.028076493632958142,
+            "after": 0.041545548119057134,
+            "maxAddedStep": 0.018135200441047154
+          },
+          "Bip01_Spine1": {
+            "before": 0.015052765624797609,
+            "after": 0.015052765624797609,
+            "maxAddedStep": 0.0
+          },
+          "Bip01_R_Hand": {
+            "before": 0.0313984445152186,
+            "after": 0.02943365023509873,
+            "maxAddedStep": 0.01233795704879592
+          }
+        },
+        "22": {
+          "Bip01_Head": {
+            "before": 0.028076493632958142,
+            "after": 0.030801980367344817,
+            "maxAddedStep": 0.009430464390312495
+          },
+          "Bip01_Spine1": {
+            "before": 0.025896048505437294,
+            "after": 0.025896048505437294,
+            "maxAddedStep": 0.0
+          },
+          "Bip01_R_Hand": {
+            "before": 0.08082926034160819,
+            "after": 0.06944795987958187,
+            "maxAddedStep": 0.015235414602306527
+          }
+        }
+      }
+    }
+  ],
+  "groundedMotion": [
+    {
+      "inputSha256": "5aa70fc58ad683c0efb341ba8f28fdcc1f5fbaf1e8239459d0a7abd7f9702175",
+      "sha256": "1c70e47670c0e4b7935fe2ad8fd19be523894ebbd1e2010230de5c5f17b9f0a8",
+      "gmt": "h23150_000_4.gmt",
+      "gmtSha256": "74d772903b0bec46426921a1644c03f848cb321c4dcb417c5965e010aa8dd9fc",
+      "frames": 291,
+      "preservedSourceArcs": [
+        [
+          51,
+          60
+        ]
+      ],
+      "changedChannels": {
+        "Bip01": {
+          "2": 207
+        },
+        "Bip01_L_Thigh": {
+          "0": 8
+        },
+        "Bip01_L_Calf": {
+          "0": 8
+        },
+        "Bip01_L_Foot": {
+          "0": 8
+        },
+        "Bip01_R_Thigh": {
+          "0": 8
+        },
+        "Bip01_R_Calf": {
+          "0": 8
+        },
+        "Bip01_R_Foot": {
+          "0": 8
+        },
+        "Bip01_Prop1": {
+          "2": 251
+        },
+        "Bip01_DressFront": {
+          "0": 165
+        },
+        "Bip01_DressBack": {
+          "0": 142
+        }
+      },
+      "maximumAdditionalJointTurnDegrees": {
+        "Bip01_L_Thigh": 1.82085442043843,
+        "Bip01_L_Calf": 3.542450786627681,
+        "Bip01_L_Foot": 1.7861345206551034,
+        "Bip01_R_Thigh": 0.965899838573252,
+        "Bip01_R_Calf": 1.9607722744340423,
+        "Bip01_R_Foot": 1.0202813194013065,
+        "Bip01_DressFront": 36.38478330224186,
+        "Bip01_DressBack": 35.26853148842311
+      },
+      "maximumAdjacentCorrectionDegrees": {
+        "Bip01_L_Thigh": 1.82085442043843,
+        "Bip01_L_Calf": 3.542450786627681,
+        "Bip01_L_Foot": 1.7861345206551034,
+        "Bip01_R_Thigh": 0.965899838573252,
+        "Bip01_R_Calf": 1.9607722744340423,
+        "Bip01_R_Foot": 1.0202813194013065,
+        "Bip01_DressFront": 12.916750998202193,
+        "Bip01_DressBack": 9.9137875923274
+      },
+      "groundedPeakBefore": [
+        0.110515,
+        103
+      ],
+      "groundedPeakAfter": [
+        0.029104,
+        175
+      ],
+      "groundedAbove04Before": [
+        [
+          6,
+          9
+        ],
+        [
+          18,
+          25
+        ],
+        [
+          28,
+          37
+        ],
+        [
+          81,
+          90
+        ],
+        [
+          93,
+          107
+        ],
+        [
+          113,
+          116
+        ],
+        [
+          120,
+          125
+        ],
+        [
+          130,
+          131
+        ],
+        [
+          176,
+          180
+        ],
+        [
+          189,
+          280
+        ]
+      ],
+      "groundedAbove04After": []
+    },
+    {
+      "inputSha256": "6c1399b7c02af678b1cd22ad98607d86de12fbfaf42dbbc191083c642fceaf3e",
+      "sha256": "412c9409c1ead91c62269a2b5569cfd047bebde76da2bc5b74d7152920870ab8",
+      "gmt": "h23150_000_6.gmt",
+      "gmtSha256": "1193056b960190046d2f3097a4d8d41fe558b00f6d5fce051b4a8b1a28c6715f",
+      "frames": 291,
+      "preservedSourceArcs": [],
+      "changedChannels": {
+        "Bip01": {
+          "2": 170
+        },
+        "Bip01_L_Thigh": {
+          "0": 75
+        },
+        "Bip01_L_Calf": {
+          "0": 75
+        },
+        "Bip01_L_Foot": {
+          "0": 75
+        },
+        "Bip01_R_Thigh": {
+          "0": 75
+        },
+        "Bip01_R_Calf": {
+          "0": 75
+        },
+        "Bip01_R_Foot": {
+          "0": 75
+        },
+        "Bip01_DressFront": {
+          "0": 39
+        },
+        "Bip01_DressBack": {
+          "0": 34
+        }
+      },
+      "maximumAdditionalJointTurnDegrees": {
+        "Bip01_L_Thigh": 10.381419442808923,
+        "Bip01_L_Calf": 20.144403983388088,
+        "Bip01_L_Foot": 10.258159984602504,
+        "Bip01_R_Thigh": 11.604361732512332,
+        "Bip01_R_Calf": 23.272801108759495,
+        "Bip01_R_Foot": 12.099346311042478,
+        "Bip01_DressFront": 68.76961776834202,
+        "Bip01_DressBack": 64.2115471019941
+      },
+      "maximumAdjacentCorrectionDegrees": {
+        "Bip01_L_Thigh": 2.6773360012594196,
+        "Bip01_L_Calf": 5.889143561663439,
+        "Bip01_L_Foot": 3.35402879638822,
+        "Bip01_R_Thigh": 3.3484227740864045,
+        "Bip01_R_Calf": 5.5697603420218105,
+        "Bip01_R_Foot": 3.5565653230691585,
+        "Bip01_DressFront": 14.325291287348223,
+        "Bip01_DressBack": 22.37831157863738
+      },
+      "groundedPeakBefore": [
+        0.239841,
+        215
+      ],
+      "groundedPeakAfter": [
+        0.026451,
+        150
+      ],
+      "groundedAbove04Before": [
+        [
+          40,
+          40
+        ],
+        [
+          84,
+          95
+        ],
+        [
+          102,
+          102
+        ],
+        [
+          111,
+          111
+        ],
+        [
+          206,
+          241
+        ]
+      ],
+      "groundedAbove04After": []
+    }
+  ]
+}

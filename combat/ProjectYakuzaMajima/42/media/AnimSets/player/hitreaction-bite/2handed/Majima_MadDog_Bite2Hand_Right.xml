@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<animNode>
+  <m_Name>Majima_MadDog_Bite2Hand_Right</m_Name>
+  <m_AnimName>Majima_MadDog_Bite2Hand_Right</m_AnimName>
+  <m_Looped>false</m_Looped>
+  <m_BlendTime>0.20</m_BlendTime>
+  <m_SpeedScale>1.12</m_SpeedScale>
+  <m_Events x_name="72af7f53-65a1-4ccf-bcf7-c81c4c89117c">
+    <m_EventName>PushAwayZombie</m_EventName>
+    <m_TimePc>0.47</m_TimePc>
+    <m_ParameterValue />
+  </m_Events>
+  <m_Conditions x_name="d5e242ad-5f90-4283-86da-b7675e014cdc">
+    <m_Name>hitreaction</m_Name>
+    <m_Type>STRING</m_Type>
+    <m_Value>BiteRIGHT</m_Value>
+  </m_Conditions>
+  <m_Conditions x_name="9cd6782c-c2fa-445d-a948-26d0f09c93ca">
+    <m_Name>Weapon</m_Name>
+    <m_Type>STRING</m_Type>
+    <m_Value>2handed</m_Value>
+  </m_Conditions>
+  <m_Conditions x_name="4f1c5b4f-aaea-43d1-b076-448b398bed81">
+    <m_Name>fromBehind</m_Name>
+    <m_Type>BOOL</m_Type>
+    <m_Value>false</m_Value>
+  </m_Conditions>
+  <m_Conditions>
+    <m_Name>MajimaMadDogReaction</m_Name>
+    <m_Type>BOOL</m_Type>
+    <m_Value>true</m_Value>
+  </m_Conditions>
+  <m_Conditions>
+    <m_Name>ProjectYakuzaHeatRushVictim</m_Name>
+    <m_Type>BOOL</m_Type>
+    <m_Value>false</m_Value>
+  </m_Conditions>
+  <m_Conditions>
+    <m_Name>ProjectYakuzaGrabbed</m_Name>
+    <m_Type>BOOL</m_Type>
+    <m_Value>false</m_Value>
+  </m_Conditions>
+  <m_Priority>2</m_Priority>
+  <m_ConditionPriority>130</m_ConditionPriority>
+</animNode>

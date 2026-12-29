@@ -1,0 +1,64 @@
+module Base
+{
+    model PYK_GuitarRed
+    {
+        mesh = weapons/2handed/Guitar_ElectricBlack,
+        texture = weapons/2handed/Guitar_ElectricRed,
+        attachment Bip01_Prop2
+        {
+            offset = 0.107983 -0.009445 -0.080403,
+            rotate = -8.3532 16.8411 3.8201,
+        }
+    }
+
+    model PYK_GuitarBlack
+    {
+        mesh = weapons/2handed/Guitar_ElectricBlack,
+        texture = weapons/2handed/Guitar_ElectricBlack,
+        attachment Bip01_Prop2
+        {
+            offset = 0.107983 -0.009445 -0.080403,
+            rotate = -8.3532 16.8411 3.8201,
+        }
+    }
+
+    model PYK_Microphone
+    {
+        mesh = WorldItems/Microphone,
+        texture = WorldItems/Microphone,
+        scale = 0.09,
+        attachment Bip01_Prop1
+        {
+            offset = -0.065077 0.078249 0.020042,
+            rotate = -139.6715 12.5412 -111.3152,
+        }
+    }
+
+    model PYK_MicrophoneIdle
+    {
+        mesh = WorldItems/Microphone,
+        texture = WorldItems/Microphone,
+        scale = 0.09,
+        attachment Bip01_Prop1
+        {
+            offset = -0.008754 0.01942 0.010222,
+            rotate = -27.1366 -77.478 -114.1936,
+        }
+    }
+
+    animation PYK_VocalLoop
+    {
+        CopyFrames
+        {
+            frame = 1,
+            source = Bob_EmoteBlowHarmonica_R,
+            sourceFrame1 = 18,
+            sourceFrame2 = 45,
+        }
+        CopyFrame { frame = 34, source = Bob_EmoteBlowHarmonica_R, sourceFrame = 39, }
+        CopyFrame { frame = 40, source = Bob_EmoteBlowHarmonica_R, sourceFrame = 33, }
+        CopyFrame { frame = 46, source = Bob_EmoteBlowHarmonica_R, sourceFrame = 27, }
+        CopyFrame { frame = 52, source = Bob_EmoteBlowHarmonica_R, sourceFrame = 21, }
+        CopyFrame { frame = 55, source = Bob_EmoteBlowHarmonica_R, sourceFrame = 18, }
+    }
+}

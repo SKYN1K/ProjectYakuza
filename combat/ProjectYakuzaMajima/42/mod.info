@@ -1,0 +1,6 @@
+name=Project Yakuza - Goro Majima
+id=ProjectYakuzaMajima
+require=ProjectYakuza
+version=2.4.1
+icon=media/textures/Majima/MajimaPortrait.png
+description=Fight in Thug, Slugger, Breaker or Mad Dog of Shimano. Each style has its own rush combos, finishers, Heat Actions and Yakuza 0 HUD. In single player, right-click a carried item and choose Ready for Heat. The Heat Action Library is optional.

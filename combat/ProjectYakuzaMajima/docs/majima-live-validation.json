@@ -1,0 +1,113 @@
+{
+  "projectZomboid": "42.22.2",
+  "projectYakuza": "1.2.22",
+  "mod": "2.1.2",
+  "scope": "Ordinary strikes, gear and HUD were tested in single player on 2.1.1. The original fixture and logs were rechecked against that archived runtime. All files outside the two paired Heat tables and version metadata are identical. The new paired Heat tests use the extracted 2.1.2 archive and are reported separately in Majima - Live checks/release-test.json.",
+  "testedVersion": "2.1.1",
+  "testedArchiveSha256": "a846127e35e55d2b6456828435140a7ffdd8a1c1ba197ac0457595a24e8628cd",
+  "fixtureSha256": "6257642aca34ac766bddee57e30ccaae5060fb45e6c3fad74698d043f9f971d4",
+  "unchangedFiles": 1552,
+  "releaseRuntimeSha256": "00c25a924a51eb553b7a22e8965f987dff11e8fbe3d68aebe0e8d489f57224d3",
+  "changedFiles": {
+    "media/lua/client/ProjectYakuza/MajimaMadDogHeatEffects.lua": {
+      "before": "6af173c99031a5afdbac28abc3a7f5f81d387910bbcbbeba340f35511a919b90",
+      "after": "395a4de34e8613498c76ce64202942ca470a44a9a3e5eddcfe969c8e31989f65"
+    },
+    "media/lua/shared/ProjectYakuza/MajimaMadDogHeatPaths.lua": {
+      "before": "44f4d8645a03fac4a8748831d1e7f43ffbacaa34dc24473902160428e257a27f",
+      "after": "fa1c068183ea3181009370642d51beab594e2e264d01c73a7f03905b720c0383"
+    },
+    "mod.info": {
+      "before": "8ced38585a4d35a11d354a13694de1542952ef4613960b747cae7a59eb45d882",
+      "after": "a8ba2f7cc3bf7f61774453cef39d641a44a1e1dd7efdb0377a1bb31eb2fae803"
+    }
+  },
+  "attacks": {
+    "run": "majima-styles-20261227-020337",
+    "logSha256": "4afde2237c1006164ac15c8eae87b475376a00189c294e3b78aeb62cd2178370",
+    "tests": [
+      {
+        "style": "thug",
+        "gear": 1,
+        "hand": "Majima.MajimaThug_Style",
+        "hud": true,
+        "move": "MajimaThug_Rush1",
+        "speed": 1,
+        "healthAfter": 19.99972915649414,
+        "heatAfter": 2.857142857142857
+      },
+      {
+        "style": "slugger",
+        "gear": 2,
+        "hand": "Majima.MajimaSluggerBat",
+        "hud": true,
+        "move": "majima_slugger_light01",
+        "speed": 1,
+        "healthAfter": 19.996395111083984,
+        "heatAfter": 45.142857142857146
+      },
+      {
+        "style": "breaker",
+        "gear": 1,
+        "hand": "Majima.MajimaBreaker_Style",
+        "hud": true,
+        "move": "MajimaBreaker_Light01",
+        "speed": 0.8,
+        "healthAfter": 19.999847412109375,
+        "heatAfter": 2.857142857142857
+      },
+      {
+        "style": "breaker",
+        "gear": 2,
+        "hand": "Majima.MajimaBreaker_Style",
+        "hud": true,
+        "move": "MajimaBreaker_Light01",
+        "speed": 0.9,
+        "healthAfter": 19.999351501464844,
+        "heatAfter": 47.857142857142854
+      },
+      {
+        "style": "breaker",
+        "gear": 3,
+        "hand": "Majima.MajimaBreaker_Style",
+        "hud": true,
+        "move": "MajimaBreaker_Fast01",
+        "speed": 1,
+        "healthAfter": 19.999162673950195,
+        "heatAfter": 86.42857142857143
+      },
+      {
+        "style": "mad_dog",
+        "gear": 3,
+        "hand": "Majima.DemonfireTanto",
+        "hud": true,
+        "move": "majima_md_light01",
+        "speed": 1.3,
+        "healthAfter": 19.99629020690918,
+        "heatAfter": 87.85714285714286
+      },
+      {
+        "style": "slugger",
+        "gear": 3,
+        "hand": "Majima.MajimaSluggerBat",
+        "hud": true,
+        "move": "majima_slugger_light01",
+        "speed": 1,
+        "healthAfter": 19.996891021728516,
+        "heatAfter": 92.14285714285714
+      },
+      {
+        "style": "thug",
+        "gear": 3,
+        "hand": "Majima.MajimaThug_Style",
+        "hud": true,
+        "move": "MajimaThug_Rush1",
+        "speed": 1,
+        "healthAfter": 19.998903274536133,
+        "heatAfter": 77.85714285714286
+      }
+    ],
+    "runtimeSha256": "94122afaab65de4de30392f0f8851cac204f83ae7b591df6c8efaabf141274b8",
+    "fixture": "core suite"
+  }
+}

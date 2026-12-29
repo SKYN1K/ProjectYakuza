@@ -1,0 +1,1909 @@
+[
+  {
+    "scene": "a60380_hact_tachibana",
+    "clip": "PYHeat001",
+    "name": "Tachibana Team-Up",
+    "gear": 2,
+    "cost": 100,
+    "actors": 3,
+    "hits": 2,
+    "source": "a60380_hact_tachibana",
+    "notes": [
+      "Local limb, step or motion-phase fit on the native B42 skin. CMN damage times retained.",
+      "Common stage offsets removed or abrupt path cuts blended. See the lane audit for frame ranges."
+    ]
+  },
+  {
+    "scene": "a60410_hact_nishiki",
+    "clip": "PYHeat002",
+    "name": "Nishiki Team-Up",
+    "gear": 2,
+    "cost": 100,
+    "actors": 3,
+    "hits": 1,
+    "source": "a60410_hact_nishiki",
+    "notes": [
+      "Bridged CMN camera-stage discontinuities on the existing timeline.",
+      "Prop, stage or multi-participant event. Native skin distances are diagnostic only."
+    ]
+  },
+  {
+    "scene": "a60480_hact_oda",
+    "clip": "PYHeat003",
+    "name": "Oda Team-Up",
+    "gear": 2,
+    "cost": 100,
+    "actors": 3,
+    "hits": 2,
+    "source": "a60480_hact_oda",
+    "notes": [
+      "Pose samples near direct hits eased onto the original CMN damage times. Output frame to source frame after CMN offset: 207 to 205."
+    ]
+  },
+  {
+    "scene": "h1010_kiryu_gswing",
+    "clip": "PYHeat004",
+    "name": "Essence of the Beast: Swing",
+    "gear": 2,
+    "cost": 300,
+    "actors": 5,
+    "hits": 4,
+    "source": "h1010_kiryu_gswing",
+    "notes": [
+      "Common stage offsets removed or abrupt path cuts blended. See the lane audit for frame ranges."
+    ]
+  },
+  {
+    "scene": "h10111_kobushikudaki",
+    "clip": "PYHeat005",
+    "name": "Essence of Crushing: Elbow (Bare Hands)",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 1,
+    "source": "h10111_kobushikudaki",
+    "notes": [
+      "Blended source camera cuts into continuous B42 pose transitions without shifting CMN frames.",
+      "Bridged CMN camera-stage discontinuities on the existing timeline.",
+      "Fitted direct-strike spacing against the skinned B42 target at the CMN cue."
+    ]
+  },
+  {
+    "scene": "h10112_kobushikudaki_m",
+    "clip": "PYHeat006",
+    "name": "Essence of Crushing: Elbow (Knuckles)",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 1,
+    "source": "h10112_kobushikudaki_m",
+    "notes": [
+      "Pose samples near direct hits eased onto the original CMN damage times. Output frame to source frame after CMN offset: 73 to 69.",
+      "1 player-side damage cue(s) excluded from enemy damage."
+    ]
+  },
+  {
+    "scene": "h10200_shinada_tag",
+    "clip": "PYHeat007",
+    "name": "Team Attack: Flying Punch",
+    "gear": 2,
+    "cost": 150,
+    "actors": 3,
+    "hits": 1,
+    "source": "h10200_shinada_tag",
+    "notes": []
+  },
+  {
+    "scene": "h1030_2p_catch_highkick",
+    "clip": "PYHeat008",
+    "name": "Team Attack: Rising Knee",
+    "gear": 2,
+    "cost": 150,
+    "actors": 3,
+    "hits": 1,
+    "source": "h1030_2p_catch_highkick",
+    "notes": [
+      "Fitted direct-strike spacing against the skinned B42 target at the CMN cue."
+    ]
+  },
+  {
+    "scene": "h1050_buki_jibaku",
+    "clip": "PYHeat009",
+    "name": "Essence of Self-Destruct (Large Weapon)",
+    "gear": 2,
+    "cost": 150,
+    "actors": 2,
+    "hits": 2,
+    "source": "h1050_buki_jibaku",
+    "notes": [
+      "Non-character source tracks excluded from paired clips. h1050_000_7.gmt."
+    ]
+  },
+  {
+    "scene": "h1051_buki_jibaku_t",
+    "clip": "PYHeat010",
+    "name": "Essence of Self-Destruct (Roadblock)",
+    "gear": 2,
+    "cost": 150,
+    "actors": 2,
+    "hits": 2,
+    "source": "h1051_buki_jibaku_t",
+    "notes": [
+      "Local limb, step or motion-phase fit on the native B42 skin. CMN damage times retained.",
+      "Non-character damage elements have no assigned victim and are not charged to enemies.",
+      "Unbound prop or effect tracks omitted from human clips: h1051_000_7.",
+      "Common stage offsets removed or abrupt path cuts blended. See the lane audit for frame ranges."
+    ]
+  },
+  {
+    "scene": "h1055_buki_jibaku_h",
+    "clip": "PYHeat011",
+    "name": "Essence of Self-Destruct (Heavy Weapon)",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 3,
+    "source": "h1055_buki_jibaku_h",
+    "notes": [
+      "Blended source camera cuts into continuous B42 pose transitions without shifting CMN frames.",
+      "Bridged CMN camera-stage discontinuities on the existing timeline.",
+      "Prop, stage or multi-participant event. Native skin distances are diagnostic only."
+    ]
+  },
+  {
+    "scene": "h11060_kyougeki",
+    "clip": "PYHeat012",
+    "name": "Essence of Door Slamming (Door A)",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 2,
+    "source": "h11060_kyougeki",
+    "notes": [
+      "CMN frames 29 through 285 inclusive. Subtract 29 from source cues.",
+      "Non-character source tracks excluded from paired clips. h11060_000_0.gmt."
+    ]
+  },
+  {
+    "scene": "h11065_kyougeki",
+    "clip": "PYHeat013",
+    "name": "Essence of Door Slamming (Door B)",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 3,
+    "source": "h11065_kyougeki",
+    "notes": [
+      "Local limb, step or motion-phase fit on the native B42 skin. CMN damage times retained.",
+      "CMN starts at frame 41. Paths, poses and contact times are rebased to zero.",
+      "Unbound prop or effect tracks omitted from human clips: h11065_000_7."
+    ]
+  },
+  {
+    "scene": "h11145_tuigeki_knife",
+    "clip": "PYHeat014",
+    "name": "Essence of Dagger Blindside",
+    "gear": 2,
+    "cost": 150,
+    "actors": 2,
+    "hits": 3,
+    "source": "h11145_tuigeki_knife",
+    "notes": [
+      "1 source event(s) attached to ZA_HUPLAYER were excluded from enemy damage.",
+      "Prop, stage or multi-participant event. Native skin distances are diagnostic only."
+    ]
+  },
+  {
+    "scene": "h11150_tuigeki_katate",
+    "clip": "PYHeat015",
+    "name": "Essence of Weapon Blindside",
+    "gear": 2,
+    "cost": 150,
+    "actors": 2,
+    "hits": 2,
+    "source": "h11150_tuigeki_katate",
+    "notes": [
+      "1 player-side damage cue(s) excluded from enemy damage."
+    ]
+  },
+  {
+    "scene": "h11160_tuigeki_bou",
+    "clip": "PYHeat016",
+    "name": "Essence of Pole Blindside",
+    "gear": 2,
+    "cost": 150,
+    "actors": 2,
+    "hits": 2,
+    "source": "h11160_tuigeki_bou",
+    "notes": [
+      "Player-only damage cues are not reassigned to an enemy.",
+      "Common stage offsets removed or abrupt path cuts blended. See the lane audit for frame ranges."
+    ]
+  },
+  {
+    "scene": "h11181_kasamawasi_c",
+    "clip": "PYHeat017",
+    "name": "Essence of Umbrella Onslaught (Street Umbrella)",
+    "gear": 2,
+    "cost": 150,
+    "actors": 2,
+    "hits": 4,
+    "source": "h11181_kasamawasi_c",
+    "notes": [
+      "Non-human GMT tracks omitted: h11181_000_7, h11181_000_8, h11181_000_9.",
+      "Bridged CMN camera-stage discontinuities on the existing timeline.",
+      "Prop, stage or multi-participant event. Native skin distances are diagnostic only."
+    ]
+  },
+  {
+    "scene": "h11182_kasamawasi_c_shi",
+    "clip": "PYHeat018",
+    "name": "Essence of Umbrella Onslaught (Gentleman's Umbrella)",
+    "gear": 2,
+    "cost": 150,
+    "actors": 2,
+    "hits": 4,
+    "source": "h11182_kasamawasi_c_shi",
+    "notes": [
+      "Non-character source tracks excluded from paired clips. h11182_000_7.gmt, h11182_000_8.gmt, h11182_000_9.gmt."
+    ]
+  },
+  {
+    "scene": "h11183_kasamawasi_c_col",
+    "clip": "PYHeat019",
+    "name": "Essence of Umbrella Onslaught (Colorful Parasol)",
+    "gear": 2,
+    "cost": 150,
+    "actors": 2,
+    "hits": 4,
+    "source": "h11183_kasamawasi_c_col",
+    "notes": [
+      "Non-character damage elements have no assigned victim and are not charged to enemies.",
+      "Unbound prop or effect tracks omitted from human clips: h11183_000_7, h11183_000_8, h11183_000_9.",
+      "Common stage offsets removed or abrupt path cuts blended. See the lane audit for frame ranges."
+    ]
+  },
+  {
+    "scene": "h11210_washidukami",
+    "clip": "PYHeat020",
+    "name": "Essence of the Beast: No Mercy (Front)",
+    "gear": 3,
+    "cost": 150,
+    "actors": 2,
+    "hits": 1,
+    "source": "h11210_washidukami",
+    "notes": [
+      "CMN starts on frame 28. Motion and contacts are rebased to zero.",
+      "Prop, stage or multi-participant event. Native skin distances are diagnostic only."
+    ]
+  },
+  {
+    "scene": "h11215_washidukami_b",
+    "clip": "PYHeat021",
+    "name": "Essence of the Beast: No Mercy (Back)",
+    "gear": 3,
+    "cost": 150,
+    "actors": 2,
+    "hits": 1,
+    "source": "h11215_washidukami_b",
+    "notes": [
+      "CMN frames 28 through 171 inclusive. Subtract 28 from source cues."
+    ]
+  },
+  {
+    "scene": "h11240_tomoenage",
+    "clip": "PYHeat022",
+    "name": "Essence of Overhead Throwing",
+    "gear": 2,
+    "cost": 200,
+    "actors": 2,
+    "hits": 1,
+    "source": "h11240_tomoenage",
+    "notes": []
+  },
+  {
+    "scene": "h11250_monzetsu",
+    "clip": "PYHeat023",
+    "name": "Essence of the Beast: Knee Slam",
+    "gear": 3,
+    "cost": 150,
+    "actors": 2,
+    "hits": 1,
+    "source": "h11250_monzetsu",
+    "notes": []
+  },
+  {
+    "scene": "h11260_kaiten_ranbu",
+    "clip": "PYHeat024",
+    "name": "Essence of Pole Pandemonium",
+    "gear": 2,
+    "cost": 150,
+    "actors": 2,
+    "hits": 5,
+    "source": "h11260_kaiten_ranbu",
+    "notes": [
+      "Non-character source tracks excluded from paired clips. h11260_000_7.gmt."
+    ]
+  },
+  {
+    "scene": "h11285_doryu_min",
+    "clip": "PYHeat025",
+    "name": "Essence of the Beast: Entangle",
+    "gear": 2,
+    "cost": 300,
+    "actors": 4,
+    "hits": 3,
+    "source": "h11285_doryu_min",
+    "notes": [
+      "Common stage offsets removed or abrupt path cuts blended. See the lane audit for frame ranges."
+    ]
+  },
+  {
+    "scene": "h11290_tetsui",
+    "clip": "PYHeat026",
+    "name": "Essence of the Beast: Iron Bash",
+    "gear": 2,
+    "cost": 150,
+    "actors": 2,
+    "hits": 1,
+    "source": "h11290_tetsui",
+    "notes": [
+      "CMN starts on frame 31. Motion and contacts are rebased to zero.",
+      "1 source event(s) attached to ZA_HUPLAYER were excluded from enemy damage.",
+      "Blended source camera cuts into continuous B42 pose transitions without shifting CMN frames.",
+      "Bridged CMN camera-stage discontinuities on the existing timeline.",
+      "Prop, stage or multi-participant event. Native skin distances are diagnostic only."
+    ]
+  },
+  {
+    "scene": "h11295_tetsui_denki",
+    "clip": "PYHeat027",
+    "name": "Essence of the Beast: Bone Crush",
+    "gear": 3,
+    "cost": 300,
+    "actors": 2,
+    "hits": 4,
+    "source": "h11295_tetsui_denki",
+    "notes": [
+      "Non-character source tracks excluded from paired clips. h11295_000_6.gmt."
+    ]
+  },
+  {
+    "scene": "h11330_mouko_noukudaki",
+    "clip": "PYHeat028",
+    "name": "Essence of the Beast: Pile Drive",
+    "gear": 2,
+    "cost": 200,
+    "actors": 2,
+    "hits": 1,
+    "source": "h11330_mouko_noukudaki",
+    "notes": [
+      "Local pose blends bridge non-contact camera changes at 97-105, 97-105.",
+      "Eight GMT sections per body use local clocks. Missing CMN motion intervals 124-137 and 161-179 use quaternion blends between the surrounding poses.",
+      "Common stage offsets removed or abrupt path cuts blended. See the lane audit for frame ranges."
+    ]
+  },
+  {
+    "scene": "h11340_final_drive",
+    "clip": "PYHeat029",
+    "name": "Essence of Aerial Whirl",
+    "gear": 2,
+    "cost": 200,
+    "actors": 4,
+    "hits": 3,
+    "source": "h11340_final_drive",
+    "notes": [
+      "Blended source camera cuts into continuous B42 pose transitions without shifting CMN frames.",
+      "Grounded the two enemies parked in the sky during the first 63 frames.",
+      "Bridged CMN camera-stage discontinuities on the existing timeline.",
+      "Fitted direct-strike spacing against the skinned B42 target at the CMN cue.",
+      "CMN sequence includes ally or enemy-on-enemy contact. Player ownership and original enemy indices are unchanged."
+    ]
+  },
+  {
+    "scene": "h11361_kyukyoku_c",
+    "clip": "PYHeat030",
+    "name": "Essence of the Flying Fist",
+    "gear": 3,
+    "cost": 300,
+    "actors": 4,
+    "hits": 4,
+    "source": "h11361_kyukyoku_c",
+    "notes": [
+      "Pose samples near direct hits eased onto the original CMN damage times. Output frame to source frame after CMN offset: 123 to 126.",
+      "CMN frames 281 through 529 inclusive. Subtract 281 from source cues.",
+      "Removed distant off-camera staging of two reserve enemies. Frame 123 tracks the thrown body striking two others. Feedback points use their actual PZ body contacts."
+    ]
+  },
+  {
+    "scene": "h11370_mouko_topa",
+    "clip": "PYHeat031",
+    "name": "Essence of the Beast: Overrun",
+    "gear": 3,
+    "cost": 200,
+    "actors": 5,
+    "hits": 4,
+    "source": "h11370_mouko_topa",
+    "notes": [
+      "The named enemy slots park 7-21 tiles above the stage during the other shots. CMN damage slots are unchanged. V1-V4 use the visible reaction tracks h11370_000_3, h11370_000_5, h11370_000_7 and h11370_000_9 in that order. Inactive actors use their own entry and landing holds. The airborne camera hold and player travel are condensed for B42.",
+      "Local victim path adjustment from the native B42 skin measurements."
+    ]
+  },
+  {
+    "scene": "h1200_hodoki_tackle",
+    "clip": "PYHeat032",
+    "name": "Essence of Escape (Tackle)",
+    "gear": 2,
+    "cost": 200,
+    "actors": 2,
+    "hits": 2,
+    "source": "h1200_hodoki_tackle",
+    "notes": [
+      "CMN starts on frame 17. Motion and contacts are rebased to zero.",
+      "Bridged CMN camera-stage discontinuities on the existing timeline.",
+      "Fitted direct-strike spacing against the skinned B42 target at the CMN cue."
+    ]
+  },
+  {
+    "scene": "h1210_hodoki_hagai",
+    "clip": "PYHeat033",
+    "name": "Essence of Escape (Full Nelson)",
+    "gear": 2,
+    "cost": 200,
+    "actors": 2,
+    "hits": 3,
+    "source": "h1210_hodoki_hagai",
+    "notes": [
+      "Pose samples near direct hits eased onto the original CMN damage times. Output frame to source frame after CMN offset: 101 to 99.",
+      "CMN frames 18 through 230 inclusive. Subtract 18 from source cues."
+    ]
+  },
+  {
+    "scene": "h1230_hodoki_lapel",
+    "clip": "PYHeat034",
+    "name": "Essence of Escape (Lapel)",
+    "gear": 2,
+    "cost": 200,
+    "actors": 2,
+    "hits": 1,
+    "source": "h1230_hodoki_lapel",
+    "notes": [
+      "Common stage offsets removed or abrupt path cuts blended. See the lane audit for frame ranges."
+    ]
+  },
+  {
+    "scene": "h1480_snatch_weapon",
+    "clip": "PYHeat035",
+    "name": "Essence of the Thug: Weapon Grab",
+    "gear": 2,
+    "cost": 150,
+    "actors": 2,
+    "hits": 1,
+    "source": "h1480_snatch_weapon",
+    "notes": [
+      "Non-human GMT tracks omitted: h1480_000_7.",
+      "Prop, stage or multi-participant event. Native skin distances are diagnostic only."
+    ]
+  },
+  {
+    "scene": "h1495_2p_tougi",
+    "clip": "PYHeat036",
+    "name": "Team Attack: Rising Drop",
+    "gear": 2,
+    "cost": 100,
+    "actors": 3,
+    "hits": 2,
+    "source": "h1495_2p_tougi",
+    "notes": []
+  },
+  {
+    "scene": "h1500_oi_trample_ao",
+    "clip": "PYHeat037",
+    "name": "Essence of Stomp Finish",
+    "gear": 2,
+    "cost": 200,
+    "actors": 2,
+    "hits": 1,
+    "source": "h1500_oi_trample_ao",
+    "notes": [
+      "CMN starts at frame 6. Paths, poses and contact times are rebased to zero."
+    ]
+  },
+  {
+    "scene": "h1510_oi_kickover_utu",
+    "clip": "PYHeat038",
+    "name": "Essence of Weapon Finish (Low Kick)",
+    "gear": 2,
+    "cost": 50,
+    "actors": 2,
+    "hits": 1,
+    "source": "h1510_oi_kickover_utu",
+    "notes": [
+      "CMN starts on frame 11. Motion and contacts are rebased to zero.",
+      "Fitted direct-strike spacing against the skinned B42 target at the CMN cue."
+    ]
+  },
+  {
+    "scene": "h1511_oi_kickover_utu_c",
+    "clip": "PYHeat039",
+    "name": "Essence of Weapon Finish (Heavy Kick)",
+    "gear": 2,
+    "cost": 150,
+    "actors": 2,
+    "hits": 1,
+    "source": "h1511_oi_kickover_utu_c",
+    "notes": [
+      "Pose samples near direct hits eased onto the original CMN damage times. Output frame to source frame after CMN offset: 31 to 27."
+    ]
+  },
+  {
+    "scene": "h1520_oiuchi_head_punch_ao",
+    "clip": "PYHeat040",
+    "name": "Essence of No Mercy",
+    "gear": 2,
+    "cost": 200,
+    "actors": 2,
+    "hits": 1,
+    "source": "h1520_oiuchi_head_punch_ao",
+    "notes": [
+      "Local limb, step or motion-phase fit on the native B42 skin. CMN damage times retained.",
+      "Player-only damage cues are not reassigned to an enemy."
+    ]
+  },
+  {
+    "scene": "h1530_nage_oiuchi_lapel",
+    "clip": "PYHeat041",
+    "name": "Essence of the Beast: Lob Crush (Front)",
+    "gear": 2,
+    "cost": 150,
+    "actors": 3,
+    "hits": 2,
+    "source": "h1530_nage_oiuchi_lapel",
+    "notes": [
+      "CMN starts on frame 24. Motion and contacts are rebased to zero.",
+      "CMN sequence includes ally or enemy-on-enemy contact. Player ownership and original enemy indices are unchanged."
+    ]
+  },
+  {
+    "scene": "h1540_nage_oiuchi_neck",
+    "clip": "PYHeat042",
+    "name": "Essence of the Beast: Lob Crush (Back)",
+    "gear": 2,
+    "cost": 150,
+    "actors": 3,
+    "hits": 2,
+    "source": "h1540_nage_oiuchi_neck",
+    "notes": [
+      "CMN frames 32 through 139 inclusive. Subtract 32 from source cues."
+    ]
+  },
+  {
+    "scene": "h1620_mount",
+    "clip": "PYHeat043",
+    "name": "Essence of Wreckage (Bare Hands)",
+    "gear": 2,
+    "cost": 50,
+    "actors": 2,
+    "hits": 4,
+    "source": "h1620_mount",
+    "notes": [
+      "CMN starts at frame 5. Paths, poses and contact times are rebased to zero.",
+      "The two GMT files end at 127. Hold that pose for the last CMN sample at 128."
+    ]
+  },
+  {
+    "scene": "h1621_mount_c",
+    "clip": "PYHeat044",
+    "name": "Essence of the Thug: Subdue",
+    "gear": 2,
+    "cost": 50,
+    "actors": 2,
+    "hits": 6,
+    "source": "h1621_mount_c",
+    "notes": [
+      "CMN starts on frame 39. Motion and contacts are rebased to zero.",
+      "Bridged CMN camera-stage discontinuities on the existing timeline.",
+      "Fitted direct-strike spacing against the skinned B42 target at the CMN cue."
+    ]
+  },
+  {
+    "scene": "h1623_mount_m",
+    "clip": "PYHeat045",
+    "name": "Essence of Wreckage (Knuckles)",
+    "gear": 2,
+    "cost": 50,
+    "actors": 2,
+    "hits": 4,
+    "source": "h1623_mount_m",
+    "notes": [
+      "CMN frames 5 through 128 inclusive. Subtract 5 from source cues.",
+      "Hold both final GMT poses at 127 through CMN 128."
+    ]
+  },
+  {
+    "scene": "h20010",
+    "clip": "PYHeat046",
+    "name": "Essence of the Thug: Pursuit",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 1,
+    "source": "h20010",
+    "notes": [
+      "Common stage offsets removed or abrupt path cuts blended. See the lane audit for frame ranges."
+    ]
+  },
+  {
+    "scene": "h20021_gougeki_c",
+    "clip": "PYHeat047",
+    "name": "Essence of Brawling",
+    "gear": 3,
+    "cost": 150,
+    "actors": 2,
+    "hits": 3,
+    "source": "h20021_gougeki_c",
+    "notes": [
+      "Fitted direct-strike spacing against the skinned B42 target at the CMN cue."
+    ]
+  },
+  {
+    "scene": "h2010_wall_knock_neck",
+    "clip": "PYHeat048",
+    "name": "Back Crush (Dragon)",
+    "gear": 2,
+    "cost": 50,
+    "actors": 2,
+    "hits": 5,
+    "source": "h2010_wall_knock_neck",
+    "notes": [
+      "CMN frames 30 through 547 inclusive. Subtract 30 from source cues."
+    ]
+  },
+  {
+    "scene": "h2011_wall_knock_neck_c",
+    "clip": "PYHeat049",
+    "name": "Back Crush (Short)",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 3,
+    "source": "h2011_wall_knock_neck_c",
+    "notes": [
+      "Common stage offsets removed or abrupt path cuts blended. See the lane audit for frame ranges."
+    ]
+  },
+  {
+    "scene": "h20180_gun_bunnage",
+    "clip": "PYHeat050",
+    "name": "Essence of the Beast: Knockout (Front)",
+    "gear": 2,
+    "cost": 200,
+    "actors": 4,
+    "hits": 5,
+    "source": "h20180_gun_bunnage",
+    "notes": [
+      "Blended source camera cuts into continuous B42 pose transitions without shifting CMN frames.",
+      "Bridged CMN camera-stage discontinuities on the existing timeline.",
+      "Prop, stage or multi-participant event. Native skin distances are diagnostic only.",
+      "Two enemy roles each have two same-frame 100-damage CMN records. All records retain their original role and timing."
+    ]
+  },
+  {
+    "scene": "h2020_table90_lapel",
+    "clip": "PYHeat051",
+    "name": "Head Crush: Front (Low Table)",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 3,
+    "source": "h2020_table90_lapel",
+    "notes": [
+      "Pose samples near direct hits eased onto the original CMN damage times. Output frame to source frame after CMN offset: 13 to 12."
+    ]
+  },
+  {
+    "scene": "h2030_table90_neck",
+    "clip": "PYHeat052",
+    "name": "Head Crush: Back (Low Table)",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 3,
+    "source": "h2030_table90_neck",
+    "notes": [
+      "Local pose blends bridge non-contact camera changes at 227-235, 317-325.",
+      "Local limb, step or motion-phase fit on the native B42 skin. CMN damage times retained.",
+      "Common stage offsets removed or abrupt path cuts blended. See the lane audit for frame ranges."
+    ]
+  },
+  {
+    "scene": "h20310_onetsu",
+    "clip": "PYHeat053",
+    "name": "Essence of Scalding",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 5,
+    "source": "h20310_onetsu",
+    "notes": [
+      "Non-human GMT tracks omitted: h20310_000_7.",
+      "Prop, stage or multi-participant event. Native skin distances are diagnostic only."
+    ]
+  },
+  {
+    "scene": "h20331_gabyou",
+    "clip": "PYHeat054",
+    "name": "Essence of Cramming: Nails",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 3,
+    "source": "h20331_gabyou",
+    "notes": [
+      "Non-character source tracks excluded from paired clips. h20331_000_7.gmt."
+    ]
+  },
+  {
+    "scene": "h20332_bakuchiku",
+    "clip": "PYHeat055",
+    "name": "Essence of Cramming: Firecrackers",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 3,
+    "source": "h20332_bakuchiku",
+    "notes": [
+      "Non-character damage elements have no assigned victim and are not charged to enemies.",
+      "Unbound prop or effect tracks omitted from human clips: h20332_000_7.",
+      "Common stage offsets removed or abrupt path cuts blended. See the lane audit for frame ranges."
+    ]
+  },
+  {
+    "scene": "h20351_mikan",
+    "clip": "PYHeat056",
+    "name": "Essence of Force Feeding",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 3,
+    "source": "h20351_mikan",
+    "notes": [
+      "Non-human GMT tracks omitted: h20351_000_7.",
+      "Prop, stage or multi-participant event. Native skin distances are diagnostic only."
+    ]
+  },
+  {
+    "scene": "h2040_pole_knock_lapel",
+    "clip": "PYHeat057",
+    "name": "Essence of the Beast: Post Slam",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 2,
+    "source": "h2040_pole_knock_lapel",
+    "notes": [
+      "Pose samples near direct hits eased onto the original CMN damage times. Output frame to source frame after CMN offset: 36 to 39.",
+      "CMN frames 29 through 235 inclusive. Subtract 29 from source cues."
+    ]
+  },
+  {
+    "scene": "h20430_backdrop",
+    "clip": "PYHeat058",
+    "name": "Essence of the Beast: Knockout (Back)",
+    "gear": 2,
+    "cost": 200,
+    "actors": 2,
+    "hits": 1,
+    "source": "h20430_backdrop",
+    "notes": [
+      "Common stage offsets removed or abrupt path cuts blended. See the lane audit for frame ranges."
+    ]
+  },
+  {
+    "scene": "h20441_daiboku_c",
+    "clip": "PYHeat059",
+    "name": "Essence of Sumo Slapping",
+    "gear": 2,
+    "cost": 150,
+    "actors": 2,
+    "hits": 4,
+    "source": "h20441_daiboku_c",
+    "notes": [
+      "Blended source camera cuts into continuous B42 pose transitions without shifting CMN frames.",
+      "Bridged CMN camera-stage discontinuities on the existing timeline.",
+      "Prop, stage or multi-participant event. Native skin distances are diagnostic only."
+    ]
+  },
+  {
+    "scene": "h2120_knock_togetoge",
+    "clip": "PYHeat060",
+    "name": "Essence of Styx",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 2,
+    "source": "h2120_knock_togetoge",
+    "notes": []
+  },
+  {
+    "scene": "h2130_sit_needle_holder",
+    "clip": "PYHeat061",
+    "name": "Essence of Ass Crushing",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 1,
+    "source": "h2130_sit_needle_holder",
+    "notes": [
+      "Common stage offsets removed or abrupt path cuts blended. See the lane audit for frame ranges."
+    ]
+  },
+  {
+    "scene": "h2140_brainbuster_bench",
+    "clip": "PYHeat062",
+    "name": "Essence of Back Breaking",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 1,
+    "source": "h2140_brainbuster_bench",
+    "notes": [
+      "CMN starts on frame 53. Motion and contacts are rebased to zero.",
+      "Prop, stage or multi-participant event. Native skin distances are diagnostic only."
+    ]
+  },
+  {
+    "scene": "h22020_gs_zetsugi_sude",
+    "clip": "PYHeat063",
+    "name": "Essence of Twin Sticks: 2nd Bar (Unarmed Target)",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 13,
+    "source": "h3320_kari_soul",
+    "notes": [
+      "Missing archive entry h22020_gs_zetsugi_sude. PZ equivalent adapted from h3320_kari_soul with same dual-stick completion flag but different CHP target predicates. Tracks, timing and damage come from h3320_kari_soul.",
+      "CMN frames 21 through 300 inclusive. Subtract 21 from source cues.",
+      "2 player-side damage cue(s) excluded from enemy damage.",
+      "Non-character source tracks excluded from paired clips. h3320_000_6.gmt."
+    ]
+  },
+  {
+    "scene": "h23000_kabe_airon",
+    "clip": "PYHeat064",
+    "name": "Wall Crush",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 3,
+    "source": "h23000_kabe_airon",
+    "notes": []
+  },
+  {
+    "scene": "h2300_throw_window",
+    "clip": "PYHeat065",
+    "name": "Essence of Throwing (Drop)",
+    "gear": 2,
+    "cost": 250,
+    "actors": 2,
+    "hits": 1,
+    "source": "h2300_throw_window",
+    "notes": [
+      "CMN starts on frame 35. Motion and contacts are rebased to zero.",
+      "Bridged CMN camera-stage discontinuities on the existing timeline.",
+      "Original vertical drop or off-camera staging is projected to the same B42 floor.",
+      "Prop, stage or multi-participant event. Native skin distances are diagnostic only."
+    ]
+  },
+  {
+    "scene": "h2300_throw_window_w",
+    "clip": "PYHeat066",
+    "name": "Essence of Throwing (Alternate Drop)",
+    "gear": 2,
+    "cost": 250,
+    "actors": 2,
+    "hits": 1,
+    "source": "h2300_throw_window",
+    "notes": [
+      "Missing archive entry h2300_throw_window_w. PZ equivalent adapted from h2300_throw_window with identical CHP target predicates and completion flag. Tracks, timing and damage come from h2300_throw_window.",
+      "CMN frames 35 through 160 inclusive. Subtract 35 from source cues.",
+      "The below-floor window fall is bounded by the B42 ground plane."
+    ]
+  },
+  {
+    "scene": "h23010_oi_kick",
+    "clip": "PYHeat067",
+    "name": "Essence of Finishing: Back",
+    "gear": 2,
+    "cost": 200,
+    "actors": 2,
+    "hits": 1,
+    "source": "h23010_oi_kick",
+    "notes": [
+      "Local limb, step or motion-phase fit on the native B42 skin. CMN damage times retained.",
+      "Common stage offsets removed or abrupt path cuts blended. See the lane audit for frame ranges.",
+      "Local victim path adjustment from the native B42 skin measurements."
+    ]
+  },
+  {
+    "scene": "h2301_throw_window_w",
+    "clip": "PYHeat068",
+    "name": "Essence of Throwing (High Drop)",
+    "gear": 2,
+    "cost": 250,
+    "actors": 2,
+    "hits": 1,
+    "source": "h2301_throw_window_w",
+    "notes": [
+      "CMN starts on frame 35. Motion and contacts are rebased to zero.",
+      "Bridged CMN camera-stage discontinuities on the existing timeline.",
+      "Original vertical drop or off-camera staging is projected to the same B42 floor.",
+      "Prop, stage or multi-participant event. Native skin distances are diagnostic only."
+    ]
+  },
+  {
+    "scene": "h23020_oi_upper",
+    "clip": "PYHeat069",
+    "name": "Essence of Finishing: Front",
+    "gear": 2,
+    "cost": 200,
+    "actors": 2,
+    "hits": 1,
+    "source": "h23020_oi_upper",
+    "notes": [
+      "Pose samples near direct hits eased onto the original CMN damage times. Output frame to source frame after CMN offset: 57 to 55.",
+      "CMN frames 19 through 124 inclusive. Subtract 19 from source cues."
+    ]
+  },
+  {
+    "scene": "h23040_mjm_keritobashi",
+    "clip": "PYHeat070",
+    "name": "Essence of the Thug: Kick Down (Drop)",
+    "gear": 2,
+    "cost": 250,
+    "actors": 2,
+    "hits": 1,
+    "source": "h23040_mjm_keritobashi",
+    "notes": [
+      "The Y0 victim drops below a balcony and stops inverted below ground. The matching falling pose rolls into a level B42 landing on the current floor.",
+      "Common stage offsets removed or abrupt path cuts blended. See the lane audit for frame ranges."
+    ]
+  },
+  {
+    "scene": "h23041_mjm_keritobashi_w",
+    "clip": "PYHeat071",
+    "name": "Essence of the Thug: Kick Down (High Drop)",
+    "gear": 2,
+    "cost": 200,
+    "actors": 2,
+    "hits": 1,
+    "source": "h23041_mjm_keritobashi_w",
+    "notes": [
+      "Blended source camera cuts into continuous B42 pose transitions without shifting CMN frames.",
+      "Bridged CMN camera-stage discontinuities on the existing timeline.",
+      "Original vertical drop or off-camera staging is projected to the same B42 floor.",
+      "The last kick lands at cue 121. CMN registers damage after launch at 146."
+    ]
+  },
+  {
+    "scene": "h23050_dosuori",
+    "clip": "PYHeat072",
+    "name": "Essence of Disarming",
+    "gear": 2,
+    "cost": 200,
+    "actors": 2,
+    "hits": 2,
+    "source": "h23050_dosuori",
+    "notes": []
+  },
+  {
+    "scene": "h23060_haiheki_punch",
+    "clip": "PYHeat073",
+    "name": "Essence of Crushing: Wall",
+    "gear": 2,
+    "cost": 200,
+    "actors": 2,
+    "hits": 3,
+    "source": "h23060_haiheki_punch",
+    "notes": [
+      "Local victim path adjustment from the native B42 skin measurements."
+    ]
+  },
+  {
+    "scene": "h2306_throw_window_g_c",
+    "clip": "PYHeat074",
+    "name": "Essence of Throwing (Window)",
+    "gear": 2,
+    "cost": 250,
+    "actors": 2,
+    "hits": 1,
+    "source": "h2306_throw_window_g_c",
+    "notes": [
+      "CMN starts on frame 35. Motion and contacts are rebased to zero.",
+      "Non-human GMT tracks omitted: h2306_000_4, h2306_000_5.",
+      "Bridged CMN camera-stage discontinuities on the existing timeline.",
+      "Original vertical drop or off-camera staging is projected to the same B42 floor.",
+      "Prop, stage or multi-participant event. Native skin distances are diagnostic only."
+    ]
+  },
+  {
+    "scene": "h23080_senkai_houka",
+    "clip": "PYHeat075",
+    "name": "Essence of Relentless Barrage (Bare Hands)",
+    "gear": 3,
+    "cost": 200,
+    "actors": 2,
+    "hits": 5,
+    "source": "h23080_senkai_houka",
+    "notes": [
+      "Pose samples near direct hits eased onto the original CMN damage times. Output frame to source frame after CMN offset: 34 to 32, 72 to 70, 133 to 131."
+    ]
+  },
+  {
+    "scene": "h23081_senkai_houka_m",
+    "clip": "PYHeat076",
+    "name": "Essence of Relentless Barrage (Knuckles)",
+    "gear": 3,
+    "cost": 100,
+    "actors": 2,
+    "hits": 5,
+    "source": "h23081_senkai_houka_m",
+    "notes": [
+      "Local limb, step or motion-phase fit on the native B42 skin. CMN damage times retained."
+    ]
+  },
+  {
+    "scene": "h23090_katana_kudaki",
+    "clip": "PYHeat077",
+    "name": "Essence of Sword Shattering (Sword)",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 5,
+    "source": "h23090_katana_kudaki",
+    "notes": [
+      "Bridged CMN camera-stage discontinuities on the existing timeline.",
+      "Prop, stage or multi-participant event. Native skin distances are diagnostic only."
+    ]
+  },
+  {
+    "scene": "h23091_katana_kudaki_b",
+    "clip": "PYHeat078",
+    "name": "Essence of Sword Shattering (Special Sword)",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 5,
+    "source": "h23091_katana_kudaki_b",
+    "notes": [
+      "Pose samples near direct hits eased onto the original CMN damage times. Output frame to source frame after CMN offset: 235 to 230.",
+      "1 player-side damage cue(s) excluded from enemy damage."
+    ]
+  },
+  {
+    "scene": "h23100_soubousashi",
+    "clip": "PYHeat079",
+    "name": "Essence of the Beast: Dual Stab",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 2,
+    "source": "h23100_soubousashi",
+    "notes": [
+      "Local pose blends bridge non-contact camera changes at 158-164.",
+      "Non-character damage elements have no assigned victim and are not charged to enemies.",
+      "Player-only damage cues are not reassigned to an enemy.",
+      "Unbound prop or effect tracks omitted from human clips: h23100_000_7, h23100_000_8.",
+      "Common stage offsets removed or abrupt path cuts blended. See the lane audit for frame ranges."
+    ]
+  },
+  {
+    "scene": "h23120_kyukyoku",
+    "clip": "PYHeat080",
+    "name": "Ultimate Essence '88",
+    "gear": 3,
+    "cost": 300,
+    "actors": 2,
+    "hits": 5,
+    "source": "h23120_kyukyoku",
+    "notes": [
+      "Blended source camera cuts into continuous B42 pose transitions without shifting CMN frames.",
+      "Bridged CMN camera-stage discontinuities on the existing timeline.",
+      "Fitted direct-strike spacing against the skinned B42 target at the CMN cue."
+    ]
+  },
+  {
+    "scene": "h23130_gaman_genkai",
+    "clip": "PYHeat081",
+    "name": "Essence of the Beast: Torment",
+    "gear": 3,
+    "cost": 300,
+    "actors": 2,
+    "hits": 3,
+    "source": "h23130_gaman_genkai",
+    "notes": [
+      "Pose samples near direct hits eased onto the original CMN damage times. Output frame to source frame after CMN offset: 72 to 69, 102 to 101."
+    ]
+  },
+  {
+    "scene": "h23140_makoto_guard",
+    "clip": "PYHeat082",
+    "name": "Protect Makoto (Majima)",
+    "gear": 2,
+    "cost": 150,
+    "actors": 3,
+    "hits": 1,
+    "source": "h23140_makoto_guard",
+    "notes": [
+      "Frames 0-84 park the player below ground in Y0. The B42 full-body floor correction keeps the same standing pose visible.",
+      "makoto and ZA_HUNPC0 resolve to the same h23140_000_4 GMT. One ally is used.",
+      "Common stage offsets removed or abrupt path cuts blended. See the lane audit for frame ranges."
+    ]
+  },
+  {
+    "scene": "h23141_makoto_guard_k",
+    "clip": "PYHeat083",
+    "name": "Protect Makoto (Kiryu)",
+    "gear": 2,
+    "cost": 150,
+    "actors": 3,
+    "hits": 1,
+    "source": "h23141_makoto_guard_k",
+    "notes": [
+      "makoto is an alias of h23141_000_4, retained once.",
+      "Blended source camera cuts into continuous B42 pose transitions without shifting CMN frames.",
+      "Bridged CMN camera-stage discontinuities on the existing timeline.",
+      "Original vertical drop or off-camera staging is projected to the same B42 floor."
+    ]
+  },
+  {
+    "scene": "h23161_bukinusumi_dosu_01",
+    "clip": "PYHeat084",
+    "name": "Essence of the Thug: Blade Steal (Alternate)",
+    "gear": 2,
+    "cost": 200,
+    "actors": 2,
+    "hits": 2,
+    "source": "h23161_bukinusumi_dosu_01",
+    "notes": []
+  },
+  {
+    "scene": "h23170_bukinusumi_gun",
+    "clip": "PYHeat085",
+    "name": "Essence of the Thug: Gun Grab",
+    "gear": 2,
+    "cost": 150,
+    "actors": 2,
+    "hits": 3,
+    "source": "h23170_bukinusumi_gun",
+    "notes": [
+      "Unbound prop or effect tracks omitted from human clips: h23170_000_7.",
+      "Common stage offsets removed or abrupt path cuts blended. See the lane audit for frame ranges."
+    ]
+  },
+  {
+    "scene": "h23180_dosubat",
+    "clip": "PYHeat086",
+    "name": "Essence of the Slugger: Hack Hit",
+    "gear": 3,
+    "cost": 300,
+    "actors": 2,
+    "hits": 4,
+    "source": "h23180_dosubat",
+    "notes": [
+      "Blended source camera cuts into continuous B42 pose transitions without shifting CMN frames.",
+      "Bridged CMN camera-stage discontinuities on the existing timeline.",
+      "Prop, stage or multi-participant event. Native skin distances are diagnostic only."
+    ]
+  },
+  {
+    "scene": "h23190_shiraha",
+    "clip": "PYHeat087",
+    "name": "Essence of Blade Biting (Sword)",
+    "gear": 2,
+    "cost": 200,
+    "actors": 2,
+    "hits": 2,
+    "source": "h23190_shiraha",
+    "notes": [
+      "Pose samples near direct hits eased onto the original CMN damage times. Output frame to source frame after CMN offset: 91 to 90.",
+      "Non-character source tracks excluded from paired clips. h23190_000_7.gmt."
+    ]
+  },
+  {
+    "scene": "h23191_shiraha_b",
+    "clip": "PYHeat088",
+    "name": "Essence of Blade Biting (Special Sword)",
+    "gear": 2,
+    "cost": 200,
+    "actors": 2,
+    "hits": 2,
+    "source": "h23191_shiraha_b",
+    "notes": [
+      "Local limb, step or motion-phase fit on the native B42 skin. CMN damage times retained.",
+      "Unbound prop or effect tracks omitted from human clips: h23191_000_7.",
+      "Common stage offsets removed or abrupt path cuts blended. See the lane audit for frame ranges."
+    ]
+  },
+  {
+    "scene": "h23200_doushiuchi",
+    "clip": "PYHeat089",
+    "name": "Essence of Friendly Fire",
+    "gear": 2,
+    "cost": 150,
+    "actors": 3,
+    "hits": 3,
+    "source": "h23200_doushiuchi",
+    "notes": [
+      "Blended source camera cuts into continuous B42 pose transitions without shifting CMN frames.",
+      "Bridged CMN camera-stage discontinuities on the existing timeline.",
+      "CMN sequence includes ally or enemy-on-enemy contact. Player ownership and original enemy indices are unchanged."
+    ]
+  },
+  {
+    "scene": "h23210_karameuchi",
+    "clip": "PYHeat090",
+    "name": "Essence of Coiling Strike",
+    "gear": 3,
+    "cost": 250,
+    "actors": 4,
+    "hits": 3,
+    "source": "h23210_karameuchi",
+    "notes": [
+      "Secondary sweeps at frames 67 and 78 use lower-body contact points. The source head effect is above the PZ contact."
+    ]
+  },
+  {
+    "scene": "h23220_shimeotoshi",
+    "clip": "PYHeat091",
+    "name": "Essence of the Thug: Choke Out (Rear)",
+    "gear": 3,
+    "cost": 200,
+    "actors": 2,
+    "hits": 1,
+    "source": "h23220_shimeotoshi",
+    "notes": []
+  },
+  {
+    "scene": "h23221_shimeotoshi_omote",
+    "clip": "PYHeat092",
+    "name": "Essence of the Thug: Choke Out (Counter)",
+    "gear": 3,
+    "cost": 100,
+    "actors": 2,
+    "hits": 1,
+    "source": "h23221_shimeotoshi_omote",
+    "notes": [
+      "Blended source camera cuts into continuous B42 pose transitions without shifting CMN frames.",
+      "Bridged CMN camera-stage discontinuities on the existing timeline."
+    ]
+  },
+  {
+    "scene": "h23240_dosunagashi",
+    "clip": "PYHeat093",
+    "name": "Essence of the Mad Dog: Maul",
+    "gear": 3,
+    "cost": 300,
+    "actors": 4,
+    "hits": 4,
+    "source": "h23240_dosunagashi",
+    "notes": [
+      "Pose samples near direct hits eased onto the original CMN damage times. Output frame to source frame after CMN offset: 50 to 48, 99 to 102.",
+      "Non-character source tracks excluded from paired clips. h23240_000_10.gmt."
+    ]
+  },
+  {
+    "scene": "h23300_kaonejiri",
+    "clip": "PYHeat094",
+    "name": "Essence of Face Twisting",
+    "gear": 3,
+    "cost": 150,
+    "actors": 2,
+    "hits": 3,
+    "source": "h23300_kaonejiri",
+    "notes": [
+      "Common stage offsets removed or abrupt path cuts blended. See the lane audit for frame ranges."
+    ]
+  },
+  {
+    "scene": "h23310_hangeki",
+    "clip": "PYHeat095",
+    "name": "Essence of Steadfast Counter",
+    "gear": 2,
+    "cost": 200,
+    "actors": 2,
+    "hits": 1,
+    "source": "h23310_hangeki",
+    "notes": [
+      "Blended source camera cuts into continuous B42 pose transitions without shifting CMN frames.",
+      "Bridged CMN camera-stage discontinuities on the existing timeline."
+    ]
+  },
+  {
+    "scene": "h23320_finishblow",
+    "clip": "PYHeat096",
+    "name": "Essence of Finishing Blows",
+    "gear": 3,
+    "cost": 150,
+    "actors": 2,
+    "hits": 1,
+    "source": "h23320_finishblow",
+    "notes": []
+  },
+  {
+    "scene": "h23350_dosu_hajiki",
+    "clip": "PYHeat097",
+    "name": "Essence of Dagger Deflection",
+    "gear": 2,
+    "cost": 50,
+    "actors": 2,
+    "hits": 1,
+    "source": "h23350_dosu_hajiki",
+    "notes": [
+      "Local pose blends bridge non-contact camera changes at 68-74.",
+      "Non-character damage elements have no assigned victim and are not charged to enemies.",
+      "Unbound prop or effect tracks omitted from human clips: h23350_000_5.",
+      "Common stage offsets removed or abrupt path cuts blended. See the lane audit for frame ranges."
+    ]
+  },
+  {
+    "scene": "h2520_stick_knife_wall",
+    "clip": "PYHeat098",
+    "name": "Essence of Stabbing: Wall",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 2,
+    "source": "h2520_stick_knife_wall",
+    "notes": [
+      "Non-human GMT tracks omitted: h2520_000_7.",
+      "Blended source camera cuts into continuous B42 pose transitions without shifting CMN frames.",
+      "Bridged CMN camera-stage discontinuities on the existing timeline.",
+      "Prop, stage or multi-participant event. Native skin distances are diagnostic only."
+    ]
+  },
+  {
+    "scene": "h2530_stick_knife_table",
+    "clip": "PYHeat099",
+    "name": "Essence of Stabbing: Table",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 2,
+    "source": "h2530_stick_knife_table",
+    "notes": [
+      "Non-character source tracks excluded from paired clips. h2530_000_7.gmt."
+    ]
+  },
+  {
+    "scene": "h2620_gswing_pole",
+    "clip": "PYHeat100",
+    "name": "Essence of the Beast: Head Smash",
+    "gear": 2,
+    "cost": 50,
+    "actors": 2,
+    "hits": 2,
+    "source": "h2620_gswing_pole",
+    "notes": [
+      "Common stage offsets removed or abrupt path cuts blended. See the lane audit for frame ranges."
+    ]
+  },
+  {
+    "scene": "h2650_grail_knock",
+    "clip": "PYHeat101",
+    "name": "Essence of the Thug: Rail Crush",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 4,
+    "source": "h2650_grail_knock",
+    "notes": [
+      "Bridged CMN camera-stage discontinuities on the existing timeline.",
+      "Prop, stage or multi-participant event. Native skin distances are diagnostic only."
+    ]
+  },
+  {
+    "scene": "h3000_beercase",
+    "clip": "PYHeat102",
+    "name": "Essence of Crate Chop",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 3,
+    "source": "h3000_beercase",
+    "notes": [
+      "CMN frames 45 through 634 inclusive. Subtract 45 from source cues.",
+      "Non-character source tracks excluded from paired clips. h3000_000_10.gmt, h3000_000_7.gmt, h3000_000_8.gmt, h3000_000_9.gmt."
+    ]
+  },
+  {
+    "scene": "h3020_2katana_10combo",
+    "clip": "PYHeat103",
+    "name": "Essence of Twin Sticks: 3rd Bar",
+    "gear": 3,
+    "cost": 25,
+    "actors": 2,
+    "hits": 19,
+    "source": "h3020_2katana_10combo",
+    "notes": [
+      "CMN starts at frame 10. Paths, poses and contact times are rebased to zero.",
+      "Player-only damage cues are not reassigned to an enemy.",
+      "Common stage offsets removed or abrupt path cuts blended. See the lane audit for frame ranges."
+    ]
+  },
+  {
+    "scene": "h3060_drink",
+    "clip": "PYHeat104",
+    "name": "Essence of Forced Drinking",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 6,
+    "source": "h3060_drink",
+    "notes": [
+      "1 source event(s) attached to ZA_HUPLAYER were excluded from enemy damage.",
+      "Prop, stage or multi-participant event. Native skin distances are diagnostic only."
+    ]
+  },
+  {
+    "scene": "h3070_combo_weapontonfa",
+    "clip": "PYHeat105",
+    "name": "Essence of Tonfa: 2nd Bar",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 6,
+    "source": "h3070_combo_weapontonfa",
+    "notes": [
+      "CMN frames 12 through 175 inclusive. Subtract 12 from source cues.",
+      "Non-character source tracks excluded from paired clips. h3070_000_7.gmt."
+    ]
+  },
+  {
+    "scene": "h3081_kanban_88",
+    "clip": "PYHeat106",
+    "name": "Essence of Shop Signs",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 1,
+    "source": "h3081_kanban_88",
+    "notes": [
+      "Player-only damage cues are not reassigned to an enemy."
+    ]
+  },
+  {
+    "scene": "h3090_pullout_tooth",
+    "clip": "PYHeat107",
+    "name": "Essence of Pliers: Teeth",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 1,
+    "source": "h3090_pullout_tooth",
+    "notes": [
+      "Non-human GMT tracks omitted: h3090_000_7.",
+      "1 source event(s) attached to ZA_HUPLAYER were excluded from enemy damage.",
+      "Prop, stage or multi-participant event. Native skin distances are diagnostic only."
+    ]
+  },
+  {
+    "scene": "h3095_nail_strip",
+    "clip": "PYHeat108",
+    "name": "Essence of Pliers: Nails",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 1,
+    "source": "h3095_nail_strip",
+    "notes": [
+      "1 player-side damage cue(s) excluded from enemy damage."
+    ]
+  },
+  {
+    "scene": "h3101_drop_obj",
+    "clip": "PYHeat109",
+    "name": "Essence of Weapon Stomp Finish",
+    "gear": 2,
+    "cost": 150,
+    "actors": 2,
+    "hits": 2,
+    "source": "h3101_drop_obj",
+    "notes": [
+      "Non-character damage elements have no assigned victim and are not charged to enemies.",
+      "Unbound prop or effect tracks omitted from human clips: h3101_000_7."
+    ]
+  },
+  {
+    "scene": "h3110_umbrella_kick",
+    "clip": "PYHeat110",
+    "name": "Essence of the Umbrella",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 1,
+    "source": "h3110_umbrella_kick",
+    "notes": [
+      "Non-human GMT tracks omitted: h3110_000_7.",
+      "Prop, stage or multi-participant event. Native skin distances are diagnostic only."
+    ]
+  },
+  {
+    "scene": "h3120_stick_knife_body",
+    "clip": "PYHeat111",
+    "name": "Essence of Stabbing",
+    "gear": 2,
+    "cost": 150,
+    "actors": 2,
+    "hits": 3,
+    "source": "h3120_stick_knife_body",
+    "notes": [
+      "Non-character source tracks excluded from paired clips. h3120_000_7.gmt."
+    ]
+  },
+  {
+    "scene": "h3130_bowling",
+    "clip": "PYHeat112",
+    "name": "Essence of Bowling",
+    "gear": 2,
+    "cost": 150,
+    "actors": 2,
+    "hits": 1,
+    "source": "h3130_bowling",
+    "notes": [
+      "CMN starts at frame 13. Paths, poses and contact times are rebased to zero.",
+      "Non-character damage elements have no assigned victim and are not charged to enemies.",
+      "Unbound prop or effect tracks omitted from human clips: h3130_000_7.",
+      "Common stage offsets removed or abrupt path cuts blended. See the lane audit for frame ranges."
+    ]
+  },
+  {
+    "scene": "h3140_sprinkle_solt",
+    "clip": "PYHeat113",
+    "name": "Essence of Eye Salting",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 3,
+    "source": "h3140_sprinkle_solt",
+    "notes": [
+      "1 source event(s) attached to ZA_HUPLAYER were excluded from enemy damage.",
+      "Prop, stage or multi-participant event. Native skin distances are diagnostic only."
+    ]
+  },
+  {
+    "scene": "h3150_inject_amibou",
+    "clip": "PYHeat114",
+    "name": "Essence of Injection",
+    "gear": 2,
+    "cost": 50,
+    "actors": 2,
+    "hits": 1,
+    "source": "h3150_inject_amibou",
+    "notes": [
+      "Non-character source tracks excluded from paired clips. h3150_000_7.gmt."
+    ]
+  },
+  {
+    "scene": "h3161_drop_trample_88",
+    "clip": "PYHeat115",
+    "name": "Essence of Pressure Finish '88",
+    "gear": 2,
+    "cost": 150,
+    "actors": 2,
+    "hits": 2,
+    "source": "h3161_drop_trample_88",
+    "notes": [
+      "CMN starts at frame 35. Paths, poses and contact times are rebased to zero.",
+      "Non-character damage elements have no assigned victim and are not charged to enemies.",
+      "Unbound prop or effect tracks omitted from human clips: h3161_000_7.",
+      "Common stage offsets removed or abrupt path cuts blended. See the lane audit for frame ranges."
+    ]
+  },
+  {
+    "scene": "h3180_golfswing",
+    "clip": "PYHeat116",
+    "name": "Essence of Golf",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 1,
+    "source": "h3180_golfswing",
+    "notes": [
+      "CMN starts on frame 24. Motion and contacts are rebased to zero.",
+      "1 source event(s) attached to ZA_HUPLAYER were excluded from enemy damage.",
+      "Blended source camera cuts into continuous B42 pose transitions without shifting CMN frames.",
+      "Prop, stage or multi-participant event. Native skin distances are diagnostic only."
+    ]
+  },
+  {
+    "scene": "h3190_ministove_burn",
+    "clip": "PYHeat117",
+    "name": "Essence of the Stove",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 1,
+    "source": "h3190_ministove_burn",
+    "notes": [
+      "1 player-side damage cue(s) excluded from enemy damage.",
+      "Non-character source tracks excluded from paired clips. h3190_000_7.gmt."
+    ]
+  },
+  {
+    "scene": "h3220_bat",
+    "clip": "PYHeat118",
+    "name": "Essence of Batting",
+    "gear": 2,
+    "cost": 250,
+    "actors": 2,
+    "hits": 2,
+    "source": "h3220_bat",
+    "notes": [
+      "CMN starts at frame 41. Paths, poses and contact times are rebased to zero.",
+      "Player-only damage cues are not reassigned to an enemy.",
+      "Common stage offsets removed or abrupt path cuts blended. See the lane audit for frame ranges."
+    ]
+  },
+  {
+    "scene": "h3230_stungun",
+    "clip": "PYHeat119",
+    "name": "Essence of the Stun Gun",
+    "gear": 2,
+    "cost": 200,
+    "actors": 2,
+    "hits": 5,
+    "source": "h3230_stungun",
+    "notes": [
+      "Non-human GMT tracks omitted: h3230_000_7.",
+      "Prop, stage or multi-participant event. Native skin distances are diagnostic only."
+    ]
+  },
+  {
+    "scene": "h3250_wpn_katate",
+    "clip": "PYHeat120",
+    "name": "Essence of Pummeling",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 3,
+    "source": "h3250_wpn_katate",
+    "notes": [
+      "Pose samples near direct hits eased onto the original CMN damage times. Output frame to source frame after CMN offset: 49 to 46.",
+      "CMN frames 19 through 187 inclusive. Subtract 19 from source cues.",
+      "2 player-side damage cue(s) excluded from enemy damage."
+    ]
+  },
+  {
+    "scene": "h3260_doramukan",
+    "clip": "PYHeat121",
+    "name": "Essence of Heaviness",
+    "gear": 2,
+    "cost": 150,
+    "actors": 2,
+    "hits": 1,
+    "source": "h3260_doramukan",
+    "notes": [
+      "CMN starts at frame 63. Paths, poses and contact times are rebased to zero.",
+      "Non-character damage elements have no assigned victim and are not charged to enemies.",
+      "Unbound prop or effect tracks omitted from human clips: h3260_000_7."
+    ]
+  },
+  {
+    "scene": "h3261_doramukan_88",
+    "clip": "PYHeat122",
+    "name": "Essence of the Beast: Wall Pin",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 2,
+    "source": "h3261_doramukan_88",
+    "notes": [
+      "Non-human GMT tracks omitted: h3261_000_7.",
+      "Bridged CMN camera-stage discontinuities on the existing timeline.",
+      "Prop, stage or multi-participant event. Native skin distances are diagnostic only."
+    ]
+  },
+  {
+    "scene": "h3270_kaburikasa",
+    "clip": "PYHeat123",
+    "name": "Essence of Obliteration",
+    "gear": 2,
+    "cost": 50,
+    "actors": 2,
+    "hits": 4,
+    "source": "h3270_kaburikasa",
+    "notes": [
+      "Non-character source tracks excluded from paired clips. h3270_000_8.gmt."
+    ]
+  },
+  {
+    "scene": "h3271_kaburikasa_c",
+    "clip": "PYHeat124",
+    "name": "Essence of Uppercut Crushing (Light Weapon)",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 1,
+    "source": "h3271_kaburikasa_c",
+    "notes": [
+      "Non-character damage elements have no assigned victim and are not charged to enemies.",
+      "Unbound prop or effect tracks omitted from human clips: h3271_000_7.",
+      "Common stage offsets removed or abrupt path cuts blended. See the lane audit for frame ranges."
+    ]
+  },
+  {
+    "scene": "h3272_kaburikasa_beer",
+    "clip": "PYHeat125",
+    "name": "Essence of Uppercut Crushing (Beer Crate)",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 1,
+    "source": "h3272_kaburikasa_beer",
+    "notes": [
+      "h3272_000_7 is referenced twice for the same participant.",
+      "h3272_000_10 is referenced twice for the same participant.",
+      "Non-human GMT tracks omitted: h3272_000_12.",
+      "Bridged CMN camera-stage discontinuities on the existing timeline.",
+      "Prop, stage or multi-participant event. Native skin distances are diagnostic only."
+    ]
+  },
+  {
+    "scene": "h3310_nuntyaku",
+    "clip": "PYHeat126",
+    "name": "Essence of Nunchaku: 2nd Bar",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 9,
+    "source": "h3310_nuntyaku",
+    "notes": [
+      "Non-character source tracks excluded from paired clips. h3310_000_5.gmt, h3310_000_6.gmt, h3310_000_7.gmt, h3310_000_8.gmt."
+    ]
+  },
+  {
+    "scene": "h3311_nuntyaku_mjm",
+    "clip": "PYHeat127",
+    "name": "Essence of Nunchaku: 3rd Bar",
+    "gear": 3,
+    "cost": 150,
+    "actors": 2,
+    "hits": 3,
+    "source": "h3311_nuntyaku_mjm",
+    "notes": [
+      "Unbound prop or effect tracks omitted from human clips: h3311_000_5, h3311_000_6, h3311_000_7.",
+      "Common stage offsets removed or abrupt path cuts blended. See the lane audit for frame ranges."
+    ]
+  },
+  {
+    "scene": "h3320_kari_soul",
+    "clip": "PYHeat128",
+    "name": "Essence of Twin Sticks: 2nd Bar (Standard)",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 13,
+    "source": "h3320_kari_soul",
+    "notes": [
+      "CMN starts on frame 21. Motion and contacts are rebased to zero.",
+      "Non-human GMT tracks omitted: h3320_000_6.",
+      "2 source event(s) attached to ZA_HUPLAYER were excluded from enemy damage.",
+      "Prop, stage or multi-participant event. Native skin distances are diagnostic only."
+    ]
+  },
+  {
+    "scene": "h3330_knuckle_soul",
+    "clip": "PYHeat129",
+    "name": "Essence of the Iron Fist",
+    "gear": 2,
+    "cost": 200,
+    "actors": 2,
+    "hits": 3,
+    "source": "h3330_knuckle_soul",
+    "notes": [
+      "CMN frames 13 through 170 inclusive. Subtract 13 from source cues.",
+      "1 player-side damage cue(s) excluded from enemy damage."
+    ]
+  },
+  {
+    "scene": "h3340_bukif_nage",
+    "clip": "PYHeat130",
+    "name": "Essence of the Beast: Heavy Hit (Type F)",
+    "gear": 3,
+    "cost": 200,
+    "actors": 2,
+    "hits": 2,
+    "source": "h3340_bukif_nage",
+    "notes": [
+      "CMN starts at frame 24. Paths, poses and contact times are rebased to zero.",
+      "Non-character damage elements have no assigned victim and are not charged to enemies.",
+      "Unbound prop or effect tracks omitted from human clips: h3340_000_5.",
+      "Common stage offsets removed or abrupt path cuts blended. See the lane audit for frame ranges."
+    ]
+  },
+  {
+    "scene": "h3341_bukic_nage",
+    "clip": "PYHeat131",
+    "name": "Essence of the Beast: Heavy Hit (Type C)",
+    "gear": 2,
+    "cost": 200,
+    "actors": 2,
+    "hits": 2,
+    "source": "h3341_bukic_nage",
+    "notes": [
+      "CMN starts on frame 24. Motion and contacts are rebased to zero.",
+      "Non-human GMT tracks omitted: h3341_000_5.",
+      "17 source event(s) attached to ZA_HUPLAYER were excluded from enemy damage.",
+      "Blended source camera cuts into continuous B42 pose transitions without shifting CMN frames.",
+      "Bridged CMN camera-stage discontinuities on the existing timeline.",
+      "Prop, stage or multi-participant event. Native skin distances are diagnostic only."
+    ]
+  },
+  {
+    "scene": "h3350_tonfa_soul",
+    "clip": "PYHeat132",
+    "name": "Essence of Tonfa: 3rd Bar",
+    "gear": 3,
+    "cost": 150,
+    "actors": 2,
+    "hits": 2,
+    "source": "h3350_tonfa_soul",
+    "notes": [
+      "CMN frames 26 through 260 inclusive. Subtract 26 from source cues.",
+      "Non-character source tracks excluded from paired clips. h3350_000_7.gmt."
+    ]
+  },
+  {
+    "scene": "h3360_boujutsu_soul",
+    "clip": "PYHeat133",
+    "name": "Essence of Bo Coiling",
+    "gear": 2,
+    "cost": 150,
+    "actors": 2,
+    "hits": 3,
+    "source": "h3360_boujutsu_soul",
+    "notes": [
+      "CMN starts at frame 30. Paths, poses and contact times are rebased to zero.",
+      "Non-character damage elements have no assigned victim and are not charged to enemies.",
+      "Unbound prop or effect tracks omitted from human clips: h3360_000_6.",
+      "Common stage offsets removed or abrupt path cuts blended. See the lane audit for frame ranges."
+    ]
+  },
+  {
+    "scene": "h5090_mia_throw_powerbomb",
+    "clip": "PYHeat134",
+    "name": "Team Attack: Powerbomb",
+    "gear": 2,
+    "cost": 150,
+    "actors": 3,
+    "hits": 2,
+    "source": "h5090_mia_throw_powerbomb",
+    "notes": [
+      "CMN starts on frame 20. Motion and contacts are rebased to zero.",
+      "CMN sequence includes ally or enemy-on-enemy contact. Player ownership and original enemy indices are unchanged."
+    ]
+  },
+  {
+    "scene": "h5430_knock_table110",
+    "clip": "PYHeat135",
+    "name": "Head Crush: Front (High Table)",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 2,
+    "source": "h5430_knock_table110",
+    "notes": []
+  },
+  {
+    "scene": "h5460_knock_table110_back",
+    "clip": "PYHeat136",
+    "name": "Head Crush: Back (High Table)",
+    "gear": 2,
+    "cost": 100,
+    "actors": 2,
+    "hits": 2,
+    "source": "h5460_knock_table110_back",
+    "notes": []
+  }
+]

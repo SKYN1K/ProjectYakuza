@@ -1,0 +1,758 @@
+module Base
+{
+    sound ProjectYakuza_Majima_Cue_Blade
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueBlade1.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueBlade2.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueBlade3.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_Block
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueBlock1.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_Blood
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueBlood1.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueBlood2.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueBlood3.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_Burn
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueBurn1.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_Clang
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueClang1.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_Cloth
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueCloth1.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_Crunch
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueCrunch1.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueCrunch2.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueCrunch3.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueCrunch4.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_Dodge
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueDodge1.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_Draw
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueDraw1.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueDraw2.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_Drive
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueDrive1.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_Grip
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueGrip1.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_Heavy
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueHeavy1.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_Hitman
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceThugAttack1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_Kick
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueKick1.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueKick2.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueKick3.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_L1
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_L2
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_L3
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_L4
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge4.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_Large
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceLarge4.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_Lift
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceThrowVoice1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_Light
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueLight1.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_Long
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueLong1.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_NeckKick
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueNeckKick1.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_Ouch
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceHit3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceHit4.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_Parts
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueParts1.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_Roll
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueRoll1.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueRoll2.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueRoll3.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_S1
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_S2
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_S3
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_S4
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort4.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_Short
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceShort4.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_Slugger
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceSluggerAttack1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_Spin
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueSpin1.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_Sway
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueSway1.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueSway2.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueSway3.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueSway4.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_Swing
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueSwing1.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueSwing2.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueSwing3.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueSwing4.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_Taunt
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceTaunt1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceTaunt2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_Throw
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueThrow1.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueThrow2.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_Upper
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueUpper1.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_Whoosh
+    {
+        category = ProjectYakuza_Effects,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/CueWhoosh1.wav,
+            volume = 0.8,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_XL
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceExtraLarge2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceExtraLarge3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_XL1
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceExtraLarge1.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_XL2
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceExtraLarge2.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+    sound ProjectYakuza_Majima_Cue_XL3
+    {
+        category = Player,
+        is3D = true,
+        loop = false,
+        clip
+        {
+            file = media/sound/ProjectYakuzaMajima/VoiceExtraLarge3.wav,
+            volume = 0.3,
+            distanceMin = 1,
+            distanceMax = 18,
+        }
+    }
+}

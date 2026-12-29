@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<animNode>
+  <m_Name>Majima_MadDog_HurtPVP_Shot</m_Name>
+  <m_AnimName>Majima_MadDog_HurtPVP_Shot</m_AnimName>
+  <m_Looped>false</m_Looped>
+  <m_BlendTime>0.10</m_BlendTime>
+  <m_BlendOutTime>0.20</m_BlendOutTime>
+  <m_SyncTrackingEnabled>false</m_SyncTrackingEnabled>
+  <m_SubStateBoneWeights>
+    <boneName>Bip01</boneName>
+    <weight>0.20</weight>
+  </m_SubStateBoneWeights>
+  <m_SubStateBoneWeights>
+    <boneName>Bip01_Neck</boneName>
+  </m_SubStateBoneWeights>
+  <m_Conditions x_name="867617a4-6c77-48be-83d7-bbd626985a14">
+    <m_Name>HitReaction</m_Name>
+    <m_Type>STRING</m_Type>
+    <m_Value>Shot</m_Value>
+  </m_Conditions>
+  <m_Conditions>
+    <m_Name>MajimaMadDogReaction</m_Name>
+    <m_Type>BOOL</m_Type>
+    <m_Value>true</m_Value>
+  </m_Conditions>
+  <m_Conditions>
+    <m_Name>ProjectYakuzaHeatRushVictim</m_Name>
+    <m_Type>BOOL</m_Type>
+    <m_Value>false</m_Value>
+  </m_Conditions>
+  <m_Conditions>
+    <m_Name>ProjectYakuzaGrabbed</m_Name>
+    <m_Type>BOOL</m_Type>
+    <m_Value>false</m_Value>
+  </m_Conditions>
+  <m_Conditions>
+    <m_Name>MajimaMadDogHitOnly</m_Name>
+    <m_Type>BOOL</m_Type>
+    <m_Value>true</m_Value>
+  </m_Conditions>
+  <m_Priority>2</m_Priority>
+  <m_ConditionPriority>110</m_ConditionPriority>
+</animNode>

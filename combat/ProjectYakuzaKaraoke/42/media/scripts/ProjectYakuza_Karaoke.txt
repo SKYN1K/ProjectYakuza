@@ -1,0 +1,75 @@
+module Base
+{
+    sound PYK_01
+    {
+        category = ProjectYakuza_Music,
+        master = Music,
+        is3D = false,
+        loop = false,
+        clip
+        {
+            file = media/sound/PYK_Library/0KaraokeMixSideA1254BakaMitaiTaxiDriverEdition.ogg,
+            volume = 0.80,
+        }
+    }
+    sound PYK_02
+    {
+        category = ProjectYakuza_Music,
+        master = Music,
+        is3D = false,
+        loop = false,
+        clip
+        {
+            file = media/sound/PYK_Library/0KaraokeMixSideA2243JUDGEMENTBrotherNISHIKIEditi.ogg,
+            volume = 0.80,
+        }
+    }
+    sound PYK_03
+    {
+        category = ProjectYakuza_Music,
+        master = Music,
+        is3D = false,
+        loop = false,
+        clip
+        {
+            file = media/sound/PYK_Library/0KaraokeMixSideA324024FullSpecEdition1.ogg,
+            volume = 0.80,
+        }
+    }
+    sound PYK_04
+    {
+        category = ProjectYakuza_Music,
+        master = Music,
+        is3D = false,
+        loop = false,
+        clip
+        {
+            file = media/sound/PYK_Library/0KaraokeMixSideA4242HeartbreakmermaidFullSpecEdi.ogg,
+            volume = 0.80,
+        }
+    }
+    sound PYK_05
+    {
+        category = ProjectYakuza_Music,
+        master = Music,
+        is3D = false,
+        loop = false,
+        clip
+        {
+            file = media/sound/PYK_Library/0KaraokeMixSideA52413FullSpecEdition.ogg,
+            volume = 0.80,
+        }
+    }
+    sound PYK_06
+    {
+        category = ProjectYakuza_Music,
+        master = Music,
+        is3D = false,
+        loop = false,
+        clip
+        {
+            file = media/sound/PYK_Library/0KaraokeMixSideA645RougeofLovefeat.ogg,
+            volume = 0.80,
+        }
+    }
+}

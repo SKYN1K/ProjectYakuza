@@ -6,6 +6,17 @@
 /combat/*
 !/combat/ProjectYakuza/
 !/combat/ProjectYakuzaAkiyama/
+!/combat/ProjectYakuzaMajima/
+!/combat/ProjectYakuzaNishikiyama/
+!/combat/HeatLibrary/
+!/combat/ProjectYakuzaKaraoke/
+/combat/ProjectYakuzaKaraoke/**/__pycache__/
+/combat/ProjectYakuzaKaraoke/42/media/anims_X/Bard/
+/combat/ProjectYakuzaKaraoke/42/media/sound/PYK_Library/
+/combat/ProjectYakuzaMajima/42/media/sound/MajimaCombatMusic/
+/combat/ProjectYakuzaMajima/42/media/sound/ProjectYakuzaMajima/OneEyed*.wav
+/combat/ProjectYakuzaMajima/42/media/sound/ProjectYakuzaMajima/ReceiveYouTheSubtype.wav
+/combat/ProjectYakuzaNishikiyama/42/media/sound/ProjectYakuzaNishikiyama/NishikiyamaBattle.wav
 !/tools/
 /tools/*
 !/tools/Publish-CombatRelease.ps1
